@@ -1,0 +1,17 @@
+# Every push to main sends the new JavaScript (questions, screens, rules) to installed apps.
+# Changes that need new native code get a different runtime fingerprint, so old apps skip them
+# and need a fresh build instead.
+name: Publish update to Ezy's phone
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  publish_update:
+    name: Publish Android update
+    type: update
+    environment: preview
+    params:
+      channel: preview
+      platform: android

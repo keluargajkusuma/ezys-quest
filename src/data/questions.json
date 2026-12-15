@@ -1,0 +1,1549 @@
+{
+  "version": 1,
+  "curriculum": "Cambridge Lower Secondary Stage 8 (aligned, original questions)",
+  "passages": {
+    "mornings-at-the-market": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+  },
+  "questions": [
+    {
+      "id": "MAT-001",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Calculate (-6) x (-4).",
+      "options": [
+        "24",
+        "-10",
+        "10",
+        "-24"
+      ],
+      "answerIndex": 0,
+      "explanation": "A negative times a negative gives a positive: 6 x 4 = 24.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-002",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Simplify 2^3 x 2^4 as a single power of 2.",
+      "options": [
+        "2^1",
+        "4^7",
+        "2^7",
+        "2^12"
+      ],
+      "answerIndex": 2,
+      "explanation": "When multiplying powers of the same base, add the indices: 3 + 4 = 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-003",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Work out the square root of 81 plus the cube root of 27.",
+      "options": [
+        "18",
+        "36",
+        "15",
+        "12"
+      ],
+      "answerIndex": 3,
+      "explanation": "Square root of 81 = 9 and cube root of 27 = 3, so 9 + 3 = 12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-004",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Round 0.04567 to 2 significant figures.",
+      "options": [
+        "0.045",
+        "0.046",
+        "0.0457",
+        "0.05"
+      ],
+      "answerIndex": 1,
+      "explanation": "The first significant figure is 4. Look at the third (5): round 0.0456 up to 0.046.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-005",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "What is the highest common factor (HCF) of 36 and 48?",
+      "options": [
+        "12",
+        "4",
+        "6",
+        "144"
+      ],
+      "answerIndex": 0,
+      "explanation": "36 = 12 x 3 and 48 = 12 x 4, and 3 and 4 share no common factor.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-006",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "What is the lowest common multiple (LCM) of 6 and 8?",
+      "options": [
+        "14",
+        "24",
+        "48",
+        "12"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiples of 8: 8, 16, 24. 24 is the first that is also a multiple of 6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-007",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Calculate -3 - (-8).",
+      "options": [
+        "11",
+        "-11",
+        "5",
+        "-5"
+      ],
+      "answerIndex": 2,
+      "explanation": "Subtracting a negative is the same as adding: -3 + 8 = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-008",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Write 3.2 x 10^4 as an ordinary number.",
+      "options": [
+        "320 000",
+        "0.00032",
+        "32 000",
+        "3 200"
+      ],
+      "answerIndex": 2,
+      "explanation": "Multiply 3.2 by 10 four times: 32 000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-009",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "What is the value of 5^0?",
+      "options": [
+        "1",
+        "5",
+        "0",
+        "50"
+      ],
+      "answerIndex": 0,
+      "explanation": "Any non-zero number to the power 0 equals 1.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-010",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 3,
+      "question": "Which of these numbers is prime?",
+      "options": [
+        "63",
+        "51",
+        "57",
+        "59"
+      ],
+      "answerIndex": 3,
+      "explanation": "51 = 3 x 17, 57 = 3 x 19 and 63 = 7 x 9. 59 has no factors other than 1 and itself.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-011",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Calculate 3/4 + 2/3.",
+      "options": [
+        "5/12",
+        "5/7",
+        "6/7",
+        "17/12"
+      ],
+      "answerIndex": 3,
+      "explanation": "Use denominator 12: 9/12 + 8/12 = 17/12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-012",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Calculate 2/5 divided by 4/15.",
+      "options": [
+        "8/75",
+        "2/3",
+        "3/2",
+        "6/20"
+      ],
+      "answerIndex": 2,
+      "explanation": "Multiply by the reciprocal: 2/5 x 15/4 = 30/20 = 3/2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-013",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Increase 80 by 15%.",
+      "options": [
+        "95",
+        "68",
+        "92",
+        "12"
+      ],
+      "answerIndex": 2,
+      "explanation": "15% of 80 = 12, and 80 + 12 = 92.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-014",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Write 0.375 as a fraction in its simplest form.",
+      "options": [
+        "375/100",
+        "3/8",
+        "3/4",
+        "37/100"
+      ],
+      "answerIndex": 1,
+      "explanation": "0.375 = 375/1000 = 3/8.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-015",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "A bag costs Rp250.000. It has a 20% discount. What is the new price?",
+      "options": [
+        "Rp225.000",
+        "Rp200.000",
+        "Rp50.000",
+        "Rp230.000"
+      ],
+      "answerIndex": 1,
+      "explanation": "20% of 250.000 = 50.000, so 250.000 - 50.000 = 200.000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-016",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "12 is what percentage of 48?",
+      "options": [
+        "12%",
+        "36%",
+        "4%",
+        "25%"
+      ],
+      "answerIndex": 3,
+      "explanation": "12/48 = 1/4 = 25%.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-017",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Share 64 in the ratio 3 : 5. What is the larger share?",
+      "options": [
+        "40",
+        "38",
+        "32",
+        "24"
+      ],
+      "answerIndex": 0,
+      "explanation": "3 + 5 = 8 parts, 64 / 8 = 8 per part, so 5 x 8 = 40.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-018",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 3,
+      "question": "Calculate 1 2/3 x 3/5.",
+      "options": [
+        "1",
+        "5/3",
+        "3/5",
+        "1 2/5"
+      ],
+      "answerIndex": 0,
+      "explanation": "1 2/3 = 5/3, and 5/3 x 3/5 = 15/15 = 1.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-019",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Calculate 0.6 x 0.04.",
+      "options": [
+        "0.24",
+        "0.0024",
+        "0.024",
+        "2.4"
+      ],
+      "answerIndex": 2,
+      "explanation": "6 x 4 = 24 and there are 3 decimal places in total, so 0.024.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-020",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 3,
+      "question": "After a 10% increase, a price is 66. What was the original price?",
+      "options": [
+        "72.6",
+        "59.4",
+        "56",
+        "60"
+      ],
+      "answerIndex": 3,
+      "explanation": "The new price is 110% of the original: 66 / 1.1 = 60.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-021",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Solve for x: 3x + 7 = 22.",
+      "options": [
+        "x = 5",
+        "x = 3",
+        "x = 15",
+        "x = 7"
+      ],
+      "answerIndex": 0,
+      "explanation": "Subtract 7: 3x = 15. Divide by 3: x = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-022",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Simplify 4a + 3b - a + 2b.",
+      "options": [
+        "3a + b",
+        "3a + 5b",
+        "8ab",
+        "5a + 5b"
+      ],
+      "answerIndex": 1,
+      "explanation": "Collect like terms: 4a - a = 3a and 3b + 2b = 5b.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-023",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Expand 3(2x - 5).",
+      "options": [
+        "6x - 15",
+        "6x - 5",
+        "6x + 15",
+        "5x - 15"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiply each term inside the bracket by 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-024",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Factorise 12y + 18 completely.",
+      "options": [
+        "3(4y + 6)",
+        "6(2y + 18)",
+        "2(6y + 9)",
+        "6(2y + 3)"
+      ],
+      "answerIndex": 3,
+      "explanation": "The highest common factor of 12 and 18 is 6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-025",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "Solve 5(x - 2) = 2x + 11.",
+      "options": [
+        "x = 3",
+        "x = 9",
+        "x = 7",
+        "x = 13/3"
+      ],
+      "answerIndex": 2,
+      "explanation": "5x - 10 = 2x + 11, so 3x = 21 and x = 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-026",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "If a = 3 and b = -2, find a^2 - 2b.",
+      "options": [
+        "-1",
+        "13",
+        "5",
+        "10"
+      ],
+      "answerIndex": 1,
+      "explanation": "a^2 = 9 and -2b = -2 x (-2) = +4, so 9 + 4 = 13.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-027",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "Find the nth term of the sequence 4, 7, 10, 13, ...",
+      "options": [
+        "3n + 4",
+        "n + 3",
+        "3n + 1",
+        "4n"
+      ],
+      "answerIndex": 2,
+      "explanation": "It goes up by 3 each time, so 3n. When n = 1, 3n = 3, and we need 4, so add 1.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-028",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Solve x/4 + 3 = 8.",
+      "options": [
+        "x = 20",
+        "x = 2",
+        "x = 44",
+        "x = 5"
+      ],
+      "answerIndex": 0,
+      "explanation": "Subtract 3: x/4 = 5. Multiply by 4: x = 20.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-029",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Solve 2x - 9 = -1.",
+      "options": [
+        "x = 5",
+        "x = -5",
+        "x = 4",
+        "x = -4"
+      ],
+      "answerIndex": 2,
+      "explanation": "Add 9: 2x = 8. Divide by 2: x = 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-030",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Use P = 2(l + w) to find P when l = 7 and w = 4.",
+      "options": [
+        "11",
+        "15",
+        "28",
+        "22"
+      ],
+      "answerIndex": 3,
+      "explanation": "7 + 4 = 11, and 2 x 11 = 22.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-001",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Which is the word equation for aerobic respiration?",
+      "options": [
+        "glucose -> lactic acid",
+        "oxygen + water -> glucose + carbon dioxide",
+        "glucose + oxygen -> carbon dioxide + water",
+        "carbon dioxide + water -> glucose + oxygen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Aerobic respiration uses glucose and oxygen and releases energy, carbon dioxide and water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-002",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "In which part of a cell does aerobic respiration mainly happen?",
+      "options": [
+        "Cell membrane",
+        "Nucleus",
+        "Chloroplast",
+        "Mitochondria"
+      ],
+      "answerIndex": 3,
+      "explanation": "Mitochondria are where most aerobic respiration takes place.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-003",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "What is produced in muscles during anaerobic respiration?",
+      "options": [
+        "Alcohol and oxygen",
+        "Oxygen",
+        "Lactic acid",
+        "Starch"
+      ],
+      "answerIndex": 2,
+      "explanation": "Without enough oxygen, muscles break glucose down into lactic acid.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-004",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Where does gas exchange take place in the lungs?",
+      "options": [
+        "Bronchi",
+        "Diaphragm",
+        "Alveoli",
+        "Trachea"
+      ],
+      "answerIndex": 2,
+      "explanation": "Alveoli are tiny air sacs with thin walls and a rich blood supply.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-005",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Which nutrient is mainly needed for growth and repair?",
+      "options": [
+        "Protein",
+        "Fat",
+        "Carbohydrate",
+        "Fibre"
+      ],
+      "answerIndex": 0,
+      "explanation": "Proteins are used to build and repair body tissues.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-006",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "A long-term lack of vitamin C can cause which condition?",
+      "options": [
+        "Rickets",
+        "Obesity",
+        "Anaemia",
+        "Scurvy"
+      ],
+      "answerIndex": 3,
+      "explanation": "Scurvy is caused by vitamin C deficiency. Rickets is linked to vitamin D.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-007",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Why is fibre important in our diet?",
+      "options": [
+        "It gives the most energy",
+        "It helps food move through the intestines",
+        "It carries oxygen in the blood",
+        "It builds muscle"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fibre is not digested but helps prevent constipation.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-008",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Which enzyme breaks down starch into sugars?",
+      "options": [
+        "Protease",
+        "Lipase",
+        "Insulin",
+        "Amylase"
+      ],
+      "answerIndex": 3,
+      "explanation": "Amylase digests starch. Protease digests protein and lipase digests fat.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-009",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Where are most digested food molecules absorbed into the blood?",
+      "options": [
+        "Oesophagus",
+        "Stomach",
+        "Small intestine",
+        "Large intestine"
+      ],
+      "answerIndex": 2,
+      "explanation": "The small intestine has villi that give a large surface area for absorption.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-010",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 3,
+      "question": "Why does your heart rate increase when you exercise?",
+      "options": [
+        "To make more lactic acid",
+        "To deliver more oxygen and glucose to muscles for respiration",
+        "To digest food faster",
+        "To cool the body down"
+      ],
+      "answerIndex": 1,
+      "explanation": "Working muscles respire faster and need more oxygen and glucose.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-011",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What is an element?",
+      "options": [
+        "Any liquid",
+        "Two atoms chemically joined",
+        "A substance made of only one type of atom",
+        "A mixture of two substances"
+      ],
+      "answerIndex": 2,
+      "explanation": "Elements contain only one kind of atom and are listed in the Periodic Table.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-012",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "Which of these is a compound?",
+      "options": [
+        "Air",
+        "Water (H2O)",
+        "Oxygen (O2)",
+        "Iron (Fe)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Water contains hydrogen and oxygen atoms chemically joined.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-013",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which of these is a mixture?",
+      "options": [
+        "Air",
+        "Copper",
+        "Carbon dioxide",
+        "Sodium chloride"
+      ],
+      "answerIndex": 0,
+      "explanation": "Air contains several gases that are not chemically joined.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-014",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Sd",
+        "So",
+        "Na",
+        "S"
+      ],
+      "answerIndex": 2,
+      "explanation": "Na comes from the Latin name natrium.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-015",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which particles are found in the nucleus of an atom?",
+      "options": [
+        "Neutrons and electrons",
+        "Protons and electrons",
+        "Protons and neutrons",
+        "Electrons only"
+      ],
+      "answerIndex": 2,
+      "explanation": "Electrons are outside the nucleus.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-016",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "What is an exothermic reaction?",
+      "options": [
+        "A reaction that makes no products",
+        "A reaction that only happens in water",
+        "A reaction that gives out heat",
+        "A reaction that takes in heat"
+      ],
+      "answerIndex": 2,
+      "explanation": "Burning fuel is a common example of an exothermic reaction.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-017",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which change will make a reaction go faster?",
+      "options": [
+        "Making the acid more dilute",
+        "Increasing the temperature",
+        "Using larger lumps",
+        "Cooling the mixture"
+      ],
+      "answerIndex": 1,
+      "explanation": "Particles move faster and collide more often at higher temperatures.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-018",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Complete: magnesium + hydrochloric acid -> magnesium chloride + ...",
+      "options": [
+        "oxygen",
+        "water",
+        "carbon dioxide",
+        "hydrogen"
+      ],
+      "answerIndex": 3,
+      "explanation": "Metal + acid -> salt + hydrogen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-019",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which of these is a sign of a chemical reaction?",
+      "options": [
+        "Sugar dissolving in tea",
+        "Fizzing as a new gas is made",
+        "Ice melting",
+        "Water boiling"
+      ],
+      "answerIndex": 1,
+      "explanation": "Melting, dissolving and boiling are physical changes. A new gas means a new substance.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-020",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 3,
+      "question": "Why does magnesium powder react faster than a magnesium ribbon?",
+      "options": [
+        "The powder is hotter",
+        "The powder is a different element",
+        "The powder has a larger surface area",
+        "The ribbon has more atoms per gram"
+      ],
+      "answerIndex": 2,
+      "explanation": "More surface area means more collisions between particles each second.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-021",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "A runner travels 120 m in 20 s. What is the average speed?",
+      "options": [
+        "2 400 m/s",
+        "6 m/s",
+        "100 m/s",
+        "0.17 m/s"
+      ],
+      "answerIndex": 1,
+      "explanation": "Speed = distance / time = 120 / 20 = 6 m/s.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-022",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "What is the unit of force?",
+      "options": [
+        "Joule (J)",
+        "Newton (N)",
+        "Watt (W)",
+        "Kilogram (kg)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Forces are measured in newtons.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-023",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "A block has a mass of 200 g and a volume of 50 cm3. What is its density?",
+      "options": [
+        "4 g/cm3",
+        "10 000 g/cm3",
+        "0.25 g/cm3",
+        "250 g/cm3"
+      ],
+      "answerIndex": 0,
+      "explanation": "Density = mass / volume = 200 / 50 = 4 g/cm3.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-024",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "What is it called when light bends as it passes from air into glass?",
+      "options": [
+        "Dispersion",
+        "Refraction",
+        "Reflection",
+        "Absorption"
+      ],
+      "answerIndex": 1,
+      "explanation": "Light changes speed and direction when it enters a different medium.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-025",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "A ray hits a mirror with an angle of incidence of 35 degrees. What is the angle of reflection?",
+      "options": [
+        "55 degrees",
+        "70 degrees",
+        "145 degrees",
+        "35 degrees"
+      ],
+      "answerIndex": 3,
+      "explanation": "The angle of incidence equals the angle of reflection.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-026",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "What is it called when a prism splits white light into colours?",
+      "options": [
+        "Reflection",
+        "Diffusion",
+        "Dispersion",
+        "Evaporation"
+      ],
+      "answerIndex": 2,
+      "explanation": "Each colour refracts by a different amount, so they spread out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-027",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 3,
+      "question": "What colour does a red shirt look under blue light only?",
+      "options": [
+        "Blue",
+        "Black",
+        "Purple",
+        "Red"
+      ],
+      "answerIndex": 1,
+      "explanation": "A red object reflects only red light. With no red light, nothing is reflected.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-028",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "A force of 600 N acts on an area of 2 m2. What is the pressure?",
+      "options": [
+        "0.003 Pa",
+        "1 200 Pa",
+        "602 Pa",
+        "300 Pa"
+      ],
+      "answerIndex": 3,
+      "explanation": "Pressure = force / area = 600 / 2 = 300 N/m2 (Pa).",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-029",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "A car moves at a constant speed in a straight line. What can you say about the forces on it?",
+      "options": [
+        "The forward force is bigger",
+        "They are balanced",
+        "There are no forces acting",
+        "Friction is bigger"
+      ],
+      "answerIndex": 1,
+      "explanation": "Balanced forces mean no change in speed or direction.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-030",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "In which direction does friction act on a sliding box?",
+      "options": [
+        "Towards the centre of the Earth",
+        "Opposite to the direction of motion",
+        "Straight up",
+        "In the direction of motion"
+      ],
+      "answerIndex": 1,
+      "explanation": "Friction always opposes motion.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-001",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Choose the correct word: Neither of the boys ___ ready.",
+      "options": [
+        "is",
+        "are",
+        "be",
+        "were"
+      ],
+      "answerIndex": 0,
+      "explanation": "'Neither' is singular, so it takes 'is'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-002",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Which sentence is punctuated correctly?",
+      "options": [
+        "It's raining so, we stayed inside.",
+        "Its' raining, so we stayed inside.",
+        "It's raining, so we stayed inside.",
+        "Its raining, so we stayed inside."
+      ],
+      "answerIndex": 2,
+      "explanation": "'It's' means 'it is', and the comma goes before 'so'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-003",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Complete: By the time we arrived, the film ___.",
+      "options": [
+        "was start",
+        "has started",
+        "had started",
+        "starts"
+      ],
+      "answerIndex": 2,
+      "explanation": "The past perfect shows an action finished before another past action.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-004",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Which sentence contains a relative clause?",
+      "options": [
+        "My cousin is fast.",
+        "The boy won the race.",
+        "The boy who won the race is my cousin.",
+        "He ran quickly and won."
+      ],
+      "answerIndex": 2,
+      "explanation": "'who won the race' gives extra information about the boy.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-005",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Choose the correct word: ___ going to the match tomorrow.",
+      "options": [
+        "Theyre",
+        "Their",
+        "There",
+        "They're"
+      ],
+      "answerIndex": 3,
+      "explanation": "'They're' is short for 'they are'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-006",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Change to the passive voice: The team won the trophy.",
+      "options": [
+        "The trophy was won by the team.",
+        "The team was won by the trophy.",
+        "The trophy is winning the team.",
+        "The trophy won the team."
+      ],
+      "answerIndex": 0,
+      "explanation": "In the passive, the object becomes the subject.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-007",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 3,
+      "question": "Which sentence uses a semicolon correctly?",
+      "options": [
+        "I love football; my sister prefers tennis.",
+        "I love; football my sister prefers tennis.",
+        "I; love football.",
+        "I love football; and tennis."
+      ],
+      "answerIndex": 0,
+      "explanation": "A semicolon joins two complete, closely related clauses.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-008",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Choose the correct word: There were ___ people at the park today.",
+      "options": [
+        "less",
+        "fewer",
+        "little",
+        "lesser"
+      ],
+      "answerIndex": 1,
+      "explanation": "Use 'fewer' for things you can count.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-009",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "How do you write 'the books belonging to the students' using an apostrophe?",
+      "options": [
+        "the students' books",
+        "the students books'",
+        "the students's books",
+        "the student's books"
+      ],
+      "answerIndex": 0,
+      "explanation": "For a plural ending in s, put the apostrophe after the s.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-010",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Complete: If I ___ more time, I would learn the guitar.",
+      "options": [
+        "had",
+        "have",
+        "will have",
+        "would have"
+      ],
+      "answerIndex": 0,
+      "explanation": "The second conditional uses the past simple in the 'if' clause.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-011",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "Which word is a synonym of 'reluctant'?",
+      "options": [
+        "unwilling",
+        "tired",
+        "angry",
+        "eager"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reluctant means not wanting to do something.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-012",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which word is an antonym of 'generous'?",
+      "options": [
+        "stingy",
+        "kind",
+        "giving",
+        "wealthy"
+      ],
+      "answerIndex": 0,
+      "explanation": "Generous means happy to give; stingy means unwilling to give.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-013",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "'The wind howled through the trees.' What technique is this?",
+      "options": [
+        "Personification",
+        "Simile",
+        "Hyperbole",
+        "Alliteration"
+      ],
+      "answerIndex": 0,
+      "explanation": "Howling is a living thing's action, given to the wind.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-014",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "'He was as brave as a lion.' What technique is this?",
+      "options": [
+        "Personification",
+        "Simile",
+        "Onomatopoeia",
+        "Metaphor"
+      ],
+      "answerIndex": 1,
+      "explanation": "A simile compares using 'as' or 'like'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-015",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "What does the prefix 'mis-' mean in 'misunderstand'?",
+      "options": [
+        "again",
+        "not enough",
+        "wrongly",
+        "before"
+      ],
+      "answerIndex": 2,
+      "explanation": "To misunderstand is to understand wrongly.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-016",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "'Time is money.' What technique is this?",
+      "options": [
+        "Metaphor",
+        "Simile",
+        "Onomatopoeia",
+        "Alliteration"
+      ],
+      "answerIndex": 0,
+      "explanation": "It says one thing is another without 'like' or 'as'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-017",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 3,
+      "question": "What does 'inevitable' mean?",
+      "options": [
+        "very fast",
+        "impossible",
+        "certain to happen",
+        "easy to see"
+      ],
+      "answerIndex": 2,
+      "explanation": "Something inevitable cannot be avoided.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-018",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which sentence uses onomatopoeia?",
+      "options": [
+        "The bees buzzed in the garden.",
+        "The garden was a jungle.",
+        "The garden was beautiful.",
+        "The bees were busy workers."
+      ],
+      "answerIndex": 0,
+      "explanation": "'Buzzed' sounds like the noise it describes.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-019",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which suffix turns 'hope' into an adjective meaning 'full of hope'?",
+      "options": [
+        "-ful (hopeful)",
+        "-less (hopeless)",
+        "-ed (hoped)",
+        "-ing (hoping)"
+      ],
+      "answerIndex": 0,
+      "explanation": "-ful means 'full of'. -less means 'without'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-020",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 3,
+      "question": "Which is the most formal word to replace 'get' in: 'You must get a permit.'?",
+      "options": [
+        "pick up",
+        "obtain",
+        "snag",
+        "grab"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Obtain' is the formal word for 'get'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-021",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 1,
+      "question": "When did Arif cycle to the market?",
+      "options": [
+        "Before sunrise",
+        "In the evening",
+        "After school",
+        "At lunchtime"
+      ],
+      "answerIndex": 0,
+      "explanation": "The first sentence says 'every morning before sunrise'.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-022",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 1,
+      "question": "Which two sounds were heard on the way?",
+      "options": [
+        "Rain and wind",
+        "Fishermen and boats",
+        "The bicycle chain and the call to prayer",
+        "Birds and traffic"
+      ],
+      "answerIndex": 2,
+      "explanation": "'the creak of the bicycle chain and the distant call to prayer'.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-023",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 1,
+      "question": "How did Arif feel about the early start at first?",
+      "options": [
+        "He was proud of it",
+        "He disliked it",
+        "He was excited",
+        "He did not notice it"
+      ],
+      "answerIndex": 1,
+      "explanation": "The text says he 'hated the early start at first'.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-024",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 2,
+      "question": "Which word is closest in meaning to 'bargained'?",
+      "options": [
+        "paid",
+        "sold",
+        "shouted",
+        "negotiated"
+      ],
+      "answerIndex": 3,
+      "explanation": "To bargain is to discuss a price to get a better deal.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-025",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 2,
+      "question": "In 'the silver flash of the catch', what does 'catch' mean?",
+      "options": [
+        "The fish that were caught",
+        "A trick question",
+        "A lock on a door",
+        "A ball game"
+      ],
+      "answerIndex": 0,
+      "explanation": "In a fish market, the catch is the fish brought in by the boats.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-026",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 2,
+      "question": "How does Arif's attitude change through the text?",
+      "options": [
+        "From happy to bored",
+        "From scared to angry",
+        "It does not change",
+        "From reluctant to enthusiastic"
+      ],
+      "answerIndex": 3,
+      "explanation": "He starts by complaining and ends up waking his grandfather.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-027",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 3,
+      "question": "Which detail best shows that Arif's attitude has changed?",
+      "options": [
+        "He was the one waking his grandfather up.",
+        "The fishermen joked with each other.",
+        "The streets were still dark.",
+        "He yawned the whole way."
+      ],
+      "answerIndex": 0,
+      "explanation": "Waking his grandfather shows he now wants to go.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-028",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 2,
+      "question": "How did the grandfather feel while bargaining?",
+      "options": [
+        "Bored",
+        "Nervous",
+        "Angry",
+        "Proud"
+      ],
+      "answerIndex": 3,
+      "explanation": "The text mentions 'the quiet pride on his grandfather's face'.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-029",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 3,
+      "question": "Why does the writer use a semicolon in 'Arif hated the early start at first; he would yawn...'?",
+      "options": [
+        "To join two closely related clauses",
+        "To start a list",
+        "To show speech",
+        "To end a question"
+      ],
+      "answerIndex": 0,
+      "explanation": "The second clause gives evidence for the first.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ENG-030",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: Mornings at the market",
+      "difficulty": 2,
+      "question": "Which is the best title for this text?",
+      "options": [
+        "A Cold Holiday Abroad",
+        "How to Catch Fish",
+        "The Broken Bicycle",
+        "Mornings at the Market"
+      ],
+      "answerIndex": 3,
+      "explanation": "The text is about Arif's early mornings at the fish market.",
+      "status": "draft",
+      "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    }
+  ]
+}

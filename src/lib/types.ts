@@ -1,0 +1,80 @@
+export type Role = 'parent' | 'child';
+export type ReviewStatus = 'pending' | 'approved' | 'rejected';
+export type ChallengeKind = 'reps' | 'timed' | 'distance';
+
+export interface Challenge {
+  id: string;
+  title: string;
+  kind: ChallengeKind;
+  /** reps: count, timed: seconds, distance: km */
+  target: number;
+  xp: number;
+  coins: number;
+  active: boolean;
+}
+
+export interface Submission {
+  id: string;
+  challengeId: string;
+  childId: string;
+  value: number;
+  status: ReviewStatus;
+  createdAt: string;
+  reviewedAt?: string | null;
+}
+
+export interface QuizAttempt {
+  id: string;
+  childId: string;
+  subject: string;
+  topic: string;
+  correct: number;
+  total: number;
+  xp: number;
+  coins: number;
+  createdAt: string;
+}
+
+export interface Reward {
+  id: string;
+  category: string;
+  name: string;
+  price: number;
+  active: boolean;
+}
+
+export interface Redemption {
+  id: string;
+  rewardId: string;
+  childId: string;
+  price: number;
+  status: ReviewStatus;
+  createdAt: string;
+  reviewedAt?: string | null;
+}
+
+export interface Snapshot {
+  role: Role;
+  userName: string;
+  childId: string;
+  childName: string;
+  attempts: QuizAttempt[];
+  challenges: Challenge[];
+  submissions: Submission[];
+  rewards: Reward[];
+  redemptions: Redemption[];
+}
+
+export interface Question {
+  id: string;
+  subject: string;
+  stage: number;
+  topic: string;
+  difficulty: number;
+  question: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string;
+  passage?: string;
+  status: string;
+}

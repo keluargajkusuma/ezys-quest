@@ -15,9 +15,9 @@ export default function ParentHome() {
   const { snap, stats, refresh, act, signOut, demo } = useSignedIn();
   const [busy, setBusy] = useState<string | null>(null);
   const [pulling, setPulling] = useState(false);
-  useFocusEffect(useCallback(() => { refresh(); }, [refresh]));
+  const [since, setSince] = useState(0);
+  useFocusEffect(useCallback(() => { setSince(Date.now() - WEEK); refresh(); }, [refresh]));
 
-  const since = Date.now() - WEEK;
   const week = snap.attempts.filter((a) => new Date(a.createdAt).getTime() >= since);
   const avg = week.length ? Math.round((week.reduce((t, a) => t + a.correct / a.total, 0) / week.length) * 100) : null;
   const fitWeek = snap.submissions.filter((x) => x.status === 'approved' && new Date(x.createdAt).getTime() >= since).length;

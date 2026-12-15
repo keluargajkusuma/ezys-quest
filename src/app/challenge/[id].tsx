@@ -40,8 +40,7 @@ export default function ChallengeScreen() {
       if (timer.current) clearInterval(timer.current);
       setRunning(false);
     } else {
-      const start = Date.now() - value * 1000;
-      timer.current = setInterval(() => setValue(Math.floor((Date.now() - start) / 1000)), 250);
+      timer.current = startTicker(value, setValue);
       setRunning(true);
     }
   };
@@ -114,6 +113,12 @@ export default function ChallengeScreen() {
       </Card>
     </Screen>
   );
+}
+
+/** Counts whole seconds up from `fromSeconds`, using the wall clock so it stays accurate. */
+function startTicker(fromSeconds: number, onTick: (seconds: number) => void) {
+  const start = Date.now() - fromSeconds * 1000;
+  return setInterval(() => onTick(Math.floor((Date.now() - start) / 1000)), 250);
 }
 
 function Step({ icon, onPress, label }: { icon: 'plus' | 'minus'; onPress: () => void; label: string }) {

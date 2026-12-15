@@ -12,7 +12,6 @@ function ok(res: { error: { message: string } | null }): void {
   if (res.error) throw new Error(res.error.message);
 }
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 const toChallenge = (r: any): Challenge => ({
   id: r.id, title: r.title, kind: r.kind, target: Number(r.target), xp: r.xp, coins: r.coins, active: r.active,
 });

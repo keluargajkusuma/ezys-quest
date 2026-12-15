@@ -17,7 +17,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.ezysquest.app"
+      "package": "com.ezysquest.app",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -31,6 +32,11 @@
     "experiments": {
       "typedRoutes": true
     },
-    "backgroundColor": "#0A0C10"
+    "backgroundColor": "#0A0C10",
+    "extra": {
+      "eas": {
+        "projectId": "c1cfb7e6-e92b-45b7-9b9a-32b7cd1ef902"
+      }
+    }
   }
 }

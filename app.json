@@ -24,12 +24,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      [
-        "expo-router",
-        {
-          "asyncRoutes": false
-        }
-      ],
+      "expo-router",
       "expo-font",
       "expo-sqlite"
     ],

@@ -35,7 +35,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/lib/*.test.ts",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "preview:web": "EXPO_PUBLIC_SUPABASE_URL= EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY= expo export --platform web --output-dir dist-web && python3 scripts/web-preview.py dist-web dist-web/preview.html"
   },
   "private": true
 }

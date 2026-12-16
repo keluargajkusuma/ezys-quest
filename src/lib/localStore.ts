@@ -1,4 +1,4 @@
-import 'expo-sqlite/localStorage/install';
+import { storage } from './storage';
 import type { Role, Snapshot } from './types';
 import { DEFAULT_CHALLENGES, DEFAULT_REWARDS, type Store } from './store';
 
@@ -21,10 +21,10 @@ function seed(): Data {
 }
 
 function read(): Data {
-  const raw = localStorage.getItem(KEY);
+  const raw = storage.getItem(KEY);
   if (!raw) {
     const d = seed();
-    localStorage.setItem(KEY, JSON.stringify(d));
+    storage.setItem(KEY, JSON.stringify(d));
     return d;
   }
   return JSON.parse(raw) as Data;
@@ -33,7 +33,7 @@ function read(): Data {
 function write(fn: (d: Data) => void) {
   const d = read();
   fn(d);
-  localStorage.setItem(KEY, JSON.stringify(d));
+  storage.setItem(KEY, JSON.stringify(d));
 }
 
 /** Demo mode: everything lives on this phone. Used until Supabase keys are set. */

@@ -4,6 +4,7 @@ import type { Store } from './store';
 import { createLocalStore } from './localStore';
 import { createSupabaseStore } from './supabaseStore';
 import { supabase } from './supabase';
+import { storage } from './storage';
 import { computeStats, type Stats } from './rules';
 
 interface AppState {
@@ -44,7 +45,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           const { data } = await supabase.auth.getSession();
           if (data.session) await open(await createSupabaseStore(supabase));
         } else {
-          const role = localStorage.getItem(DEMO_ROLE_KEY) as Role | null;
+          const role = storage.getItem(DEMO_ROLE_KEY) as Role | null;
           if (role) await open(createLocalStore(role));
         }
       } catch (e) {
@@ -80,7 +81,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setSnap(await store.load());
       },
       async signInDemo(role) {
-        localStorage.setItem(DEMO_ROLE_KEY, role);
+        storage.setItem(DEMO_ROLE_KEY, role);
         await open(createLocalStore(role));
       },
       async signIn(email, password) {
@@ -91,7 +92,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       async signOut() {
         await store?.signOut();
-        localStorage.removeItem(DEMO_ROLE_KEY);
+        storage.removeItem(DEMO_ROLE_KEY);
         setStore(null);
         setSnap(null);
       },

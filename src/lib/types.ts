@@ -63,6 +63,10 @@ export interface Snapshot {
   submissions: Submission[];
   rewards: Reward[];
   redemptions: Redemption[];
+  purchases: Purchase[];
+  character: Character;
+  /** False when the database has not been updated for the profile yet. */
+  profileReady: boolean;
 }
 
 export interface Question {
@@ -77,4 +81,27 @@ export interface Question {
   explanation: string;
   passage?: string;
   status: string;
+}
+
+export type ItemKind = 'skill' | 'armor' | 'weapon';
+
+export interface Purchase {
+  id: string;
+  itemId: string;
+  price: number;
+  createdAt: string;
+}
+
+export interface Look {
+  skin: number;
+  hair: number;
+  hairColor: number;
+}
+
+export interface Character {
+  look: Look;
+  /** 'portrait' shows the face, 'full' the whole body with equipment. */
+  display: 'portrait' | 'full';
+  armor: string;
+  weapon: string;
 }

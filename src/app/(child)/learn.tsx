@@ -10,8 +10,8 @@ export default function Learn() {
   const { snap } = useSignedIn();
   return (
     <Screen>
-      <Text style={s.h1}>Quest pelajaran</Text>
-      <Muted>Cambridge Stage 8. Skor 80% ke atas memberi bonus 20 XP dan menandai topik sebagai selesai.</Muted>
+      <Text style={s.h1}>Study quests</Text>
+      <Muted>Cambridge Stage 8. Score 80% or more for a 20 XP bonus and to clear the topic.</Muted>
       {SUBJECTS.map((subj) => (
         <View key={subj} style={{ gap: 10 }}>
           <H2>{subj}</H2>
@@ -28,9 +28,9 @@ export default function Learn() {
                 <Card style={[s.row, { padding: 14 }]}>
                   <View style={{ flex: 1, gap: 4 }}>
                     <Text style={s.bodyMd}>{t.topic}</Text>
-                    <Muted>{n} soal · {tries.length ? `skor terbaik ${best}%` : 'belum dicoba'}</Muted>
+                    <Muted>{n} questions · {tries.length ? `best score ${best}%` : 'not tried yet'}</Muted>
                   </View>
-                  {best >= 80 ? <Label>SELESAI</Label> : <Icon name="chevron" size={18} color={C.muted} />}
+                  {best >= 80 ? <Label>CLEARED</Label> : <Icon name="chevron" size={18} color={C.muted} />}
                 </Card>
               </Pressable>
             );
@@ -38,7 +38,7 @@ export default function Learn() {
         </View>
       ))}
       <Text style={{ fontFamily: F.body, fontSize: 12, color: C.muted }}>
-        Soal ditulis sendiri mengikuti kerangka Cambridge Lower Secondary Stage 8, bukan soal resmi Cambridge.
+        Original questions that follow the Cambridge Lower Secondary Stage 8 framework. They are not official Cambridge questions.
       </Text>
     </Screen>
   );

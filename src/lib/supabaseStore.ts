@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Challenge, QuizAttempt, Redemption, Reward, Role, Submission } from './types';
+import type { Challenge, Character, Purchase, QuizAttempt, Redemption, Reward, Role, Submission } from './types';
+import { DEFAULT_CHARACTER } from './items';
 import type { Store } from './store';
 
 function check<T>(res: { data: T; error: { message: string } | null }): NonNullable<T> {
   if (res.error) throw new Error(res.error.message);
-  if (res.data === null) throw new Error('Data tidak ditemukan');
+  if (res.data === null) throw new Error('Data not found');
   return res.data as NonNullable<T>;
 }
 
@@ -24,6 +25,13 @@ const toAttempt = (r: any): QuizAttempt => ({
   xp: r.xp, coins: r.coins, createdAt: r.created_at,
 });
 const toReward = (r: any): Reward => ({ id: r.id, category: r.category, name: r.name, price: r.price, active: r.active });
+const toPurchase = (r: any): Purchase => ({ id: r.id, itemId: r.item_id, price: r.price, createdAt: r.created_at });
+const toCharacter = (r: any): Character => ({ ...DEFAULT_CHARACTER, ...(r?.data ?? {}) });
+
+/** The profile tables come from migration 002. Until it has run, the rest of the app keeps working. */
+const missingTable = (e: { code?: string; message: string } | null) =>
+  !!e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/i.test(e.message));
+
 const toRedemption = (r: any): Redemption => ({
   id: r.id, rewardId: r.reward_id, childId: r.child_id, price: r.price, status: r.status,
   createdAt: r.created_at, reviewedAt: r.reviewed_at,
@@ -32,7 +40,7 @@ const toRedemption = (r: any): Redemption => ({
 /** Family data in Supabase. Row level security in supabase/schema.sql decides who may do what. */
 export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
   const { data: auth } = await sb.auth.getUser();
-  if (!auth.user) throw new Error('Belum masuk');
+  if (!auth.user) throw new Error('Not signed in');
   const me = check(await sb.from('profiles').select('id, family_id, role, display_name').eq('id', auth.user.id).single());
   const family: string = me.family_id;
   const role = me.role as Role;
@@ -43,13 +51,16 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
   return {
     mode: 'supabase',
     async load() {
-      const [attempts, challenges, submissions, rewards, redemptions] = await Promise.all([
+      const [attempts, challenges, submissions, rewards, redemptions, purchases, characters] = await Promise.all([
         sb.from('quiz_attempts').select('*').order('created_at'),
         sb.from('challenges').select('*').order('created_at'),
         sb.from('challenge_submissions').select('*').order('created_at'),
         sb.from('rewards').select('*').order('price'),
         sb.from('redemptions').select('*').order('created_at'),
+        sb.from('purchases').select('*').order('created_at'),
+        sb.from('characters').select('*').eq('child_id', child.id).maybeSingle(),
       ]);
+      const profileReady = !missingTable(purchases.error) && !missingTable(characters.error);
       return {
         role,
         userName: me.display_name,
@@ -60,6 +71,9 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
         submissions: check(submissions).map(toSubmission),
         rewards: check(rewards).map(toReward),
         redemptions: check(redemptions).map(toRedemption),
+        purchases: profileReady ? (check(purchases) as any[]).map(toPurchase) : [],
+        character: profileReady && characters.data ? toCharacter(characters.data) : DEFAULT_CHARACTER,
+        profileReady,
       };
     },
     async recordQuiz(a) {
@@ -91,6 +105,13 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
     },
     async setRewardActive(id, active) {
       ok(await sb.from('rewards').update({ active }).eq('id', id));
+    },
+    async buyItem(itemId) {
+      // The price is copied from game_items by a database trigger.
+      ok(await sb.from('purchases').insert({ family_id: family, child_id: auth.user!.id, item_id: itemId }));
+    },
+    async saveCharacter(c) {
+      ok(await sb.from('characters').upsert({ child_id: auth.user!.id, family_id: family, data: c, updated_at: new Date().toISOString() }));
     },
     async signOut() {
       await sb.auth.signOut();

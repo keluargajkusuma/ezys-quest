@@ -5,7 +5,11 @@ import { useSignedIn } from '@/lib/AppContext';
 import { dailyQuests, XP_PER_LEVEL } from '@/lib/rules';
 import { TOPICS, shortTopic, SUBJECTS } from '@/lib/questions';
 import { Bar, Card, H2, Muted, Pill, Screen, s } from '@/components/ui';
-import { Avatar, Icon, type IconName } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
+import { Hero } from '@/components/Hero';
+import { BossArt } from '@/components/BossArt';
+import { Float } from '@/components/motion';
+import { allBattles } from '@/lib/boss';
 import { C, F } from '@/lib/theme';
 
 export default function Home() {
@@ -13,14 +17,21 @@ export default function Home() {
   useFocusEffect(useCallback(() => { refresh(); }, [refresh]));
   const q = dailyQuests(snap, TOPICS);
   const left = q.total - q.doneCount;
+  const battles = allBattles(snap);
+  const boss = battles[battles.length - 1];
 
   return (
     <Screen>
       <View style={[s.row, { justifyContent: 'space-between' }]}>
         <View style={s.row}>
-          <View style={{ width: 58, height: 58, borderRadius: 6, borderWidth: 2, borderColor: C.cyan, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center' }}>
-            <Avatar size={48} />
-          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open profile"
+            onPress={() => router.navigate('/profile')}
+            style={{ width: 58, height: 58, borderRadius: 6, borderWidth: 2, borderColor: C.cyan, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}
+          >
+            <Hero c={snap.character} size={50} mode="portrait" />
+          </Pressable>
           <View>
             <Text style={{ fontFamily: F.head, fontSize: 22, color: C.text, letterSpacing: 0.5 }}>{snap.childName.toUpperCase()}</Text>
             <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: C.cyan, letterSpacing: 1 }}>
@@ -29,27 +40,50 @@ export default function Home() {
           </View>
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Pill icon="coin" value={stats.coins.toLocaleString('id-ID')} color={C.amber} />
+          <Pill icon="coin" value={stats.coins.toLocaleString('en-US')} color={C.amber} />
           <Pill icon="flame" value={stats.streak} color={C.fire} />
         </View>
       </View>
 
       <Card style={{ borderWidth: 1, borderColor: '#2DE2FF55' }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
-          <Text style={[s.bodyMd, { fontFamily: F.head }]}>Menuju Level {stats.level + 1}</Text>
+          <Text style={[s.bodyMd, { fontFamily: F.head }]}>Next: Level {stats.level + 1}</Text>
           <Muted>{stats.xpInLevel} / {XP_PER_LEVEL} XP</Muted>
         </View>
         <Bar ratio={stats.xpInLevel / XP_PER_LEVEL} height={12} />
         <Muted>
           {left > 0
-            ? `Selesaikan ${left} quest lagi hari ini. Bonus 50 XP kalau 2 kuis dan 1 tantangan fisik disetujui.`
-            : 'Semua quest hari ini beres. Mantap!'}
+            ? `${left} quest${left > 1 ? 's' : ''} left today. Finish 2 quizzes and get 1 fitness challenge approved for a 50 XP bonus.`
+            : 'All of today\'s quests are done. Nice work!'}
         </Muted>
       </Card>
 
+      <Pressable accessibilityRole="button" onPress={() => router.push('/boss')}>
+        <Card style={[s.row, { borderWidth: 1, borderColor: boss.boss.color + '66' }]}>
+          <Float distance={3} duration={1300}>
+            <BossArt boss={boss.boss} size={64} defeated={boss.status === 'won'} />
+          </Float>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={{ fontFamily: F.bodyBold, fontSize: 11, letterSpacing: 1, color: boss.boss.color }}>WEEKLY BOSS</Text>
+            <Text style={[s.bodyMd, { fontFamily: F.head }]}>{boss.boss.name}</Text>
+            {boss.status === 'fighting' ? (
+              <>
+                <Bar ratio={boss.bossHp / boss.boss.hp} height={8} color="#FF5A5F" />
+                <Muted style={{ fontSize: 12 }}>{boss.bossHp} HP left · your HP {boss.heroHp}</Muted>
+              </>
+            ) : (
+              <Muted style={{ color: boss.status === 'won' ? C.amber : C.danger }}>
+                {boss.status === 'won' ? 'Defeated! Chest opened.' : 'You were knocked out. New boss on Monday.'}
+              </Muted>
+            )}
+          </View>
+          <Icon name="chevron" size={18} color={C.muted} />
+        </Card>
+      </Pressable>
+
       <View style={[s.row, { justifyContent: 'space-between' }]}>
-        <H2>Quest hari ini</H2>
-        <Muted>{q.doneCount} dari {q.total} selesai</Muted>
+        <H2>Today&apos;s quests</H2>
+        <Muted>{q.doneCount} of {q.total} done</Muted>
       </View>
       {q.quizzes.map((t) => (
         <QuestRow
@@ -57,7 +91,7 @@ export default function Home() {
           icon="book"
           color={C.cyan}
           title={`${t.subject}: ${shortTopic(t.topic)}`}
-          sub="Kuis 10 soal · sampai +120 XP"
+          sub="10-question quiz · up to +120 XP"
           done={t.done}
           href={{ pathname: '/quiz/[topic]', params: { topic: t.topic } }}
         />
@@ -67,13 +101,13 @@ export default function Home() {
           icon="dumbbell"
           color={C.fire}
           title={q.challenge.title}
-          sub={`+${q.challenge.xp} XP · +${q.challenge.coins} koin setelah disetujui`}
+          sub={`+${q.challenge.xp} XP · +${q.challenge.coins} coins once approved`}
           done={q.challenge.done}
           href={{ pathname: '/challenge/[id]', params: { id: q.challenge.id } }}
         />
       ) : null}
 
-      <H2>Dunia pelajaran</H2>
+      <H2>Subjects</H2>
       <View style={{ flexDirection: 'row', gap: 10 }}>
         {SUBJECTS.map((subj) => {
           const topics = TOPICS.filter((t) => t.subject === subj);
@@ -81,7 +115,7 @@ export default function Home() {
           return (
             <Pressable key={subj} onPress={() => router.push('/learn')} style={[s.card, { flex: 1, padding: 12, gap: 8 }]} accessibilityRole="button">
               <Text style={[s.bodyMd, { fontSize: 14 }]}>{subj}</Text>
-              <Muted style={{ fontSize: 12 }}>{cleared} dari {topics.length} topik</Muted>
+              <Muted style={{ fontSize: 12 }}>{cleared} of {topics.length} topics</Muted>
               <Bar ratio={cleared / Math.max(topics.length, 1)} height={6} />
             </Pressable>
           );
@@ -90,7 +124,7 @@ export default function Home() {
 
       <Pressable onPress={signOut} style={[s.row, { alignSelf: 'center', padding: 12 }]} accessibilityRole="button">
         <Icon name="logout" size={18} color={C.muted} />
-        <Muted>Keluar</Muted>
+        <Muted>Sign out</Muted>
       </Pressable>
     </Screen>
   );
@@ -108,7 +142,7 @@ function QuestRow({ icon, color, title, sub, done, href }: { icon: IconName; col
       </View>
       <View style={{ flex: 1 }}>
         <Text style={[s.bodyMd, done && { color: C.muted, textDecorationLine: 'line-through' }]}>{title}</Text>
-        <Muted style={done ? { color: C.cyan } : undefined}>{done ? 'Selesai hari ini' : sub}</Muted>
+        <Muted style={done ? { color: C.cyan } : undefined}>{done ? 'Done today' : sub}</Muted>
       </View>
       <Icon name="chevron" size={18} color={C.muted} />
     </Pressable>

@@ -31,17 +31,17 @@ export default function ParentHome() {
     ...snap.submissions.filter((x) => x.status === 'pending').map((x) => {
       const c = snap.challenges.find((y) => y.id === x.challengeId);
       return {
-        kind: 'submission' as const, id: x.id, createdAt: x.createdAt, label: 'TANTANGAN FISIK',
-        title: `${c?.title ?? 'Tantangan'}: ${c ? formatValue(c.kind, x.value) : x.value}`,
-        detail: `${new Date(x.createdAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}${c ? ` · target ${formatValue(c.kind, c.target)} · +${c.xp} XP, +${c.coins} koin` : ''}`,
+        kind: 'submission' as const, id: x.id, createdAt: x.createdAt, label: 'FITNESS CHALLENGE',
+        title: `${c?.title ?? 'Challenge'}: ${c ? formatValue(c.kind, x.value) : x.value}`,
+        detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c ? ` · target ${formatValue(c.kind, c.target)} · +${c.xp} XP, +${c.coins} coins` : ''}`,
       };
     }),
     ...snap.redemptions.filter((x) => x.status === 'pending').map((x) => {
       const r = snap.rewards.find((y) => y.id === x.rewardId);
       return {
-        kind: 'redemption' as const, id: x.id, createdAt: x.createdAt, label: 'PENUKARAN HADIAH',
-        title: r?.name ?? 'Hadiah',
-        detail: `${x.price.toLocaleString('id-ID')} koin · saldo ${snap.childName} sekarang ${stats.coins.toLocaleString('id-ID')} koin`,
+        kind: 'redemption' as const, id: x.id, createdAt: x.createdAt, label: 'REWARD REDEMPTION',
+        title: r?.name ?? 'Reward',
+        detail: `${x.price.toLocaleString('en-US')} coins · ${snap.childName} now has ${stats.coins.toLocaleString('en-US')} coins`,
       };
     }),
   ].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
@@ -63,31 +63,31 @@ export default function ParentHome() {
       >
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <View>
-            <Text style={[s.h1, { color: C.pText }]}>Mode orang tua</Text>
+            <Text style={[s.h1, { color: C.pText }]}>Parent mode</Text>
             <Text style={[s.muted, { color: C.pMuted }]}>
-              {snap.childName}: Level {stats.level} · {stats.xp.toLocaleString('id-ID')} XP · {stats.coins.toLocaleString('id-ID')} koin
+              {snap.childName}: Level {stats.level} · {stats.xp.toLocaleString('en-US')} XP · {stats.coins.toLocaleString('en-US')} coins
             </Text>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Keluar" onPress={signOut} style={{ padding: 10 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Sign out" onPress={signOut} style={{ padding: 10 }}>
             <Icon name="logout" color={C.pText} />
           </Pressable>
         </View>
 
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          <Stat value={String(week.length)} label="kuis minggu ini" />
-          <Stat value={avg === null ? '-' : `${avg}%`} label="rata-rata skor" />
-          <Stat value={String(fitWeek)} label="fisik disetujui" />
+          <Stat value={String(week.length)} label="quizzes this week" />
+          <Stat value={avg === null ? '-' : `${avg}%`} label="average score" />
+          <Stat value={String(fitWeek)} label="fitness approved" />
         </View>
         <Text style={[s.muted, { color: C.pMuted }]}>
-          {weakest.map((w) => `${w.subj} ${w.pct === null ? 'belum ada' : `${w.pct}%`}`).join(' · ')}
-          {stats.streak ? ` · streak ${stats.streak} hari` : ''}
+          {weakest.map((w) => `${w.subj} ${w.pct === null ? 'no data' : `${w.pct}%`}`).join(' · ')}
+          {stats.streak ? ` · ${stats.streak}-day streak` : ''}
         </Text>
 
         <View style={[s.row, { justifyContent: 'space-between' }]}>
-          <Text style={[s.h2, { color: C.pText }]}>Menunggu persetujuan</Text>
-          <Text style={[s.muted, { color: C.pMuted }]}>{pending.length} item</Text>
+          <Text style={[s.h2, { color: C.pText }]}>Waiting for approval</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>{pending.length} item{pending.length === 1 ? '' : 's'}</Text>
         </View>
-        {pending.length === 0 ? <Text style={[s.muted, { color: C.pMuted }]}>Tidak ada yang perlu disetujui.</Text> : null}
+        {pending.length === 0 ? <Text style={[s.muted, { color: C.pMuted }]}>Nothing to approve.</Text> : null}
         {pending.map((p) => (
           <View key={p.id} style={{ backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, borderRadius: 8, padding: 14, gap: 10 }}>
             <View style={{ gap: 2 }}>
@@ -96,23 +96,23 @@ export default function ParentHome() {
               <Text style={[s.muted, { color: C.pMuted }]}>{p.detail}</Text>
             </View>
             <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Button title="Tolak" kind="light" style={{ flex: 1 }} disabled={busy === p.id} onPress={() => review(p.kind, p.id, false)} />
-              <Button title="Setujui" kind="dark" style={{ flex: 1 }} busy={busy === p.id} onPress={() => review(p.kind, p.id, true)} />
+              <Button title="Reject" kind="light" style={{ flex: 1 }} disabled={busy === p.id} onPress={() => review(p.kind, p.id, false)} />
+              <Button title="Approve" kind="dark" style={{ flex: 1 }} busy={busy === p.id} onPress={() => review(p.kind, p.id, true)} />
             </View>
           </View>
         ))}
 
-        <Text style={[s.h2, { color: C.pText }]}>Aktivitas terakhir</Text>
+        <Text style={[s.h2, { color: C.pText }]}>Recent activity</Text>
         {[...snap.attempts].reverse().slice(0, 5).map((a) => (
           <Text key={a.id} style={[s.muted, { color: C.pMuted }]}>
-            {new Date(a.createdAt).toLocaleDateString('id-ID')} · {a.subject} {shortTopic(a.topic)}: {a.correct}/{a.total}
+            {new Date(a.createdAt).toLocaleDateString('en-GB')} · {a.subject} {shortTopic(a.topic)}: {a.correct}/{a.total}
           </Text>
         ))}
-        {snap.attempts.length === 0 ? <Text style={[s.muted, { color: C.pMuted }]}>Belum ada kuis.</Text> : null}
+        {snap.attempts.length === 0 ? <Text style={[s.muted, { color: C.pMuted }]}>No quizzes yet.</Text> : null}
 
-        <Button title="Atur tantangan dan hadiah" kind="dark" onPress={() => router.push('/parent/manage')} />
+        <Button title="Manage challenges and rewards" kind="dark" onPress={() => router.push('/parent/manage')} />
         {demo ? (
-          <Text style={[s.muted, { color: C.pMuted }]}>Mode demo: data hanya ada di HP ini. Keluar lalu masuk sebagai Ezy untuk mencoba sisi anak.</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>Demo mode: data stays on this phone. Sign out and sign in as Ezy to try the child side.</Text>
         ) : null}
       </ScrollView>
     </SafeAreaView>

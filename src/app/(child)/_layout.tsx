@@ -23,10 +23,11 @@ export default function ChildTabs() {
         sceneStyle: { backgroundColor: C.bg },
       }}
     >
-      <Tabs.Screen name="home" options={tab('Beranda', 'home')} />
-      <Tabs.Screen name="learn" options={tab('Quest', 'book')} />
-      <Tabs.Screen name="fitness" options={tab('Fisik', 'dumbbell')} />
-      <Tabs.Screen name="shop" options={tab('Toko', 'gift')} />
+      <Tabs.Screen name="home" options={tab('Home', 'home')} />
+      <Tabs.Screen name="learn" options={tab('Quests', 'book')} />
+      <Tabs.Screen name="fitness" options={tab('Fitness', 'dumbbell')} />
+      <Tabs.Screen name="shop" options={tab('Rewards', 'gift')} />
+      <Tabs.Screen name="profile" options={tab('Profile', 'user')} />
     </Tabs>
   );
 }

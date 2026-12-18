@@ -58,9 +58,7 @@ export default function BossScreen() {
       </Card>
 
       <Card style={[s.row, { gap: 14 }]}>
-        <Float distance={3} duration={1800}>
-          <Hero c={snap.character} size={84} mode="full" />
-        </Float>
+        <Hero c={snap.character} size={120} mode="full" animated swing={hit} />
         <View style={{ flex: 1, gap: 6 }}>
           <Text style={{ fontFamily: F.head, fontSize: 18, color: C.text }}>{snap.childName.toUpperCase()}</Text>
           <View style={[s.row, { justifyContent: 'space-between' }]}>

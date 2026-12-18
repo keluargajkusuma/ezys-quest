@@ -1,7 +1,7 @@
 import { storage } from './storage';
 import type { Role, Snapshot } from './types';
 import { DEFAULT_CHALLENGES, DEFAULT_REWARDS, type Store } from './store';
-import { DEFAULT_CHARACTER, itemById } from './items';
+import { DEFAULT_CHARACTER, GEAR_ITEMS, itemById } from './items';
 import { TOPICS } from './questions';
 import { quizReward } from './rules';
 
@@ -115,6 +115,11 @@ export function createLocalStore(role: Role): Store {
         const item = itemById(itemId);
         if (!item) throw new Error('Item not found');
         if (d.purchases.some((p) => p.itemId === itemId)) throw new Error('Already owned');
+        if (item.kind !== 'skill') {
+          const tier = GEAR_ITEMS.filter((g) => g.kind === item.kind).sort((x, y) => x.price - y.price);
+          const prev = tier[tier.findIndex((g) => g.id === itemId) - 1];
+          if (prev && prev.price > 0 && !d.purchases.some((p) => p.itemId === prev.id)) throw new Error(`Own ${prev.name} first`);
+        }
         const lv = /^skill-(\w+)@(\d)$/.exec(itemId);
         if (lv) {
           const before = Number(lv[2]) === 2 ? `skill-${lv[1]}` : `skill-${lv[1]}@${Number(lv[2]) - 1}`;

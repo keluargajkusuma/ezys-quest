@@ -4,14 +4,14 @@ import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { owns, skillState, type SkillState } from '@/lib/rules';
 import { battleStats } from '@/lib/boss';
-import { Float, Pop } from '@/components/motion';
+import { Pop } from '@/components/motion';
 import {
   GEAR_ITEMS, HAIR_COLORS, HAIR_STYLES, LEVEL_UP_PRICES, MAX_SKILL_LEVEL, RUST_AFTER_DAYS, SKILLS, SKIN_TONES, skillItemId,
   type Item, type SkillDef,
 } from '@/lib/items';
 import type { Character, ItemKind } from '@/lib/types';
 import { Bar, Button, Card, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
-import { Hero } from '@/components/Hero';
+import { GearIcon, Hero } from '@/components/Hero';
 import { C, F } from '@/lib/theme';
 
 const SECTIONS: { kind: ItemKind; title: string; note: string }[] = [
@@ -25,8 +25,11 @@ export default function Profile() {
   const [confirm, setConfirm] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [gearTab, setGearTab] = useState<ItemKind>('armor');
 
   const c = snap.character;
+  const tab = SECTIONS.find((x) => x.kind === gearTab) ?? SECTIONS[0];
+  const tier = GEAR_ITEMS.filter((i) => i.kind === gearTab).sort((a, b) => a.price - b.price);
   // Battles use the best gear Ezy owns; equipping only changes the look.
   const { atk, def } = battleStats(snap.purchases);
 
@@ -61,9 +64,7 @@ export default function Profile() {
 
       <Card style={{ alignItems: 'center', borderWidth: 1, borderColor: '#2DE2FF55' }}>
         <Pop trigger={`${c.armor}|${c.weapon}|${c.display}`}>
-          <Float distance={5}>
-            <Hero c={c} size={c.display === 'full' ? 220 : 140} />
-          </Float>
+          <Hero c={c} size={c.display === 'full' ? 260 : 140} animated />
         </Pop>
         <Text style={{ fontFamily: F.head, fontSize: 24, color: C.text, letterSpacing: 0.5 }}>{snap.childName.toUpperCase()}</Text>
         <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: C.cyan, letterSpacing: 1 }}>
@@ -114,27 +115,53 @@ export default function Profile() {
         />
       ))}
 
-      {SECTIONS.map((sec) => (
-        <View key={sec.kind} style={{ gap: 10 }}>
-          <H2>{sec.title}</H2>
-          <Muted>{sec.note}</Muted>
-          {GEAR_ITEMS.filter((i) => i.kind === sec.kind).map((item) => (
-            <ItemRow
-              key={item.id}
-              item={item}
-              owned={owns(snap, item.id)}
-              equipped={c.armor === item.id || c.weapon === item.id}
-              canBuy={snap.profileReady && stats.coins >= item.price}
-              confirming={confirm === item.id}
-              busy={busy === item.id}
-              onAsk={() => setConfirm(item.id)}
-              onCancel={() => setConfirm(null)}
-              onBuy={() => run(item.id, (st) => st.buyItem(item.id))}
-              onEquip={() => run(item.id, (st) => st.saveCharacter({ ...c, [item.kind]: item.id }))}
-            />
-          ))}
+      <H2>Gear</H2>
+      <View>
+        <View style={{ flexDirection: 'row', gap: 4, paddingLeft: 8 }}>
+          {SECTIONS.map((sec) => {
+            const on = gearTab === sec.kind;
+            return (
+              <Pressable
+                key={sec.kind}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                onPress={() => setGearTab(sec.kind)}
+                style={{
+                  paddingVertical: 10, paddingHorizontal: 22, borderTopLeftRadius: 8, borderTopRightRadius: 8,
+                  backgroundColor: on ? C.card : C.cardDim, borderWidth: 1, borderBottomWidth: 0,
+                  borderColor: on ? C.cyan : C.line, marginBottom: -1, zIndex: on ? 2 : 1,
+                }}
+              >
+                <Text style={{ fontFamily: F.head, letterSpacing: 1, color: on ? C.cyan : C.muted }}>{sec.title.toUpperCase()}</Text>
+              </Pressable>
+            );
+          })}
         </View>
-      ))}
+        <View style={[s.card, { borderWidth: 1, borderColor: C.cyan, gap: 10 }]}>
+          <Muted>{tab.note}</Muted>
+          {tier.map((item, i) => {
+            const prevOwned = i === 0 || owns(snap, tier[i - 1].id);
+            return (
+              <ItemRow
+                key={item.id}
+                item={item}
+                tier={i + 1}
+                owned={owns(snap, item.id)}
+                locked={!prevOwned}
+                lockedBy={i > 0 ? tier[i - 1].name : ''}
+                equipped={c.armor === item.id || c.weapon === item.id}
+                canBuy={snap.profileReady && prevOwned && stats.coins >= item.price}
+                confirming={confirm === item.id}
+                busy={busy === item.id}
+                onAsk={() => setConfirm(item.id)}
+                onCancel={() => setConfirm(null)}
+                onBuy={() => run(item.id, (st) => st.buyItem(item.id))}
+                onEquip={() => run(item.id, (st) => st.saveCharacter({ ...c, [item.kind]: item.id }))}
+              />
+            );
+          })}
+        </View>
+      </View>
     </Screen>
   );
 }
@@ -243,34 +270,37 @@ function SkillRow(p: {
 }
 
 function ItemRow(p: {
-  item: Item; owned: boolean; equipped: boolean; canBuy: boolean; confirming: boolean; busy: boolean;
+  item: Item; tier: number; owned: boolean; locked: boolean; lockedBy: string; equipped: boolean; canBuy: boolean; confirming: boolean; busy: boolean;
   onAsk: () => void; onCancel: () => void; onBuy: () => void; onEquip: () => void;
 }) {
   const { item } = p;
-  const isGear = item.kind !== 'skill';
+  const price = item.price.toLocaleString('en-US');
   return (
-    <View style={[s.card, { padding: 14, gap: 8 }, p.equipped && { borderWidth: 1, borderColor: C.cyan }]}>
-      <View style={[s.row, { justifyContent: 'space-between' }]}>
+    <View style={[s.card, { backgroundColor: C.cardDim, padding: 12, gap: 8, opacity: p.locked ? 0.55 : 1 }, p.equipped && { borderWidth: 1, borderColor: C.cyan }]}>
+      <View style={s.row}>
+        <View style={{ width: 56, height: 56, borderRadius: 6, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' }}>
+          <GearIcon id={item.id} size={46} locked={p.locked} />
+        </View>
         <View style={{ flex: 1, gap: 2 }}>
+          <Label color={C.muted}>TIER {p.tier}</Label>
           <Text style={s.bodyMd}>{item.name}</Text>
           <Muted>{item.desc}</Muted>
         </View>
-        {item.color ? <View style={{ width: 26, height: 26, borderRadius: 4, backgroundColor: item.color, borderWidth: 2, borderColor: item.trim }} /> : null}
       </View>
       {p.owned ? (
-        isGear ? (
-          p.equipped
-            ? <Label>EQUIPPED</Label>
-            : <Button title="Equip" kind="ghost" busy={p.busy} onPress={p.onEquip} />
-        ) : <Label>OWNED</Label>
+        p.equipped
+          ? <Label>EQUIPPED</Label>
+          : <Button title="Equip" kind="ghost" busy={p.busy} onPress={p.onEquip} />
+      ) : p.locked ? (
+        <Muted style={{ fontSize: 12 }}>Locked · own {p.lockedBy} first</Muted>
       ) : p.confirming ? (
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Button title={`Yes, buy for ${item.price} coins`} busy={p.busy} onPress={p.onBuy} style={{ flex: 1 }} />
+          <Button title={`Yes, buy for ${price} coins`} busy={p.busy} onPress={p.onBuy} style={{ flex: 1 }} />
           <Button title="Cancel" kind="ghost" disabled={p.busy} onPress={p.onCancel} />
         </View>
       ) : (
         <Button
-          title={p.canBuy ? `Buy · ${item.price.toLocaleString('en-US')} coins` : `${item.price.toLocaleString('en-US')} coins · not enough`}
+          title={p.canBuy ? `Buy · ${price} coins` : `${price} coins · not enough`}
           kind={p.canBuy ? 'primary' : 'ghost'}
           disabled={!p.canBuy}
           onPress={p.onAsk}

@@ -77,6 +77,15 @@ begin
   ) then
     raise exception 'Reach the level before this one first';
   end if;
+  -- Gear is bought tier by tier: the next cheaper item of the same kind must be owned (free starters always are).
+  if new.item_id ~ '^(armor|weapon)-' and exists (
+    select 1 from public.game_items prev
+    where prev.kind = (select kind from public.game_items where id = new.item_id)
+      and prev.price > 0 and prev.price < new.price
+      and not exists (select 1 from public.purchases p where p.child_id = new.child_id and p.item_id = prev.id)
+  ) then
+    raise exception 'Buy the tier before this one first';
+  end if;
   return new;
 end $$;
 

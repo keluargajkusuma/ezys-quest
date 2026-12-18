@@ -88,13 +88,13 @@ export function Hero({ c, size = 56, mode }: { c: Character; size?: number; mode
   const m = mode ?? c.display;
   if (m === 'portrait') {
     return (
-      <Svg width={size} height={size} viewBox="34 2 52 66" accessibilityLabel="Avatar Ezy">
+      <Svg width={size} height={size} viewBox="34 2 52 66" accessibilityLabel="Ezy avatar">
         <Head c={c} />
       </Svg>
     );
   }
   return (
-    <Svg width={(size * 120) / 190} height={size} viewBox="0 0 120 190" accessibilityLabel="Avatar Ezy dengan perlengkapan">
+    <Svg width={(size * 120) / 190} height={size} viewBox="0 0 120 190" accessibilityLabel="Ezy with gear">
       <Ellipse cx={60} cy={182} rx={36} ry={5} fill="#000000" opacity={0.35} />
       <Body c={c} />
       <Weapon id={c.weapon} />

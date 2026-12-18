@@ -3,7 +3,8 @@ import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { questionsFor, shortTopic } from '@/lib/questions';
-import { owns, quizReward, shuffle, XP_BOOST } from '@/lib/rules';
+import { quizReward, shuffle, skillState } from '@/lib/rules';
+import { BRAIN_XP_PER_LEVEL, EAGLE_REMOVES, EAGLE_USES, SECOND_RETRIES } from '@/lib/items';
 import { Button, Card, Muted, Screen, TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
 
@@ -18,20 +19,25 @@ export default function Quiz() {
   const [saving, setSaving] = useState(false);
   const [showPassage, setShowPassage] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  // Skills: each ability works once per quiz.
-  const hasFifty = owns(snap, 'skill-fifty');
-  const hasSecond = owns(snap, 'skill-second');
-  const hasXpBoost = owns(snap, 'skill-xp');
-  const [fiftyUsed, setFiftyUsed] = useState(false);
-  const [secondUsed, setSecondUsed] = useState(false);
+  // Skills: how often they work depends on their level right now.
+  const [lv] = useState(() => ({
+    eagle: skillState(snap, 'eagle').level,
+    second: skillState(snap, 'second').level,
+    brain: skillState(snap, 'brain').level,
+  }));
+  const eagleUses = lv.eagle ? EAGLE_USES[lv.eagle - 1] : 0;
+  const eagleRemoves = lv.eagle ? EAGLE_REMOVES[lv.eagle - 1] : 0;
+  const retries = lv.second ? SECOND_RETRIES[lv.second - 1] : 0;
+  const [eagleUsed, setEagleUsed] = useState(0);
+  const [retriesUsed, setRetriesUsed] = useState(0);
   const [hidden, setHidden] = useState<number[]>([]);
   const [firstWrong, setFirstWrong] = useState<number | null>(null);
 
   if (!questions.length) {
     return (
       <Screen>
-        <TopBar title="Kuis" />
-        <Muted>Topik ini belum punya soal.</Muted>
+        <TopBar title="Quiz" />
+        <Muted>This topic has no questions yet.</Muted>
       </Screen>
     );
   }
@@ -42,8 +48,8 @@ export default function Quiz() {
 
   const pick = (idx: number) => {
     if (picked !== null || hidden.includes(idx) || idx === firstWrong) return;
-    if (idx !== q.answerIndex && hasSecond && !secondUsed) {
-      setSecondUsed(true);
+    if (idx !== q.answerIndex && firstWrong === null && retriesUsed < retries) {
+      setRetriesUsed((n) => n + 1);
       setFirstWrong(idx);
       return;
     }
@@ -77,21 +83,21 @@ export default function Quiz() {
 
   const applyFifty = () => {
     const wrong = shuffle(q.options.map((_, k) => k).filter((k) => k !== q.answerIndex && k !== firstWrong));
-    setHidden(wrong.slice(0, 2));
-    setFiftyUsed(true);
+    setHidden(wrong.slice(0, eagleRemoves));
+    setEagleUsed((n) => n + 1);
   };
 
   if (done) {
     const base = quizReward(correct, total);
-    const r = { ...base, xp: base.xp + (hasXpBoost ? Math.round(base.xp * XP_BOOST) : 0) };
+    const r = { ...base, xp: base.xp + Math.round(base.xp * lv.brain * BRAIN_XP_PER_LEVEL) };
     const pct = Math.round((correct / total) * 100);
     return (
       <Screen>
         <View style={{ alignItems: 'center', gap: 10, marginTop: 40 }}>
-          <Text style={{ fontFamily: F.head, fontSize: 18, color: C.cyan, letterSpacing: 2 }}>QUEST SELESAI</Text>
+          <Text style={{ fontFamily: F.head, fontSize: 18, color: C.cyan, letterSpacing: 2 }}>QUEST COMPLETE</Text>
           <Text style={{ fontFamily: F.head, fontSize: 56, color: C.text }}>{correct}/{total}</Text>
-          <Muted>{pct >= 80 ? 'Skor 80% ke atas: bonus 20 XP!' : 'Coba lagi untuk dapat bonus di 80%.'}</Muted>
-          {hasXpBoost ? <Muted style={{ color: C.cyan }}>Skill Otak Juara aktif: +10% XP</Muted> : null}
+          <Muted>{pct >= 80 ? '80% or more: +20 XP bonus!' : 'Score 80% next time to earn the bonus.'}</Muted>
+          {lv.brain > 0 ? <Muted style={{ color: C.cyan }}>Brainpower Lv {lv.brain}: +{Math.round(lv.brain * BRAIN_XP_PER_LEVEL * 100)}% XP</Muted> : null}
         </View>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <Card style={{ flex: 1, alignItems: 'center' }}>
@@ -100,11 +106,11 @@ export default function Quiz() {
           </Card>
           <Card style={{ flex: 1, alignItems: 'center' }}>
             <Text style={{ fontFamily: F.head, fontSize: 28, color: C.amber }}>+{r.coins}</Text>
-            <Muted>koin</Muted>
+            <Muted>coins</Muted>
           </Card>
         </View>
-        <Button title="Kembali ke beranda" onPress={() => router.dismissTo('/home')} />
-        <Button title="Ulangi kuis" kind="ghost" onPress={() => router.replace({ pathname: '/quiz/[topic]', params: { topic: topic! } })} />
+        <Button title="Back to home" onPress={() => router.dismissTo('/home')} />
+        <Button title="Retry quiz" kind="ghost" onPress={() => router.replace({ pathname: '/quiz/[topic]', params: { topic: topic! } })} />
       </Screen>
     );
   }
@@ -115,8 +121,8 @@ export default function Quiz() {
       <TopBar title={shortTopic(q.topic)} sub={`${subject} · Cambridge Stage 8`} />
       <View style={{ gap: 8 }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
-          <Muted>Soal {i + 1} dari {total}</Muted>
-          <Muted>Benar {correct}</Muted>
+          <Muted>Question {i + 1} of {total}</Muted>
+          <Muted>Correct {correct}</Muted>
         </View>
         <View style={{ flexDirection: 'row', gap: 4 }}>
           {questions.map((_, k) => (
@@ -128,7 +134,7 @@ export default function Quiz() {
       {q.passage ? (
         <Card dim>
           <Pressable onPress={() => setShowPassage(!showPassage)} accessibilityRole="button">
-            <Text style={[s.bodyMd, { color: C.cyan }]}>{showPassage ? 'Sembunyikan teks bacaan' : 'Tampilkan teks bacaan'}</Text>
+            <Text style={[s.bodyMd, { color: C.cyan }]}>{showPassage ? 'Hide reading passage' : 'Show reading passage'}</Text>
           </Pressable>
           {showPassage ? <Text style={[s.body, { lineHeight: 22 }]}>{q.passage}</Text> : null}
         </Card>
@@ -138,21 +144,21 @@ export default function Quiz() {
         <Text style={{ fontFamily: F.head, fontSize: 22, color: C.text, lineHeight: 30 }}>{q.question}</Text>
       </Card>
 
-      {(hasFifty || hasSecond) && picked === null ? (
+      {(eagleUses > 0 || retries > 0) && picked === null ? (
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-          {hasFifty ? (
+          {eagleUses > 0 ? (
             <Pressable
               accessibilityRole="button"
-              disabled={fiftyUsed}
+              disabled={eagleUsed >= eagleUses || hidden.length > 0}
               onPress={applyFifty}
-              style={[s.pill, { borderWidth: 1, borderColor: fiftyUsed ? C.line : C.cyan, opacity: fiftyUsed ? 0.45 : 1 }]}
+              style={[s.pill, { borderWidth: 1, borderColor: C.cyan, opacity: eagleUsed >= eagleUses || hidden.length > 0 ? 0.45 : 1 }]}
             >
-              <Text style={[s.pillText, { color: C.cyan }]}>{fiftyUsed ? 'Mata Elang terpakai' : 'Pakai Mata Elang'}</Text>
+              <Text style={[s.pillText, { color: C.cyan }]}>Eagle Eye {eagleUses - eagleUsed}/{eagleUses}</Text>
             </Pressable>
           ) : null}
-          {hasSecond ? (
-            <View style={[s.pill, { opacity: secondUsed ? 0.45 : 1 }]}>
-              <Text style={[s.pillText, { color: C.amber }]}>{secondUsed ? 'Kesempatan Kedua terpakai' : 'Kesempatan Kedua siap'}</Text>
+          {retries > 0 ? (
+            <View style={[s.pill, { opacity: retriesUsed >= retries ? 0.45 : 1 }]}>
+              <Text style={[s.pillText, { color: C.amber }]}>Second Chance {retries - retriesUsed}/{retries}</Text>
             </View>
           ) : null}
         </View>
@@ -160,7 +166,7 @@ export default function Quiz() {
 
       {firstWrong !== null && picked === null ? (
         <View style={{ borderRadius: 6, padding: 12, backgroundColor: C.amberDim }}>
-          <Text style={[s.bodyMd, { color: C.amber }]}>Kesempatan Kedua! Jawaban {'ABCD'[firstWrong]} salah, coba sekali lagi.</Text>
+          <Text style={[s.bodyMd, { color: C.amber }]}>Second Chance! {'ABCD'[firstWrong]} is wrong. Try once more.</Text>
         </View>
       ) : null}
 
@@ -191,14 +197,14 @@ export default function Quiz() {
       {picked !== null ? (
         <View style={{ borderRadius: 6, padding: 14, gap: 4, backgroundColor: right ? C.cyanDim : C.dangerDim }}>
           <Text style={[s.bodyMd, { fontFamily: F.bodyBold }]}>
-            {right ? 'Benar! +10 XP, +1 koin' : `Belum tepat. Jawabannya ${'ABCD'[q.answerIndex]}.`}
+            {right ? 'Correct! +10 XP, +1 coin' : `Not quite. The answer is ${'ABCD'[q.answerIndex]}.`}
           </Text>
           <Text style={[s.body, { fontSize: 14, color: '#D5DCE6' }]}>{q.explanation}</Text>
         </View>
       ) : null}
-      {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>Gagal menyimpan: {error}</Text> : null}
+      {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>Could not save: {error}</Text> : null}
 
-      <Button title={i + 1 < total ? 'Lanjut' : 'Selesai'} onPress={next} disabled={picked === null} busy={saving} />
+      <Button title={i + 1 < total ? 'Next' : 'Finish'} onPress={next} disabled={picked === null} busy={saving} />
     </Screen>
   );
 }

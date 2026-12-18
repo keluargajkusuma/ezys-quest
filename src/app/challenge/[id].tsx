@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { dayKey, FITNESS_COIN_BOOST, formatValue, owns } from '@/lib/rules';
+import { dayKey, formatValue, skillState } from '@/lib/rules';
+import { IRON_COINS_PER_LEVEL } from '@/lib/items';
 import { Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
@@ -23,15 +24,15 @@ export default function ChallengeScreen() {
   if (!c) {
     return (
       <Screen>
-        <TopBar title="Tantangan" />
-        <Muted>Tantangan tidak ditemukan.</Muted>
+        <TopBar title="Challenge" />
+        <Muted>Challenge not found.</Muted>
       </Screen>
     );
   }
 
   const k = KIND_LABEL[c.kind];
-  const boosted = owns(snap, 'skill-fit');
-  const coins = c.coins + (boosted ? Math.ceil(c.coins * FITNESS_COIN_BOOST) : 0);
+  const iron = skillState(snap, 'iron').level;
+  const coins = c.coins + Math.ceil(c.coins * iron * IRON_COINS_PER_LEVEL);
   const today = dayKey(new Date());
   const pendingToday = snap.submissions.find(
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
@@ -67,50 +68,50 @@ export default function ChallengeScreen() {
   const display = c.kind === 'timed'
     ? `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`
     : c.kind === 'distance' ? value.toFixed(1) : String(value);
-  const unit = c.kind === 'timed' ? `target ${formatValue('timed', c.target)}` : c.kind === 'distance' ? `km dari ${c.target} km` : `dari ${c.target} kali`;
+  const unit = c.kind === 'timed' ? `target ${formatValue('timed', c.target)}` : c.kind === 'distance' ? `km of ${c.target} km` : `of ${c.target} reps`;
 
   return (
     <Screen>
-      <TopBar title="Tantangan fisik" />
+      <TopBar title="Fitness challenge" />
       <Card style={{ gap: 16, padding: 18 }}>
         <View style={[s.row, { justifyContent: 'space-between', alignItems: 'flex-start' }]}>
           <View style={{ flex: 1 }}>
             <Label color={k.color}>{k.label}</Label>
             <Text style={{ fontFamily: F.head, fontSize: 24, color: C.text }}>{c.title}</Text>
           </View>
-          <Muted style={{ textAlign: 'right' }}>+{c.xp} XP{'\n'}+{coins} koin</Muted>
+          <Muted style={{ textAlign: 'right' }}>+{c.xp} XP{'\n'}+{coins} coins</Muted>
         </View>
-        {boosted ? <Label color={C.amber}>SKILL OTOT BAJA AKTIF: +20% KOIN</Label> : null}
+        {iron > 0 ? <Label color={C.amber}>IRON MUSCLE LV {iron}: +{Math.round(iron * IRON_COINS_PER_LEVEL * 100)}% COINS</Label> : null}
 
         {pendingToday ? (
           <View style={[s.row, { backgroundColor: C.amberDim, borderRadius: 6, padding: 12 }]}>
             <Icon name="clock" color={C.amber} />
             <Text style={[s.body, { flex: 1, fontSize: 14 }]}>
               {pendingToday.status === 'approved'
-                ? `Hari ini sudah disetujui: ${formatValue(c.kind, pendingToday.value)}. Mantap!`
-                : `Sudah dikirim hari ini (${formatValue(c.kind, pendingToday.value)}). Menunggu persetujuan Ayah atau Bunda.`}
+                ? `Approved today: ${formatValue(c.kind, pendingToday.value)}. Great job!`
+                : `Sent today (${formatValue(c.kind, pendingToday.value)}). Waiting for a parent to approve.`}
             </Text>
           </View>
         ) : (
           <>
             <View style={[s.row, { justifyContent: 'center', gap: 20 }]}>
-              {c.kind !== 'timed' ? <Step icon="minus" onPress={() => bump(-step)} label="Kurangi" /> : null}
+              {c.kind !== 'timed' ? <Step icon="minus" onPress={() => bump(-step)} label="Decrease" /> : null}
               <View style={{ alignItems: 'center', minWidth: 130 }}>
                 <Text style={{ fontFamily: F.head, fontSize: 56, color: value >= c.target ? C.cyan : C.text }}>{display}</Text>
                 <Muted>{unit}</Muted>
               </View>
-              {c.kind !== 'timed' ? <Step icon="plus" onPress={() => bump(step)} label="Tambah" /> : null}
+              {c.kind !== 'timed' ? <Step icon="plus" onPress={() => bump(step)} label="Increase" /> : null}
             </View>
             {c.kind === 'timed' ? (
-              <Button title={running ? 'Stop' : value ? 'Lanjutkan timer' : 'Mulai timer'} kind="ghost" onPress={toggleTimer} />
+              <Button title={running ? 'Stop' : value ? 'Resume timer' : 'Start timer'} kind="ghost" onPress={toggleTimer} />
             ) : null}
             <Muted>
-              {c.kind === 'reps' && 'Tekan + setiap selesai satu gerakan, atau isi jumlahnya setelah selesai.'}
-              {c.kind === 'timed' && 'Mulai timer, tahan posisi, lalu tekan Stop. Waktunya tercatat otomatis.'}
-              {c.kind === 'distance' && 'Catat jarak dari aplikasi lari atau jam tangan. Sambungan otomatis ke sensor menyusul.'}
+              {c.kind === 'reps' && 'Tap + after each rep, or enter the total when you finish.'}
+              {c.kind === 'timed' && 'Start the timer, hold the position, then tap Stop. The time is logged automatically.'}
+              {c.kind === 'distance' && 'Log the distance from your running app or watch. Automatic sensor sync is coming later.'}
             </Muted>
             {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>{error}</Text> : null}
-            <Button title="Kirim untuk disetujui" onPress={send} busy={busy} disabled={value <= 0} />
+            <Button title="Send for approval" onPress={send} busy={busy} disabled={value <= 0} />
           </>
         )}
       </Card>

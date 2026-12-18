@@ -69,7 +69,7 @@ export function createLocalStore(role: Role): Store {
       return {
         ...read(),
         role,
-        userName: role === 'child' ? 'Ezy' : 'Ayah/Bunda',
+        userName: role === 'child' ? 'Ezy' : 'Parent',
         childId: CHILD_ID,
         childName: 'Ezy',
         profileReady: true,
@@ -84,7 +84,7 @@ export function createLocalStore(role: Role): Store {
     async redeem(rewardId) {
       write((d) => {
         const r = d.rewards.find((x) => x.id === rewardId);
-        if (!r) throw new Error('Hadiah tidak ditemukan');
+        if (!r) throw new Error('Reward not found');
         d.redemptions.push({ id: uid(), rewardId, childId: CHILD_ID, price: r.price, status: 'pending', createdAt: now() });
       });
     },
@@ -113,8 +113,13 @@ export function createLocalStore(role: Role): Store {
     async buyItem(itemId) {
       write((d) => {
         const item = itemById(itemId);
-        if (!item) throw new Error('Item tidak ditemukan');
-        if (d.purchases.some((p) => p.itemId === itemId)) throw new Error('Sudah dimiliki');
+        if (!item) throw new Error('Item not found');
+        if (d.purchases.some((p) => p.itemId === itemId)) throw new Error('Already owned');
+        const lv = /^skill-(\w+)@(\d)$/.exec(itemId);
+        if (lv) {
+          const before = Number(lv[2]) === 2 ? `skill-${lv[1]}` : `skill-${lv[1]}@${Number(lv[2]) - 1}`;
+          if (!d.purchases.some((p) => p.itemId === before)) throw new Error('Reach the level before this one first');
+        }
         d.purchases.push({ id: uid(), itemId, price: item.price, createdAt: now() });
       });
     },

@@ -36,17 +36,17 @@ export const DEFAULT_CHALLENGES: Omit<Challenge, 'id' | 'active'>[] = [
   { title: 'Push-up Warrior', kind: 'reps', target: 20, xp: 40, coins: 15 },
   { title: 'Sit-up Squad', kind: 'reps', target: 25, xp: 40, coins: 15 },
   { title: 'Plank Titan', kind: 'timed', target: 60, xp: 30, coins: 10 },
-  { title: 'Lompat tali', kind: 'reps', target: 100, xp: 40, coins: 15 },
-  { title: 'Lari 1 km', kind: 'distance', target: 1, xp: 60, coins: 20 },
+  { title: 'Jump Rope', kind: 'reps', target: 100, xp: 40, coins: 15 },
+  { title: '1 km Run', kind: 'distance', target: 1, xp: 60, coins: 20 },
 ];
 
 export const DEFAULT_REWARDS: Omit<Reward, 'id' | 'active'>[] = [
-  { category: 'Waktu main', name: 'Main game 30 menit', price: 150 },
-  { category: 'Uang jajan', name: 'Jajan Rp20.000', price: 200 },
-  { category: 'Pengalaman', name: 'Pilih menu makan malam', price: 120 },
-  { category: 'Hak istimewa', name: 'Tidur 30 menit lebih larut', price: 180 },
-  { category: 'Avatar', name: 'Kostum Ksatria Naga', price: 300 },
-  { category: 'Wishlist', name: 'Set Lego pilihan Ezy', price: 1500 },
+  { category: 'Screen time', name: '30 minutes of gaming', price: 150 },
+  { category: 'Pocket money', name: 'Rp20,000 pocket money', price: 200 },
+  { category: 'Experience', name: 'Choose dinner', price: 120 },
+  { category: 'Privilege', name: 'Stay up 30 minutes later', price: 180 },
+  { category: 'Avatar', name: 'Dragon Knight costume', price: 300 },
+  { category: 'Wishlist', name: 'Lego set of your choice', price: 1500 },
 ];
 
 export type DemoRole = Role;

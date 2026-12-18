@@ -5,7 +5,7 @@ import type { Store } from './store';
 
 function check<T>(res: { data: T; error: { message: string } | null }): NonNullable<T> {
   if (res.error) throw new Error(res.error.message);
-  if (res.data === null) throw new Error('Data tidak ditemukan');
+  if (res.data === null) throw new Error('Data not found');
   return res.data as NonNullable<T>;
 }
 
@@ -40,7 +40,7 @@ const toRedemption = (r: any): Redemption => ({
 /** Family data in Supabase. Row level security in supabase/schema.sql decides who may do what. */
 export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
   const { data: auth } = await sb.auth.getUser();
-  if (!auth.user) throw new Error('Belum masuk');
+  if (!auth.user) throw new Error('Not signed in');
   const me = check(await sb.from('profiles').select('id, family_id, role, display_name').eq('id', auth.user.id).single());
   const family: string = me.family_id;
   const role = me.role as Role;

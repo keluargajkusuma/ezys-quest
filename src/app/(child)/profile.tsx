@@ -2,17 +2,21 @@ import { useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { owns, powerScore } from '@/lib/rules';
-import { HAIR_COLORS, HAIR_STYLES, ITEMS, SKIN_TONES, type Item } from '@/lib/items';
+import { owns, skillState, type SkillState } from '@/lib/rules';
+import { battleStats } from '@/lib/boss';
+import { Float, Pop } from '@/components/motion';
+import {
+  GEAR_ITEMS, HAIR_COLORS, HAIR_STYLES, LEVEL_UP_PRICES, MAX_SKILL_LEVEL, RUST_AFTER_DAYS, SKILLS, SKIN_TONES, skillItemId,
+  type Item, type SkillDef,
+} from '@/lib/items';
 import type { Character, ItemKind } from '@/lib/types';
-import { Button, Card, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
+import { Bar, Button, Card, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
 import { Hero } from '@/components/Hero';
 import { C, F } from '@/lib/theme';
 
 const SECTIONS: { kind: ItemKind; title: string; note: string }[] = [
-  { kind: 'skill', title: 'Skill', note: 'Kemampuan khusus yang langsung aktif di kuis dan tantangan.' },
-  { kind: 'armor', title: 'Armor', note: 'Menambah DEF dan mengubah tampilan karakter.' },
-  { kind: 'weapon', title: 'Weapon', note: 'Menambah ATK dan mengubah tampilan karakter.' },
+  { kind: 'armor', title: 'Armor', note: 'DEF cuts the damage the weekly boss does when you skip quests. Your best armor always counts in battle; equip any one you like for your look.' },
+  { kind: 'weapon', title: 'Weapon', note: 'ATK adds damage to every correct answer and approved challenge against the weekly boss. Your best weapon always counts in battle.' },
 ];
 
 export default function Profile() {
@@ -23,7 +27,8 @@ export default function Profile() {
   const [error, setError] = useState<string | null>(null);
 
   const c = snap.character;
-  const power = powerScore(c.armor, c.weapon);
+  // Battles use the best gear Ezy owns; equipping only changes the look.
+  const { atk, def } = battleStats(snap.purchases);
 
   const run = async (key: string, fn: Parameters<typeof act>[0]) => {
     setBusy(key);
@@ -43,53 +48,77 @@ export default function Profile() {
   return (
     <Screen>
       <View style={[s.row, { justifyContent: 'space-between' }]}>
-        <Text style={s.h1}>Profil</Text>
-        <Pill icon="coin" value={stats.coins.toLocaleString('id-ID')} color={C.amber} />
+        <Text style={s.h1}>Profile</Text>
+        <Pill icon="coin" value={stats.coins.toLocaleString('en-US')} color={C.amber} />
       </View>
 
       {!snap.profileReady ? (
         <Card style={{ borderWidth: 1, borderColor: C.amber }}>
-          <Text style={[s.bodyMd, { color: C.amber }]}>Profil belum aktif</Text>
-          <Muted>Ayah atau Bunda perlu memperbarui database dulu. Setelah itu skill dan equipment bisa dibeli.</Muted>
+          <Text style={[s.bodyMd, { color: C.amber }]}>Profile not ready yet</Text>
+          <Muted>A parent needs to update the database first. Then you can unlock skills and buy gear.</Muted>
         </Card>
       ) : null}
 
       <Card style={{ alignItems: 'center', borderWidth: 1, borderColor: '#2DE2FF55' }}>
-        <Hero c={c} size={c.display === 'full' ? 220 : 140} />
+        <Pop trigger={`${c.armor}|${c.weapon}|${c.display}`}>
+          <Float distance={5}>
+            <Hero c={c} size={c.display === 'full' ? 220 : 140} />
+          </Float>
+        </Pop>
         <Text style={{ fontFamily: F.head, fontSize: 24, color: C.text, letterSpacing: 0.5 }}>{snap.childName.toUpperCase()}</Text>
         <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: C.cyan, letterSpacing: 1 }}>
           LV {stats.level} · {stats.title.toUpperCase()}
         </Text>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Stat label="ATK" value={power.atk} color={C.fire} />
-          <Stat label="DEF" value={power.def} color={C.cyan} />
-          <Stat label="POWER" value={power.total} color={C.amber} />
+          <Stat label="ATK" value={atk} color={C.fire} />
+          <Stat label="DEF" value={def} color={C.cyan} />
+          <Stat label="POWER" value={atk + def} color={C.amber} />
         </View>
       </Card>
 
-      <H2>Penampilan</H2>
+      <H2>Look</H2>
       <Card>
-        <Label>TAMPILAN</Label>
+        <Label>VIEW</Label>
         <Choices
-          options={['Wajah', 'Seluruh badan']}
+          options={['Face', 'Full body']}
           selected={c.display === 'portrait' ? 0 : 1}
           onPick={(i) => save({ ...c, display: i === 0 ? 'portrait' : 'full' })}
         />
-        <Label>WARNA KULIT</Label>
+        <Label>SKIN TONE</Label>
         <Swatches colors={SKIN_TONES} selected={c.look.skin} onPick={(i) => setLook({ skin: i })} />
-        <Label>GAYA RAMBUT</Label>
+        <Label>HAIR STYLE</Label>
         <Choices options={HAIR_STYLES} selected={c.look.hair} onPick={(i) => setLook({ hair: i })} />
-        <Label>WARNA RAMBUT</Label>
+        <Label>HAIR COLOUR</Label>
         <Swatches colors={HAIR_COLORS} selected={c.look.hairColor} onPick={(i) => setLook({ hairColor: i })} />
       </Card>
 
       {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>{error}</Text> : null}
 
+      <H2>Skills</H2>
+      <Muted>
+        Unlock a skill, then train it to level up. Each level also costs coins. Skills get rusty if you skip training
+        for {RUST_AFTER_DAYS} days, and rusty skills slowly lose points.
+      </Muted>
+      {SKILLS.map((def) => (
+        <SkillRow
+          key={def.id}
+          def={def}
+          st={skillState(snap, def.id)}
+          coins={stats.coins}
+          ready={snap.profileReady}
+          confirming={confirm === def.id}
+          busy={busy === def.id}
+          onAsk={() => setConfirm(def.id)}
+          onCancel={() => setConfirm(null)}
+          onBuy={(level) => run(def.id, (st) => st.buyItem(skillItemId(def.id, level)))}
+        />
+      ))}
+
       {SECTIONS.map((sec) => (
         <View key={sec.kind} style={{ gap: 10 }}>
           <H2>{sec.title}</H2>
           <Muted>{sec.note}</Muted>
-          {ITEMS.filter((i) => i.kind === sec.kind).map((item) => (
+          {GEAR_ITEMS.filter((i) => i.kind === sec.kind).map((item) => (
             <ItemRow
               key={item.id}
               item={item}
@@ -147,7 +176,7 @@ function Swatches({ colors, selected, onPick }: { colors: string[]; selected: nu
         <Pressable
           key={col}
           accessibilityRole="button"
-          accessibilityLabel={`Warna ${i + 1}`}
+          accessibilityLabel={`Colour ${i + 1}`}
           accessibilityState={{ selected: i === selected }}
           onPress={() => onPick(i)}
           style={{
@@ -156,6 +185,59 @@ function Swatches({ colors, selected, onPick }: { colors: string[]; selected: nu
           }}
         />
       ))}
+    </View>
+  );
+}
+
+function SkillRow(p: {
+  def: SkillDef; st: SkillState; coins: number; ready: boolean; confirming: boolean; busy: boolean;
+  onAsk: () => void; onCancel: () => void; onBuy: (level: number) => void;
+}) {
+  const { def, st } = p;
+  const next = st.paidLevel + 1;
+  const price = st.unlocked ? LEVEL_UP_PRICES[st.paidLevel - 1] : def.unlockPrice;
+  const maxed = st.paidLevel >= MAX_SKILL_LEVEL;
+  const canPay = p.ready && p.coins >= (price ?? 0);
+  const status = !st.unlocked ? 'LOCKED' : st.rusty ? `RUSTY · ${st.idleDays} DAYS IDLE` : 'FRESH';
+  const statusColor = !st.unlocked ? C.muted : st.rusty ? C.fire : C.cyan;
+  return (
+    <View style={[s.card, { padding: 14, gap: 8 }, st.rusty && { borderWidth: 1, borderColor: C.fire }]}>
+      <View style={[s.row, { justifyContent: 'space-between' }]}>
+        <Text style={s.bodyMd}>{def.name}</Text>
+        <Text style={{ fontFamily: F.head, color: st.unlocked ? C.amber : C.muted }}>
+          {st.unlocked ? `LV ${st.level}${st.level < st.paidLevel ? ` / ${st.paidLevel}` : ''}` : 'LV 0'}
+        </Text>
+      </View>
+      <Label color={statusColor}>{status}</Label>
+      <Muted>{def.effect(Math.max(1, st.level))}</Muted>
+      <Muted style={{ fontSize: 12 }}>Train with: {def.training}</Muted>
+      {st.unlocked && !maxed ? (
+        <View style={{ gap: 4 }}>
+          <Bar ratio={st.nextAt ? Math.min(st.points, st.nextAt) / st.nextAt : 1} height={8} color={st.canLevelUp ? C.amber : C.cyan} />
+          <Muted style={{ fontSize: 12 }}>{st.points} / {st.nextAt} training points for level {next}</Muted>
+        </View>
+      ) : null}
+      {st.unlocked && st.level < st.paidLevel ? (
+        <Muted style={{ fontSize: 12, color: C.fire }}>Rust dropped this skill below the level you paid for. Train it to get it back.</Muted>
+      ) : null}
+      {maxed ? (
+        <Label color={C.amber}>MAX LEVEL</Label>
+      ) : p.confirming ? (
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <Button title={`Yes, pay ${price} coins`} busy={p.busy} onPress={() => p.onBuy(next)} style={{ flex: 1 }} />
+          <Button title="Cancel" kind="ghost" disabled={p.busy} onPress={p.onCancel} />
+        </View>
+      ) : !st.unlocked ? (
+        <Button
+          title={canPay ? `Unlock · ${price} coins` : `${price} coins to unlock`}
+          kind={canPay ? 'primary' : 'ghost'} disabled={!canPay} onPress={p.onAsk}
+        />
+      ) : st.canLevelUp ? (
+        <Button
+          title={canPay ? `Level up to ${next} · ${price} coins` : `${price} coins to level up`}
+          kind={canPay ? 'primary' : 'ghost'} disabled={!canPay} onPress={p.onAsk}
+        />
+      ) : null}
     </View>
   );
 }
@@ -178,17 +260,17 @@ function ItemRow(p: {
       {p.owned ? (
         isGear ? (
           p.equipped
-            ? <Label>DIPAKAI</Label>
-            : <Button title="Pakai" kind="ghost" busy={p.busy} onPress={p.onEquip} />
-        ) : <Label>AKTIF</Label>
+            ? <Label>EQUIPPED</Label>
+            : <Button title="Equip" kind="ghost" busy={p.busy} onPress={p.onEquip} />
+        ) : <Label>OWNED</Label>
       ) : p.confirming ? (
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Button title={`Ya, beli ${item.price} koin`} busy={p.busy} onPress={p.onBuy} style={{ flex: 1 }} />
-          <Button title="Batal" kind="ghost" disabled={p.busy} onPress={p.onCancel} />
+          <Button title={`Yes, buy for ${item.price} coins`} busy={p.busy} onPress={p.onBuy} style={{ flex: 1 }} />
+          <Button title="Cancel" kind="ghost" disabled={p.busy} onPress={p.onCancel} />
         </View>
       ) : (
         <Button
-          title={p.canBuy ? `Beli · ${item.price.toLocaleString('id-ID')} koin` : `${item.price.toLocaleString('id-ID')} koin · belum cukup`}
+          title={p.canBuy ? `Buy · ${item.price.toLocaleString('en-US')} coins` : `${item.price.toLocaleString('en-US')} coins · not enough`}
           kind={p.canBuy ? 'primary' : 'ghost'}
           disabled={!p.canBuy}
           onPress={p.onAsk}

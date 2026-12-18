@@ -1,0 +1,121 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
+import { useSignedIn } from '@/lib/AppContext';
+import { allBattles, battleStats, challengeDamage, HERO_HP, missDamage } from '@/lib/boss';
+import { storage } from '@/lib/storage';
+import { Card, H2, Label, Muted, Screen, TopBar, s } from '@/components/ui';
+import { BossArt } from '@/components/BossArt';
+import { Hero } from '@/components/Hero';
+import { Float, Hit, SlideBar } from '@/components/motion';
+import { C, F } from '@/lib/theme';
+
+const SEEN_KEY = 'ezysquest:boss-seen';
+
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+
+export default function BossScreen() {
+  const { snap, refresh } = useSignedIn();
+  const battles = allBattles(snap);
+  const b = battles[battles.length - 1];
+  const last = battles.length > 1 ? battles[battles.length - 2] : null;
+  const { atk, def } = battleStats(snap.purchases);
+
+  useFocusEffect(useCallback(() => {
+    refresh();
+  }, [refresh]));
+
+  // Bars slide from what Ezy saw last time, and the boss shakes if it took damage since.
+  const key = `${SEEN_KEY}:${b.week}`;
+  const [from] = useState(() => {
+    const raw = storage.getItem(key);
+    return raw ? (JSON.parse(raw) as { bossHp: number; heroHp: number }) : { bossHp: b.boss.hp, heroHp: HERO_HP };
+  });
+  useEffect(() => {
+    storage.setItem(key, JSON.stringify({ bossHp: b.bossHp, heroHp: b.heroHp }));
+  }, [key, b.bossHp, b.heroHp]);
+  const hit = from.bossHp > b.bossHp ? 1 : 0;
+
+  return (
+    <Screen>
+      <TopBar title="Weekly boss" sub={`Week of ${shortDate(b.week + 'T12:00:00')} · ${b.daysLeft} day${b.daysLeft === 1 ? '' : 's'} left`} />
+
+      <Card style={{ alignItems: 'center', borderWidth: 1, borderColor: b.boss.color + '66', gap: 8 }}>
+        <Label color={b.boss.color}>BOSS</Label>
+        <Text style={{ fontFamily: F.head, fontSize: 26, color: C.text, letterSpacing: 1 }}>{b.boss.name.toUpperCase()}</Text>
+        <Hit trigger={hit}>
+          <Float distance={6} duration={1300}>
+            <BossArt boss={b.boss} size={180} defeated={b.status === 'won'} />
+          </Float>
+        </Hit>
+        <View style={{ alignSelf: 'stretch', gap: 4 }}>
+          <View style={[s.row, { justifyContent: 'space-between' }]}>
+            <Muted>Boss HP</Muted>
+            <Muted>{b.bossHp} / {b.boss.hp}</Muted>
+          </View>
+          <SlideBar from={from.bossHp / b.boss.hp} to={b.bossHp / b.boss.hp} color="#FF5A5F" track={C.bg} />
+        </View>
+      </Card>
+
+      <Card style={[s.row, { gap: 14 }]}>
+        <Float distance={3} duration={1800}>
+          <Hero c={snap.character} size={84} mode="full" />
+        </Float>
+        <View style={{ flex: 1, gap: 6 }}>
+          <Text style={{ fontFamily: F.head, fontSize: 18, color: C.text }}>{snap.childName.toUpperCase()}</Text>
+          <View style={[s.row, { justifyContent: 'space-between' }]}>
+            <Muted>Your HP</Muted>
+            <Muted>{b.heroHp} / {HERO_HP}</Muted>
+          </View>
+          <SlideBar from={from.heroHp / HERO_HP} to={b.heroHp / HERO_HP} color={C.cyan} track={C.bg} />
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Label color={C.fire}>ATK {atk}</Label>
+            <Label color={C.cyan}>DEF {def}</Label>
+          </View>
+        </View>
+      </Card>
+
+      {b.status === 'won' ? (
+        <Card style={{ backgroundColor: C.amberDim, borderWidth: 1, borderColor: C.amber }}>
+          <Text style={[s.bodyMd, { color: C.amber, fontFamily: F.head, fontSize: 18 }]}>VICTORY!</Text>
+          <Text style={s.body}>Treasure chest: +{b.boss.coins} coins and +{b.boss.xp} XP. A new boss arrives on Monday.</Text>
+        </Card>
+      ) : b.status === 'lost' ? (
+        <Card style={{ backgroundColor: C.dangerDim, borderWidth: 1, borderColor: C.danger }}>
+          <Text style={[s.bodyMd, { color: C.danger, fontFamily: F.head, fontSize: 18 }]}>DEFEATED</Text>
+          <Text style={s.body}>Rest up and train. A new boss arrives on Monday. Better gear and fewer skipped quests will help.</Text>
+        </Card>
+      ) : (
+        <Card dim>
+          <H2>How to fight</H2>
+          <Muted>Every correct quiz answer hits for {3 + atk}. Every approved fitness challenge hits for {challengeDamage(atk)}.</Muted>
+          <Muted>
+            At the end of each day the boss hits back for {missDamage(def)} for every daily quest you skipped
+            (2 quizzes and 1 challenge). A stronger weapon raises ATK, stronger armor raises DEF.
+          </Muted>
+          <Muted>Win before Sunday ends to open a chest: +{b.boss.coins} coins and +{b.boss.xp} XP.</Muted>
+        </Card>
+      )}
+
+      <H2>Battle log</H2>
+      {b.log.length === 0 ? <Muted>No hits yet this week. Start a quiz to strike first!</Muted> : null}
+      {[...b.log].reverse().map((e, i) => (
+        <View key={i} style={[s.row, { justifyContent: 'space-between' }]}>
+          <View style={{ flex: 1 }}>
+            <Text style={[s.body, { fontSize: 14 }]}>{e.who === 'hero' ? e.text : `Boss strikes: ${e.text}`}</Text>
+            <Muted style={{ fontSize: 12 }}>{shortDate(e.at)}</Muted>
+          </View>
+          <Text style={{ fontFamily: F.head, fontSize: 16, color: e.who === 'hero' ? C.amber : C.danger }}>
+            {e.who === 'hero' ? `-${e.dmg} boss` : `-${e.dmg} you`}
+          </Text>
+        </View>
+      ))}
+
+      {last ? (
+        <Muted style={{ marginTop: 8 }}>
+          Last week: {last.boss.name}, {last.status === 'won' ? 'defeated. Chest opened!' : 'got away.'}
+        </Muted>
+      ) : null}
+    </Screen>
+  );
+}

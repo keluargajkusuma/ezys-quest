@@ -31,7 +31,7 @@ export function Icon({ name, size = 22, color = '#EEF2F6', stroke = 2 }: { name:
 /** The hero avatar from the mockup: spiky hair, sharp jaw. */
 export function Avatar({ size = 48 }: { size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 48 48" accessibilityLabel="Avatar Ezy">
+    <Svg width={size} height={size} viewBox="0 0 48 48" accessibilityLabel="Ezy avatar">
       <Path d="M12 22l3-12 6 4 4-8 4 7 6-4 2 13z" fill="#2DE2FF" />
       <Path d="M14 20h20v9l-5 9h-10l-5-9z" fill="#C9D3DD" />
       <Path d="M19 38l5 4 5-4z" fill="#9AA6B5" />

@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeStats, dailyQuests, quizReward, streak, bonusDays, owns, powerScore } from './rules.ts';
+import { computeStats, dailyQuests, quizReward, streak, bonusDays, owns, skillState } from './rules.ts';
 import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
+import { battleForWeek, battleStats } from './boss.ts';
 
 const base = (): Snapshot => ({
   role: 'child', userName: 'Ezy', childId: 'k', childName: 'Ezy',
@@ -66,34 +67,90 @@ test('daily quests pick two different subjects and stay stable after finishing o
   assert.equal(after.total, 3);
 });
 
-test('purchases cost coins, and skills only boost activity after they were bought', () => {
+test('purchases cost coins, and a skill boosts activity only from the day it was unlocked', () => {
   const s = base();
   s.attempts.push({ id: 'a', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-10') });
   s.attempts.push({ id: 'b', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-12') });
   s.submissions.push({ id: 's1', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-12') });
-  s.purchases.push({ id: 'p1', itemId: 'skill-xp', price: 300, createdAt: at('2026-12-11') });
-  s.purchases.push({ id: 'p2', itemId: 'skill-fit', price: 300, createdAt: at('2026-12-11') });
+  s.purchases.push({ id: 'p1', itemId: 'skill-brain', price: 150, createdAt: at('2026-12-11') });
+  s.purchases.push({ id: 'p2', itemId: 'skill-iron', price: 150, createdAt: at('2026-12-11') });
   const st = computeStats(s, new Date('2026-12-12T20:00:00'));
-  assert.equal(st.xp, 120 + 132 + 40);
-  assert.equal(st.coins, 10 + 10 + 15 + 3 - 600);
+  // Level 1: +2% XP (120 -> 122.4, rounded 2) and +4% coins (15 -> ceil 0.6 = 1).
+  assert.equal(st.xp, 120 + 122 + 40);
+  assert.equal(st.coins, 10 + 10 + 15 + 1 - 300);
 });
 
-test('starter gear is owned and power adds armor and weapon', () => {
+test('skills level up with training points plus a paid level, and get rusty when idle', () => {
+  const s = base();
+  s.purchases.push({ id: 'u', itemId: 'skill-eagle', price: 100, createdAt: at('2026-12-01') });
+  for (const d of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07']) {
+    s.attempts.push({ id: d, childId: 'k', subject: 'Maths', topic: 't', correct: 9, total: 10, xp: 110, coins: 9, createdAt: at(d) });
+  }
+  const day7 = new Date('2026-12-07T20:00:00');
+  let st = skillState(s, 'eagle', day7);
+  assert.equal(st.points, 63);
+  assert.equal(st.level, 1); // points are there, but level 2 is not paid yet
+  assert.equal(st.canLevelUp, true);
+  s.purchases.push({ id: 'l2', itemId: 'skill-eagle@2', price: 100, createdAt: at('2026-12-07') });
+  st = skillState(s, 'eagle', day7);
+  assert.equal(st.level, 2);
+  assert.equal(st.rusty, false);
+  // Five idle days: rust starts on day 3 and takes 10% (at least 5) a day.
+  st = skillState(s, 'eagle', new Date('2026-12-12T20:00:00'));
+  assert.equal(st.rusty, true);
+  assert.equal(st.points, 63 - 7 - 6 - 5);
+  assert.equal(st.level, 1);
+  assert.equal(st.paidLevel, 2);
+  // Training again brings it back without paying twice.
+  s.attempts.push({ id: 'z', childId: 'k', subject: 'Science', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-13') });
+  s.attempts.push({ id: 'z2', childId: 'k', subject: 'Science', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-13') });
+  st = skillState(s, 'eagle', new Date('2026-12-13T20:00:00'));
+  assert.equal(st.level, 2);
+  assert.equal(st.rusty, false);
+});
+
+test('starter gear is owned and battles use the best gear owned', () => {
   const s = base();
   assert.equal(owns(s, 'armor-basic'), true);
   assert.equal(owns(s, 'armor-dragon'), false);
   s.purchases.push({ id: 'p', itemId: 'armor-dragon', price: 900, createdAt: at('2026-12-11') });
   assert.equal(owns(s, 'armor-dragon'), true);
-  assert.deepEqual(powerScore('armor-dragon', 'weapon-iron'), { def: 10, atk: 3, total: 13 });
+  assert.deepEqual(battleStats(s.purchases), { atk: 1, def: 10 });
 });
 
-test('streak shield covers one missed day', () => {
+test('streak guard covers one missed day', () => {
   const s = base();
   for (const d of ['2026-12-10', '2026-12-11', '2026-12-13', '2026-12-14']) {
     s.attempts.push({ id: d, childId: 'k', subject: 'M', topic: 't', correct: 1, total: 1, xp: 0, coins: 0, createdAt: at(d) });
   }
   const now = new Date('2026-12-14T20:00:00');
   assert.equal(streak(s, now), 2);
-  s.purchases.push({ id: 'p', itemId: 'skill-shield', price: 250, createdAt: at('2026-12-09') });
+  s.purchases.push({ id: 'p', itemId: 'skill-guard', price: 120, createdAt: at('2026-12-09') });
   assert.equal(streak(s, now), 4);
+});
+
+test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a win pays a chest', () => {
+  const s = base();
+  // Week of Monday 2026-12-14: Glitch Golem, 550 HP.
+  const now = new Date('2026-12-18T20:00:00');
+  s.attempts.push({ id: 'q1', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14') });
+  s.submissions.push({ id: 'f1', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-14', 11) });
+  let b = battleForWeek(s, '2026-12-14', now);
+  assert.equal(b.boss.name, 'Glitch Golem');
+  // 10 correct x (3 + ATK 1) = 40, challenge 20 + 3 = 23; Monday missed one quiz (11 back, DEF 1);
+  // Tue, Wed, Thu fully skipped: 3 x 33 = 99, so the hero falls.
+  assert.equal(b.bossHp, 550 - 40 - 23);
+  assert.equal(b.status, 'lost');
+  assert.equal(b.heroHp, 0);
+
+  // With a Dragon Blade bought before the fight, ten big quizzes win it.
+  const t = base();
+  t.purchases.push({ id: 'w', itemId: 'weapon-dragon', price: 900, createdAt: at('2026-12-13') });
+  for (let i = 0; i < 5; i++) {
+    t.attempts.push({ id: `a${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14', 8 + i) });
+  }
+  b = battleForWeek(t, '2026-12-14', new Date('2026-12-14T20:00:00'));
+  assert.equal(b.status, 'won');
+  const st = computeStats(t, new Date('2026-12-14T20:00:00'));
+  assert.equal(st.coins, 50 + 120 - 900);
 });

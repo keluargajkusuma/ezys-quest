@@ -8,21 +8,42 @@ create table if not exists public.game_items (
   price int not null check (price >= 0)
 );
 
--- Same catalog as src/lib/items.ts.
+-- Same catalog as src/lib/items.ts. Skills: unlock, then one row per paid level.
+
 insert into public.game_items (id, kind, name, price) values
-  ('skill-fifty', 'skill', 'Mata Elang', 150),
-  ('skill-second', 'skill', 'Kesempatan Kedua', 200),
-  ('skill-xp', 'skill', 'Otak Juara', 300),
-  ('skill-fit', 'skill', 'Otot Baja', 300),
-  ('skill-shield', 'skill', 'Perisai Streak', 250),
-  ('armor-basic', 'armor', 'Baju Latihan', 0),
-  ('armor-leather', 'armor', 'Zirah Kulit', 200),
-  ('armor-steel', 'armor', 'Zirah Baja', 450),
-  ('armor-dragon', 'armor', 'Zirah Naga', 900),
-  ('weapon-wood', 'weapon', 'Pedang Kayu', 0),
-  ('weapon-iron', 'weapon', 'Pedang Besi', 200),
-  ('weapon-thunder', 'weapon', 'Tombak Petir', 450),
-  ('weapon-dragon', 'weapon', 'Pedang Naga', 900)
+  ('skill-eagle', 'skill', 'Eagle Eye', 100),
+  ('skill-eagle@2', 'skill', 'Eagle Eye Lv 2', 100),
+  ('skill-eagle@3', 'skill', 'Eagle Eye Lv 3', 200),
+  ('skill-eagle@4', 'skill', 'Eagle Eye Lv 4', 350),
+  ('skill-eagle@5', 'skill', 'Eagle Eye Lv 5', 500),
+  ('skill-second', 'skill', 'Second Chance', 120),
+  ('skill-second@2', 'skill', 'Second Chance Lv 2', 100),
+  ('skill-second@3', 'skill', 'Second Chance Lv 3', 200),
+  ('skill-second@4', 'skill', 'Second Chance Lv 4', 350),
+  ('skill-second@5', 'skill', 'Second Chance Lv 5', 500),
+  ('skill-brain', 'skill', 'Brainpower', 150),
+  ('skill-brain@2', 'skill', 'Brainpower Lv 2', 100),
+  ('skill-brain@3', 'skill', 'Brainpower Lv 3', 200),
+  ('skill-brain@4', 'skill', 'Brainpower Lv 4', 350),
+  ('skill-brain@5', 'skill', 'Brainpower Lv 5', 500),
+  ('skill-iron', 'skill', 'Iron Muscle', 150),
+  ('skill-iron@2', 'skill', 'Iron Muscle Lv 2', 100),
+  ('skill-iron@3', 'skill', 'Iron Muscle Lv 3', 200),
+  ('skill-iron@4', 'skill', 'Iron Muscle Lv 4', 350),
+  ('skill-iron@5', 'skill', 'Iron Muscle Lv 5', 500),
+  ('skill-guard', 'skill', 'Streak Guard', 120),
+  ('skill-guard@2', 'skill', 'Streak Guard Lv 2', 100),
+  ('skill-guard@3', 'skill', 'Streak Guard Lv 3', 200),
+  ('skill-guard@4', 'skill', 'Streak Guard Lv 4', 350),
+  ('skill-guard@5', 'skill', 'Streak Guard Lv 5', 500),
+  ('armor-basic', 'armor', 'Training Tunic', 0),
+  ('armor-leather', 'armor', 'Leather Armor', 200),
+  ('armor-steel', 'armor', 'Steel Plate', 450),
+  ('armor-dragon', 'armor', 'Dragon Scale', 900),
+  ('weapon-wood', 'weapon', 'Wooden Sword', 0),
+  ('weapon-iron', 'weapon', 'Iron Sword', 200),
+  ('weapon-thunder', 'weapon', 'Thunder Spear', 450),
+  ('weapon-dragon', 'weapon', 'Dragon Blade', 900)
 on conflict (id) do update set kind = excluded.kind, name = excluded.name, price = excluded.price;
 
 create table if not exists public.purchases (
@@ -35,6 +56,10 @@ create table if not exists public.purchases (
   unique (child_id, item_id)
 );
 
+-- Old rows from an earlier draft are removed when nobody bought them.
+delete from public.game_items g where g.id in ('skill-fifty','skill-xp','skill-fit','skill-shield')
+  and not exists (select 1 from public.purchases p where p.item_id = g.id);
+
 -- The child never chooses the price: copy it from the catalog.
 create or replace function public.set_purchase_price() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -42,6 +67,15 @@ begin
   select price into new.price from public.game_items where id = new.item_id;
   if new.price is null then
     raise exception 'Item not available';
+  end if;
+  -- Skill levels are bought in order: level N needs level N-1 first.
+  if new.item_id ~ '^skill-[a-z]+@[0-9]$' and not exists (
+    select 1 from public.purchases p
+    where p.child_id = new.child_id
+      and p.item_id = case when split_part(new.item_id, '@', 2) = '2' then split_part(new.item_id, '@', 1)
+                           else split_part(new.item_id, '@', 1) || '@' || (split_part(new.item_id, '@', 2)::int - 1) end
+  ) then
+    raise exception 'Reach the level before this one first';
   end if;
   return new;
 end $$;

@@ -27,6 +27,7 @@ export default function ChildTabs() {
       <Tabs.Screen name="learn" options={tab('Quest', 'book')} />
       <Tabs.Screen name="fitness" options={tab('Fisik', 'dumbbell')} />
       <Tabs.Screen name="shop" options={tab('Toko', 'gift')} />
+      <Tabs.Screen name="profile" options={tab('Profil', 'user')} />
     </Tabs>
   );
 }

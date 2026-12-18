@@ -1,4 +1,4 @@
-import type { Challenge, ChallengeKind, QuizAttempt, Reward, Role, Snapshot } from './types';
+import type { Challenge, ChallengeKind, Character, QuizAttempt, Reward, Role, Snapshot } from './types';
 
 export interface NewChallenge {
   title: string;
@@ -26,6 +26,9 @@ export interface Store {
   setChallengeActive(id: string, active: boolean): Promise<void>;
   addReward(r: NewReward): Promise<void>;
   setRewardActive(id: string, active: boolean): Promise<void>;
+  /** Buys a skill or piece of equipment with coins. */
+  buyItem(itemId: string): Promise<void>;
+  saveCharacter(c: Character): Promise<void>;
   signOut(): Promise<void>;
 }
 

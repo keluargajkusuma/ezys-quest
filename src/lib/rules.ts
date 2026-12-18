@@ -1,11 +1,30 @@
 // Game rules: pure functions only, so they can be unit tested with plain Node.
-import type { Challenge, Snapshot } from './types';
+import type { Challenge, Purchase, Snapshot } from './types';
+import { itemById, STARTER_IDS, type SkillEffect } from './items.ts';
 
 export const XP_PER_LEVEL = 500;
 export const XP_PER_CORRECT = 10;
 export const HIGH_SCORE_BONUS_XP = 20;
 export const DAILY_BONUS_XP = 50;
 export const DAILY_BONUS_COINS = 15;
+export const XP_BOOST = 0.1;
+export const FITNESS_COIN_BOOST = 0.2;
+
+export function owns(s: Pick<Snapshot, 'purchases'>, itemId: string): boolean {
+  return STARTER_IDS.includes(itemId) || s.purchases.some((p) => p.itemId === itemId);
+}
+
+/** When the skill with this effect was bought, or null if not owned. */
+export function skillSince(purchases: Purchase[], effect: SkillEffect): string | null {
+  const p = purchases.find((x) => itemById(x.itemId)?.effect === effect);
+  return p ? p.createdAt : null;
+}
+
+export function powerScore(armorId: string, weaponId: string): { def: number; atk: number; total: number } {
+  const def = itemById(armorId)?.power ?? 0;
+  const atk = itemById(weaponId)?.power ?? 0;
+  return { def, atk, total: def + atk };
+}
 
 export function quizReward(correct: number, total: number): { xp: number; coins: number } {
   if (total <= 0) return { xp: 0, coins: 0 };
@@ -44,16 +63,25 @@ export function bonusDays(s: Pick<Snapshot, 'attempts' | 'submissions'>): string
   return [...fit].filter((d) => (quizzes.get(d) ?? 0) >= 2).sort();
 }
 
-export function streak(s: Pick<Snapshot, 'attempts' | 'submissions'>, now = new Date()): number {
+export function streak(s: Pick<Snapshot, 'attempts' | 'submissions'> & Partial<Pick<Snapshot, 'purchases'>>, now = new Date()): number {
   const active = new Set([
     ...s.attempts.map((a) => dayKey(a.createdAt)),
     ...s.submissions.filter((x) => x.status !== 'rejected').map((x) => dayKey(x.createdAt)),
   ]);
   let day = dayKey(now);
   if (!active.has(day)) day = shiftDay(day, -1); // today not done yet keeps yesterday's streak alive
+  // Perisai Streak: one missed day in every 7 days counted does not break the streak.
+  const shield = !!(s.purchases && skillSince(s.purchases, 'streakShield'));
   let n = 0;
-  while (active.has(day)) {
-    n += 1;
+  let lastSkip = -Infinity;
+  for (;;) {
+    if (active.has(day)) {
+      n += 1;
+    } else if (shield && n > 0 && n - lastSkip >= 7 && active.has(shiftDay(day, -1))) {
+      lastSkip = n;
+    } else {
+      break;
+    }
     day = shiftDay(day, -1);
   }
   return n;
@@ -73,17 +101,20 @@ export function computeStats(s: Snapshot, now = new Date()): Stats {
   const bonuses = bonusDays(s).length;
   let xp = bonuses * DAILY_BONUS_XP;
   let coins = bonuses * DAILY_BONUS_COINS;
+  const xpSince = skillSince(s.purchases, 'xpBoost');
+  const fitSince = skillSince(s.purchases, 'fitnessCoins');
   for (const a of s.attempts) {
-    xp += a.xp;
+    xp += a.xp + (xpSince && a.createdAt >= xpSince ? Math.round(a.xp * XP_BOOST) : 0);
     coins += a.coins;
   }
   for (const sub of s.submissions) {
     const c = byId.get(sub.challengeId);
     if (sub.status === 'approved' && c) {
       xp += c.xp;
-      coins += c.coins;
+      coins += c.coins + (fitSince && sub.createdAt >= fitSince ? Math.ceil(c.coins * FITNESS_COIN_BOOST) : 0);
     }
   }
+  for (const p of s.purchases) coins -= p.price;
   // Pending redemptions reserve coins; rejected ones give them back.
   for (const r of s.redemptions) if (r.status !== 'rejected') coins -= r.price;
   const level = Math.floor(xp / XP_PER_LEVEL) + 1;

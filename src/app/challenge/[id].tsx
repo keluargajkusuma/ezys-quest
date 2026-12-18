@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { dayKey, formatValue } from '@/lib/rules';
+import { dayKey, FITNESS_COIN_BOOST, formatValue, owns } from '@/lib/rules';
 import { Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
@@ -30,6 +30,8 @@ export default function ChallengeScreen() {
   }
 
   const k = KIND_LABEL[c.kind];
+  const boosted = owns(snap, 'skill-fit');
+  const coins = c.coins + (boosted ? Math.ceil(c.coins * FITNESS_COIN_BOOST) : 0);
   const today = dayKey(new Date());
   const pendingToday = snap.submissions.find(
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
@@ -76,8 +78,9 @@ export default function ChallengeScreen() {
             <Label color={k.color}>{k.label}</Label>
             <Text style={{ fontFamily: F.head, fontSize: 24, color: C.text }}>{c.title}</Text>
           </View>
-          <Muted style={{ textAlign: 'right' }}>+{c.xp} XP{'\n'}+{c.coins} koin</Muted>
+          <Muted style={{ textAlign: 'right' }}>+{c.xp} XP{'\n'}+{coins} koin</Muted>
         </View>
+        {boosted ? <Label color={C.amber}>SKILL OTOT BAJA AKTIF: +20% KOIN</Label> : null}
 
         {pendingToday ? (
           <View style={[s.row, { backgroundColor: C.amberDim, borderRadius: 6, padding: 12 }]}>

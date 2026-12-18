@@ -5,7 +5,8 @@ import { useSignedIn } from '@/lib/AppContext';
 import { dailyQuests, XP_PER_LEVEL } from '@/lib/rules';
 import { TOPICS, shortTopic, SUBJECTS } from '@/lib/questions';
 import { Bar, Card, H2, Muted, Pill, Screen, s } from '@/components/ui';
-import { Avatar, Icon, type IconName } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
+import { Hero } from '@/components/Hero';
 import { C, F } from '@/lib/theme';
 
 export default function Home() {
@@ -18,9 +19,14 @@ export default function Home() {
     <Screen>
       <View style={[s.row, { justifyContent: 'space-between' }]}>
         <View style={s.row}>
-          <View style={{ width: 58, height: 58, borderRadius: 6, borderWidth: 2, borderColor: C.cyan, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center' }}>
-            <Avatar size={48} />
-          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Buka profil"
+            onPress={() => router.navigate('/profile')}
+            style={{ width: 58, height: 58, borderRadius: 6, borderWidth: 2, borderColor: C.cyan, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}
+          >
+            <Hero c={snap.character} size={50} mode="portrait" />
+          </Pressable>
           <View>
             <Text style={{ fontFamily: F.head, fontSize: 22, color: C.text, letterSpacing: 0.5 }}>{snap.childName.toUpperCase()}</Text>
             <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: C.cyan, letterSpacing: 1 }}>

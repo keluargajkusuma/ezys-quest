@@ -3,13 +3,13 @@ import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { questionsFor, shortTopic } from '@/lib/questions';
-import { quizReward, shuffle } from '@/lib/rules';
+import { owns, quizReward, shuffle, XP_BOOST } from '@/lib/rules';
 import { Button, Card, Muted, Screen, TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
 
 export default function Quiz() {
   const { topic } = useLocalSearchParams<{ topic: string }>();
-  const { act } = useSignedIn();
+  const { snap, act } = useSignedIn();
   const questions = useMemo(() => shuffle(questionsFor(topic ?? '')).slice(0, 10), [topic]);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -18,6 +18,14 @@ export default function Quiz() {
   const [saving, setSaving] = useState(false);
   const [showPassage, setShowPassage] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Skills: each ability works once per quiz.
+  const hasFifty = owns(snap, 'skill-fifty');
+  const hasSecond = owns(snap, 'skill-second');
+  const hasXpBoost = owns(snap, 'skill-xp');
+  const [fiftyUsed, setFiftyUsed] = useState(false);
+  const [secondUsed, setSecondUsed] = useState(false);
+  const [hidden, setHidden] = useState<number[]>([]);
+  const [firstWrong, setFirstWrong] = useState<number | null>(null);
 
   if (!questions.length) {
     return (
@@ -33,7 +41,12 @@ export default function Quiz() {
   const subject = q.subject;
 
   const pick = (idx: number) => {
-    if (picked !== null) return;
+    if (picked !== null || hidden.includes(idx) || idx === firstWrong) return;
+    if (idx !== q.answerIndex && hasSecond && !secondUsed) {
+      setSecondUsed(true);
+      setFirstWrong(idx);
+      return;
+    }
     setPicked(idx);
     if (idx === q.answerIndex) setCorrect((c) => c + 1);
   };
@@ -55,13 +68,22 @@ export default function Quiz() {
     if (i + 1 < total) {
       setI(i + 1);
       setPicked(null);
+      setHidden([]);
+      setFirstWrong(null);
     } else {
       finish();
     }
   };
 
+  const applyFifty = () => {
+    const wrong = shuffle(q.options.map((_, k) => k).filter((k) => k !== q.answerIndex && k !== firstWrong));
+    setHidden(wrong.slice(0, 2));
+    setFiftyUsed(true);
+  };
+
   if (done) {
-    const r = quizReward(correct, total);
+    const base = quizReward(correct, total);
+    const r = { ...base, xp: base.xp + (hasXpBoost ? Math.round(base.xp * XP_BOOST) : 0) };
     const pct = Math.round((correct / total) * 100);
     return (
       <Screen>
@@ -69,6 +91,7 @@ export default function Quiz() {
           <Text style={{ fontFamily: F.head, fontSize: 18, color: C.cyan, letterSpacing: 2 }}>QUEST SELESAI</Text>
           <Text style={{ fontFamily: F.head, fontSize: 56, color: C.text }}>{correct}/{total}</Text>
           <Muted>{pct >= 80 ? 'Skor 80% ke atas: bonus 20 XP!' : 'Coba lagi untuk dapat bonus di 80%.'}</Muted>
+          {hasXpBoost ? <Muted style={{ color: C.cyan }}>Skill Otak Juara aktif: +10% XP</Muted> : null}
         </View>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <Card style={{ flex: 1, alignItems: 'center' }}>
@@ -115,12 +138,39 @@ export default function Quiz() {
         <Text style={{ fontFamily: F.head, fontSize: 22, color: C.text, lineHeight: 30 }}>{q.question}</Text>
       </Card>
 
+      {(hasFifty || hasSecond) && picked === null ? (
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+          {hasFifty ? (
+            <Pressable
+              accessibilityRole="button"
+              disabled={fiftyUsed}
+              onPress={applyFifty}
+              style={[s.pill, { borderWidth: 1, borderColor: fiftyUsed ? C.line : C.cyan, opacity: fiftyUsed ? 0.45 : 1 }]}
+            >
+              <Text style={[s.pillText, { color: C.cyan }]}>{fiftyUsed ? 'Mata Elang terpakai' : 'Pakai Mata Elang'}</Text>
+            </Pressable>
+          ) : null}
+          {hasSecond ? (
+            <View style={[s.pill, { opacity: secondUsed ? 0.45 : 1 }]}>
+              <Text style={[s.pillText, { color: C.amber }]}>{secondUsed ? 'Kesempatan Kedua terpakai' : 'Kesempatan Kedua siap'}</Text>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+
+      {firstWrong !== null && picked === null ? (
+        <View style={{ borderRadius: 6, padding: 12, backgroundColor: C.amberDim }}>
+          <Text style={[s.bodyMd, { color: C.amber }]}>Kesempatan Kedua! Jawaban {'ABCD'[firstWrong]} salah, coba sekali lagi.</Text>
+        </View>
+      ) : null}
+
       <View style={{ gap: 10 }}>
         {q.options.map((opt, idx) => {
+          if (hidden.includes(idx)) return null;
           let bg = C.card;
           let border = C.line;
           if (picked !== null && idx === q.answerIndex) { bg = C.cyanDim; border = C.cyan; }
-          else if (picked === idx) { bg = C.dangerDim; border = C.danger; }
+          else if (picked === idx || firstWrong === idx) { bg = C.dangerDim; border = C.danger; }
           return (
             <Pressable
               key={idx}

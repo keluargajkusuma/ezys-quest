@@ -5,6 +5,8 @@ import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
 import { battleForWeek, battleStats } from './boss.ts';
 import { reminderPlan } from './reminderPlan.ts';
+import { badges } from './badges.ts';
+import { newCelebrations } from './celebrations.ts';
 
 const base = (): Snapshot => ({
   role: 'child', userName: 'Ezy', childId: 'k', childName: 'Ezy',
@@ -216,4 +218,41 @@ test('reminders: today at 16:00 and 19:30 while quests are left, then the next t
   s.submissions.push({ id: 'x', challengeId: 'c1', childId: 'k', value: 20, status: 'pending', createdAt: '2026-12-22T09:30:00' });
   plan = reminderPlan(s, topics, new Date('2026-12-22T10:00:00'));
   assert.deepEqual(plan.map((p) => p.when.getDate()), [23, 24, 25]);
+});
+
+test('badges: progress counts up and earned badges show as earned', () => {
+  const s = base();
+  const now = new Date('2026-12-16T20:00:00');
+  let b = new Map(badges(s, now).map((x) => [x.id, x]));
+  assert.equal(b.get('first')!.earned, false);
+  s.attempts.push({ id: 'p', childId: 'k', subject: 'English', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-15') });
+  s.attempts.push({ id: 'r', childId: 'k', subject: 'Arabic', topic: 'a', correct: 8, total: 10, xp: 80, coins: 8, createdAt: at('2026-12-15', 11) });
+  s.submissions.push({ id: 'f', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-15', 12) });
+  s.purchases.push({ id: 'g', itemId: 'armor-steel', price: 450, createdAt: at('2026-12-15') });
+  b = new Map(badges(s, now).map((x) => [x.id, x]));
+  assert.equal(b.get('first')!.earned, true);
+  assert.equal(b.get('perfect')!.earned, true);
+  assert.equal(b.get('polyglot')!.earned, true);
+  assert.equal(b.get('sharp')!.have, 18);
+  assert.equal(b.get('quests')!.have, 1);
+  assert.equal(b.get('armed')!.have, 1);
+  assert.equal(b.get('armed')!.earned, false);
+});
+
+test('celebrations: nothing on a new phone, then each new level, badge and chest once', () => {
+  const s = base();
+  const now = new Date('2026-12-14T20:00:00');
+  let r = newCelebrations(s, null, now);
+  assert.deepEqual(r.show, []);
+  s.purchases.push({ id: 'w', itemId: 'weapon-dragon', price: 0, createdAt: at('2026-12-13') });
+  for (let i = 0; i < 9; i++) {
+    s.attempts.push({ id: `a${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14', 8 + i) });
+  }
+  r = newCelebrations(s, r.seen, now);
+  const kinds = r.show.map((c) => c.kind);
+  assert.ok(kinds.includes('chest'));
+  assert.ok(kinds.includes('badge'));
+  assert.equal(kinds[kinds.length - 1], 'level');
+  // Seen once, never again.
+  assert.deepEqual(newCelebrations(s, r.seen, now).show, []);
 });

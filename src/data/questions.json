@@ -2054,6 +2054,941 @@
       "answerIndex": 1,
       "explanation": "For the time, Arabic uses ordinal numbers: الْخَامِسَةُ is the fifth, so five o'clock.",
       "status": "draft"
+    },
+    {
+      "id": "MAT-031",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Calculate (-20) ÷ 4.",
+      "options": [
+        "-5",
+        "5",
+        "-80",
+        "-16"
+      ],
+      "answerIndex": 0,
+      "explanation": "A negative divided by a positive is negative: 20 ÷ 4 = 5, so -5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-032",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Simplify 3^6 ÷ 3^2 as a single power of 3.",
+      "options": [
+        "3^3",
+        "3^4",
+        "3^8",
+        "1^4"
+      ],
+      "answerIndex": 1,
+      "explanation": "When dividing powers of the same base, subtract the indices: 6 - 2 = 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-033",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Estimate 49.7 x 3.98 by rounding each number to 1 significant figure.",
+      "options": [
+        "150",
+        "180",
+        "200",
+        "240"
+      ],
+      "answerIndex": 2,
+      "explanation": "49.7 rounds to 50 and 3.98 rounds to 4, so 50 x 4 = 200.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-034",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Write 6 500 000 in standard form.",
+      "options": [
+        "6.5 x 10^5",
+        "65 x 10^5",
+        "6.5 x 10^7",
+        "6.5 x 10^6"
+      ],
+      "answerIndex": 3,
+      "explanation": "Move the decimal point 6 places: 6.5 x 10^6. The first number must be between 1 and 10.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-035",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Which of these has the smallest value?",
+      "options": [
+        "2^5",
+        "5^2",
+        "3^3",
+        "6^2"
+      ],
+      "answerIndex": 1,
+      "explanation": "2^5 = 32, 5^2 = 25, 3^3 = 27 and 6^2 = 36, so 5^2 is the smallest.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-036",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Write 7/20 as a percentage.",
+      "options": [
+        "35%",
+        "7%",
+        "20%",
+        "72%"
+      ],
+      "answerIndex": 0,
+      "explanation": "7/20 = 35/100 = 35%.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-037",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Decrease 150 by 30%.",
+      "options": [
+        "45",
+        "120",
+        "105",
+        "180"
+      ],
+      "answerIndex": 2,
+      "explanation": "30% of 150 is 45, and 150 - 45 = 105. Or 150 x 0.7 = 105.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-038",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Simplify the ratio 18 : 24.",
+      "options": [
+        "9 : 12",
+        "2 : 3",
+        "6 : 8",
+        "3 : 4"
+      ],
+      "answerIndex": 3,
+      "explanation": "Divide both parts by the HCF, 6: 18 ÷ 6 = 3 and 24 ÷ 6 = 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-039",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Calculate 5/6 - 1/4.",
+      "options": [
+        "4/2",
+        "7/12",
+        "1/2",
+        "3/8"
+      ],
+      "answerIndex": 1,
+      "explanation": "Use a common denominator of 12: 10/12 - 3/12 = 7/12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-040",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 3,
+      "question": "Order from smallest to largest: 0.6, 5/8, 62%.",
+      "options": [
+        "0.6, 62%, 5/8",
+        "5/8, 0.6, 62%",
+        "62%, 0.6, 5/8",
+        "0.6, 5/8, 62%"
+      ],
+      "answerIndex": 0,
+      "explanation": "As decimals: 0.6, 0.625 and 0.62. So 0.6 < 0.62 < 0.625.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-041",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Expand and simplify 2(x + 3) + 4(x - 1).",
+      "options": [
+        "6x + 2",
+        "6x + 10",
+        "6x - 2",
+        "8x + 2"
+      ],
+      "answerIndex": 0,
+      "explanation": "2x + 6 + 4x - 4 = 6x + 2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-042",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Solve 4x - 3 = 2x + 9.",
+      "options": [
+        "x = 3",
+        "x = 6",
+        "x = 2",
+        "x = 12"
+      ],
+      "answerIndex": 1,
+      "explanation": "Subtract 2x: 2x - 3 = 9. Add 3: 2x = 12, so x = 6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-043",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "What is the 10th term of the sequence with nth term 3n - 1?",
+      "options": [
+        "30",
+        "27",
+        "29",
+        "31"
+      ],
+      "answerIndex": 2,
+      "explanation": "Put n = 10: 3 x 10 - 1 = 29.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-044",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Factorise x^2 + 5x completely.",
+      "options": [
+        "5x(x + 1)",
+        "x(x + 5x)",
+        "x^2(1 + 5)",
+        "x(x + 5)"
+      ],
+      "answerIndex": 3,
+      "explanation": "Both terms share a factor of x: x^2 + 5x = x(x + 5).",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-045",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Write an expression for 'five less than twice a number n'.",
+      "options": [
+        "5 - 2n",
+        "2(n - 5)",
+        "2n - 5",
+        "2n + 5"
+      ],
+      "answerIndex": 2,
+      "explanation": "Twice n is 2n, and five less than that is 2n - 5.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-031",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Which gas do we breathe out more of than we breathe in?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Respiration in our cells makes carbon dioxide, which we breathe out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-032",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "What is the main job of red blood cells?",
+      "options": [
+        "Fight infection",
+        "Help blood clot",
+        "Carry oxygen",
+        "Digest food"
+      ],
+      "answerIndex": 2,
+      "explanation": "Red blood cells contain haemoglobin, which carries oxygen around the body.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-033",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Which nutrient is the body's main source of energy?",
+      "options": [
+        "Carbohydrates",
+        "Vitamins",
+        "Minerals",
+        "Water"
+      ],
+      "answerIndex": 0,
+      "explanation": "Carbohydrates such as starch and sugar are the main energy source. Fats store energy too.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-034",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "What happens to the diaphragm when you breathe in?",
+      "options": [
+        "It relaxes and moves up",
+        "It contracts and moves up",
+        "It contracts and moves down",
+        "It does not move"
+      ],
+      "answerIndex": 2,
+      "explanation": "The diaphragm contracts and flattens, making the chest bigger so air flows in.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-035",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 3,
+      "question": "Why can smoking make exercise harder?",
+      "options": [
+        "It makes the heart beat slower",
+        "It adds extra oxygen to the lungs",
+        "It makes the lungs bigger",
+        "Carbon monoxide reduces the oxygen the blood can carry"
+      ],
+      "answerIndex": 3,
+      "explanation": "Carbon monoxide in smoke binds to red blood cells, and tar damages the alveoli, so less oxygen reaches the muscles.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-036",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What is the chemical formula of water?",
+      "options": [
+        "CO2",
+        "H2O",
+        "O2",
+        "NaCl"
+      ],
+      "answerIndex": 1,
+      "explanation": "Water has two hydrogen atoms and one oxygen atom: H2O.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-037",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "Which of these elements is a metal?",
+      "options": [
+        "Sulfur",
+        "Oxygen",
+        "Iron",
+        "Carbon"
+      ],
+      "answerIndex": 2,
+      "explanation": "Iron is a metal. Sulfur, oxygen and carbon are non-metals.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-038",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What is the pH of a neutral solution such as pure water?",
+      "options": [
+        "1",
+        "7",
+        "10",
+        "14"
+      ],
+      "answerIndex": 1,
+      "explanation": "pH 7 is neutral. Below 7 is acidic, above 7 is alkaline.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-039",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which gas is made when an acid reacts with a carbonate?",
+      "options": [
+        "Hydrogen",
+        "Oxygen",
+        "Chlorine",
+        "Carbon dioxide"
+      ],
+      "answerIndex": 3,
+      "explanation": "acid + carbonate -> salt + water + carbon dioxide. The gas turns limewater cloudy.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-040",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 3,
+      "question": "In a closed container, how does the total mass of the products compare with the reactants?",
+      "options": [
+        "Always smaller",
+        "Always bigger",
+        "The same",
+        "It becomes zero"
+      ],
+      "answerIndex": 2,
+      "explanation": "Atoms are only rearranged in a reaction, so mass is conserved.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-041",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "A bike travels at 5 m/s for 60 s. How far does it go?",
+      "options": [
+        "12 m",
+        "65 m",
+        "300 m",
+        "3000 m"
+      ],
+      "answerIndex": 2,
+      "explanation": "distance = speed x time = 5 x 60 = 300 m.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-042",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "Which material is a good conductor of electricity?",
+      "options": [
+        "Copper",
+        "Plastic",
+        "Rubber",
+        "Wood"
+      ],
+      "answerIndex": 0,
+      "explanation": "Metals such as copper conduct electricity. Plastic, rubber and wood are insulators.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-043",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "What is the weight of a 10 kg mass on Earth? (g = 10 N/kg)",
+      "options": [
+        "1 N",
+        "10 N",
+        "100 N",
+        "1000 N"
+      ],
+      "answerIndex": 2,
+      "explanation": "weight = mass x g = 10 x 10 = 100 N.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-044",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "An object with a density of 0.8 g/cm3 is put in water (1 g/cm3). What happens?",
+      "options": [
+        "It sinks",
+        "It floats",
+        "It dissolves",
+        "It stays exactly in the middle"
+      ],
+      "answerIndex": 1,
+      "explanation": "It is less dense than water, so it floats.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-045",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "Through which of these does sound travel fastest?",
+      "options": [
+        "Air",
+        "Water",
+        "A vacuum",
+        "Steel"
+      ],
+      "answerIndex": 3,
+      "explanation": "Particles in solids are closest together, so sound travels fastest in steel. It cannot travel through a vacuum.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-031",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Choose the correct word: She runs ___ than her brother.",
+      "options": [
+        "more fast",
+        "fastest",
+        "faster",
+        "most fast"
+      ],
+      "answerIndex": 2,
+      "explanation": "Use the comparative 'faster' when comparing two people.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-032",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Which sentence is in the present perfect tense?",
+      "options": [
+        "I have finished my homework.",
+        "I finished my homework yesterday.",
+        "I am finishing my homework.",
+        "I will finish my homework."
+      ],
+      "answerIndex": 0,
+      "explanation": "The present perfect uses have/has + past participle: 'have finished'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-033",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Choose the correct word: Between you and ___, the test was easy.",
+      "options": [
+        "I",
+        "me",
+        "myself",
+        "mine"
+      ],
+      "answerIndex": 1,
+      "explanation": "After a preposition such as 'between', use the object pronoun 'me'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-034",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Which sentence uses a comma correctly?",
+      "options": [
+        "After, lunch we went to the beach.",
+        "After lunch we, went to the beach.",
+        "After lunch we went, to the beach.",
+        "After lunch, we went to the beach."
+      ],
+      "answerIndex": 3,
+      "explanation": "A comma follows the opening phrase 'After lunch'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-035",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 3,
+      "question": "Which is the correct reported speech for: \"I am tired,\" said Sara.",
+      "options": [
+        "Sara said that I am tired.",
+        "Sara said that she is being tired.",
+        "Sara says that she was tired.",
+        "Sara said that she was tired."
+      ],
+      "answerIndex": 3,
+      "explanation": "In reported speech 'I am' becomes 'she was'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-036",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which word is a synonym of 'enormous'?",
+      "options": [
+        "tiny",
+        "huge",
+        "quiet",
+        "ancient"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Enormous' and 'huge' both mean very big.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-037",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "'The classroom was a zoo.' What technique is this?",
+      "options": [
+        "Simile",
+        "Personification",
+        "Metaphor",
+        "Alliteration"
+      ],
+      "answerIndex": 2,
+      "explanation": "It says the classroom IS a zoo, without 'like' or 'as', so it is a metaphor.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-038",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "'Seven silly snakes slid slowly.' What technique is this?",
+      "options": [
+        "Alliteration",
+        "Onomatopoeia",
+        "Hyperbole",
+        "Simile"
+      ],
+      "answerIndex": 0,
+      "explanation": "Several words start with the same sound, 's'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-039",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "'I've told you a million times!' What technique is this?",
+      "options": [
+        "Metaphor",
+        "Personification",
+        "Onomatopoeia",
+        "Hyperbole"
+      ],
+      "answerIndex": 3,
+      "explanation": "Hyperbole is deliberate exaggeration for effect.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-040",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "What does the prefix 'pre-' mean in 'preview'?",
+      "options": [
+        "After",
+        "Again",
+        "Before",
+        "Not"
+      ],
+      "answerIndex": 2,
+      "explanation": "'Pre-' means before: a preview is a look before the real thing.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-031",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"سَبُّورَةٌ\" mean?",
+      "options": [
+        "Board (in a classroom)",
+        "Desk",
+        "Bag",
+        "Ruler"
+      ],
+      "answerIndex": 0,
+      "explanation": "سَبُّورَةٌ is the board the teacher writes on.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-032",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "Which word means \"chair\"?",
+      "options": [
+        "مَكْتَبٌ",
+        "كُرْسِيٌّ",
+        "سَرِيرٌ",
+        "بَابٌ"
+      ],
+      "answerIndex": 1,
+      "explanation": "كُرْسِيٌّ is a chair. مَكْتَبٌ is a desk or office and سَرِيرٌ is a bed.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-033",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"حَقِيبَةٌ\" mean?",
+      "options": [
+        "Shoe",
+        "Book",
+        "Bag",
+        "Pencil"
+      ],
+      "answerIndex": 2,
+      "explanation": "حَقِيبَةٌ is a bag, such as a school bag.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-034",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"جَدَّةٌ\" mean?",
+      "options": [
+        "Aunt",
+        "Mother",
+        "Sister",
+        "Grandmother"
+      ],
+      "answerIndex": 3,
+      "explanation": "جَدَّةٌ is grandmother. جَدٌّ is grandfather.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-035",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "Which word means \"bed\"?",
+      "options": [
+        "سَرِيرٌ",
+        "غُرْفَةٌ",
+        "حَمَّامٌ",
+        "مَطْبَخٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "سَرِيرٌ is a bed. غُرْفَةٌ is a room, حَمَّامٌ a bathroom and مَطْبَخٌ a kitchen.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-036",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "What does \"أَنْتِ\" mean?",
+      "options": [
+        "You (to a male)",
+        "You (to a female)",
+        "They",
+        "She"
+      ],
+      "answerIndex": 1,
+      "explanation": "أَنْتِ, with a kasra, is you for a girl or woman. أَنْتَ, with a fatha, is for a boy or man.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-037",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "Complete: ___ طُلَّابٌ (They are students).",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "هُمْ",
+        "أَنَا"
+      ],
+      "answerIndex": 2,
+      "explanation": "طُلَّابٌ is plural, so the pronoun is هُمْ (they).",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-038",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the feminine plural of \"مُعَلِّمَةٌ\"?",
+      "options": [
+        "مُعَلِّمُونَ",
+        "مُعَلِّمَتَانِ",
+        "مُعَلِّمٌ",
+        "مُعَلِّمَاتٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "The sound feminine plural replaces ة with ـَاتٌ: مُعَلِّمَاتٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-039",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "Complete: ___ قَلَمٌ (This is a pen).",
+      "options": [
+        "هٰذَا",
+        "هٰذِهِ",
+        "هِيَ",
+        "هُمْ"
+      ],
+      "answerIndex": 0,
+      "explanation": "قَلَمٌ is masculine, so \"this\" is هٰذَا.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-040",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "Which phrase means \"a big house\"?",
+      "options": [
+        "كَبِيرٌ بَيْتٌ",
+        "بَيْتٌ كَبِيرَةٌ",
+        "بَيْتٌ كَبِيرٌ",
+        "بُيُوتٌ كَبِيرٌ"
+      ],
+      "answerIndex": 2,
+      "explanation": "In Arabic the adjective comes after the noun and matches it: بَيْتٌ is masculine, so كَبِيرٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-041",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What number is \"عَشَرَةٌ\"?",
+      "options": [
+        "10",
+        "4",
+        "6",
+        "2"
+      ],
+      "answerIndex": 0,
+      "explanation": "عَشَرَةٌ is ten.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-042",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What does \"مَعَ السَّلَامَةِ\" mean?",
+      "options": [
+        "Welcome",
+        "Good evening",
+        "Goodbye",
+        "Please"
+      ],
+      "answerIndex": 2,
+      "explanation": "مَعَ السَّلَامَةِ means goodbye (literally \"with safety\").",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-043",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "Which day is \"يَوْمُ السَّبْتِ\"?",
+      "options": [
+        "Sunday",
+        "Saturday",
+        "Friday",
+        "Tuesday"
+      ],
+      "answerIndex": 1,
+      "explanation": "يَوْمُ السَّبْتِ is Saturday.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-044",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"كَتَبَ\" mean?",
+      "options": [
+        "He read",
+        "He went",
+        "He sat",
+        "He wrote"
+      ],
+      "answerIndex": 3,
+      "explanation": "كَتَبَ is he wrote. It shares its root with كِتَابٌ (book).",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-045",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"أَنَا أَقْرَأُ كِتَابًا\" mean?",
+      "options": [
+        "I write a book",
+        "I read a book",
+        "I buy a book",
+        "I open a book"
+      ],
+      "answerIndex": 1,
+      "explanation": "أَقْرَأُ is I read, and كِتَابًا is a book.",
+      "status": "draft"
     }
   ]
 }

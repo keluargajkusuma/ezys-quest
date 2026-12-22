@@ -1,3 +1,4 @@
+import { SubjectIcon } from '@/components/SubjectIcon';
 import { Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
@@ -14,7 +15,10 @@ export default function Learn() {
       <Muted>Cambridge Stage 8 for Maths, Science and English, plus Arabic. Score 80% or more for a 20 XP bonus and to clear the topic.</Muted>
       {SUBJECTS.map((subj) => (
         <View key={subj} style={{ gap: 10 }}>
-          <H2>{subj}</H2>
+          <View style={[s.row, { gap: 10 }]}>
+            <SubjectIcon subject={subj} size={30} />
+            <H2>{subj}</H2>
+          </View>
           {TOPICS.filter((t) => t.subject === subj).map((t) => {
             const tries = snap.attempts.filter((a) => a.topic === t.topic);
             const best = tries.reduce((m, a) => Math.max(m, Math.round((a.correct / a.total) * 100)), 0);

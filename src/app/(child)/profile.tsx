@@ -4,7 +4,10 @@ import { Image, Pressable, ScrollView, Text, View, type ScrollViewInstance } fro
 import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { owns, skillLevels, skillState, type SkillState } from '@/lib/rules';
-import { battleStats } from '@/lib/boss';
+import { allBattles, battleStats } from '@/lib/boss';
+import { badges } from '@/lib/badges';
+import { BadgeMedal } from '@/components/BadgeMedal';
+import { BossArt } from '@/components/BossArt';
 import { Pop } from '@/components/motion';
 import {
   GEAR_ITEMS, LEVEL_UP_PRICES, MAX_SKILL_LEVEL, RUST_AFTER_DAYS, SKILL_BRANCHES, SKILLS, skillById, skillEffect, skillItemId, TRAINING_TEXT,
@@ -149,7 +152,68 @@ export default function Profile() {
           })}
         </View>
       </View>
+
+      <Badges snap={snap} />
+      <HallOfFame snap={snap} />
     </Screen>
+  );
+}
+
+function Badges({ snap }: { snap: Snapshot }) {
+  const list = badges(snap);
+  const got = list.filter((b) => b.earned).length;
+  return (
+    <>
+      <View style={[s.row, { justifyContent: 'space-between' }]}>
+        <H2>Badges</H2>
+        <Muted>{got} of {list.length}</Muted>
+      </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        {list.map((b) => (
+          <View key={b.id} style={[s.card, { width: '30%', flexGrow: 1, maxWidth: '32%', alignItems: 'center', padding: 10, gap: 4 }, !b.earned && { backgroundColor: C.cardDim }]}>
+            <BadgeMedal id={b.id} color={b.color} size={52} locked={!b.earned} />
+            <Text style={{ fontFamily: F.bodyMd, fontSize: 12, color: b.earned ? C.text : C.muted, textAlign: 'center' }}>{b.name}</Text>
+            <Text style={{ fontFamily: F.body, fontSize: 10, color: C.muted, textAlign: 'center' }}>{b.how}</Text>
+            {!b.earned && b.goal > 1 ? (
+              <View style={{ alignSelf: 'stretch', gap: 2 }}>
+                <Bar ratio={b.have / b.goal} height={4} color={b.color} />
+                <Text style={{ fontFamily: F.body, fontSize: 10, color: C.muted, textAlign: 'center' }}>{b.have} / {b.goal}</Text>
+              </View>
+            ) : null}
+          </View>
+        ))}
+      </View>
+    </>
+  );
+}
+
+function HallOfFame({ snap }: { snap: Snapshot }) {
+  const won = allBattles(snap).filter((b) => b.status === 'won').reverse();
+  return (
+    <>
+      <View style={[s.row, { justifyContent: 'space-between' }]}>
+        <H2>Hall of fame</H2>
+        <Muted>{won.length} boss{won.length === 1 ? '' : 'es'} defeated</Muted>
+      </View>
+      {won.length === 0 ? (
+        <Card dim>
+          <Muted>Bosses you defeat will be shown here. Beat this week&apos;s boss to start your collection.</Muted>
+        </Card>
+      ) : (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+          {won.map((b) => (
+            <View key={b.week} style={[s.card, { width: 132, alignItems: 'center', padding: 10, gap: 4 }]}>
+              <BossArt boss={b.boss} size={96} />
+              <Label color={C.amber}>DEFEATED</Label>
+              <Text style={{ fontFamily: F.bodyMd, fontSize: 13, color: C.text, textAlign: 'center' }}>{b.boss.name}</Text>
+              <Text style={{ fontFamily: F.body, fontSize: 11, color: C.muted }}>
+                Week of {new Date(b.week + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+              </Text>
+            </View>
+          ))}
+        </ScrollView>
+      )}
+    </>
   );
 }
 
@@ -192,7 +256,7 @@ function SkillTree({ snap, picked, onPick }: { snap: Snapshot; picked: SkillId; 
   const colorOf = (d: SkillDef) => (d.branch === 'core' ? C.text : BRANCH_COLOR[d.branch]);
   return (
     <View style={[s.card, { padding: 0, overflow: 'hidden' }]}>
-      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 16, paddingTop: 12 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 4, paddingTop: 12, paddingHorizontal: 12 }}>
         {SKILL_BRANCHES.map((b) => (
           <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: BRANCH_COLOR[b.id] }} />

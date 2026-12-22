@@ -33,19 +33,19 @@ export default function Login() {
           <Avatar size={88} />
         </View>
         <Text style={{ fontFamily: F.head, fontSize: 32, color: C.text, letterSpacing: 1 }}>EZY&apos;S QUEST</Text>
-        <Muted>Belajar, latihan, naik level.</Muted>
+        <Muted>Learn, train, level up.</Muted>
       </View>
 
       {demo ? (
         <Card>
-          <Text style={s.bodyMd}>Mode demo</Text>
-          <Muted>Supabase belum diatur, jadi data hanya tersimpan di HP ini. Pilih mau masuk sebagai siapa.</Muted>
-          <Button title="Masuk sebagai Ezy" onPress={() => go(() => signInDemo('child'))} busy={busy} />
-          <Button title="Masuk sebagai orang tua" kind="ghost" onPress={() => go(() => signInDemo('parent'))} disabled={busy} />
+          <Text style={s.bodyMd}>Demo mode</Text>
+          <Muted>Supabase is not set up, so data stays on this phone only. Choose who to sign in as.</Muted>
+          <Button title="Sign in as Ezy" onPress={() => go(() => signInDemo('child'))} busy={busy} />
+          <Button title="Sign in as parent" kind="ghost" onPress={() => go(() => signInDemo('parent'))} disabled={busy} />
         </Card>
       ) : (
         <Card>
-          <Text style={s.bodyMd}>Masuk</Text>
+          <Text style={s.bodyMd}>Sign in</Text>
           <TextInput
             accessibilityLabel="Email"
             placeholder="Email"
@@ -57,15 +57,15 @@ export default function Login() {
             style={input}
           />
           <TextInput
-            accessibilityLabel="Kata sandi"
-            placeholder="Kata sandi"
+            accessibilityLabel="Password"
+            placeholder="Password"
             placeholderTextColor={C.muted}
             secureTextEntry
             value={password}
             onChangeText={setPassword}
             style={input}
           />
-          <Button title="Masuk" onPress={() => go(() => signIn(email.trim(), password))} busy={busy} disabled={!email || !password} />
+          <Button title="Sign in" onPress={() => go(() => signIn(email.trim(), password))} busy={busy} disabled={!email || !password} />
         </Card>
       )}
       {msg ? <Text style={{ color: C.danger, fontFamily: F.body }}>{msg}</Text> : null}

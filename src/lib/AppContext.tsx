@@ -85,7 +85,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await open(createLocalStore(role));
       },
       async signIn(email, password) {
-        if (!supabase) throw new Error('Supabase belum diatur');
+        if (!supabase) throw new Error('Supabase is not set up');
         const { error: err } = await supabase.auth.signInWithPassword({ email, password });
         if (err) throw new Error(err.message);
         await open(await createSupabaseStore(supabase));

@@ -23,7 +23,7 @@ export function TopBar({ title, sub, right, light }: { title: string; sub?: stri
     <View style={s.row}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Kembali"
+        accessibilityLabel="Back"
         onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
         style={[s.iconBtn, light && { backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine }]}
       >

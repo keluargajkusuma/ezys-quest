@@ -40,7 +40,8 @@ npm run typecheck
 2. Di SQL Editor, jalankan `supabase/schema.sql`.
 3. Di Authentication > Users, buat dua user: satu untuk orang tua, satu untuk Ezy.
 4. Ganti dua email di `supabase/setup-family.sql`, lalu jalankan.
-5. Buat `.env.local` berisi:
+5. Jalankan setiap file di `supabase/migrations/` sesuai urutan nomornya (misalnya `002_profile.sql` untuk profil, skill dan equipment). File ini aman dijalankan ulang.
+6. Buat `.env.local` berisi:
 
    ```
    EXPO_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co

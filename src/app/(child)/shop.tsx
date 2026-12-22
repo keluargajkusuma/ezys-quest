@@ -6,7 +6,7 @@ import { Button, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
 import type { Reward } from '@/lib/types';
 
-const STATUS = { pending: 'Menunggu persetujuan', approved: 'Disetujui', rejected: 'Ditolak, koin kembali' } as const;
+const STATUS = { pending: 'Waiting for approval', approved: 'Approved', rejected: 'Rejected, coins returned' } as const;
 
 export default function Shop() {
   const { snap, stats, refresh, act } = useSignedIn();
@@ -36,10 +36,10 @@ export default function Shop() {
   return (
     <Screen>
       <View style={[s.row, { justifyContent: 'space-between' }]}>
-        <Text style={s.h1}>Toko hadiah</Text>
-        <Pill icon="coin" value={stats.coins.toLocaleString('id-ID')} color={C.amber} />
+        <Text style={s.h1}>Rewards</Text>
+        <Pill icon="coin" value={stats.coins.toLocaleString('en-US')} color={C.amber} />
       </View>
-      <Muted>Harga dan daftar hadiah diatur Ayah atau Bunda. Setiap penukaran perlu persetujuan mereka.</Muted>
+      <Muted>Your parents set the rewards and prices. Every redemption needs their approval.</Muted>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {rewards.map((r) => {
           const pending = snap.redemptions.some((x) => x.rewardId === r.id && x.status === 'pending');
@@ -48,15 +48,15 @@ export default function Shop() {
             <View key={r.id} style={[s.card, { width: '48%', flexGrow: 1, padding: 14, gap: 6 }]}>
               <Label color="#B8C2CF">{r.category.toUpperCase()}</Label>
               <Text style={[s.bodyMd, { minHeight: 40 }]}>{r.name}</Text>
-              <Text style={{ fontFamily: F.bodyBold, color: C.amber }}>{r.price.toLocaleString('id-ID')} koin</Text>
+              <Text style={{ fontFamily: F.bodyBold, color: C.amber }}>{r.price.toLocaleString('en-US')} coins</Text>
               {confirm === r.id ? (
                 <View style={{ gap: 6 }}>
-                  <Button title="Ya, tukar" busy={busy === r.id} onPress={() => buy(r)} />
-                  <Button title="Batal" kind="ghost" disabled={busy === r.id} onPress={() => setConfirm(null)} />
+                  <Button title="Yes, redeem" busy={busy === r.id} onPress={() => buy(r)} />
+                  <Button title="Cancel" kind="ghost" disabled={busy === r.id} onPress={() => setConfirm(null)} />
                 </View>
               ) : (
                 <Button
-                  title={pending ? 'Menunggu' : afford ? 'Tukar' : 'Koin kurang'}
+                  title={pending ? 'Waiting' : afford ? 'Redeem' : 'Not enough coins'}
                   kind={pending || !afford ? 'ghost' : 'primary'}
                   disabled={pending || !afford}
                   onPress={() => setConfirm(r.id)}
@@ -67,14 +67,14 @@ export default function Shop() {
         })}
       </View>
       {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>{error}</Text> : null}
-      <H2>Riwayat penukaran</H2>
-      {history.length === 0 ? <Muted>Belum ada penukaran.</Muted> : null}
+      <H2>Redemption history</H2>
+      {history.length === 0 ? <Muted>No redemptions yet.</Muted> : null}
       {history.map((x) => {
         const r = snap.rewards.find((y) => y.id === x.rewardId);
         const color = x.status === 'approved' ? C.cyan : x.status === 'rejected' ? C.danger : C.amber;
         return (
           <View key={x.id} style={[s.card, { backgroundColor: C.cardDim, padding: 12, gap: 4 }]}>
-            <Text style={s.bodyMd}>{r?.name ?? 'Hadiah'} · {x.price.toLocaleString('id-ID')} koin</Text>
+            <Text style={s.bodyMd}>{r?.name ?? 'Reward'} · {x.price.toLocaleString('en-US')} coins</Text>
             <Muted style={{ color }}>{STATUS[x.status]}</Muted>
           </View>
         );

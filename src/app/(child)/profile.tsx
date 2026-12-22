@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import Svg, { Circle, Line } from 'react-native-svg';
-import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { owns, skillLevels, skillState, type SkillState } from '@/lib/rules';
@@ -12,6 +12,7 @@ import {
 } from '@/lib/items';
 import type { ItemKind, Snapshot } from '@/lib/types';
 import { Bar, Button, Card, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
+import { SKILL_ART } from '@/components/art';
 import { GearIcon, Hero } from '@/components/Hero';
 import { C, F } from '@/lib/theme';
 
@@ -65,7 +66,7 @@ export default function Profile() {
 
       <Card style={{ alignItems: 'center', borderWidth: 1, borderColor: '#2DE2FF55' }}>
         <Pop trigger={`${c.armor}|${c.weapon}`}>
-          <Hero c={{ ...c, display: 'full' }} size={260} animated />
+          <Hero c={{ ...c, display: 'full' }} size={300} animated />
         </Pop>
         <Text style={{ fontFamily: F.head, fontSize: 24, color: C.text, letterSpacing: 0.5 }}>{snap.childName.toUpperCase()}</Text>
         <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: C.cyan, letterSpacing: 1 }}>
@@ -173,7 +174,10 @@ function needs(snap: Snapshot, def: SkillDef): Need[] {
 const isBlocked = (snap: Snapshot, def: SkillDef) =>
   !owns(snap, skillItemId(def.id, 1)) && needs(snap, def).some((n) => !n.met);
 
-const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+function SkillBadge({ id, size, opacity = 1 }: { id: SkillId; size: number; opacity?: number }) {
+  return <Image source={SKILL_ART[id]} style={{ width: size, height: size, opacity }} />;
+}
+
 const BRANCH_COLOR = { mind: C.cyan, body: C.fire, spirit: C.amber } as const;
 const NODE = 54;
 const RING = 112;
@@ -243,12 +247,11 @@ function SkillTree({ snap, picked, onPick }: { snap: Snapshot; picked: SkillId; 
                 <View
                   style={{
                     width: NODE, height: NODE, borderRadius: NODE / 2, alignItems: 'center', justifyContent: 'center',
-                    backgroundColor: st.unlocked ? color + '22' : C.bg, borderWidth: on ? 3 : 2, borderColor: on ? C.text : ring,
+                    backgroundColor: C.bg, borderWidth: on ? 3 : st.rusty ? 2 : 0, borderColor: on ? C.text : ring,
                   }}
                 >
-                  <Text style={{ fontFamily: F.head, fontSize: 17, color: st.unlocked ? color : C.muted, opacity: blocked ? 0.5 : 1 }}>
-                    {blocked ? '🔒' : initials(def.name)}
-                  </Text>
+                  <SkillBadge id={def.id} size={on ? NODE - 6 : st.rusty ? NODE - 4 : NODE} opacity={st.unlocked ? 1 : blocked ? 0.25 : 0.55} />
+                  {blocked ? <Text style={{ position: 'absolute', fontSize: 17 }}>🔒</Text> : null}
                 </View>
                 <View style={{ marginTop: -10, backgroundColor: C.card, borderRadius: 8, paddingHorizontal: 6, borderWidth: 1, borderColor: ring }}>
                   <Text style={{ fontFamily: F.bodyBold, fontSize: 10, color: st.unlocked ? C.amber : C.muted }}>LV {st.level}</Text>
@@ -280,7 +283,10 @@ function SkillRow(p: {
   return (
     <View style={[s.card, { padding: 14, gap: 8 }, st.rusty && { borderWidth: 1, borderColor: C.fire }]}>
       <View style={[s.row, { justifyContent: 'space-between' }]}>
-        <Text style={s.bodyMd}>{def.name}</Text>
+        <View style={s.row}>
+          <SkillBadge id={def.id} size={44} opacity={st.unlocked ? 1 : 0.55} />
+          <Text style={s.bodyMd}>{def.name}</Text>
+        </View>
         <Text style={{ fontFamily: F.head, color: st.unlocked ? C.amber : C.muted }}>
           {st.unlocked ? `LV ${st.level}${st.level < st.paidLevel ? ` / ${st.paidLevel}` : ''}` : 'LV 0'}
         </Text>
@@ -341,7 +347,7 @@ function ItemRow(p: {
     <View style={[s.card, { backgroundColor: C.cardDim, padding: 12, gap: 8, opacity: p.locked ? 0.55 : 1 }, p.equipped && { borderWidth: 1, borderColor: C.cyan }]}>
       <View style={s.row}>
         <View style={{ width: 56, height: 56, borderRadius: 6, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' }}>
-          <GearIcon id={item.id} size={46} locked={p.locked} />
+          <GearIcon id={item.id} size={52} locked={p.locked} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Label color={C.muted}>TIER {p.tier}</Label>

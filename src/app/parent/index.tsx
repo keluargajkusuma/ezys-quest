@@ -108,7 +108,7 @@ export default function ParentHome() {
         ))}
 
         <Text style={[s.h2, { color: C.pText }]}>Recent activity</Text>
-        {[...snap.attempts].reverse().slice(0, 5).map((a) => (
+        {[...snap.attempts].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5).map((a) => (
           <Text key={a.id} style={[s.muted, { color: C.pMuted }]}>
             {new Date(a.createdAt).toLocaleDateString('en-GB')} · {a.subject} {shortTopic(a.topic)}: {a.correct}/{a.total}
           </Text>

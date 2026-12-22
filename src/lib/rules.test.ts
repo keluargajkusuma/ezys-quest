@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { buildQuiz, dueIds, updateReview } from './review.ts';
 import { coinQuizzesLeft, computeStats, dailyQuests, quizReward, streak, bonusDays, owns, skillState } from './rules.ts';
 import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
@@ -266,4 +267,22 @@ test('coins: the first four quizzes of a day pay coins, later ones only XP', () 
   assert.equal(coinQuizzesLeft(s, now), 1);
   s.attempts.push({ id: 'c4', childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-23', 12) });
   assert.equal(coinQuizzesLeft(s, now), 0);
+});
+
+test('review: a wrong answer comes back tomorrow, first in the quiz, until answered right', () => {
+  const mk = (id: string) => ({ id, subject: 'Maths', stage: 8, topic: 'T', difficulty: 1, question: id, options: ['a', 'b', 'c', 'd'], answerIndex: 2, explanation: '' });
+  const pool = Array.from({ length: 30 }, (_, k) => mk(`Q${k}`));
+  const day1 = new Date('2026-12-23T10:00:00');
+  let list = updateReview([], [{ q: pool[7], right: false }, { q: pool[3], right: true }], day1);
+  assert.deepEqual(dueIds(list, 'T', day1), []);
+  const day2 = new Date('2026-12-24T09:00:00');
+  assert.deepEqual(dueIds(list, 'T', day2), ['Q7']);
+  for (let n = 0; n < 5; n++) {
+    const quiz = buildQuiz(pool, dueIds(list, 'T', day2));
+    assert.equal(quiz.length, 10);
+    assert.ok(quiz.some((q) => q.id === 'Q7'));
+    for (const q of quiz) assert.equal(q.options[q.answerIndex], 'c');
+  }
+  list = updateReview(list, [{ q: pool[7], right: true }], day2);
+  assert.deepEqual(list, []);
 });

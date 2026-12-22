@@ -145,7 +145,8 @@ export interface DailyQuests {
  * Picks today's quests. Choices only use activity from before today,
  * so finishing a quest doesn't swap it for another one.
  */
-export function dailyQuests(s: Snapshot, topics: TopicRef[], now = new Date()): DailyQuests {
+/** `reviewTopics`: topics with questions due again today, picked first. */
+export function dailyQuests(s: Snapshot, topics: TopicRef[], now = new Date(), reviewTopics: string[] = []): DailyQuests {
   const today = dayKey(now);
   const before = s.attempts.filter((a) => dayKey(a.createdAt) < today);
   const counts = (t: TopicRef) => before.filter((a) => a.topic === t.topic).length;
@@ -154,7 +155,7 @@ export function dailyQuests(s: Snapshot, topics: TopicRef[], now = new Date()): 
   const dayNum = Math.floor(new Date(today).getTime() / 86400000);
   const ranked = topics
     .map((t, i) => ({ t, i, n: counts(t), r: (i + dayNum) % Math.max(topics.length, 1) }))
-    .sort((a, b) => a.n - b.n || a.r - b.r);
+    .sort((a, b) => Number(reviewTopics.includes(b.t.topic)) - Number(reviewTopics.includes(a.t.topic)) || a.n - b.n || a.r - b.r);
   const picked: TopicRef[] = [];
   for (const { t } of ranked) {
     if (picked.length === 2) break;

@@ -27,8 +27,9 @@ function trainingByDay(s: Pick<Snapshot, 'attempts' | 'submissions'>, kind: Trai
     const d = dayKey(a.createdAt);
     if (kind === 'maths' && a.subject === 'Maths') add(d, a.correct);
     if (kind === 'science' && a.subject === 'Science') add(d, a.correct);
-    if (kind === 'english' && a.subject === 'English') add(d, a.correct);
-    if (kind === 'english2' && a.subject === 'English') add(d, a.correct * 2);
+    const lang = a.subject === 'English' || a.subject === 'Arabic';
+    if (kind === 'language' && lang) add(d, a.correct);
+    if (kind === 'language2' && lang) add(d, a.correct * 2);
     if (kind === 'mathsci' && (a.subject === 'Maths' || a.subject === 'Science')) add(d, a.correct);
     if (kind === 'correct') add(d, a.correct);
     if (kind === 'highscore' && a.total && a.correct / a.total >= 0.8) add(d, 10);

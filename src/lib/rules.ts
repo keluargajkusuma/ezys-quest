@@ -60,7 +60,7 @@ export function streak(s: Pick<Snapshot, 'attempts' | 'submissions'> & Partial<P
 
 /** Extra XP and coins (as fractions) that skills add to a quiz on a given day. */
 export function quizBoost(lv: SkillLevels, day: string, subject: string, highScore: boolean): { xp: number; coins: number } {
-  const subjectXp = subject === 'Maths' ? 'xpMaths' : subject === 'Science' ? 'xpScience' : subject === 'English' ? 'xpEnglish' : null;
+  const subjectXp = subject === 'Maths' ? 'xpMaths' : subject === 'Science' ? 'xpScience' : subject === 'English' || subject === 'Arabic' ? 'xpLanguage' : null;
   return {
     xp: boostOn(lv, 'xpAll', day) + boostOn(lv, 'xpQuiz', day) + (subjectXp ? boostOn(lv, subjectXp, day) : 0)
       + (highScore ? boostOn(lv, 'xpHighScore', day) : 0),

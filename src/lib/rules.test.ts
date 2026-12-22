@@ -173,6 +173,12 @@ test('skill tree boosts: subject XP, coins from everything, ATK, extra hero HP a
   // Maths 100 -> 105, English 100 -> 101. Coins 10 -> ceil(0.2) = 1 extra each.
   assert.equal(st.xp, 105 + 101);
   assert.equal(st.coins, 11 + 11);
+  // Word Wizard counts Arabic too.
+  const w = base();
+  for (const id of ['skill-spark', 'skill-eagle', 'skill-words']) w.purchases.push({ id, itemId: id, price: 0, createdAt: at('2026-12-13') });
+  w.attempts.push({ id: 'ar', childId: 'k', subject: 'Arabic', topic: 't', correct: 10, total: 10, xp: 100, coins: 10, createdAt: at(day) });
+  // Hero Spark +1% and Word Wizard +4%: 100 -> 105.
+  assert.equal(computeStats(w, now).xp, 105);
   // Power Strike adds 1 ATK, Phoenix Heart adds 10 hero HP.
   const b = battleForWeek(s, day, now);
   assert.equal(b.heroMax, 110);

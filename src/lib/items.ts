@@ -10,8 +10,10 @@ export interface SkillDef {
   id: SkillId;
   name: string;
   branch: BranchId;
-  /** Another skill that must reach a paid level before this one can be unlocked. */
-  requires?: { skill: SkillId; level: number };
+  /** Skills that must all reach a paid level before this one can be unlocked. */
+  requires?: { skill: SkillId; level: number }[];
+  /** Where it sits in the tree: row from the top, and horizontal position from 0 (left) to 1 (right). */
+  pos: { row: number; x: number };
   /** What the skill does, at a given level (1 to 5). */
   effect(level: number): string;
   /** How Ezy trains it. */
@@ -38,27 +40,27 @@ const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times
 
 export const SKILLS: SkillDef[] = [
   {
-    id: 'eagle', name: 'Eagle Eye', branch: 'mind', unlockPrice: 100,
+    id: 'eagle', name: 'Eagle Eye', branch: 'mind', pos: { row: 0, x: 1 / 6 }, unlockPrice: 100,
     effect: (l) => `Remove ${EAGLE_REMOVES[l - 1]} wrong answer${EAGLE_REMOVES[l - 1] > 1 ? 's' : ''}, ${times(EAGLE_USES[l - 1])} per quiz.`,
     training: 'Correct answers in Maths and Science quizzes.',
   },
   {
-    id: 'second', name: 'Second Chance', branch: 'mind', requires: { skill: 'eagle', level: 2 }, unlockPrice: 120,
+    id: 'second', name: 'Second Chance', branch: 'mind', pos: { row: 1, x: 2 / 6 }, requires: [{ skill: 'eagle', level: 2 }, { skill: 'iron', level: 2 }], unlockPrice: 120,
     effect: (l) => `Try again after a wrong answer, ${times(SECOND_RETRIES[l - 1])} per quiz.`,
     training: 'Correct answers in English quizzes.',
   },
   {
-    id: 'brain', name: 'Brainpower', branch: 'mind', requires: { skill: 'second', level: 2 }, unlockPrice: 150,
+    id: 'brain', name: 'Brainpower', branch: 'mind', pos: { row: 2, x: 4 / 6 }, requires: [{ skill: 'second', level: 2 }, { skill: 'guard', level: 2 }], unlockPrice: 150,
     effect: (l) => `+${Math.round(l * BRAIN_XP_PER_LEVEL * 100)}% XP from every quiz.`,
     training: 'Quizzes with a score of 80% or more.',
   },
   {
-    id: 'iron', name: 'Iron Muscle', branch: 'body', unlockPrice: 150,
+    id: 'iron', name: 'Iron Muscle', branch: 'body', pos: { row: 0, x: 3 / 6 }, unlockPrice: 150,
     effect: (l) => `+${Math.round(l * IRON_COINS_PER_LEVEL * 100)}% coins from approved fitness challenges.`,
     training: 'Fitness challenges approved by a parent.',
   },
   {
-    id: 'guard', name: 'Streak Guard', branch: 'spirit', unlockPrice: 120,
+    id: 'guard', name: 'Streak Guard', branch: 'spirit', pos: { row: 0, x: 5 / 6 }, unlockPrice: 120,
     effect: (l) => `Your streak survives 1 missed day every ${GUARD_WINDOW_DAYS[l - 1]} days.`,
     training: 'Days when you finish 2 quizzes and 1 approved challenge.',
   },
@@ -66,13 +68,12 @@ export const SKILLS: SkillDef[] = [
 
 export const skillById = (id: string) => SKILLS.find((s) => s.id === id);
 
-/** The skill tree: each branch lists its skills from root to tip. New skills are added to a branch here. */
+/** The three roots of the skill tree. Deeper skills mix branches through `requires`. */
 export const SKILL_BRANCHES: { id: BranchId; name: string; trains: string }[] = [
   { id: 'mind', name: 'Mind', trains: 'Quizzes' },
   { id: 'body', name: 'Body', trains: 'Fitness' },
   { id: 'spirit', name: 'Spirit', trains: 'Daily streak' },
 ];
-export const skillsInBranch = (b: BranchId) => SKILLS.filter((s) => s.branch === b);
 /** Purchase id for unlocking a skill (level 1) or paying for a level up. */
 export const skillItemId = (id: SkillId, level: number) => (level <= 1 ? `skill-${id}` : `skill-${id}@${level}`);
 

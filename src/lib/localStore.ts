@@ -125,10 +125,9 @@ export function createLocalStore(role: Role): Store {
           const before = Number(lv[2]) === 2 ? `skill-${lv[1]}` : `skill-${lv[1]}@${Number(lv[2]) - 1}`;
           if (!d.purchases.some((p) => p.itemId === before)) throw new Error('Reach the level before this one first');
         }
-        const need = skillById(itemId.replace(/^skill-/, ''))?.requires;
-        if (need && !d.purchases.some((p) => p.itemId === skillItemId(need.skill, need.level))) {
-          throw new Error(`Reach ${skillById(need.skill)?.name} level ${need.level} first`);
-        }
+        const missing = (skillById(itemId.replace(/^skill-/, ''))?.requires ?? [])
+          .find((n) => !d.purchases.some((p) => p.itemId === skillItemId(n.skill, n.level)));
+        if (missing) throw new Error(`Reach ${skillById(missing.skill)?.name} level ${missing.level} first`);
         d.purchases.push({ id: uid(), itemId, price: item.price, createdAt: now() });
       });
     },

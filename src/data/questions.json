@@ -2,7 +2,10 @@
   "version": 1,
   "curriculum": "Cambridge Lower Secondary Stage 8 (aligned, original questions) plus Arabic basics",
   "passages": {
-    "mornings-at-the-market": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    "mornings-at-the-market": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up.",
+    "the-last-lap": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before.",
+    "the-forest-between-land-and-sea": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm.",
+    "a-robot-called-biji": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
   },
   "questions": [
     {
@@ -2988,6 +2991,5221 @@
       ],
       "answerIndex": 1,
       "explanation": "أَقْرَأُ is I read, and كِتَابًا is a book.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-046",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Calculate 7 x (-8).",
+      "options": [
+        "-15",
+        "-1",
+        "56",
+        "-56"
+      ],
+      "answerIndex": 3,
+      "explanation": "A positive times a negative is negative: 7 x 8 = 56, so -56.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-047",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Calculate (-45) ÷ (-9).",
+      "options": [
+        "-54",
+        "36",
+        "5",
+        "-5"
+      ],
+      "answerIndex": 2,
+      "explanation": "A negative divided by a negative is positive: 45 ÷ 9 = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-048",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Calculate -12 + 5.",
+      "options": [
+        "17",
+        "-17",
+        "7",
+        "-7"
+      ],
+      "answerIndex": 3,
+      "explanation": "Start at -12 and move 5 to the right on the number line: -7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-049",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Calculate (-2)^3.",
+      "options": [
+        "8",
+        "-8",
+        "6",
+        "-6"
+      ],
+      "answerIndex": 1,
+      "explanation": "(-2) x (-2) x (-2) = 4 x (-2) = -8.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-050",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Calculate (-7)^2.",
+      "options": [
+        "49",
+        "-49",
+        "14",
+        "-14"
+      ],
+      "answerIndex": 0,
+      "explanation": "(-7) x (-7) = 49. A negative number squared is always positive.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-051",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "What is the square root of 144?",
+      "options": [
+        "11",
+        "14",
+        "12",
+        "72"
+      ],
+      "answerIndex": 2,
+      "explanation": "12 x 12 = 144.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-052",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "What is the cube root of 125?",
+      "options": [
+        "5",
+        "4",
+        "25",
+        "15"
+      ],
+      "answerIndex": 0,
+      "explanation": "5 x 5 x 5 = 125.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-053",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Between which two whole numbers does the square root of 50 lie?",
+      "options": [
+        "24 and 26",
+        "7 and 8",
+        "5 and 6",
+        "6 and 7"
+      ],
+      "answerIndex": 1,
+      "explanation": "7^2 = 49 and 8^2 = 64, and 50 is between 49 and 64.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-054",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Calculate 4 + 3 x (-5).",
+      "options": [
+        "-11",
+        "19",
+        "-35",
+        "11"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiply first: 3 x (-5) = -15. Then 4 + (-15) = -11.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-055",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Calculate 20 - 2 x 3^2.",
+      "options": [
+        "162",
+        "2",
+        "-16",
+        "8"
+      ],
+      "answerIndex": 1,
+      "explanation": "Powers first: 3^2 = 9. Then 2 x 9 = 18, and 20 - 18 = 2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-056",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Write 60 as a product of prime factors.",
+      "options": [
+        "2^2 x 15",
+        "2 x 3^2 x 5",
+        "2^2 x 3 x 5",
+        "2 x 3 x 10"
+      ],
+      "answerIndex": 2,
+      "explanation": "60 = 2 x 2 x 3 x 5. Every factor must be prime, so 10 and 15 are not allowed.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-057",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 3,
+      "question": "A = 2^3 x 3 and B = 2^2 x 3^2. What is the highest common factor of A and B?",
+      "options": [
+        "12",
+        "72",
+        "36",
+        "6"
+      ],
+      "answerIndex": 0,
+      "explanation": "Take the lowest power of each shared prime: 2^2 x 3 = 12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-058",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "What is the lowest common multiple (LCM) of 12 and 15?",
+      "options": [
+        "3",
+        "30",
+        "180",
+        "60"
+      ],
+      "answerIndex": 3,
+      "explanation": "Multiples of 15: 15, 30, 45, 60. 60 is the first that is also a multiple of 12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-059",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Round 7.3862 to 2 decimal places.",
+      "options": [
+        "7.386",
+        "7.39",
+        "7.38",
+        "7.4"
+      ],
+      "answerIndex": 1,
+      "explanation": "The third decimal place is 6, so round 7.38 up to 7.39.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-060",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Round 48 392 to 3 significant figures.",
+      "options": [
+        "48 300",
+        "48 390",
+        "48 400",
+        "484"
+      ],
+      "answerIndex": 2,
+      "explanation": "The third significant figure is 3 and the next digit is 9, so round up to 48 400.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-061",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Write (5^2)^3 as a single power of 5.",
+      "options": [
+        "5^23",
+        "5^5",
+        "5^8",
+        "5^6"
+      ],
+      "answerIndex": 3,
+      "explanation": "For a power of a power, multiply the indices: 2 x 3 = 6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-062",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Simplify 7^5 x 7 as a single power of 7.",
+      "options": [
+        "49^6",
+        "49^5",
+        "7^6",
+        "7^5"
+      ],
+      "answerIndex": 2,
+      "explanation": "7 is the same as 7^1, so add the indices: 5 + 1 = 6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-063",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 1,
+      "question": "Calculate 3.7 x 10^3.",
+      "options": [
+        "3 700",
+        "370",
+        "37 000",
+        "111"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiplying by 10^3 (1 000) moves each digit three places: 3 700.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-064",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Calculate 52 ÷ 10^3.",
+      "options": [
+        "0.052",
+        "0.52",
+        "0.0052",
+        "5.2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dividing by 1 000 moves each digit three places to the right: 0.052.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-065",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "At midnight it was -6°C. By noon it had risen by 11°C, then by evening it fell by 8°C. What was the evening temperature?",
+      "options": [
+        "13°C",
+        "3°C",
+        "-3°C",
+        "-9°C"
+      ],
+      "answerIndex": 2,
+      "explanation": "-6 + 11 = 5, and 5 - 8 = -3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-066",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Two numbers multiply to give -36. One of them is 4. What is the other?",
+      "options": [
+        "-40",
+        "-9",
+        "-32",
+        "9"
+      ],
+      "answerIndex": 1,
+      "explanation": "-36 ÷ 4 = -9.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-067",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 2,
+      "question": "Which of these has the largest value?",
+      "options": [
+        "Square root of 100",
+        "2^4",
+        "Cube root of 64",
+        "(-3)^2"
+      ],
+      "answerIndex": 1,
+      "explanation": "2^4 = 16, the square root of 100 is 10, the cube root of 64 is 4 and (-3)^2 = 9.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-068",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 3,
+      "question": "Bell A rings every 6 minutes and bell B every 10 minutes. They ring together at 9:00. When do they next ring together?",
+      "options": [
+        "9:16",
+        "10:00",
+        "9:20",
+        "9:30"
+      ],
+      "answerIndex": 3,
+      "explanation": "The LCM of 6 and 10 is 30, so they ring together 30 minutes later.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-069",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 3,
+      "question": "How many factors does 24 have?",
+      "options": [
+        "6",
+        "7",
+        "4",
+        "8"
+      ],
+      "answerIndex": 3,
+      "explanation": "The factors are 1, 2, 3, 4, 6, 8, 12 and 24. That is 8 factors.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-070",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Number: integers, powers and roots",
+      "difficulty": 3,
+      "question": "Estimate 612 ÷ 0.29 by rounding each number to 1 significant figure.",
+      "options": [
+        "180",
+        "200",
+        "20 000",
+        "2 000"
+      ],
+      "answerIndex": 3,
+      "explanation": "612 rounds to 600 and 0.29 rounds to 0.3. 600 ÷ 0.3 = 6 000 ÷ 3 = 2 000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-071",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Which fraction is equivalent to 3/5?",
+      "options": [
+        "5/3",
+        "9/20",
+        "12/20",
+        "6/15"
+      ],
+      "answerIndex": 2,
+      "explanation": "Multiply the top and bottom by 4: 3/5 = 12/20.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-072",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Write 45% as a fraction in its simplest form.",
+      "options": [
+        "9/25",
+        "9/20",
+        "4/5",
+        "45/10"
+      ],
+      "answerIndex": 1,
+      "explanation": "45% = 45/100. Divide both by 5 to get 9/20.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-073",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Write 5/8 as a decimal.",
+      "options": [
+        "0.85",
+        "0.58",
+        "0.625",
+        "1.6"
+      ],
+      "answerIndex": 2,
+      "explanation": "5 ÷ 8 = 0.625.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-074",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Work out 3/8 of 56.",
+      "options": [
+        "21",
+        "149",
+        "7",
+        "24"
+      ],
+      "answerIndex": 0,
+      "explanation": "56 ÷ 8 = 7, and 7 x 3 = 21.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-075",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Calculate 2 1/4 + 1 2/3.",
+      "options": [
+        "3 3/7",
+        "3 3/12",
+        "4 1/12",
+        "3 11/12"
+      ],
+      "answerIndex": 3,
+      "explanation": "Whole numbers: 2 + 1 = 3. Fractions: 3/12 + 8/12 = 11/12. Total 3 11/12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-076",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 3,
+      "question": "Calculate 3 1/2 - 1 4/5.",
+      "options": [
+        "1 7/10",
+        "2 3/10",
+        "2 7/10",
+        "1 3/10"
+      ],
+      "answerIndex": 0,
+      "explanation": "7/2 - 9/5 = 35/10 - 18/10 = 17/10 = 1 7/10.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-077",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Calculate 4/9 x 3/8. Give your answer in its simplest form.",
+      "options": [
+        "7/17",
+        "1/6",
+        "32/27",
+        "1/5"
+      ],
+      "answerIndex": 1,
+      "explanation": "4/9 x 3/8 = 12/72 = 1/6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-078",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Calculate 6 ÷ 3/4.",
+      "options": [
+        "2",
+        "18",
+        "8",
+        "4 1/2"
+      ],
+      "answerIndex": 2,
+      "explanation": "Multiply by the reciprocal: 6 x 4/3 = 24/3 = 8.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-079",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Calculate 4.2 ÷ 0.07.",
+      "options": [
+        "600",
+        "60",
+        "6",
+        "0.6"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiply both by 100: 420 ÷ 7 = 60.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-080",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Calculate 12.5 - 3.78.",
+      "options": [
+        "9.28",
+        "8.82",
+        "9.72",
+        "8.72"
+      ],
+      "answerIndex": 3,
+      "explanation": "Line up the decimal points: 12.50 - 3.78 = 8.72.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-081",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "What is 35% of 60?",
+      "options": [
+        "21",
+        "25",
+        "18",
+        "24"
+      ],
+      "answerIndex": 0,
+      "explanation": "10% is 6, so 30% is 18 and 5% is 3. 18 + 3 = 21.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-082",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "A phone price goes from Rp2.000.000 to Rp1.700.000. What is the percentage decrease?",
+      "options": [
+        "30%",
+        "15%",
+        "17%",
+        "85%"
+      ],
+      "answerIndex": 1,
+      "explanation": "The decrease is 300.000, and 300.000 / 2.000.000 = 15%.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-083",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Ezy's score goes from 40 to 50. What is the percentage increase?",
+      "options": [
+        "10%",
+        "50%",
+        "20%",
+        "25%"
+      ],
+      "answerIndex": 3,
+      "explanation": "The increase is 10, and 10/40 = 25%. Always divide by the original value.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-084",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Which multiplier increases an amount by 8%?",
+      "options": [
+        "1.08",
+        "1.8",
+        "0.92",
+        "0.08"
+      ],
+      "answerIndex": 0,
+      "explanation": "100% + 8% = 108% = 1.08.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-085",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Which multiplier decreases an amount by 35%?",
+      "options": [
+        "0.35",
+        "0.75",
+        "0.65",
+        "1.35"
+      ],
+      "answerIndex": 2,
+      "explanation": "100% - 35% = 65% = 0.65.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-086",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 1,
+      "question": "Simplify the ratio 45 : 60 : 15.",
+      "options": [
+        "4 : 3 : 1",
+        "3 : 4 : 1",
+        "9 : 12 : 3",
+        "3 : 4 : 5"
+      ],
+      "answerIndex": 1,
+      "explanation": "Divide each part by the HCF, 15.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-087",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Simplify the ratio 40 cm : 2 m.",
+      "options": [
+        "1 : 5",
+        "20 : 1",
+        "1 : 20",
+        "4 : 2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Use the same unit first: 40 cm : 200 cm = 1 : 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-088",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "A recipe for 4 people needs 300 g of rice. How much rice is needed for 10 people?",
+      "options": [
+        "750 g",
+        "3 000 g",
+        "600 g",
+        "1 200 g"
+      ],
+      "answerIndex": 0,
+      "explanation": "300 ÷ 4 = 75 g per person, and 75 x 10 = 750 g.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-089",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 3,
+      "question": "Red and blue beads are in the ratio 2 : 7. There are 35 blue beads. How many beads are there altogether?",
+      "options": [
+        "44",
+        "10",
+        "45",
+        "49"
+      ],
+      "answerIndex": 2,
+      "explanation": "7 parts = 35, so 1 part = 5. Altogether there are 9 parts: 9 x 5 = 45.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-090",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Three friends share Rp120.000 in the ratio 1 : 2 : 3. How much is the smallest share?",
+      "options": [
+        "Rp60.000",
+        "Rp20.000",
+        "Rp40.000",
+        "Rp12.000"
+      ],
+      "answerIndex": 1,
+      "explanation": "There are 6 parts: 120.000 ÷ 6 = 20.000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-091",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Which fraction is a recurring decimal?",
+      "options": [
+        "3/8",
+        "7/20",
+        "1/4",
+        "1/3"
+      ],
+      "answerIndex": 3,
+      "explanation": "1/3 = 0.333..., which never ends. The others end: 0.25, 0.375 and 0.35.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-092",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Which list is in order from smallest to largest?",
+      "options": [
+        "3/5, 1/2, 2/3",
+        "1/2, 2/3, 3/5",
+        "1/2, 3/5, 2/3",
+        "2/3, 3/5, 1/2"
+      ],
+      "answerIndex": 2,
+      "explanation": "As decimals: 1/2 = 0.5, 3/5 = 0.6 and 2/3 = 0.666...",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-093",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 3,
+      "question": "A price of Rp200.000 goes up by 10%, then goes down by 10%. What is the final price?",
+      "options": [
+        "Rp180.000",
+        "Rp200.000",
+        "Rp202.000",
+        "Rp198.000"
+      ],
+      "answerIndex": 3,
+      "explanation": "200.000 x 1.1 = 220.000, then 220.000 x 0.9 = 198.000. The second 10% is of a bigger amount.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-094",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 3,
+      "question": "In a sale, a bag costs Rp120.000 after a 25% discount. What was the original price?",
+      "options": [
+        "Rp160.000",
+        "Rp145.000",
+        "Rp90.000",
+        "Rp150.000"
+      ],
+      "answerIndex": 0,
+      "explanation": "The sale price is 75% of the original: 120.000 ÷ 0.75 = 160.000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-095",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Fractions, decimals, percentages and ratio",
+      "difficulty": 2,
+      "question": "Juice A mixes 2 cups of syrup with 6 cups of water. Juice B mixes 3 cups of syrup with 12 cups of water. Which tastes stronger?",
+      "options": [
+        "They taste the same",
+        "Juice B",
+        "Juice A",
+        "You cannot tell"
+      ],
+      "answerIndex": 2,
+      "explanation": "A is 1 : 3 and B is 1 : 4. A has less water for each cup of syrup, so it is stronger.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-096",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Simplify 5x + 2x - 3x.",
+      "options": [
+        "4x^3",
+        "10x",
+        "4x",
+        "7x"
+      ],
+      "answerIndex": 2,
+      "explanation": "The terms are alike: 5 + 2 - 3 = 4, so 4x.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-097",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Simplify 3a × 4b.",
+      "options": [
+        "34ab",
+        "12ab",
+        "12a + b",
+        "7ab"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiply the numbers and write the letters together: 3 x 4 = 12, so 12ab.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-098",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Simplify y × y × y.",
+      "options": [
+        "y^3",
+        "3y",
+        "y + 3",
+        "3y^2"
+      ],
+      "answerIndex": 0,
+      "explanation": "y multiplied by itself three times is y^3. 3y means y + y + y.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-099",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Solve x + 9 = 4.",
+      "options": [
+        "x = 13",
+        "x = -13",
+        "x = 5",
+        "x = -5"
+      ],
+      "answerIndex": 3,
+      "explanation": "Subtract 9 from both sides: x = 4 - 9 = -5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-100",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Solve 6x = 42.",
+      "options": [
+        "x = 48",
+        "x = 7",
+        "x = 8",
+        "x = 36"
+      ],
+      "answerIndex": 1,
+      "explanation": "Divide both sides by 6: x = 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-101",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Solve 3(x + 4) = 27.",
+      "options": [
+        "x = 9",
+        "x = 7 2/3",
+        "x = 13",
+        "x = 5"
+      ],
+      "answerIndex": 3,
+      "explanation": "Divide by 3: x + 4 = 9, so x = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-102",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Solve 20 - 3x = 5.",
+      "options": [
+        "x = -5",
+        "x = 8 1/3",
+        "x = 5",
+        "x = 15"
+      ],
+      "answerIndex": 2,
+      "explanation": "Add 3x and subtract 5: 15 = 3x, so x = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-103",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "Solve 7x + 2 = 4x - 10.",
+      "options": [
+        "x = -12",
+        "x = 4",
+        "x = -2 2/3",
+        "x = -4"
+      ],
+      "answerIndex": 3,
+      "explanation": "Subtract 4x: 3x + 2 = -10. Subtract 2: 3x = -12, so x = -4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-104",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Expand x(x + 4).",
+      "options": [
+        "x^2 + 4x",
+        "x^2 + 4",
+        "2x + 4",
+        "5x^2"
+      ],
+      "answerIndex": 0,
+      "explanation": "x × x = x^2 and x × 4 = 4x.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-105",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Expand -2(3y - 5).",
+      "options": [
+        "-6y - 10",
+        "-6y + 10",
+        "6y - 10",
+        "-6y - 5"
+      ],
+      "answerIndex": 1,
+      "explanation": "-2 x 3y = -6y and -2 x (-5) = +10.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-106",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "Expand and simplify 5(x + 2) - 3(x - 4).",
+      "options": [
+        "2x - 2",
+        "8x - 2",
+        "2x + 22",
+        "2x + 6"
+      ],
+      "answerIndex": 2,
+      "explanation": "5x + 10 - 3x + 12 = 2x + 22. Note that -3 x (-4) = +12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-107",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "Factorise 7x + 21.",
+      "options": [
+        "x(7 + 21)",
+        "3(7x + 7)",
+        "7(x + 21)",
+        "7(x + 3)"
+      ],
+      "answerIndex": 3,
+      "explanation": "The highest common factor of 7x and 21 is 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-108",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "Factorise 6ab - 9b completely.",
+      "options": [
+        "3b(2a - 3)",
+        "b(6a - 9)",
+        "3b(2a - 9)",
+        "3(2ab - 3b)"
+      ],
+      "answerIndex": 0,
+      "explanation": "The highest common factor of 6ab and 9b is 3b.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-109",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "What is the next term in the sequence 20, 17, 14, 11, ...?",
+      "options": [
+        "14",
+        "8",
+        "9",
+        "7"
+      ],
+      "answerIndex": 1,
+      "explanation": "The rule is 'subtract 3': 11 - 3 = 8.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-110",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "The first term of a sequence is 2. The term-to-term rule is 'multiply by 3 then subtract 1'. What is the third term?",
+      "options": [
+        "17",
+        "14",
+        "15",
+        "5"
+      ],
+      "answerIndex": 1,
+      "explanation": "Second term: 2 x 3 - 1 = 5. Third term: 5 x 3 - 1 = 14.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-111",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "What is the nth term of the sequence 5, 11, 17, 23, ...?",
+      "options": [
+        "n + 6",
+        "6n + 5",
+        "5n + 6",
+        "6n - 1"
+      ],
+      "answerIndex": 3,
+      "explanation": "It goes up by 6, so 6n. When n = 1, 6n = 6 and we need 5, so subtract 1.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-112",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "What is the nth term of the sequence 18, 15, 12, 9, ...?",
+      "options": [
+        "3n + 15",
+        "21 - 3n",
+        "18 - 3n",
+        "3n - 21"
+      ],
+      "answerIndex": 1,
+      "explanation": "It goes down by 3, so -3n. When n = 1 we need 18, so 21 - 3n.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-113",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "Is 50 a term of the sequence with nth term 4n + 2?",
+      "options": [
+        "Yes, it is the 12th term",
+        "Yes, it is the 13th term",
+        "No, it is between two terms",
+        "No, because 50 is even"
+      ],
+      "answerIndex": 0,
+      "explanation": "4n + 2 = 50 gives 4n = 48, so n = 12, a whole number.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-114",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 1,
+      "question": "If x = 5, what is the value of 3x - 4?",
+      "options": [
+        "11",
+        "4",
+        "31",
+        "19"
+      ],
+      "answerIndex": 0,
+      "explanation": "3 x 5 = 15, and 15 - 4 = 11.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-115",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "If p = -3, what is the value of p^2 + 2p?",
+      "options": [
+        "-3",
+        "15",
+        "3",
+        "-15"
+      ],
+      "answerIndex": 2,
+      "explanation": "p^2 = 9 and 2p = -6, so 9 - 6 = 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-116",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "A pencil costs p rupiah and a book costs b rupiah. Which expression gives the cost of 4 pencils and 3 books?",
+      "options": [
+        "7pb",
+        "12pb",
+        "4p + 3b",
+        "3p + 4b"
+      ],
+      "answerIndex": 2,
+      "explanation": "4 pencils cost 4p and 3 books cost 3b. Different letters cannot be added together.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-117",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "A rectangle has length x + 5 and width 3. Which expression gives its area?",
+      "options": [
+        "x + 15",
+        "2x + 16",
+        "3x + 5",
+        "3x + 15"
+      ],
+      "answerIndex": 3,
+      "explanation": "Area = length x width = 3(x + 5) = 3x + 15.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-118",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "I think of a number, multiply it by 4 and add 6. The answer is 34. What is my number?",
+      "options": [
+        "10",
+        "11",
+        "7",
+        "28"
+      ],
+      "answerIndex": 2,
+      "explanation": "4n + 6 = 34, so 4n = 28 and n = 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-119",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 2,
+      "question": "Which value of x satisfies the inequality x > 3?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "-5"
+      ],
+      "answerIndex": 1,
+      "explanation": "x > 3 means greater than 3, so 3 itself does not count. Only 4 works.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-120",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Algebra: expressions, equations and sequences",
+      "difficulty": 3,
+      "question": "Make x the subject of y = x + 7.",
+      "options": [
+        "x = y + 7",
+        "x = y - 7",
+        "x = 7 - y",
+        "x = 7y"
+      ],
+      "answerIndex": 1,
+      "explanation": "Subtract 7 from both sides: y - 7 = x.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-046",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "What is the main purpose of respiration in cells?",
+      "options": [
+        "To make oxygen",
+        "To remove food from the body",
+        "To release energy from food",
+        "To make cells smaller"
+      ],
+      "answerIndex": 2,
+      "explanation": "Respiration releases energy from glucose. Every living cell needs this energy.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-047",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "What is the scientific name for the windpipe?",
+      "options": [
+        "Trachea",
+        "Diaphragm",
+        "Oesophagus",
+        "Bronchus"
+      ],
+      "answerIndex": 0,
+      "explanation": "The trachea carries air towards the lungs. The oesophagus carries food to the stomach.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-048",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Which path does air take when you breathe in?",
+      "options": [
+        "Trachea, bronchi, bronchioles, alveoli",
+        "Trachea, alveoli, bronchi, bronchioles",
+        "Bronchi, trachea, alveoli, bronchioles",
+        "Alveoli, bronchioles, bronchi, trachea"
+      ],
+      "answerIndex": 0,
+      "explanation": "Air goes down the trachea, into two bronchi, then smaller bronchioles, and reaches the alveoli.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-049",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "How does oxygen move from the alveoli into the blood?",
+      "options": [
+        "By digestion",
+        "By filtration",
+        "By evaporation",
+        "By diffusion"
+      ],
+      "answerIndex": 3,
+      "explanation": "Oxygen diffuses from a high concentration in the alveoli to a lower concentration in the blood.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-050",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Which feature makes alveoli good at gas exchange?",
+      "options": [
+        "Thick, strong walls",
+        "A small surface area",
+        "No blood supply",
+        "Very thin walls"
+      ],
+      "answerIndex": 3,
+      "explanation": "Walls that are only one cell thick mean gases have a very short distance to travel.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-051",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "What does limewater do when carbon dioxide is bubbled through it?",
+      "options": [
+        "It turns blue-black",
+        "It turns red",
+        "It catches fire",
+        "It turns cloudy"
+      ],
+      "answerIndex": 3,
+      "explanation": "Limewater turning cloudy (milky) is the test for carbon dioxide.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-052",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Which organ pumps blood around the body?",
+      "options": [
+        "Lung",
+        "Liver",
+        "Heart",
+        "Kidney"
+      ],
+      "answerIndex": 2,
+      "explanation": "The heart is a muscular pump that keeps blood moving to all cells.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-053",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Which part of the blood helps it to clot when you cut yourself?",
+      "options": [
+        "Glucose",
+        "Haemoglobin",
+        "Red blood cells",
+        "Platelets"
+      ],
+      "answerIndex": 3,
+      "explanation": "Platelets help form a clot that stops bleeding.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-054",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "What is the job of white blood cells?",
+      "options": [
+        "To fight disease",
+        "To clot the blood",
+        "To carry oxygen",
+        "To store fat"
+      ],
+      "answerIndex": 0,
+      "explanation": "White blood cells defend the body against microorganisms that cause disease.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-055",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Which mineral do we need for strong bones and teeth?",
+      "options": [
+        "Sodium",
+        "Calcium",
+        "Iron",
+        "Iodine"
+      ],
+      "answerIndex": 1,
+      "explanation": "Calcium, found in milk and green vegetables, helps build bones and teeth.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-056",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Which mineral is needed to make haemoglobin?",
+      "options": [
+        "Fluoride",
+        "Iodine",
+        "Iron",
+        "Calcium"
+      ],
+      "answerIndex": 2,
+      "explanation": "Haemoglobin contains iron. A lack of iron can cause anaemia.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-057",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Which vitamin does the skin make when it is in sunlight?",
+      "options": [
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin A",
+        "Vitamin B12"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sunlight helps the skin make vitamin D, which the body needs to absorb calcium.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-058",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "Which of these foods is the best source of protein?",
+      "options": [
+        "Eggs",
+        "Cucumber",
+        "White rice",
+        "Butter"
+      ],
+      "answerIndex": 0,
+      "explanation": "Eggs, fish, meat, tofu and beans are rich in protein.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-059",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 1,
+      "question": "What is a balanced diet?",
+      "options": [
+        "The right amounts of all the nutrients you need",
+        "Eating as little fat as possible",
+        "Eating only fruit and vegetables",
+        "Eating the same amount of every food"
+      ],
+      "answerIndex": 0,
+      "explanation": "A balanced diet contains all the nutrient groups in suitable amounts.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-060",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Iodine solution is dropped on a slice of bread and turns blue-black. What does this show?",
+      "options": [
+        "The bread contains fat",
+        "The bread contains vitamin C",
+        "The bread contains starch",
+        "The bread contains protein"
+      ],
+      "answerIndex": 2,
+      "explanation": "Iodine solution turns blue-black when starch is present.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-061",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "What may happen if you regularly eat more energy than your body uses?",
+      "options": [
+        "Your bones become longer",
+        "You produce more oxygen",
+        "You store the extra energy as fat",
+        "You stop needing water"
+      ],
+      "answerIndex": 2,
+      "explanation": "Unused energy is stored as body fat, so body mass increases.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-062",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Where does digestion of food begin?",
+      "options": [
+        "In the large intestine",
+        "In the liver",
+        "In the stomach",
+        "In the mouth"
+      ],
+      "answerIndex": 3,
+      "explanation": "Teeth break up food and saliva contains amylase, which starts to digest starch.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-063",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "What is the main job of the large intestine?",
+      "options": [
+        "Making bile",
+        "Absorbing water",
+        "Digesting protein",
+        "Pumping blood"
+      ],
+      "answerIndex": 1,
+      "explanation": "Water is absorbed from undigested food, leaving solid waste (faeces).",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-064",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 3,
+      "question": "Why do food molecules such as starch need to be digested?",
+      "options": [
+        "They are too cold to be absorbed",
+        "They are too large to pass through the gut wall",
+        "They contain no energy",
+        "They are poisonous before digestion"
+      ],
+      "answerIndex": 1,
+      "explanation": "Digestion breaks large molecules into small ones that can pass into the blood.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-065",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "Compared with aerobic respiration, how much energy does anaerobic respiration release from each glucose molecule?",
+      "options": [
+        "Exactly the same",
+        "None at all",
+        "Much more",
+        "Much less"
+      ],
+      "answerIndex": 3,
+      "explanation": "Without oxygen, glucose is only partly broken down, so less energy is released.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-066",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 3,
+      "question": "After a sprint, why do you keep breathing deeply for a few minutes?",
+      "options": [
+        "To take in extra oxygen to break down lactic acid",
+        "To stop the heart from beating too fast",
+        "To cool the lungs",
+        "To make more lactic acid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Extra oxygen is needed to remove the lactic acid made during anaerobic respiration.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-067",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 3,
+      "question": "Which equation shows anaerobic respiration in yeast?",
+      "options": [
+        "glucose + oxygen -> water",
+        "glucose -> lactic acid",
+        "glucose -> ethanol + carbon dioxide",
+        "carbon dioxide + water -> glucose"
+      ],
+      "answerIndex": 2,
+      "explanation": "This is called fermentation. The carbon dioxide makes bread dough rise.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-068",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 2,
+      "question": "When you breathe out, what happens to the volume of the chest?",
+      "options": [
+        "It increases",
+        "It stays the same",
+        "It decreases",
+        "It doubles"
+      ],
+      "answerIndex": 2,
+      "explanation": "The diaphragm relaxes and moves up and the ribs move down, so the chest gets smaller and air is pushed out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-069",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 3,
+      "question": "Do plants respire?",
+      "options": [
+        "Yes, all day and all night",
+        "No, they only photosynthesise",
+        "Only when they have flowers",
+        "Yes, but only in the day"
+      ],
+      "answerIndex": 0,
+      "explanation": "All living cells respire all the time. Photosynthesis happens only in light.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-070",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biology: respiration, gas exchange and diet",
+      "difficulty": 3,
+      "question": "How do villi help the small intestine to absorb food?",
+      "options": [
+        "They make it shorter",
+        "They stop blood from reaching it",
+        "They produce oxygen",
+        "They give it a larger surface area"
+      ],
+      "answerIndex": 3,
+      "explanation": "Villi are tiny finger-like folds. They increase the surface area for absorption.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-071",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What is the charge on an electron?",
+      "options": [
+        "Negative",
+        "Positive",
+        "Neutral",
+        "It changes every second"
+      ],
+      "answerIndex": 0,
+      "explanation": "Electrons are negative, protons are positive and neutrons have no charge.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-072",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What is the smallest particle of an element that still has that element's properties?",
+      "options": [
+        "A proton",
+        "An atom",
+        "A cell",
+        "A mixture"
+      ],
+      "answerIndex": 1,
+      "explanation": "Every element is made of its own type of atom.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-073",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "An atom has 11 protons. How many electrons does the neutral atom have?",
+      "options": [
+        "0",
+        "12",
+        "22",
+        "11"
+      ],
+      "answerIndex": 3,
+      "explanation": "In a neutral atom the number of electrons equals the number of protons.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-074",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What is the chemical symbol for potassium?",
+      "options": [
+        "Po",
+        "K",
+        "P",
+        "Pt"
+      ],
+      "answerIndex": 1,
+      "explanation": "K comes from the Latin name kalium. P is phosphorus.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-075",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What are the vertical columns of the Periodic Table called?",
+      "options": [
+        "Rows",
+        "Groups",
+        "Shells",
+        "Periods"
+      ],
+      "answerIndex": 1,
+      "explanation": "Columns are groups and horizontal rows are periods.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-076",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "How many atoms are there altogether in one molecule of CO2?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 2,
+      "explanation": "One carbon atom and two oxygen atoms make 3 atoms.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-077",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "How many hydrogen atoms are in one molecule of CH4?",
+      "options": [
+        "4",
+        "1",
+        "5",
+        "3"
+      ],
+      "answerIndex": 0,
+      "explanation": "The small 4 after H shows that there are four hydrogen atoms.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-078",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "What is the chemical name of NaCl?",
+      "options": [
+        "Nitrogen chloride",
+        "Sodium chlorate",
+        "Sodium chlorine",
+        "Sodium chloride"
+      ],
+      "answerIndex": 3,
+      "explanation": "When chlorine joins with a metal, its name changes to chloride.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-079",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which elements are in magnesium oxide?",
+      "options": [
+        "Magnesium and hydrogen",
+        "Magnesium and oxygen",
+        "Manganese and oxygen",
+        "Magnesium and carbon"
+      ],
+      "answerIndex": 1,
+      "explanation": "The ending -ide shows two elements joined. Oxide means oxygen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-080",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which elements are in calcium carbonate?",
+      "options": [
+        "Calcium, carbon and hydrogen",
+        "Calcium and carbon only",
+        "Calcium, carbon and oxygen",
+        "Calcium and oxygen only"
+      ],
+      "answerIndex": 2,
+      "explanation": "The ending -ate shows that oxygen is present as well.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-081",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "What are the substances at the start of a chemical reaction called?",
+      "options": [
+        "Solutions",
+        "Products",
+        "Catalysts",
+        "Reactants"
+      ],
+      "answerIndex": 3,
+      "explanation": "Reactants change into products during a reaction.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-082",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 1,
+      "question": "Which property is typical of metals?",
+      "options": [
+        "They conduct electricity",
+        "They are brittle",
+        "They are dull gases",
+        "They are always magnetic"
+      ],
+      "answerIndex": 0,
+      "explanation": "Metals conduct heat and electricity and are usually shiny. Only a few, such as iron, are magnetic.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-083",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which gas makes a lighted splint burn with a squeaky pop?",
+      "options": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Hydrogen",
+        "Nitrogen"
+      ],
+      "answerIndex": 2,
+      "explanation": "The squeaky pop is the test for hydrogen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-084",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which gas relights a glowing splint?",
+      "options": [
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Hydrogen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Things burn more strongly in oxygen, so the glowing splint catches fire again.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-085",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "What is needed for iron to rust?",
+      "options": [
+        "Salt and sunlight",
+        "Oxygen only",
+        "Water only",
+        "Oxygen and water"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rusting needs both oxygen and water. Salt makes it faster but is not essential.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-086",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "What are the products when an acid reacts with an alkali?",
+      "options": [
+        "Oxygen and water",
+        "A metal and water",
+        "A salt and water",
+        "A salt and hydrogen"
+      ],
+      "answerIndex": 2,
+      "explanation": "This is neutralisation: acid + alkali -> salt + water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-087",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "What colour does universal indicator turn in a strong acid?",
+      "options": [
+        "Purple",
+        "Green",
+        "Blue",
+        "Red"
+      ],
+      "answerIndex": 3,
+      "explanation": "Red shows a strong acid, green is neutral and purple shows a strong alkali.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-088",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "A solution has a pH of 9. What type of solution is it?",
+      "options": [
+        "Weak alkali",
+        "Weak acid",
+        "Neutral",
+        "Strong acid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Above pH 7 is alkaline. pH 9 is only a little above 7, so it is a weak alkali.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-089",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 3,
+      "question": "What is an endothermic reaction?",
+      "options": [
+        "A reaction that gives out light only",
+        "A reaction that takes in heat from the surroundings",
+        "A reaction that needs no reactants",
+        "A reaction that gives out heat"
+      ],
+      "answerIndex": 1,
+      "explanation": "In an endothermic reaction the temperature of the surroundings goes down.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-090",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 3,
+      "question": "10 g of A reacts completely with 6 g of B to make one product. What is the mass of the product?",
+      "options": [
+        "16 g",
+        "10 g",
+        "60 g",
+        "4 g"
+      ],
+      "answerIndex": 0,
+      "explanation": "Mass is conserved: 10 + 6 = 16 g.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-091",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which method separates sand from water?",
+      "options": [
+        "Filtration",
+        "Chromatography",
+        "Evaporating the sand",
+        "Distillation"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sand does not dissolve, so it stays in the filter paper while water passes through.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-092",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "Which method separates the different dyes in black ink?",
+      "options": [
+        "Sieving",
+        "Chromatography",
+        "Using a magnet",
+        "Filtration"
+      ],
+      "answerIndex": 1,
+      "explanation": "The dyes travel different distances up the paper.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-093",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 2,
+      "question": "What is formed when carbon burns in plenty of oxygen?",
+      "options": [
+        "Methane",
+        "Carbon dioxide",
+        "Water",
+        "Carbon chloride"
+      ],
+      "answerIndex": 1,
+      "explanation": "carbon + oxygen -> carbon dioxide.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-094",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 3,
+      "question": "Which metal reacts most vigorously with water?",
+      "options": [
+        "Iron",
+        "Gold",
+        "Copper",
+        "Potassium"
+      ],
+      "answerIndex": 3,
+      "explanation": "Potassium is near the top of the reactivity series. Copper and gold do not react with water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-095",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Chemistry: atoms, elements, compounds and reactions",
+      "difficulty": 3,
+      "question": "How is a compound different from a mixture?",
+      "options": [
+        "It has no fixed formula",
+        "It always contains only one element",
+        "It can be separated with a filter",
+        "Its elements are chemically joined"
+      ],
+      "answerIndex": 3,
+      "explanation": "In a compound, elements are bonded in fixed amounts. A mixture is not chemically joined.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-096",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "Which equation is used to calculate speed?",
+      "options": [
+        "speed = distance ÷ time",
+        "speed = mass ÷ volume",
+        "speed = time ÷ distance",
+        "speed = distance x time"
+      ],
+      "answerIndex": 0,
+      "explanation": "Speed tells you how much distance is covered in each unit of time.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-097",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "A car travels 150 km in 3 hours. What is its average speed?",
+      "options": [
+        "450 km/h",
+        "153 km/h",
+        "50 km/h",
+        "45 km/h"
+      ],
+      "answerIndex": 2,
+      "explanation": "150 ÷ 3 = 50 km/h.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-098",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "A train travels at 80 km/h. How long does it take to travel 200 km?",
+      "options": [
+        "2 hours",
+        "0.4 hours",
+        "2.5 hours",
+        "4 hours"
+      ],
+      "answerIndex": 2,
+      "explanation": "time = distance ÷ speed = 200 ÷ 80 = 2.5 hours.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-099",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 3,
+      "question": "A cyclist rides 6 km in 30 minutes. What is the average speed in km/h?",
+      "options": [
+        "3 km/h",
+        "12 km/h",
+        "180 km/h",
+        "0.2 km/h"
+      ],
+      "answerIndex": 1,
+      "explanation": "30 minutes is 0.5 hours, and 6 ÷ 0.5 = 12 km/h.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-100",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "On a distance-time graph, what does a horizontal line show?",
+      "options": [
+        "The object is speeding up",
+        "The object has a steady speed",
+        "The object is moving backwards",
+        "The object is not moving"
+      ],
+      "answerIndex": 3,
+      "explanation": "The distance does not change as time passes, so the object is at rest.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-101",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "On a distance-time graph, what does a steeper straight line show?",
+      "options": [
+        "A higher speed",
+        "A heavier object",
+        "No movement",
+        "A lower speed"
+      ],
+      "answerIndex": 0,
+      "explanation": "A steeper line means more distance is covered in the same time.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-102",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "A box is pushed right with 12 N and friction acts left with 5 N. What is the resultant force?",
+      "options": [
+        "17 N to the right",
+        "60 N to the right",
+        "7 N to the left",
+        "7 N to the right"
+      ],
+      "answerIndex": 3,
+      "explanation": "The forces are opposite, so subtract: 12 - 5 = 7 N in the direction of the bigger force.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-103",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "Which force pulls objects towards the centre of the Earth?",
+      "options": [
+        "Magnetism",
+        "Upthrust",
+        "Gravity",
+        "Friction"
+      ],
+      "answerIndex": 2,
+      "explanation": "Gravity is the pull between masses, and Earth's gravity gives us weight.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-104",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "What is the name of the force that slows a parachute as it falls?",
+      "options": [
+        "Tension",
+        "Upthrust",
+        "Air resistance",
+        "Gravity"
+      ],
+      "answerIndex": 2,
+      "explanation": "Air resistance acts upwards, against the motion of the falling parachute.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-105",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "What is the difference between mass and weight?",
+      "options": [
+        "Mass is the amount of matter; weight is a force",
+        "Mass is a force; weight is the amount of matter",
+        "They are exactly the same",
+        "Mass is measured in newtons"
+      ],
+      "answerIndex": 0,
+      "explanation": "Mass is measured in kg. Weight is the pull of gravity, measured in N.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-106",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 3,
+      "question": "An astronaut has a mass of 70 kg on Earth. What is the astronaut's mass on the Moon?",
+      "options": [
+        "700 kg",
+        "70 kg",
+        "About 12 kg",
+        "0 kg"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mass does not change from place to place. Only weight changes, because gravity is weaker.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-107",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "What is the correct unit for density when mass is in g and volume is in cm3?",
+      "options": [
+        "g x cm3",
+        "cm3/g",
+        "g/cm3",
+        "N/m2"
+      ],
+      "answerIndex": 2,
+      "explanation": "Density = mass ÷ volume, so the unit is g ÷ cm3.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-108",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "A stone raises the water in a measuring cylinder from 40 cm3 to 65 cm3. What is the volume of the stone?",
+      "options": [
+        "25 cm3",
+        "65 cm3",
+        "105 cm3",
+        "40 cm3"
+      ],
+      "answerIndex": 0,
+      "explanation": "The stone pushes aside its own volume of water: 65 - 40 = 25 cm3.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-109",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 3,
+      "question": "A metal block has a density of 8 g/cm3 and a volume of 20 cm3. What is its mass?",
+      "options": [
+        "28 g",
+        "2.5 g",
+        "0.4 g",
+        "160 g"
+      ],
+      "answerIndex": 3,
+      "explanation": "mass = density x volume = 8 x 20 = 160 g.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-110",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "Why does a balloon filled with helium rise in air?",
+      "options": [
+        "Helium has no mass",
+        "The balloon is pulled by the Sun",
+        "Helium is less dense than air",
+        "Helium is heavier than air"
+      ],
+      "answerIndex": 2,
+      "explanation": "Less dense gases rise through denser ones, just as a cork rises in water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-111",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "How does light travel in one material?",
+      "options": [
+        "In straight lines",
+        "Only downwards",
+        "In circles",
+        "In zigzags"
+      ],
+      "answerIndex": 0,
+      "explanation": "This is why objects that block light have clear shadows.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-112",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "What do we call a material that lets no light through?",
+      "options": [
+        "Luminous",
+        "Opaque",
+        "Transparent",
+        "Translucent"
+      ],
+      "answerIndex": 1,
+      "explanation": "Transparent materials let light straight through. Translucent ones let some light through but scatter it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-113",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 1,
+      "question": "Which of these is a source of light?",
+      "options": [
+        "A white wall",
+        "The Moon",
+        "A mirror",
+        "The Sun"
+      ],
+      "answerIndex": 3,
+      "explanation": "The Sun makes its own light. The others only reflect light.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-114",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "When light passes from air into glass at an angle, which way does it bend?",
+      "options": [
+        "Away from the normal",
+        "Towards the normal",
+        "It turns back",
+        "It does not bend"
+      ],
+      "answerIndex": 1,
+      "explanation": "Light slows down in glass, so it bends towards the normal.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-115",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "Which colour of light is refracted most by a prism?",
+      "options": [
+        "Red",
+        "Violet",
+        "Green",
+        "Yellow"
+      ],
+      "answerIndex": 1,
+      "explanation": "Violet bends the most and red bends the least.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-116",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "Which three are the primary colours of light?",
+      "options": [
+        "Red, green and blue",
+        "Red, yellow and blue",
+        "Cyan, magenta and yellow",
+        "Orange, green and violet"
+      ],
+      "answerIndex": 0,
+      "explanation": "Red, green and blue light can be mixed to make other colours, including white.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-117",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "Why do snow shoes stop you sinking into snow?",
+      "options": [
+        "They make you lighter",
+        "They increase the pressure",
+        "They spread your weight over a larger area",
+        "They melt the snow"
+      ],
+      "answerIndex": 2,
+      "explanation": "Pressure = force ÷ area. A larger area gives a smaller pressure.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-118",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 3,
+      "question": "Why do we see lightning before we hear thunder?",
+      "options": [
+        "Our eyes work faster than our ears",
+        "Thunder happens later than lightning",
+        "Light travels much faster than sound",
+        "Sound travels in curves"
+      ],
+      "answerIndex": 2,
+      "explanation": "Both happen together, but light reaches us almost at once and sound takes longer.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-119",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 2,
+      "question": "Which change would reduce friction between two moving metal parts?",
+      "options": [
+        "Pressing them together harder",
+        "Making the surfaces rougher",
+        "Adding sand",
+        "Adding oil"
+      ],
+      "answerIndex": 3,
+      "explanation": "Oil is a lubricant. It keeps the surfaces apart so they slide more easily.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-120",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Physics: forces, speed, density and light",
+      "difficulty": 3,
+      "question": "What colour does a green leaf look under red light only?",
+      "options": [
+        "Black",
+        "Green",
+        "Yellow",
+        "White"
+      ],
+      "answerIndex": 0,
+      "explanation": "The leaf reflects green light and absorbs red. No green light reaches it, so it looks black.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-041",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Complete: My sister ___ to school by bus every day.",
+      "options": [
+        "going",
+        "gone",
+        "go",
+        "goes"
+      ],
+      "answerIndex": 3,
+      "explanation": "With he, she or it, the present simple verb takes -s or -es: she goes.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-042",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Complete: Look! The baby ___.",
+      "options": [
+        "sleep",
+        "is sleeping",
+        "slept",
+        "sleeps"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Look!' tells us it is happening now, so use the present continuous.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-043",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Complete: I ___ TV when the phone rang.",
+      "options": [
+        "watched",
+        "am watching",
+        "have watched",
+        "was watching"
+      ],
+      "answerIndex": 3,
+      "explanation": "The past continuous shows an action in progress when another action interrupted it.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-044",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Complete: She has lived in Bandung ___ 2019.",
+      "options": [
+        "during",
+        "from",
+        "since",
+        "for"
+      ],
+      "answerIndex": 2,
+      "explanation": "Use 'since' with a starting point and 'for' with a length of time.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-045",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Complete: This is the ___ film I have ever seen.",
+      "options": [
+        "better",
+        "good",
+        "most good",
+        "best"
+      ],
+      "answerIndex": 3,
+      "explanation": "'Good' has the irregular forms better and best. Use the superlative after 'the'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-046",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Which sentence uses speech marks correctly?",
+      "options": [
+        "\"Where are you going?\" asked Dina.",
+        "\"Where are you going\"? asked Dina.",
+        "\"Where are you going? asked Dina.\"",
+        "Where are you going? \"asked Dina.\""
+      ],
+      "answerIndex": 0,
+      "explanation": "The question mark goes inside the speech marks, and only the spoken words are inside.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-047",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Which sentence uses a colon correctly?",
+      "options": [
+        "You need: three things a pen, a ruler and a pencil.",
+        "You need three things: a pen, a ruler and a pencil.",
+        "You need three things a pen: a ruler and a pencil.",
+        "You need three: things a pen, a ruler and a pencil."
+      ],
+      "answerIndex": 1,
+      "explanation": "A colon follows a complete clause and introduces the list.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-048",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Which word is a conjunction in: 'I was tired, but I finished my work.'?",
+      "options": [
+        "tired",
+        "but",
+        "work",
+        "finished"
+      ],
+      "answerIndex": 1,
+      "explanation": "A conjunction joins words or clauses. 'But' joins two contrasting clauses.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-049",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Which word is an adverb in: 'The old man walked slowly home.'?",
+      "options": [
+        "slowly",
+        "old",
+        "walked",
+        "man"
+      ],
+      "answerIndex": 0,
+      "explanation": "'Slowly' tells us how he walked. 'Old' is an adjective because it describes the man.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-050",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Which sentence uses capital letters correctly?",
+      "options": [
+        "We visited Lake Toba in july.",
+        "We visited lake Toba in July.",
+        "We visited Lake Toba in July.",
+        "we visited Lake Toba in July."
+      ],
+      "answerIndex": 2,
+      "explanation": "Names of places and months, and the first word of a sentence, need capital letters.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-051",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Choose the correct word: The teacher gave the prize to Rani and ___.",
+      "options": [
+        "I",
+        "mine",
+        "my",
+        "me"
+      ],
+      "answerIndex": 3,
+      "explanation": "Take out 'Rani and': 'gave the prize to me' is correct.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-052",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Choose the correct word: ___ bag is this?",
+      "options": [
+        "Who's",
+        "Whose",
+        "Whom",
+        "Whos"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Whose' asks about possession. 'Who's' is short for 'who is'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-053",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 3,
+      "question": "Complete: If it had rained, we ___ inside.",
+      "options": [
+        "will stay",
+        "had stayed",
+        "stayed",
+        "would have stayed"
+      ],
+      "answerIndex": 3,
+      "explanation": "The third conditional uses 'would have' + past participle for things that did not happen.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-054",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Complete: If you heat ice, it ___.",
+      "options": [
+        "would melt",
+        "melting",
+        "melts",
+        "melted"
+      ],
+      "answerIndex": 2,
+      "explanation": "The zero conditional uses the present simple in both parts for general facts.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-055",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Which sentence is in the passive voice?",
+      "options": [
+        "The ball is breaking the window.",
+        "The window was broken by the ball.",
+        "The boys broke the window.",
+        "The ball broke the window."
+      ],
+      "answerIndex": 1,
+      "explanation": "In the passive, the subject receives the action: was + past participle.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-056",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "What type of sentence is this? 'Although it was late, we kept playing.'",
+      "options": [
+        "Complex",
+        "Question",
+        "Compound",
+        "Simple"
+      ],
+      "answerIndex": 0,
+      "explanation": "It has a main clause and a subordinate clause starting with 'although', so it is complex.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-057",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "What type of sentence is this? 'I made tea and my brother washed the cups.'",
+      "options": [
+        "Compound",
+        "Complex",
+        "Command",
+        "Simple"
+      ],
+      "answerIndex": 0,
+      "explanation": "Two main clauses are joined by 'and', so it is compound.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-058",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 3,
+      "question": "Which sentence uses commas correctly around extra information?",
+      "options": [
+        "My uncle who, is a pilot, lives in Medan.",
+        "My uncle, who is a pilot lives, in Medan.",
+        "My uncle, who is a pilot, lives in Medan.",
+        "My, uncle who is a pilot, lives in Medan."
+      ],
+      "answerIndex": 2,
+      "explanation": "The extra information 'who is a pilot' sits between a pair of commas.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-059",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Choose the correct sentence.",
+      "options": [
+        "There are too many people here.",
+        "There is too many people here.",
+        "There are too much people here.",
+        "There are too much person here."
+      ],
+      "answerIndex": 0,
+      "explanation": "Use 'many' with countable nouns such as people, and a plural verb.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-060",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Complete: He is interested ___ science.",
+      "options": [
+        "on",
+        "for",
+        "in",
+        "at"
+      ],
+      "answerIndex": 2,
+      "explanation": "The adjective 'interested' is followed by the preposition 'in'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-061",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 1,
+      "question": "Choose the correct article: She wants to be ___ engineer.",
+      "options": [
+        "the",
+        "an",
+        "no article",
+        "a"
+      ],
+      "answerIndex": 1,
+      "explanation": "Use 'an' before a vowel sound: an engineer.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-062",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "Choose the correct word: You ___ wear a helmet when you ride a motorbike. It is the law.",
+      "options": [
+        "must",
+        "could",
+        "might",
+        "would"
+      ],
+      "answerIndex": 0,
+      "explanation": "'Must' shows that something is required.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-063",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 2,
+      "question": "What is the past tense of 'teach'?",
+      "options": [
+        "teach",
+        "teached",
+        "tought",
+        "taught"
+      ],
+      "answerIndex": 3,
+      "explanation": "'Teach' is irregular: teach, taught, taught.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-064",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 3,
+      "question": "Which is the correct reported speech for: \"I will call you,\" Budi told me.",
+      "options": [
+        "Budi told me that he will called me.",
+        "Budi told me that I would call you.",
+        "Budi told that he calls me.",
+        "Budi told me that he would call me."
+      ],
+      "answerIndex": 3,
+      "explanation": "'Will' changes to 'would', and the pronouns change to fit the speaker.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-065",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Grammar and punctuation",
+      "difficulty": 3,
+      "question": "Which sentence is written in full, without an unfinished idea?",
+      "options": [
+        "Because the dog ran across the road.",
+        "The dog ran across the busy road.",
+        "Running across the busy road.",
+        "When the dog ran across the road."
+      ],
+      "answerIndex": 1,
+      "explanation": "It has a subject and a main verb and makes sense alone. The others are fragments.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-066",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which word is an antonym of 'ancient'?",
+      "options": [
+        "huge",
+        "historic",
+        "modern",
+        "old"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ancient means very old, so its opposite is modern.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-067",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which word is a synonym of 'rapid'?",
+      "options": [
+        "careful",
+        "weak",
+        "loud",
+        "fast"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rapid means happening quickly.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-068",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which word is a synonym of 'courageous'?",
+      "options": [
+        "nervous",
+        "selfish",
+        "brave",
+        "polite"
+      ],
+      "answerIndex": 2,
+      "explanation": "A courageous person faces danger without giving in to fear.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-069",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "What does 'fragile' mean?",
+      "options": [
+        "very expensive",
+        "covered in dust",
+        "easily broken",
+        "difficult to lift"
+      ],
+      "answerIndex": 2,
+      "explanation": "Glass and eggs are fragile, so they need careful handling.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-070",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "What does 'abundant' mean?",
+      "options": [
+        "existing in large amounts",
+        "very dangerous",
+        "hard to find",
+        "left alone"
+      ],
+      "answerIndex": 0,
+      "explanation": "If food is abundant, there is plenty of it.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-071",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "What does 'reveal' mean?",
+      "options": [
+        "to repeat something",
+        "to hide something",
+        "to win something",
+        "to make something known"
+      ],
+      "answerIndex": 3,
+      "explanation": "To reveal a secret is to let people know it.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-072",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 3,
+      "question": "What does 'ambiguous' mean?",
+      "options": [
+        "having more than one possible meaning",
+        "completely clear",
+        "used by both hands",
+        "very ambitious"
+      ],
+      "answerIndex": 0,
+      "explanation": "An ambiguous sentence can be understood in different ways.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-073",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 3,
+      "question": "What does 'persevere' mean?",
+      "options": [
+        "to protect something from damage",
+        "to keep trying even when it is difficult",
+        "to change your mind",
+        "to finish early"
+      ],
+      "answerIndex": 1,
+      "explanation": "Someone who perseveres does not give up.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-074",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "What does the prefix 're-' mean in 'rebuild'?",
+      "options": [
+        "not",
+        "again",
+        "before",
+        "badly"
+      ],
+      "answerIndex": 1,
+      "explanation": "To rebuild is to build again.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-075",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which prefix makes the opposite of 'possible'?",
+      "options": [
+        "im-",
+        "un-",
+        "in-",
+        "dis-"
+      ],
+      "answerIndex": 0,
+      "explanation": "The opposite is 'impossible'. The prefix im- is used before many words that start with p.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-076",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "What does the prefix 'sub-' mean in 'submarine'?",
+      "options": [
+        "across",
+        "above",
+        "under",
+        "without"
+      ],
+      "answerIndex": 2,
+      "explanation": "A submarine travels under the sea.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-077",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "Which suffix turns 'teach' into a word for a person?",
+      "options": [
+        "-able (teachable)",
+        "-es (teaches)",
+        "-ing (teaching)",
+        "-er (teacher)"
+      ],
+      "answerIndex": 3,
+      "explanation": "The suffix -er often makes a noun for a person who does something.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-078",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "'Peter packed plenty of purple pens.' What technique is this?",
+      "options": [
+        "Simile",
+        "Alliteration",
+        "Personification",
+        "Hyperbole"
+      ],
+      "answerIndex": 1,
+      "explanation": "The same starting sound, p, is repeated in words close together.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-079",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "'My bag weighs a ton!' What technique is this?",
+      "options": [
+        "Simile",
+        "Alliteration",
+        "Onomatopoeia",
+        "Hyperbole"
+      ],
+      "answerIndex": 3,
+      "explanation": "The bag is heavy, but not really a ton. Hyperbole is exaggeration used for effect.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-080",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "'The sun smiled down on the village.' What technique is this?",
+      "options": [
+        "Personification",
+        "Simile",
+        "Alliteration",
+        "Onomatopoeia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Smiling is a human action given to the sun.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-081",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "'Her voice was like honey.' What does this simile suggest?",
+      "options": [
+        "She was eating honey",
+        "Her voice was smooth and pleasant",
+        "Her voice was very loud",
+        "Her voice was hard to hear"
+      ],
+      "answerIndex": 1,
+      "explanation": "Honey is smooth and sweet, so the comparison is a pleasant one.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-082",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "What does the idiom 'a piece of cake' mean?",
+      "options": [
+        "a birthday party",
+        "a sweet reward",
+        "something very easy",
+        "something very small"
+      ],
+      "answerIndex": 2,
+      "explanation": "If a test is a piece of cake, it is very easy.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-083",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "What does the idiom 'under the weather' mean?",
+      "options": [
+        "feeling very cold",
+        "being outside",
+        "standing in the rain",
+        "feeling ill"
+      ],
+      "answerIndex": 3,
+      "explanation": "Someone who is under the weather does not feel well.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-084",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "What does the idiom 'to break the ice' mean?",
+      "options": [
+        "to break something by accident",
+        "to help people feel relaxed when they first meet",
+        "to make a room colder",
+        "to end a friendship"
+      ],
+      "answerIndex": 1,
+      "explanation": "A joke or a game can break the ice between strangers.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-085",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 3,
+      "question": "'The silence was deafening.' What technique is this?",
+      "options": [
+        "Oxymoron",
+        "Simile",
+        "Onomatopoeia",
+        "Alliteration"
+      ],
+      "answerIndex": 0,
+      "explanation": "An oxymoron puts two opposite ideas together: silence cannot really be deafening.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-086",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "Which word best completes the sentence? 'The desert is so ___ that few plants can grow there.'",
+      "options": [
+        "humid",
+        "crowded",
+        "fertile",
+        "arid"
+      ],
+      "answerIndex": 3,
+      "explanation": "Arid means very dry.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-087",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 1,
+      "question": "Which sentence contains a simile?",
+      "options": [
+        "The lake whispered to me.",
+        "The lake was a mirror.",
+        "The lake was as still as glass.",
+        "The lake was cold and deep."
+      ],
+      "answerIndex": 2,
+      "explanation": "It compares the lake with glass using 'as ... as'.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-088",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 3,
+      "question": "Which word has the most negative feeling?",
+      "options": [
+        "thrifty",
+        "careful",
+        "stingy",
+        "sensible"
+      ],
+      "answerIndex": 2,
+      "explanation": "All can describe someone who does not spend much, but 'stingy' is a criticism.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-089",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "Which pair of words are homophones?",
+      "options": [
+        "write and right",
+        "read and reader",
+        "big and large",
+        "hot and cold"
+      ],
+      "answerIndex": 0,
+      "explanation": "Homophones sound the same but have different spellings and meanings.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-090",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Vocabulary and figurative language",
+      "difficulty": 2,
+      "question": "Which word is spelled correctly?",
+      "options": [
+        "neccesary",
+        "necessary",
+        "necesary",
+        "neccessary"
+      ],
+      "answerIndex": 1,
+      "explanation": "Necessary has one c and two s's.",
+      "status": "draft"
+    },
+    {
+      "id": "ENG-091",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 1,
+      "question": "How many laps did the race have?",
+      "options": [
+        "Five",
+        "Two",
+        "Four",
+        "Three"
+      ],
+      "answerIndex": 2,
+      "explanation": "The text says there were 'four laps of the dusty school field'.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-092",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 1,
+      "question": "What was Nadia's position after the first lap?",
+      "options": [
+        "Second",
+        "First",
+        "Last",
+        "Fourth"
+      ],
+      "answerIndex": 0,
+      "explanation": "She was 'in second place' at the end of the first lap.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-093",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 2,
+      "question": "Why did Nadia start to slow down on the third lap?",
+      "options": [
+        "She was waiting for her friend",
+        "She had started the race too fast",
+        "She stopped to drink",
+        "She had hurt her ankle"
+      ],
+      "answerIndex": 1,
+      "explanation": "The text says 'she had spent her energy far too early'.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-094",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 2,
+      "question": "What does 'her legs had turned to stone' suggest?",
+      "options": [
+        "Her legs were strong",
+        "Her legs felt heavy and hard to move",
+        "She was standing on rocks",
+        "She had stopped to rest"
+      ],
+      "answerIndex": 1,
+      "explanation": "It is a metaphor for how heavy and tired her legs felt.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-095",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 2,
+      "question": "What did Nadia's coach always tell her?",
+      "options": [
+        "Never look back",
+        "Win at any cost",
+        "Start as fast as you can",
+        "Run your own race"
+      ],
+      "answerIndex": 3,
+      "explanation": "She remembers the coach's words: 'Run your own race.'",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-096",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 2,
+      "question": "What did Nadia do after she remembered her coach's words?",
+      "options": [
+        "She gave up and walked",
+        "She shouted at the other runners",
+        "She looked for her coach",
+        "She controlled her breathing and found a rhythm"
+      ],
+      "answerIndex": 3,
+      "explanation": "She 'stopped looking at the backs ahead of her' and 'counted her breaths'.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-097",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 1,
+      "question": "In which place did Nadia finish?",
+      "options": [
+        "Fifth",
+        "Third",
+        "Second",
+        "First"
+      ],
+      "answerIndex": 0,
+      "explanation": "The text says 'She finished fifth'.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-098",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 3,
+      "question": "Why was Nadia smiling at the end?",
+      "options": [
+        "She had won a medal",
+        "Her coach had won",
+        "She had beaten her own best time",
+        "The race had been cancelled"
+      ],
+      "answerIndex": 2,
+      "explanation": "Her time was eleven seconds better than ever before.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-099",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 2,
+      "question": "Which word is closest in meaning to 'surged'?",
+      "options": [
+        "rushed forward",
+        "fell over",
+        "turned around",
+        "stood still"
+      ],
+      "answerIndex": 0,
+      "explanation": "The runners surged past her, which means they moved forward strongly and suddenly.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-100",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The last lap",
+      "difficulty": 3,
+      "question": "What is the main message of the text?",
+      "options": [
+        "Success can mean improving yourself, not only winning",
+        "Running is too dangerous for students",
+        "Only the winner should be proud",
+        "You should always start a race quickly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Nadia is proud of fifth place because she improved.",
+      "status": "draft",
+      "passage": "Four laps of the dusty school field: that was all Nadia had to run. When the whistle blew, she sprinted away as if the race were already ending, and after the first lap she was in second place. By the third lap, however, her legs had turned to stone. She had spent her energy far too early. One runner surged past her, then another, then a third. Nadia wanted to stop. Then she remembered what her coach said at every practice: 'Run your own race.' So she stopped looking at the backs ahead of her. She counted her breaths, in for three steps and out for three steps, until her feet found a rhythm. She finished fifth. There was no medal and no photograph. But when her coach held up the stopwatch, Nadia began to smile. She had run eleven seconds faster than ever before."
+    },
+    {
+      "id": "ENG-101",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 1,
+      "question": "Where do mangrove trees grow?",
+      "options": [
+        "In dry deserts",
+        "At the bottom of deep oceans",
+        "Along coasts where salt water meets the land",
+        "On the tops of mountains"
+      ],
+      "answerIndex": 2,
+      "explanation": "The first sentence says they grow 'where the land meets the sea'.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-102",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 2,
+      "question": "How are mangrove roots compared with something else in the text?",
+      "options": [
+        "They are like snakes in the sand",
+        "They are like ropes on a ship",
+        "They are like fingers of a hand",
+        "They are like the legs of a giant spider"
+      ],
+      "answerIndex": 3,
+      "explanation": "The text says the roots stand 'like the legs of a giant spider'.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-103",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 1,
+      "question": "What do young fish use the roots for?",
+      "options": [
+        "Building nests of mud",
+        "Climbing onto land",
+        "Finding fresh water",
+        "Hiding from larger fish"
+      ],
+      "answerIndex": 3,
+      "explanation": "The roots are a place where 'young fish hide from larger hunters'.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-104",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 2,
+      "question": "How do mangroves protect villages?",
+      "options": [
+        "They warn people about storms",
+        "They weaken strong waves before they reach the shore",
+        "They stop rain from falling",
+        "They make the sea colder"
+      ],
+      "answerIndex": 1,
+      "explanation": "The text says the forest 'takes the strength out of them' before they reach the houses.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-105",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 2,
+      "question": "Why have many mangrove forests been cut down?",
+      "options": [
+        "To make the sea cleaner",
+        "To make room for shrimp ponds and buildings",
+        "To stop fish from hiding",
+        "To build ships for the navy"
+      ],
+      "answerIndex": 1,
+      "explanation": "The text gives this reason: 'to make space for shrimp ponds and buildings'.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-106",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 2,
+      "question": "What does 'vanished' mean in the text?",
+      "options": [
+        "returned",
+        "moved",
+        "disappeared",
+        "grew"
+      ],
+      "answerIndex": 2,
+      "explanation": "The fish vanished, which means they were no longer there.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-107",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 2,
+      "question": "What did the villagers do in the end?",
+      "options": [
+        "They built a concrete wall",
+        "They moved to the city",
+        "They bought bigger boats",
+        "They planted new mangrove trees"
+      ],
+      "answerIndex": 3,
+      "explanation": "Families began 'planting seedlings in the mud'.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-108",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 3,
+      "question": "Which of these is an opinion, not a fact?",
+      "options": [
+        "Some mangroves were cut down",
+        "Young fish hide among the roots",
+        "Mangroves are the most beautiful trees in the world",
+        "Mangroves grow in salt water"
+      ],
+      "answerIndex": 2,
+      "explanation": "'Most beautiful' is a personal judgement and cannot be proved.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-109",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 3,
+      "question": "What is the main purpose of this text?",
+      "options": [
+        "To inform readers why mangroves are important",
+        "To tell a funny story",
+        "To advertise a holiday",
+        "To give instructions for cooking shrimp"
+      ],
+      "answerIndex": 0,
+      "explanation": "The text explains what mangroves do and why losing them matters.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-110",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: The forest between land and sea",
+      "difficulty": 3,
+      "question": "What does the last sentence suggest?",
+      "options": [
+        "Planting trees now will help people in the future",
+        "The trees will grow in one day",
+        "The villagers do not like the forest",
+        "Children should not go near the sea"
+      ],
+      "answerIndex": 0,
+      "explanation": "The seedlings are small now, but they will protect the next generation.",
+      "status": "draft",
+      "passage": "Mangroves are unusual trees that grow where the land meets the sea. Most trees would die in salt water, but mangroves can survive in it. Their roots rise out of the mud like the legs of a giant spider, and among them young fish hide from larger hunters. The roots also protect people. When strong waves roll towards the shore, the forest takes the strength out of them before they reach the houses behind it. In one coastal village, much of the forest was cut down to make space for shrimp ponds and buildings. Within a few years, the beach had become narrower, storms flooded the road, and many of the fish had vanished. So the villagers decided to act. Every month, families walk out at low tide, planting seedlings in the mud. The young trees are only as tall as a child's knee, but one day they will stand between the village and the storm."
+    },
+    {
+      "id": "ENG-111",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 1,
+      "question": "What was the robot built to do?",
+      "options": [
+        "Play football",
+        "Water plants",
+        "Clean the floor",
+        "Carry books"
+      ],
+      "answerIndex": 1,
+      "explanation": "The team built it 'to water the plants in the school garden'.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-112",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 1,
+      "question": "What was the robot mostly made from?",
+      "options": [
+        "Steel and glass",
+        "Wood and stone",
+        "A new kit from a shop",
+        "An old lunch box and toy car wheels"
+      ],
+      "answerIndex": 3,
+      "explanation": "The text says it was made from 'an old lunch box and the wheels of a toy car'.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-113",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 2,
+      "question": "What went wrong at the first test?",
+      "options": [
+        "The robot would not switch on",
+        "The robot caught fire",
+        "The robot watered a teacher's shoes",
+        "The robot ran out of the school"
+      ],
+      "answerIndex": 2,
+      "explanation": "It rolled past the plants and 'watered Mr Hasan's shoes instead'.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-114",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 2,
+      "question": "How did Mr Hasan react?",
+      "options": [
+        "He shouted at the team",
+        "He laughed and asked a helpful question",
+        "He took the robot away",
+        "He left the garden"
+      ],
+      "answerIndex": 1,
+      "explanation": "He 'only laughed' and asked, 'What is it telling you?'",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-115",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 3,
+      "question": "What did Mr Hasan mean by 'What is it telling you?'",
+      "options": [
+        "The robot is making a loud noise",
+        "The robot can speak",
+        "The team should listen to music",
+        "The mistake gives a clue about the problem"
+      ],
+      "answerIndex": 3,
+      "explanation": "He wants the team to learn from what went wrong.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-116",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 2,
+      "question": "What was the real cause of the problem?",
+      "options": [
+        "The wheels had fallen off",
+        "The code had been deleted",
+        "A sensor was covered in mud",
+        "The battery was empty"
+      ],
+      "answerIndex": 2,
+      "explanation": "Laras found that 'the sensor was covered in mud'.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-117",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 2,
+      "question": "Which word best describes Laras?",
+      "options": [
+        "Observant",
+        "Careless",
+        "Rude",
+        "Lazy"
+      ],
+      "answerIndex": 0,
+      "explanation": "She noticed the small detail that the others had missed.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-118",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 2,
+      "question": "Which word is closest in meaning to 'baffled'?",
+      "options": [
+        "confused",
+        "pleased",
+        "frightened",
+        "bored"
+      ],
+      "answerIndex": 0,
+      "explanation": "The team was baffled because they could not understand the problem.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-119",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 2,
+      "question": "Why does the writer call the second test 'silent'?",
+      "options": [
+        "It was night time",
+        "The robot had no motor",
+        "The school was closed",
+        "Everyone was waiting nervously"
+      ],
+      "answerIndex": 3,
+      "explanation": "'Nobody breathed' shows how tense everyone was.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ENG-120",
+      "subject": "English",
+      "stage": 8,
+      "topic": "Reading comprehension: A robot called Biji",
+      "difficulty": 3,
+      "question": "Which saying best fits the text?",
+      "options": [
+        "Look before you leap",
+        "We learn from our mistakes",
+        "Too many cooks spoil the broth",
+        "Better late than never"
+      ],
+      "answerIndex": 1,
+      "explanation": "The first failure helped the team find and fix the problem.",
+      "status": "draft",
+      "passage": "Biji was not a beautiful robot. The science club had built it from an old lunch box and the wheels of a toy car, and its only job was to water the plants in the school garden. At its first test, Biji rolled straight past the chilli plants and watered Mr Hasan's shoes instead. The team was baffled. They checked the code twice and changed the battery, but Biji still ignored the plants. Mr Hasan only laughed. 'A mistake is a message,' he said. 'What is it telling you?' The others went back to the computer, but Laras knelt down and looked closely at the robot itself. 'Here!' she called. The sensor was covered in mud, so Biji could not see where the plants were. She wiped it clean with her sleeve. The second test was silent. Nobody breathed. Biji rolled forward, stopped beside the first chilli plant, and gave it a perfect little shower."
+    },
+    {
+      "id": "ARB-046",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"أُمٌّ\" mean?",
+      "options": [
+        "Aunt",
+        "Father",
+        "Mother",
+        "Sister"
+      ],
+      "answerIndex": 2,
+      "explanation": "أُمٌّ is mother. Father is أَبٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-047",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "Which word means \"brother\"?",
+      "options": [
+        "أُخْتٌ",
+        "أَخٌ",
+        "جَدٌّ",
+        "عَمٌّ"
+      ],
+      "answerIndex": 1,
+      "explanation": "أَخٌ is brother and أُخْتٌ is sister. جَدٌّ is grandfather and عَمٌّ is uncle.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-048",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"جَدٌّ\" mean?",
+      "options": [
+        "Uncle",
+        "Grandfather",
+        "Brother",
+        "Son"
+      ],
+      "answerIndex": 1,
+      "explanation": "جَدٌّ is grandfather. Grandmother is جَدَّةٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-049",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"عَمٌّ\" mean?",
+      "options": [
+        "Uncle (father's brother)",
+        "Grandfather",
+        "Son",
+        "Cousin"
+      ],
+      "answerIndex": 0,
+      "explanation": "عَمٌّ is the father's brother. The mother's brother is خَالٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-050",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"عَمَّةٌ\" mean?",
+      "options": [
+        "Aunt (father's sister)",
+        "Mother",
+        "Grandmother",
+        "Daughter"
+      ],
+      "answerIndex": 0,
+      "explanation": "عَمَّةٌ is the father's sister. The mother's sister is خَالَةٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-051",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "Which word means \"boy\"?",
+      "options": [
+        "أُمٌّ",
+        "بِنْتٌ",
+        "رَجُلٌ",
+        "وَلَدٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "وَلَدٌ is a boy, بِنْتٌ a girl and رَجُلٌ a man.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-052",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"بِنْتٌ\" mean?",
+      "options": [
+        "Woman",
+        "Boy",
+        "Girl",
+        "Baby"
+      ],
+      "answerIndex": 2,
+      "explanation": "بِنْتٌ is a girl or a daughter.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-053",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"أُسْرَةٌ\" mean?",
+      "options": [
+        "Friend",
+        "Neighbour",
+        "House",
+        "Family"
+      ],
+      "answerIndex": 3,
+      "explanation": "أُسْرَةٌ is a family.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-054",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"بَابٌ\" mean?",
+      "options": [
+        "Wall",
+        "Floor",
+        "Door",
+        "Window"
+      ],
+      "answerIndex": 2,
+      "explanation": "بَابٌ is a door. A window is نَافِذَةٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-055",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "Which word means \"table\"?",
+      "options": [
+        "قَلَمٌ",
+        "طَاوِلَةٌ",
+        "سَرِيرٌ",
+        "بَابٌ"
+      ],
+      "answerIndex": 1,
+      "explanation": "طَاوِلَةٌ is a table and سَرِيرٌ is a bed.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-056",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"مَكْتَبٌ\" mean?",
+      "options": [
+        "Writer",
+        "Desk",
+        "Library",
+        "Book"
+      ],
+      "answerIndex": 1,
+      "explanation": "مَكْتَبٌ is a desk or office. A library is مَكْتَبَةٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-057",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "Which word means \"library\"?",
+      "options": [
+        "مَدْرَسَةٌ",
+        "مَكْتَبٌ",
+        "كِتَابٌ",
+        "مَكْتَبَةٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "مَكْتَبَةٌ is a library. It shares its root with كِتَابٌ (book).",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-058",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"غُرْفَةٌ\" mean?",
+      "options": [
+        "Kitchen",
+        "Garden",
+        "Room",
+        "Street"
+      ],
+      "answerIndex": 2,
+      "explanation": "غُرْفَةٌ is a room.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-059",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "Which word means \"bathroom\"?",
+      "options": [
+        "مَطْبَخٌ",
+        "حَدِيقَةٌ",
+        "فَصْلٌ",
+        "حَمَّامٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "حَمَّامٌ is a bathroom, مَطْبَخٌ a kitchen and حَدِيقَةٌ a garden.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-060",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"حَدِيقَةٌ\" mean?",
+      "options": [
+        "Roof",
+        "Room",
+        "Garden",
+        "Market"
+      ],
+      "answerIndex": 2,
+      "explanation": "حَدِيقَةٌ is a garden or park.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-061",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "Which word means \"student\" (male)?",
+      "options": [
+        "طَالِبٌ",
+        "مُدَرِّسٌ",
+        "طَبِيبٌ",
+        "كَاتِبٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "طَالِبٌ is a student, مُدَرِّسٌ a teacher, طَبِيبٌ a doctor and كَاتِبٌ a writer.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-062",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"دَرْسٌ\" mean?",
+      "options": [
+        "Lesson",
+        "School",
+        "Teacher",
+        "Exam"
+      ],
+      "answerIndex": 0,
+      "explanation": "دَرْسٌ is a lesson. It has the same root as مَدْرَسَةٌ (school).",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-063",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"فَصْلٌ\" mean?",
+      "options": [
+        "Desk",
+        "Classroom",
+        "Homework",
+        "Pen"
+      ],
+      "answerIndex": 1,
+      "explanation": "فَصْلٌ is a classroom.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-064",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"دَفْتَرٌ\" mean?",
+      "options": [
+        "Board",
+        "Ruler",
+        "Eraser",
+        "Notebook"
+      ],
+      "answerIndex": 3,
+      "explanation": "دَفْتَرٌ is a notebook. A book to read is كِتَابٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-065",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "Which word means \"ruler\" (for measuring)?",
+      "options": [
+        "مِمْحَاةٌ",
+        "مِسْطَرَةٌ",
+        "حَقِيبَةٌ",
+        "سَبُّورَةٌ"
+      ],
+      "answerIndex": 1,
+      "explanation": "مِسْطَرَةٌ is a ruler and مِمْحَاةٌ is an eraser.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-066",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"وَرَقَةٌ\" mean?",
+      "options": [
+        "Picture",
+        "Bag",
+        "Sheet of paper",
+        "Pencil case"
+      ],
+      "answerIndex": 2,
+      "explanation": "وَرَقَةٌ is a sheet of paper. It can also mean a leaf.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-067",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"اِمْتِحَانٌ\" mean?",
+      "options": [
+        "Answer",
+        "Question",
+        "Exam",
+        "Holiday"
+      ],
+      "answerIndex": 2,
+      "explanation": "اِمْتِحَانٌ is an exam or test.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-068",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "Which word means \"clock\" or \"watch\"?",
+      "options": [
+        "سَاعَةٌ",
+        "مِفْتَاحٌ",
+        "طَاوِلَةٌ",
+        "صُورَةٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "سَاعَةٌ is a clock, a watch or an hour. صُورَةٌ is a picture and طَاوِلَةٌ a table.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-069",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 3,
+      "question": "What does \"وَالِدَانِ\" mean?",
+      "options": [
+        "Parents",
+        "Grandparents",
+        "Brothers",
+        "Two boys"
+      ],
+      "answerIndex": 0,
+      "explanation": "وَالِدَانِ is the dual form: the two parents. Two boys is وَلَدَانِ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-070",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 3,
+      "question": "What does \"الْكِتَابُ عَلَى الْمَكْتَبِ\" mean?",
+      "options": [
+        "The book is under the desk",
+        "The book is in the library",
+        "The pen is on the desk",
+        "The book is on the desk"
+      ],
+      "answerIndex": 3,
+      "explanation": "عَلَى means on. Under is تَحْتَ and in is فِي.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-071",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "What does \"أَنَا\" mean?",
+      "options": [
+        "He",
+        "I",
+        "You",
+        "We"
+      ],
+      "answerIndex": 1,
+      "explanation": "أَنَا means I. نَحْنُ means we.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-072",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "What does \"هِيَ\" mean?",
+      "options": [
+        "I",
+        "They",
+        "She",
+        "He"
+      ],
+      "answerIndex": 2,
+      "explanation": "هِيَ is she and هُوَ is he.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-073",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "What does \"أَنْتَ\" mean?",
+      "options": [
+        "He",
+        "I",
+        "You (to a female)",
+        "You (to a male)"
+      ],
+      "answerIndex": 3,
+      "explanation": "أَنْتَ is for one male. For one female, say أَنْتِ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-074",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "Which pronoun means \"they\" (a group of males)?",
+      "options": [
+        "أَنْتُمْ",
+        "هُمْ",
+        "هُنَّ",
+        "نَحْنُ"
+      ],
+      "answerIndex": 1,
+      "explanation": "هُمْ is they (masculine). هُنَّ is they (feminine) and أَنْتُمْ is you (plural).",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-075",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "Which pronoun means \"they\" (a group of females)?",
+      "options": [
+        "هِيَ",
+        "أَنْتُنَّ",
+        "هُمْ",
+        "هُنَّ"
+      ],
+      "answerIndex": 3,
+      "explanation": "هُنَّ is they (feminine). أَنْتُنَّ is you for a group of females.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-076",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What does \"أَنْتُمْ\" mean?",
+      "options": [
+        "We",
+        "You (plural)",
+        "You (one female)",
+        "They"
+      ],
+      "answerIndex": 1,
+      "explanation": "أَنْتُمْ is used when speaking to a group.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-077",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "Complete: ___ طَالِبٌ (I am a student).",
+      "options": [
+        "أَنَا",
+        "نَحْنُ",
+        "هِيَ",
+        "هُوَ"
+      ],
+      "answerIndex": 0,
+      "explanation": "أَنَا طَالِبٌ means I am a student. Arabic needs no word for 'am' here.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-078",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "Complete: ___ مُدَرِّسٌ (He is a teacher).",
+      "options": [
+        "هِيَ",
+        "أَنَا",
+        "هُوَ",
+        "هُمْ"
+      ],
+      "answerIndex": 2,
+      "explanation": "هُوَ is he, and it matches the masculine noun مُدَرِّسٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-079",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "What is the feminine form of \"طَالِبٌ\"?",
+      "options": [
+        "طَالِبَةٌ",
+        "طُلَّابٌ",
+        "طَالِبَانِ",
+        "مَطْلُوبٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "Add ة (taa marbuta): طَالِبَةٌ is a female student.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-080",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "Which word is masculine (مُذَكَّر)?",
+      "options": [
+        "كِتَابٌ",
+        "غُرْفَةٌ",
+        "حَقِيبَةٌ",
+        "سَاعَةٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "كِتَابٌ has no taa marbuta. The other three end in ة and are feminine.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-081",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "Which ending is the most common sign of a feminine noun?",
+      "options": [
+        "ي",
+        "ة",
+        "ن",
+        "و"
+      ],
+      "answerIndex": 1,
+      "explanation": "Taa marbuta (ة) at the end usually shows a feminine noun.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-082",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the dual of \"قَلَمٌ\" (two pens)?",
+      "options": [
+        "قَلَمَةٌ",
+        "أَقْلَامٌ",
+        "قَلَمَانِ",
+        "قَلَمُونَ"
+      ],
+      "answerIndex": 2,
+      "explanation": "Add ـَانِ for two: قَلَمَانِ. أَقْلَامٌ is the plural.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-083",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the plural of \"قَلَمٌ\"?",
+      "options": [
+        "قَلَمَانِ",
+        "قَلَمَةٌ",
+        "قَلَمُونَ",
+        "أَقْلَامٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "أَقْلَامٌ is a broken plural: pens.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-084",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "What is the plural of \"بَيْتٌ\"?",
+      "options": [
+        "بُيُوتٌ",
+        "بَيْتَانِ",
+        "بَيْتُونَ",
+        "بَيْتَةٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "بُيُوتٌ is a broken plural: houses. بَيْتَانِ is two houses.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-085",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "What is the plural of \"وَلَدٌ\"?",
+      "options": [
+        "وَلَدُونَ",
+        "وَالِدٌ",
+        "أَوْلَادٌ",
+        "وَلَدَانِ"
+      ],
+      "answerIndex": 2,
+      "explanation": "أَوْلَادٌ is boys or children. وَلَدَانِ is two boys and وَالِدٌ is a father.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-086",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the feminine plural of \"طَالِبَةٌ\"?",
+      "options": [
+        "طَالِبُونَ",
+        "طَالِبَتَانِ",
+        "طَالِبٌ",
+        "طَالِبَاتٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "Replace ة with ـَاتٌ for the sound feminine plural: طَالِبَاتٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-087",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the dual of \"طَالِبَةٌ\" (two female students)?",
+      "options": [
+        "طَالِبُونَ",
+        "طَالِبَتَانِ",
+        "طَالِبَاتٌ",
+        "طَالِبَانِ"
+      ],
+      "answerIndex": 1,
+      "explanation": "The ة becomes ت before the dual ending: طَالِبَتَانِ. طَالِبَانِ is two students (masculine).",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-088",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "Complete: ___ بَيْتٌ (That is a house).",
+      "options": [
+        "هٰؤُلَاءِ",
+        "تِلْكَ",
+        "هٰذِهِ",
+        "ذٰلِكَ"
+      ],
+      "answerIndex": 3,
+      "explanation": "ذٰلِكَ is that for masculine nouns. تِلْكَ is that for feminine nouns.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-089",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "Complete: ___ مَدْرَسَةٌ (That is a school).",
+      "options": [
+        "هٰذَا",
+        "ذٰلِكَ",
+        "هٰؤُلَاءِ",
+        "تِلْكَ"
+      ],
+      "answerIndex": 3,
+      "explanation": "مَدْرَسَةٌ is feminine, so use تِلْكَ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-090",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "Complete: ___ طُلَّابٌ (These are students).",
+      "options": [
+        "ذٰلِكَ",
+        "هٰذِهِ",
+        "هٰؤُلَاءِ",
+        "هٰذَا"
+      ],
+      "answerIndex": 2,
+      "explanation": "هٰؤُلَاءِ means these and is used for a group of people.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-091",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What does the ending in \"كِتَابِي\" mean?",
+      "options": [
+        "your (your book)",
+        "his (his book)",
+        "my (my book)",
+        "her (her book)"
+      ],
+      "answerIndex": 2,
+      "explanation": "The ending ـِي means my: كِتَابِي is my book.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-092",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "How do you say \"his book\"?",
+      "options": [
+        "كِتَابُكَ",
+        "كِتَابُهُ",
+        "كِتَابِي",
+        "كِتَابُهَا"
+      ],
+      "answerIndex": 1,
+      "explanation": "The ending ـهُ means his. كِتَابُهَا is her book and كِتَابُكَ is your book.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-093",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "Which phrase means \"a big car\"?",
+      "options": [
+        "سَيَّارَةٌ كَبِيرَةٌ",
+        "سَيَّارَةٌ كَبِيرٌ",
+        "كَبِيرَةٌ سَيَّارَةٌ",
+        "سَيَّارَةٌ صَغِيرَةٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "The adjective comes after the noun and matches its gender. صَغِيرَةٌ means small.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-094",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What does adding \"الْ\" to \"بَيْتٌ\" (الْبَيْتُ) do?",
+      "options": [
+        "It means \"the house\"",
+        "It means \"my house\"",
+        "It means \"a small house\"",
+        "It means \"two houses\""
+      ],
+      "answerIndex": 0,
+      "explanation": "الْ means the. The tanween (ـٌ) becomes a single damma: الْبَيْتُ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-095",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "Which word is a \"sun letter\" word, where the ل of الْ is not pronounced?",
+      "options": [
+        "الْبَيْتُ",
+        "الشَّمْسُ",
+        "الْقَمَرُ",
+        "الْكِتَابُ"
+      ],
+      "answerIndex": 1,
+      "explanation": "In الشَّمْسُ we say ash-shams, not al-shams. ق, ب and ك are moon letters, so the ل is heard.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-096",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What number is \"وَاحِدٌ\"?",
+      "options": [
+        "9",
+        "10",
+        "2",
+        "1"
+      ],
+      "answerIndex": 3,
+      "explanation": "وَاحِدٌ is one.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-097",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What number is \"خَمْسَةٌ\"?",
+      "options": [
+        "5",
+        "15",
+        "6",
+        "4"
+      ],
+      "answerIndex": 0,
+      "explanation": "خَمْسَةٌ is five.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-098",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "Which word means eight?",
+      "options": [
+        "ثَمَانِيَةٌ",
+        "ثَلَاثَةٌ",
+        "تِسْعَةٌ",
+        "سَبْعَةٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "ثَمَانِيَةٌ is eight. ثَلَاثَةٌ is three, سَبْعَةٌ seven and تِسْعَةٌ nine.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-099",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "Which word means four?",
+      "options": [
+        "سِتَّةٌ",
+        "اِثْنَانِ",
+        "أَرْبَعَةٌ",
+        "خَمْسَةٌ"
+      ],
+      "answerIndex": 2,
+      "explanation": "أَرْبَعَةٌ is four. خَمْسَةٌ is five, سِتَّةٌ six and اِثْنَانِ two.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-100",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What is ثَلَاثَةٌ + أَرْبَعَةٌ?",
+      "options": [
+        "ثَمَانِيَةٌ",
+        "سَبْعَةٌ",
+        "سِتَّةٌ",
+        "تِسْعَةٌ"
+      ],
+      "answerIndex": 1,
+      "explanation": "3 + 4 = 7, and seven is سَبْعَةٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-101",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What number is \"عِشْرُونَ\"?",
+      "options": [
+        "12",
+        "10",
+        "20",
+        "30"
+      ],
+      "answerIndex": 2,
+      "explanation": "عِشْرُونَ is twenty. عَشَرَةٌ is ten and ثَلَاثُونَ is thirty.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-102",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 3,
+      "question": "What number is \"مِائَةٌ\"?",
+      "options": [
+        "10",
+        "1000",
+        "50",
+        "100"
+      ],
+      "answerIndex": 3,
+      "explanation": "مِائَةٌ is one hundred. أَلْفٌ is one thousand.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-103",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What does \"يَوْمُ الْأَحَدِ\" mean?",
+      "options": [
+        "Monday",
+        "Sunday",
+        "Saturday",
+        "Friday"
+      ],
+      "answerIndex": 1,
+      "explanation": "يَوْمُ الْأَحَدِ is Sunday. The name comes from the number one.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-104",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"يَوْمُ الْخَمِيسِ\" mean?",
+      "options": [
+        "Thursday",
+        "Tuesday",
+        "Wednesday",
+        "Friday"
+      ],
+      "answerIndex": 0,
+      "explanation": "الْخَمِيسُ is linked to خَمْسَةٌ (five): the fifth day, counting from Sunday.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-105",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "Which day comes before \"يَوْمُ الْخَمِيسِ\" (Thursday)?",
+      "options": [
+        "يَوْمُ الْجُمُعَةِ",
+        "يَوْمُ الْأَرْبِعَاءِ",
+        "يَوْمُ السَّبْتِ",
+        "يَوْمُ الثُّلَاثَاءِ"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wednesday, يَوْمُ الْأَرْبِعَاءِ, comes before Thursday.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-106",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"الْيَوْمَ\" mean?",
+      "options": [
+        "Tomorrow",
+        "Every week",
+        "Yesterday",
+        "Today"
+      ],
+      "answerIndex": 3,
+      "explanation": "الْيَوْمَ is today. غَدًا is tomorrow and أَمْسِ is yesterday.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-107",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"غَدًا\" mean?",
+      "options": [
+        "Today",
+        "Tomorrow",
+        "Yesterday",
+        "Now"
+      ],
+      "answerIndex": 1,
+      "explanation": "غَدًا is tomorrow. Now is الْآنَ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-108",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What does \"مَسَاءُ الْخَيْرِ\" mean?",
+      "options": [
+        "Goodbye",
+        "Good morning",
+        "Welcome",
+        "Good evening"
+      ],
+      "answerIndex": 3,
+      "explanation": "مَسَاءٌ is evening. Good morning is صَبَاحُ الْخَيْرِ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-109",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What is the reply to \"السَّلَامُ عَلَيْكُمْ\"?",
+      "options": [
+        "شُكْرًا",
+        "مَعَ السَّلَامَةِ",
+        "وَعَلَيْكُمُ السَّلَامُ",
+        "صَبَاحُ الْخَيْرِ"
+      ],
+      "answerIndex": 2,
+      "explanation": "وَعَلَيْكُمُ السَّلَامُ means 'and peace be upon you too'.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-110",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What does \"كَيْفَ حَالُكَ؟\" mean?",
+      "options": [
+        "How are you?",
+        "What is your name?",
+        "Where are you from?",
+        "How old are you?"
+      ],
+      "answerIndex": 0,
+      "explanation": "كَيْفَ means how. The question asks how you are.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-111",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"مَا اسْمُكَ؟\" mean?",
+      "options": [
+        "Where do you live?",
+        "What is this?",
+        "What is your name?",
+        "How are you?"
+      ],
+      "answerIndex": 2,
+      "explanation": "اِسْمٌ is a name, and the ending ـكَ means your.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-112",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "Which question word means \"where\"?",
+      "options": [
+        "أَيْنَ",
+        "مَنْ",
+        "مَتَى",
+        "كَيْفَ"
+      ],
+      "answerIndex": 0,
+      "explanation": "أَيْنَ is where, مَتَى when, مَنْ who and كَيْفَ how.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-113",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"شَرِبَ\" mean?",
+      "options": [
+        "He read",
+        "He drank",
+        "He ate",
+        "He wrote"
+      ],
+      "answerIndex": 1,
+      "explanation": "شَرِبَ is he drank. أَكَلَ is he ate.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-114",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"ذَهَبَ\" mean?",
+      "options": [
+        "He went",
+        "He sat",
+        "He slept",
+        "He came back"
+      ],
+      "answerIndex": 0,
+      "explanation": "ذَهَبَ is he went. رَجَعَ is he came back.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-115",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"قَرَأَ\" mean?",
+      "options": [
+        "He listened",
+        "He wrote",
+        "He played",
+        "He read"
+      ],
+      "answerIndex": 3,
+      "explanation": "قَرَأَ is he read. كَتَبَ is he wrote.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-116",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"أَلْعَبُ كُرَةَ الْقَدَمِ\" mean?",
+      "options": [
+        "I play basketball",
+        "I watch football",
+        "I play football",
+        "I buy a ball"
+      ],
+      "answerIndex": 2,
+      "explanation": "أَلْعَبُ is I play, and كُرَةُ الْقَدَمِ is football.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-117",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 3,
+      "question": "Which word means \"she writes\"?",
+      "options": [
+        "يَكْتُبُ",
+        "نَكْتُبُ",
+        "تَكْتُبُ",
+        "أَكْتُبُ"
+      ],
+      "answerIndex": 2,
+      "explanation": "تَـ is used for she: هِيَ تَكْتُبُ. يَكْتُبُ is he writes, أَكْتُبُ I write and نَكْتُبُ we write.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-118",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 3,
+      "question": "Which word means \"we go\"?",
+      "options": [
+        "أَذْهَبُ",
+        "نَذْهَبُ",
+        "تَذْهَبُ",
+        "يَذْهَبُ"
+      ],
+      "answerIndex": 1,
+      "explanation": "The prefix نَـ shows we: نَحْنُ نَذْهَبُ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-119",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 3,
+      "question": "What does \"أَنَامُ فِي السَّاعَةِ التَّاسِعَةِ\" mean?",
+      "options": [
+        "I wake up at nine o'clock",
+        "I eat at nine o'clock",
+        "I sleep at seven o'clock",
+        "I sleep at nine o'clock"
+      ],
+      "answerIndex": 3,
+      "explanation": "أَنَامُ is I sleep. التَّاسِعَةُ is the ninth, so nine o'clock.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-120",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 3,
+      "question": "What does \"أَسْتَيْقِظُ مُبَكِّرًا\" mean?",
+      "options": [
+        "I study at night",
+        "I arrive early",
+        "I wake up early",
+        "I sleep late"
+      ],
+      "answerIndex": 2,
+      "explanation": "أَسْتَيْقِظُ is I wake up and مُبَكِّرًا is early.",
       "status": "draft"
     }
   ]

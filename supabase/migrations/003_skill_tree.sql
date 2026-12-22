@@ -147,3 +147,9 @@ begin
   end if;
   return new;
 end $$;
+
+-- New fitness challenge for every family that does not have it yet: hang from a bar for 30 seconds.
+insert into public.challenges (family_id, title, kind, target, xp, coins)
+select f.id, 'Dead Hang', 'timed', 30, 30, 10
+from public.families f
+where not exists (select 1 from public.challenges c where c.family_id = f.id and c.title = 'Dead Hang');

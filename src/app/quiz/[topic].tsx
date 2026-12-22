@@ -1,3 +1,4 @@
+import { MixedText } from '@/components/MixedText';
 import { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -123,7 +124,7 @@ export default function Quiz() {
   const right = picked === q.answerIndex;
   return (
     <Screen>
-      <TopBar title={shortTopic(q.topic)} sub={`${subject} · Cambridge Stage 8`} />
+      <TopBar title={shortTopic(q.topic)} sub={subject === 'Arabic' ? 'Arabic · Grade 8' : `${subject} · Cambridge Stage 8`} />
       <View style={{ gap: 8 }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Muted>Question {i + 1} of {total}</Muted>
@@ -146,7 +147,7 @@ export default function Quiz() {
       ) : null}
 
       <Card style={{ paddingVertical: 22 }}>
-        <Text style={{ fontFamily: F.head, fontSize: 22, color: C.text, lineHeight: 30 }}>{q.question}</Text>
+        <MixedText style={{ fontFamily: F.head, fontSize: 22, color: C.text, lineHeight: 30 }}>{q.question}</MixedText>
       </Card>
 
       {(eagleUses > 0 || retries > 0) && picked === null ? (
@@ -193,7 +194,7 @@ export default function Quiz() {
               <View style={{ width: 32, height: 32, borderRadius: 4, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontFamily: F.bodyBold, color: C.text }}>{'ABCD'[idx]}</Text>
               </View>
-              <Text style={[s.bodyMd, { flex: 1, fontSize: 16 }]}>{opt}</Text>
+              <MixedText style={[s.bodyMd, { flex: 1, fontSize: 16 }]}>{opt}</MixedText>
             </Pressable>
           );
         })}
@@ -204,7 +205,7 @@ export default function Quiz() {
           <Text style={[s.bodyMd, { fontFamily: F.bodyBold }]}>
             {right ? 'Correct! +10 XP, +1 coin' : `Not quite. The answer is ${'ABCD'[q.answerIndex]}.`}
           </Text>
-          <Text style={[s.body, { fontSize: 14, color: '#D5DCE6' }]}>{q.explanation}</Text>
+          <MixedText style={[s.body, { fontSize: 14, color: '#D5DCE6' }]} arabicScale={1.25}>{q.explanation}</MixedText>
         </View>
       ) : null}
       {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>Could not save: {error}</Text> : null}

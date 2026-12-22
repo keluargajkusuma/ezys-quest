@@ -5,7 +5,7 @@ import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { questionsFor, shortTopic } from '@/lib/questions';
-import { dayKey, quizBoost, quizReward, shuffle, skillLevels, skillState } from '@/lib/rules';
+import { coinQuizzesLeft, COIN_QUIZZES_PER_DAY, dayKey, quizBoost, quizReward, shuffle, skillLevels, skillState } from '@/lib/rules';
 import { EAGLE_REMOVES, EAGLE_USES, SECOND_RETRIES } from '@/lib/items';
 import { Button, Card, Muted, Screen, TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
@@ -13,6 +13,8 @@ import { C, F } from '@/lib/theme';
 export default function Quiz() {
   const { topic } = useLocalSearchParams<{ topic: string }>();
   const { snap, act } = useSignedIn();
+  // Decided when the quiz opens, so finishing it does not change the answer.
+  const [paysCoins] = useState(() => coinQuizzesLeft(snap) > 0);
   const questions = useMemo(() => shuffle(questionsFor(topic ?? '')).slice(0, 10), [topic]);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -67,7 +69,7 @@ export default function Quiz() {
     setSaving(true);
     setError(null);
     try {
-      await act((st) => st.recordQuiz({ subject, topic: topic!, correct, total, ...quizReward(correct, total) }));
+      await act((st) => st.recordQuiz({ subject, topic: topic!, correct, total, ...quizReward(correct, total), ...(paysCoins ? {} : { coins: 0 }) }));
       setDone(true);
     } catch (e) {
       setError((e as Error).message);
@@ -97,7 +99,7 @@ export default function Quiz() {
     const base = quizReward(correct, total);
     const pct = Math.round((correct / total) * 100);
     const boost = quizBoost(levels, dayKey(new Date()), subject, pct >= 80);
-    const r = { xp: base.xp + Math.round(base.xp * boost.xp), coins: base.coins + Math.ceil(base.coins * boost.coins) };
+    const r = { xp: base.xp + Math.round(base.xp * boost.xp), coins: paysCoins ? base.coins + Math.ceil(base.coins * boost.coins) : 0 };
     return (
       <Screen>
         <View style={{ alignItems: 'center', gap: 10, marginTop: 40 }}>
@@ -120,6 +122,11 @@ export default function Quiz() {
             <Muted>coins</Muted>
           </Card>
         </View>
+        {!paysCoins ? (
+          <Muted style={{ textAlign: 'center' }}>
+            Only the first {COIN_QUIZZES_PER_DAY} quizzes each day earn coins. Extra practice still earns XP and trains your skills.
+          </Muted>
+        ) : null}
         <Button title="Back to home" onPress={() => router.dismissTo('/home')} />
         <Button title="Retry quiz" kind="ghost" onPress={() => router.replace({ pathname: '/quiz/[topic]', params: { topic: topic! } })} />
       </Screen>

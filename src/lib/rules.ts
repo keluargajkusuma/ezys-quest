@@ -24,6 +24,15 @@ export function quizReward(correct: number, total: number): { xp: number; coins:
   return { xp: correct * XP_PER_CORRECT + bonus, coins: correct };
 }
 
+/** Quizzes a day that earn coins. Later quizzes still earn XP, so extra practice is never wasted. */
+export const COIN_QUIZZES_PER_DAY = 4;
+
+/** How many more quizzes today will still earn coins. */
+export function coinQuizzesLeft(s: Pick<Snapshot, 'attempts'>, now = new Date()): number {
+  const today = dayKey(now);
+  return Math.max(0, COIN_QUIZZES_PER_DAY - s.attempts.filter((a) => dayKey(a.createdAt) === today).length);
+}
+
 export function rankTitle(level: number): string {
   if (level >= 15) return 'Legend';
   if (level >= 10) return 'Knight';

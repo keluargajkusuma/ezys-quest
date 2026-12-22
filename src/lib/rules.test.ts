@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeStats, dailyQuests, quizReward, streak, bonusDays, owns, skillState } from './rules.ts';
+import { coinQuizzesLeft, computeStats, dailyQuests, quizReward, streak, bonusDays, owns, skillState } from './rules.ts';
 import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
 import { battleForWeek, battleStats } from './boss.ts';
@@ -255,4 +255,15 @@ test('celebrations: nothing on a new phone, then each new level, badge and chest
   assert.equal(kinds[kinds.length - 1], 'level');
   // Seen once, never again.
   assert.deepEqual(newCelebrations(s, r.seen, now).show, []);
+});
+
+test('coins: the first four quizzes of a day pay coins, later ones only XP', () => {
+  const s = base();
+  const now = new Date('2026-12-23T18:00:00');
+  assert.equal(coinQuizzesLeft(s, now), 4);
+  for (let i = 0; i < 3; i++) s.attempts.push({ id: `c${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-23', 8 + i) });
+  s.attempts.push({ id: 'old', childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-22') });
+  assert.equal(coinQuizzesLeft(s, now), 1);
+  s.attempts.push({ id: 'c4', childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-23', 12) });
+  assert.equal(coinQuizzesLeft(s, now), 0);
 });

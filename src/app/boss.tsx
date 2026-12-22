@@ -44,6 +44,7 @@ export default function BossScreen() {
       <Card style={{ alignItems: 'center', borderWidth: 1, borderColor: b.boss.color + '66', gap: 8 }}>
         <Label color={b.boss.color}>BOSS</Label>
         <Text style={{ fontFamily: F.head, fontSize: 26, color: C.text, letterSpacing: 1 }}>{b.boss.name.toUpperCase()}</Text>
+        <Muted>Powered up to match your ATK {b.scaledTo.atk} · DEF {b.scaledTo.def}</Muted>
         <Hit trigger={hit}>
           <Float distance={6} duration={1300}>
             <BossArt boss={b.boss} size={180} defeated={b.status === 'won'} />
@@ -89,8 +90,9 @@ export default function BossScreen() {
           <H2>How to fight</H2>
           <Muted>Every correct quiz answer hits for {3 + atk}. Every approved fitness challenge hits for {challengeDamage(atk)}.</Muted>
           <Muted>
-            At the end of each day the boss hits back for {missDamage(def)} for every daily quest you skipped
+            At the end of each day the boss hits back for {missDamage(def, b.boss.power)} for every daily quest you skipped
             (2 quizzes and 1 challenge). A stronger weapon raises ATK, stronger armor raises DEF.
+            Each Monday the new boss grows to match your gear, and so does its treasure chest.
           </Muted>
           <Muted>Win before Sunday ends to open a chest: +{b.boss.coins} coins and +{b.boss.xp} XP.</Muted>
         </Card>

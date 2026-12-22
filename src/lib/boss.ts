@@ -3,6 +3,7 @@
 import type { Purchase, Snapshot } from './types';
 import { GEAR_ITEMS } from './items.ts';
 import { dayKey, daysBetween, shiftDay, weekStart } from './days.ts';
+import { boostOn, skillLevels, type SkillLevels } from './skills.ts';
 
 export interface Boss {
   id: string;
@@ -29,12 +30,16 @@ export const challengeDamage = (atk: number) => 20 + 3 * atk;
 /** Boss hit for each daily quest left undone (2 quizzes and 1 challenge a day). */
 export const missDamage = (def: number) => Math.max(3, 12 - def);
 
-/** Battle ATK and DEF: the best weapon and armor Ezy owned at that moment. */
-export function battleStats(purchases: Purchase[], at: string = new Date().toISOString()): { atk: number; def: number } {
+/** Battle ATK and DEF: the best weapon and armor Ezy owned at that moment, plus skill bonuses. */
+export function battleStats(purchases: Purchase[], at: string = new Date().toISOString(), lv?: SkillLevels): { atk: number; def: number } {
   const best = (kind: 'armor' | 'weapon') =>
     Math.max(...GEAR_ITEMS.filter((g) => g.kind === kind && (g.price === 0 || purchases.some((p) => p.itemId === g.id && p.createdAt <= at)))
       .map((g) => g.power ?? 0));
-  return { atk: best('weapon'), def: best('armor') };
+  const day = dayKey(at);
+  return {
+    atk: best('weapon') + (lv ? boostOn(lv, 'atk', day) : 0),
+    def: best('armor') + (lv ? boostOn(lv, 'def', day) : 0),
+  };
 }
 
 export interface BattleEvent {
@@ -49,6 +54,8 @@ export interface Battle {
   boss: Boss;
   bossHp: number;
   heroHp: number;
+  /** Hero HP at the start of the week, with skill bonuses. */
+  heroMax: number;
   status: 'fighting' | 'won' | 'lost';
   /** Days left in the week, today included. */
   daysLeft: number;
@@ -74,16 +81,19 @@ export function battleForWeek(s: History, day: string, now = new Date()): Battle
   };
   const byId = new Map(s.challenges.map((c) => [c.id, c]));
   const events: BattleEvent[] = [];
+  const lv = skillLevels(s, now);
+  const dmg = (base: number, at: string, challenge: boolean) =>
+    Math.round(base * (1 + boostOn(lv, 'dmgAll', dayKey(at)) + (challenge ? boostOn(lv, 'dmgChallenge', dayKey(at)) : 0)));
 
   for (const a of s.attempts) {
     if (!inWeek(a.createdAt) || a.correct <= 0) continue;
-    const { atk } = battleStats(s.purchases, a.createdAt);
-    events.push({ at: a.createdAt, who: 'hero', dmg: quizDamage(a.correct, atk), text: `${a.subject} quiz: ${a.correct} correct` });
+    const { atk } = battleStats(s.purchases, a.createdAt, lv);
+    events.push({ at: a.createdAt, who: 'hero', dmg: dmg(quizDamage(a.correct, atk), a.createdAt, false), text: `${a.subject} quiz: ${a.correct} correct` });
   }
   for (const x of s.submissions) {
     if (!inWeek(x.createdAt) || x.status !== 'approved') continue;
-    const { atk } = battleStats(s.purchases, x.createdAt);
-    events.push({ at: x.createdAt, who: 'hero', dmg: challengeDamage(atk), text: byId.get(x.challengeId)?.title ?? 'Fitness challenge' });
+    const { atk } = battleStats(s.purchases, x.createdAt, lv);
+    events.push({ at: x.createdAt, who: 'hero', dmg: dmg(challengeDamage(atk), x.createdAt, true), text: byId.get(x.challengeId)?.title ?? 'Fitness challenge' });
   }
   // The boss strikes at the end of each finished day, once for every quest left undone.
   for (let d = week; d <= end && d < today; d = shiftDay(d, 1)) {
@@ -93,13 +103,14 @@ export function battleForWeek(s: History, day: string, now = new Date()): Battle
     if (missed <= 0) continue;
     const [y, m, dd] = d.split('-').map(Number);
     const at = new Date(y, m - 1, dd, 23, 59, 59).toISOString();
-    const { def } = battleStats(s.purchases, at);
+    const { def } = battleStats(s.purchases, at, lv);
     events.push({ at, who: 'boss', dmg: missed * missDamage(def), text: `${missed} quest${missed > 1 ? 's' : ''} skipped` });
   }
   events.sort((a, b) => a.at.localeCompare(b.at));
 
   let bossHp = boss.hp;
-  let heroHp = HERO_HP;
+  const heroMax = HERO_HP + Math.round(boostOn(lv, 'heroHp', week));
+  let heroHp = heroMax;
   let status: Battle['status'] = 'fighting';
   const log: BattleEvent[] = [];
   for (const e of events) {
@@ -111,7 +122,7 @@ export function battleForWeek(s: History, day: string, now = new Date()): Battle
     else if (heroHp === 0) status = 'lost';
   }
   if (status === 'fighting' && today > end) status = 'lost'; // the boss got away
-  return { week, boss, bossHp, heroHp, status, daysLeft: Math.max(0, daysBetween(today, end) + 1), log };
+  return { week, boss, bossHp, heroHp, heroMax, status, daysLeft: Math.max(0, daysBetween(today, end) + 1), log };
 }
 
 /** Every week since bosses started, oldest first, up to this week. */

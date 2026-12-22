@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { allBattles, battleStats, challengeDamage, HERO_HP, missDamage } from '@/lib/boss';
+import { allBattles, battleStats, challengeDamage, missDamage } from '@/lib/boss';
+import { skillLevels } from '@/lib/rules';
 import { storage } from '@/lib/storage';
 import { Card, H2, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { BossArt } from '@/components/BossArt';
@@ -19,7 +20,7 @@ export default function BossScreen() {
   const battles = allBattles(snap);
   const b = battles[battles.length - 1];
   const last = battles.length > 1 ? battles[battles.length - 2] : null;
-  const { atk, def } = battleStats(snap.purchases);
+  const { atk, def } = battleStats(snap.purchases, undefined, skillLevels(snap));
 
   useFocusEffect(useCallback(() => {
     refresh();
@@ -29,7 +30,7 @@ export default function BossScreen() {
   const key = `${SEEN_KEY}:${b.week}`;
   const [from] = useState(() => {
     const raw = storage.getItem(key);
-    return raw ? (JSON.parse(raw) as { bossHp: number; heroHp: number }) : { bossHp: b.boss.hp, heroHp: HERO_HP };
+    return raw ? (JSON.parse(raw) as { bossHp: number; heroHp: number }) : { bossHp: b.boss.hp, heroHp: b.heroMax };
   });
   useEffect(() => {
     storage.setItem(key, JSON.stringify({ bossHp: b.bossHp, heroHp: b.heroHp }));
@@ -63,9 +64,9 @@ export default function BossScreen() {
           <Text style={{ fontFamily: F.head, fontSize: 18, color: C.text }}>{snap.childName.toUpperCase()}</Text>
           <View style={[s.row, { justifyContent: 'space-between' }]}>
             <Muted>Your HP</Muted>
-            <Muted>{b.heroHp} / {HERO_HP}</Muted>
+            <Muted>{b.heroHp} / {b.heroMax}</Muted>
           </View>
-          <SlideBar from={from.heroHp / HERO_HP} to={b.heroHp / HERO_HP} color={C.cyan} track={C.bg} />
+          <SlideBar from={from.heroHp / b.heroMax} to={b.heroHp / b.heroMax} color={C.cyan} track={C.bg} />
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Label color={C.fire}>ATK {atk}</Label>
             <Label color={C.cyan}>DEF {def}</Label>

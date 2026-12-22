@@ -1,13 +1,13 @@
-import { useCallback, useState } from 'react';
-import Svg, { Line } from 'react-native-svg';
-import { Pressable, Text, View } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import Svg, { Circle, Line } from 'react-native-svg';
+import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { owns, skillState, type SkillState } from '@/lib/rules';
+import { owns, skillLevels, skillState, type SkillState } from '@/lib/rules';
 import { battleStats } from '@/lib/boss';
 import { Pop } from '@/components/motion';
 import {
-  GEAR_ITEMS, LEVEL_UP_PRICES, MAX_SKILL_LEVEL, RUST_AFTER_DAYS, SKILL_BRANCHES, SKILLS, skillById, skillItemId,
+  GEAR_ITEMS, LEVEL_UP_PRICES, MAX_SKILL_LEVEL, RUST_AFTER_DAYS, SKILL_BRANCHES, SKILLS, skillById, skillEffect, skillItemId, TRAINING_TEXT,
   type Item, type SkillDef, type SkillId,
 } from '@/lib/items';
 import type { ItemKind, Snapshot } from '@/lib/types';
@@ -27,13 +27,13 @@ export default function Profile() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [gearTab, setGearTab] = useState<ItemKind>('armor');
-  const [picked, setPicked] = useState<SkillId>('eagle');
+  const [picked, setPicked] = useState<SkillId>('spark');
 
   const c = snap.character;
   const tab = SECTIONS.find((x) => x.kind === gearTab) ?? SECTIONS[0];
   const tier = GEAR_ITEMS.filter((i) => i.kind === gearTab).sort((a, b) => a.price - b.price);
   // Battles use the best gear Ezy owns; equipping only changes the look.
-  const { atk, def } = battleStats(snap.purchases);
+  const { atk, def } = battleStats(snap.purchases, undefined, skillLevels(snap));
 
   const run = async (key: string, fn: Parameters<typeof act>[0]) => {
     setBusy(key);
@@ -82,8 +82,9 @@ export default function Profile() {
 
       <H2>Skill tree</H2>
       <Muted>
-        Start at the top. Deeper skills need several skills below them at once, from different branches. Each level
-        costs coins and needs training. Skills get rusty if you skip training for {RUST_AFTER_DAYS} days.
+        Start in the centre and grow outwards. Outer skills need the skills next to them, and some need two branches at
+        once. Each level costs coins and needs training. Skills get rusty if you skip training for {RUST_AFTER_DAYS} days.
+        Swipe sideways to see the whole tree.
       </Muted>
       <SkillTree snap={snap} picked={picked} onPick={(id) => { setPicked(id); setConfirm(null); }} />
       <SkillRow
@@ -174,87 +175,92 @@ const isBlocked = (snap: Snapshot, def: SkillDef) =>
 
 const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const BRANCH_COLOR = { mind: C.cyan, body: C.fire, spirit: C.amber } as const;
-const NODE = 58;
-const ROW = 124;
-const TOP = 44;
+const NODE = 54;
+const RING = 112;
+const SIZE = 2 * (3 * RING + 72);
 
 function SkillTree({ snap, picked, onPick }: { snap: Snapshot; picked: SkillId; onPick: (id: SkillId) => void }) {
-  const [w, setW] = useState(340);
-  const rows = Math.max(...SKILLS.map((d) => d.pos.row)) + 2; // one more row for the "more soon" slot
-  const h = TOP + rows * ROW - 30;
-  const at = (d: SkillDef) => ({ x: d.pos.x * w, y: TOP + d.pos.row * ROW + NODE / 2 });
-  const tip = SKILLS.reduce((a, d) => (d.pos.row > a.pos.row ? d : a));
-  const more = { x: 0.5 * w, y: TOP + (rows - 1) * ROW + 22 };
+  const scroller = useRef<ScrollViewInstance>(null);
+  const at = (d: SkillDef) => {
+    const a = (d.pos.angle * Math.PI) / 180;
+    return { x: SIZE / 2 + Math.cos(a) * d.pos.ring * RING, y: SIZE / 2 + Math.sin(a) * d.pos.ring * RING };
+  };
+  const colorOf = (d: SkillDef) => (d.branch === 'core' ? C.text : BRANCH_COLOR[d.branch]);
   return (
-    <View style={[s.card, { padding: 0, height: h }]} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
-      <Svg width={w} height={h} style={{ position: 'absolute' }}>
-        {SKILLS.flatMap((d) =>
-          (d.requires ?? []).map((n) => {
-            const from = skillById(n.skill);
-            if (!from) return null;
-            const a = at(from);
-            const b = at(d);
-            const met = owns(snap, skillItemId(n.skill, n.level));
-            return (
-              <Line
-                key={`${n.skill}-${d.id}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                stroke={met ? BRANCH_COLOR[from.branch] : C.line} strokeWidth={3} strokeDasharray={met ? undefined : '6 5'}
-              />
-            );
-          }),
-        )}
-        <Line x1={at(tip).x} y1={at(tip).y} x2={more.x} y2={more.y} stroke={C.line} strokeWidth={2} strokeDasharray="4 6" />
-      </Svg>
-      {SKILL_BRANCHES.map((b) => {
-        const root = SKILLS.find((d) => d.branch === b.id && d.pos.row === 0);
-        if (!root) return null;
-        return (
-          <View key={b.id} style={{ position: 'absolute', top: 8, left: root.pos.x * w - 50, width: 100, alignItems: 'center' }}>
-            <Text style={{ fontFamily: F.head, fontSize: 14, letterSpacing: 1, color: BRANCH_COLOR[b.id] }}>{b.name.toUpperCase()}</Text>
+    <View style={[s.card, { padding: 0, overflow: 'hidden' }]}>
+      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 16, paddingTop: 12 }}>
+        {SKILL_BRANCHES.map((b) => (
+          <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: BRANCH_COLOR[b.id] }} />
+            <Text style={{ fontFamily: F.head, fontSize: 12, letterSpacing: 1, color: BRANCH_COLOR[b.id] }}>{b.name.toUpperCase()}</Text>
+            <Text style={{ fontFamily: F.body, fontSize: 11, color: C.muted }}>{b.trains}</Text>
           </View>
-        );
-      })}
-      {SKILLS.map((def) => {
-        const st = skillState(snap, def.id);
-        const blocked = isBlocked(snap, def);
-        const on = picked === def.id;
-        const color = BRANCH_COLOR[def.branch];
-        const ring = st.rusty ? C.fire : st.unlocked ? color : blocked ? C.line : color + '88';
-        const p = at(def);
-        return (
-          <Pressable
-            key={def.id}
-            accessibilityRole="button"
-            accessibilityLabel={`${def.name}, ${st.unlocked ? `level ${st.level}` : blocked ? 'locked' : 'ready to unlock'}`}
-            accessibilityState={{ selected: on }}
-            onPress={() => onPick(def.id)}
-            style={{ position: 'absolute', left: p.x - 48, top: p.y - NODE / 2, width: 96, alignItems: 'center' }}
-          >
-            <View
-              style={{
-                width: NODE, height: NODE, borderRadius: NODE / 2, alignItems: 'center', justifyContent: 'center',
-                backgroundColor: st.unlocked ? color + '22' : C.bg, borderWidth: on ? 3 : 2, borderColor: on ? C.text : ring,
-              }}
-            >
-              <Text style={{ fontFamily: F.head, fontSize: 18, color: st.unlocked ? color : C.muted, opacity: blocked ? 0.5 : 1 }}>
-                {blocked ? '🔒' : initials(def.name)}
-              </Text>
-            </View>
-            <View style={{ marginTop: -10, backgroundColor: C.card, borderRadius: 8, paddingHorizontal: 6, borderWidth: 1, borderColor: ring }}>
-              <Text style={{ fontFamily: F.bodyBold, fontSize: 10, color: st.unlocked ? C.amber : C.muted }}>LV {st.level}</Text>
-            </View>
-            <Text numberOfLines={2} style={{ fontFamily: F.bodyMd, fontSize: 11, color: on ? C.text : C.muted, textAlign: 'center', marginTop: 2 }}>
-              {def.name}
-            </Text>
-          </Pressable>
-        );
-      })}
-      <View style={{ position: 'absolute', left: more.x - 48, top: more.y - 22, width: 96, alignItems: 'center' }}>
-        <View style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderStyle: 'dashed', borderColor: C.line, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontFamily: F.head, color: C.muted, fontSize: 18 }}>?</Text>
-        </View>
-        <Text style={{ fontFamily: F.body, fontSize: 10, color: C.muted, marginTop: 2 }}>More soon</Text>
+        ))}
       </View>
+      <ScrollView
+        ref={scroller}
+        horizontal
+        showsHorizontalScrollIndicator
+        onLayout={(e) => scroller.current?.scrollTo({ x: (SIZE - e.nativeEvent.layout.width) / 2, animated: false })}
+      >
+        <View style={{ width: SIZE, height: SIZE }}>
+          <Svg width={SIZE} height={SIZE} style={{ position: 'absolute' }}>
+            {[1, 2, 3].map((r) => (
+              <Circle key={r} cx={SIZE / 2} cy={SIZE / 2} r={r * RING} stroke={C.line} strokeWidth={1} strokeDasharray="2 8" fill="none" />
+            ))}
+            {SKILLS.flatMap((d) =>
+              (d.requires ?? []).map((n) => {
+                const from = skillById(n.skill);
+                if (!from) return null;
+                const a = at(from);
+                const b = at(d);
+                const met = owns(snap, skillItemId(n.skill, n.level));
+                return (
+                  <Line
+                    key={`${n.skill}-${d.id}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+                    stroke={met ? colorOf(d) : C.line} strokeWidth={3} strokeDasharray={met ? undefined : '6 5'}
+                  />
+                );
+              }),
+            )}
+          </Svg>
+          {SKILLS.map((def) => {
+            const st = skillState(snap, def.id);
+            const blocked = isBlocked(snap, def);
+            const on = picked === def.id;
+            const color = colorOf(def);
+            const ring = st.rusty ? C.fire : st.unlocked ? color : blocked ? C.line : color + '88';
+            const p = at(def);
+            return (
+              <Pressable
+                key={def.id}
+                accessibilityRole="button"
+                accessibilityLabel={`${def.name}, ${st.unlocked ? `level ${st.level}` : blocked ? 'locked' : 'ready to unlock'}`}
+                accessibilityState={{ selected: on }}
+                onPress={() => onPick(def.id)}
+                style={{ position: 'absolute', left: p.x - 48, top: p.y - NODE / 2, width: 96, alignItems: 'center' }}
+              >
+                <View
+                  style={{
+                    width: NODE, height: NODE, borderRadius: NODE / 2, alignItems: 'center', justifyContent: 'center',
+                    backgroundColor: st.unlocked ? color + '22' : C.bg, borderWidth: on ? 3 : 2, borderColor: on ? C.text : ring,
+                  }}
+                >
+                  <Text style={{ fontFamily: F.head, fontSize: 17, color: st.unlocked ? color : C.muted, opacity: blocked ? 0.5 : 1 }}>
+                    {blocked ? '🔒' : initials(def.name)}
+                  </Text>
+                </View>
+                <View style={{ marginTop: -10, backgroundColor: C.card, borderRadius: 8, paddingHorizontal: 6, borderWidth: 1, borderColor: ring }}>
+                  <Text style={{ fontFamily: F.bodyBold, fontSize: 10, color: st.unlocked ? C.amber : C.muted }}>LV {st.level}</Text>
+                </View>
+                <Text numberOfLines={2} style={{ fontFamily: F.bodyMd, fontSize: 11, color: on ? C.text : C.muted, textAlign: 'center', marginTop: 1 }}>
+                  {def.name}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </ScrollView>
     </View>
   );
 }
@@ -280,8 +286,8 @@ function SkillRow(p: {
         </Text>
       </View>
       <Label color={statusColor}>{status}</Label>
-      <Muted>{def.effect(Math.max(1, st.level))}</Muted>
-      <Muted style={{ fontSize: 12 }}>Train with: {def.training}</Muted>
+      <Muted>{skillEffect(def, Math.max(1, st.level))}</Muted>
+      <Muted style={{ fontSize: 12 }}>Train with: {TRAINING_TEXT[def.train]}</Muted>
       {!st.unlocked && p.needs.length ? (
         <View style={{ gap: 2 }}>
           <Label color={C.muted}>NEEDS</Label>
@@ -309,7 +315,7 @@ function SkillRow(p: {
           <Button title="Cancel" kind="ghost" disabled={p.busy} onPress={p.onCancel} />
         </View>
       ) : blocked ? (
-        <Muted style={{ fontSize: 12 }}>Level up every skill above to open this one.</Muted>
+        <Muted style={{ fontSize: 12 }}>Level up the skills it needs to open this one.</Muted>
       ) : !st.unlocked ? (
         <Button
           title={canPay ? `Unlock · ${price} coins` : `${price} coins to unlock`}

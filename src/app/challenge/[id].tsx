@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { dayKey, formatValue, skillState } from '@/lib/rules';
-import { IRON_COINS_PER_LEVEL } from '@/lib/items';
+import { dayKey, fitnessBoost, formatValue, skillLevels } from '@/lib/rules';
 import { Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
@@ -31,9 +30,10 @@ export default function ChallengeScreen() {
   }
 
   const k = KIND_LABEL[c.kind];
-  const iron = skillState(snap, 'iron').level;
-  const coins = c.coins + Math.ceil(c.coins * iron * IRON_COINS_PER_LEVEL);
   const today = dayKey(new Date());
+  const boost = fitnessBoost(skillLevels(snap), today);
+  const xp = c.xp + Math.round(c.xp * boost.xp);
+  const coins = c.coins + Math.ceil(c.coins * boost.coins);
   const pendingToday = snap.submissions.find(
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
   );
@@ -79,9 +79,11 @@ export default function ChallengeScreen() {
             <Label color={k.color}>{k.label}</Label>
             <Text style={{ fontFamily: F.head, fontSize: 24, color: C.text }}>{c.title}</Text>
           </View>
-          <Muted style={{ textAlign: 'right' }}>+{c.xp} XP{'\n'}+{coins} coins</Muted>
+          <Muted style={{ textAlign: 'right' }}>+{xp} XP{'\n'}+{coins} coins</Muted>
         </View>
-        {iron > 0 ? <Label color={C.amber}>IRON MUSCLE LV {iron}: +{Math.round(iron * IRON_COINS_PER_LEVEL * 100)}% COINS</Label> : null}
+        {boost.xp > 0 || boost.coins > 0 ? (
+          <Label color={C.amber}>SKILL BONUS: +{Math.round(boost.xp * 100)}% XP, +{Math.round(boost.coins * 100)}% COINS</Label>
+        ) : null}
 
         {pendingToday ? (
           <View style={[s.row, { backgroundColor: C.amberDim, borderRadius: 6, padding: 12 }]}>

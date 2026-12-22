@@ -154,3 +154,24 @@ test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a
   const st = computeStats(t, new Date('2026-12-14T20:00:00'));
   assert.equal(st.coins, 50 + 120 - 900);
 });
+
+test('skill tree boosts: subject XP, coins from everything, ATK, extra hero HP and bigger chests', () => {
+  const s = base();
+  const day = '2026-12-14';
+  for (const id of ['skill-spark', 'skill-numbers', 'skill-golden', 'skill-power', 'skill-phoenix', 'skill-treasure']) {
+    s.purchases.push({ id, itemId: id, price: 0, createdAt: at('2026-12-13') });
+  }
+  s.attempts.push({ id: 'm', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 100, coins: 10, createdAt: at(day) });
+  s.attempts.push({ id: 'e', childId: 'k', subject: 'English', topic: 't', correct: 10, total: 10, xp: 100, coins: 10, createdAt: at(day, 11) });
+  const now = new Date(`${day}T20:00:00`);
+  const st = computeStats(s, now);
+  // Level 1 each: Hero Spark +1% XP on everything, Number Ninja +4% XP on Maths, Golden Touch +2% coins.
+  // Maths 100 -> 105, English 100 -> 101. Coins 10 -> ceil(0.2) = 1 extra each.
+  assert.equal(st.xp, 105 + 101);
+  assert.equal(st.coins, 11 + 11);
+  // Power Strike adds 1 ATK, Phoenix Heart adds 10 hero HP.
+  const b = battleForWeek(s, day, now);
+  assert.equal(b.heroMax, 110);
+  assert.equal(b.log[0].dmg, 10 * (3 + 1 + 1));
+  assert.equal(battleStats(s.purchases).atk, 1);
+});

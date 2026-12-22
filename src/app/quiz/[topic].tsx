@@ -1,3 +1,4 @@
+import { feel } from '@/lib/feedback';
 import { MixedText } from '@/components/MixedText';
 import { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
@@ -50,12 +51,16 @@ export default function Quiz() {
   const pick = (idx: number) => {
     if (picked !== null || hidden.includes(idx) || idx === firstWrong) return;
     if (idx !== q.answerIndex && firstWrong === null && retriesUsed < retries) {
+      feel.wrong();
       setRetriesUsed((n) => n + 1);
       setFirstWrong(idx);
       return;
     }
     setPicked(idx);
-    if (idx === q.answerIndex) setCorrect((c) => c + 1);
+    if (idx === q.answerIndex) {
+      feel.correct();
+      setCorrect((c) => c + 1);
+    } else feel.wrong();
   };
 
   const finish = async () => {

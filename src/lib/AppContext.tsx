@@ -1,3 +1,5 @@
+import { feel } from './feedback';
+import { clearReminders, scheduleReminders } from './reminders';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Role, Snapshot } from './types';
 import type { Store } from './store';
@@ -32,6 +34,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const demo = !supabase;
+
+  useEffect(() => {
+    if (snap) void scheduleReminders(snap);
+  }, [snap]);
 
   const open = useCallback(async (s: Store) => {
     setStore(s);
@@ -77,8 +83,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       refresh,
       async act(fn) {
         if (!store) return;
+        const before = snap ? computeStats(snap).level : null;
         await fn(store);
-        setSnap(await store.load());
+        const next = await store.load();
+        if (before !== null && computeStats(next).level > before) feel.levelUp();
+        setSnap(next);
       },
       async signInDemo(role) {
         storage.setItem(DEMO_ROLE_KEY, role);
@@ -91,6 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await open(await createSupabaseStore(supabase));
       },
       async signOut() {
+        await clearReminders();
         await store?.signOut();
         storage.removeItem(DEMO_ROLE_KEY);
         setStore(null);

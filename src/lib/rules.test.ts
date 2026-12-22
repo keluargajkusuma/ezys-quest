@@ -4,6 +4,7 @@ import { computeStats, dailyQuests, quizReward, streak, bonusDays, owns, skillSt
 import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
 import { battleForWeek, battleStats } from './boss.ts';
+import { reminderPlan } from './reminderPlan.ts';
 
 const base = (): Snapshot => ({
   role: 'child', userName: 'Ezy', childId: 'k', childName: 'Ezy',
@@ -199,4 +200,20 @@ test('boss grows with gear: more HP for ATK, harder hit-back for DEF, but gear s
   assert.equal(skipped[0].dmg, 3 * 9);
   // Without the armor the same day would cost 3 x 11 = 33.
   assert.ok(skipped[0].dmg < 33);
+});
+
+test('reminders: today at 16:00 and 19:30 while quests are left, then the next three afternoons', () => {
+  const s = base();
+  const topics = [{ subject: 'Maths', topic: 'M1' }, { subject: 'Science', topic: 'S1' }];
+  let plan = reminderPlan(s, topics, new Date('2026-12-22T10:00:00'));
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[22, 16], [22, 19], [23, 16], [24, 16], [25, 16]]);
+  assert.match(plan[0].title, /quests left today/);
+  // After 16:00 only the evening call is left for today.
+  plan = reminderPlan(s, topics, new Date('2026-12-22T17:00:00'));
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[22, 19], [23, 16], [24, 16], [25, 16]]);
+  // With today's quests done, nothing more today.
+  for (const t of topics) s.attempts.push({ id: t.topic, childId: 'k', subject: t.subject, topic: t.topic, correct: 8, total: 10, xp: 80, coins: 8, createdAt: '2026-12-22T09:00:00' });
+  s.submissions.push({ id: 'x', challengeId: 'c1', childId: 'k', value: 20, status: 'pending', createdAt: '2026-12-22T09:30:00' });
+  plan = reminderPlan(s, topics, new Date('2026-12-22T10:00:00'));
+  assert.deepEqual(plan.map((p) => p.when.getDate()), [23, 24, 25]);
 });

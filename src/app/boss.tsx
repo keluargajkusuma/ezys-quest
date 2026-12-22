@@ -1,3 +1,4 @@
+import { feel } from '@/lib/feedback';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -36,6 +37,9 @@ export default function BossScreen() {
     storage.setItem(key, JSON.stringify({ bossHp: b.bossHp, heroHp: b.heroHp }));
   }, [key, b.bossHp, b.heroHp]);
   const hit = from.bossHp > b.bossHp ? 1 : 0;
+  useEffect(() => {
+    if (hit) feel.hit();
+  }, [hit]);
 
   return (
     <Screen>

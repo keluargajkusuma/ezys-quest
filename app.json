@@ -35,6 +35,12 @@
           "cameraPermission": "Ezy's Quest uses the camera to record proof of a fitness challenge.",
           "microphonePermission": "Ezy's Quest records sound with your challenge video."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2DE2FF"
+        }
       ]
     ],
     "scheme": "ezysquest",

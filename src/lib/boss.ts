@@ -12,13 +12,15 @@ export interface Boss {
   coins: number;
   xp: number;
   color: string;
+  /** Extra damage per skipped quest. 0 for the base boss, raised by Ezy's DEF when the week starts. */
+  power: number;
 }
 
 export const BOSSES: Boss[] = [
-  { id: 'golem', name: 'Glitch Golem', hp: 550, coins: 120, xp: 100, color: '#2DE2FF' },
-  { id: 'hydra', name: 'Shadow Hydra', hp: 800, coins: 150, xp: 120, color: '#8B5CF6' },
-  { id: 'wyvern', name: 'Storm Wyvern', hp: 1000, coins: 180, xp: 150, color: '#FFB020' },
-  { id: 'titan', name: 'Void Titan', hp: 1250, coins: 220, xp: 200, color: '#FF5A5F' },
+  { id: 'golem', name: 'Glitch Golem', hp: 550, coins: 120, xp: 100, color: '#2DE2FF', power: 0 },
+  { id: 'hydra', name: 'Shadow Hydra', hp: 800, coins: 150, xp: 120, color: '#8B5CF6', power: 0 },
+  { id: 'wyvern', name: 'Storm Wyvern', hp: 1000, coins: 180, xp: 150, color: '#FFB020', power: 0 },
+  { id: 'titan', name: 'Void Titan', hp: 1250, coins: 220, xp: 200, color: '#FF5A5F', power: 0 },
 ];
 
 export const HERO_HP = 100;
@@ -28,7 +30,23 @@ export const BOSS_START = '2026-12-14';
 export const quizDamage = (correct: number, atk: number) => correct * (3 + atk);
 export const challengeDamage = (atk: number) => 20 + 3 * atk;
 /** Boss hit for each daily quest left undone (2 quizzes and 1 challenge a day). */
-export const missDamage = (def: number) => Math.max(3, 12 - def);
+export const missDamage = (def: number, power = 0) => Math.max(3, 12 + power - def);
+
+/**
+ * The boss grows with Ezy. Using ATK and DEF as the week starts (Monday 00:00), the boss gets
+ * +10% HP per ATK, +1 hit-back damage per 2 DEF, and a chest 5% bigger per point of ATK + DEF.
+ * Gear still pays: damage per hit grows faster than the boss's HP, and DEF still cuts the hit-back.
+ */
+export function scaleBoss(b: Boss, atk: number, def: number): Boss {
+  const grow = 1 + 0.05 * (atk + def);
+  return {
+    ...b,
+    hp: Math.round((b.hp * (1 + 0.1 * atk)) / 10) * 10,
+    power: Math.floor(def / 2),
+    coins: Math.round(b.coins * grow),
+    xp: Math.round(b.xp * grow),
+  };
+}
 
 /** Battle ATK and DEF: the best weapon and armor Ezy owned at that moment, plus skill bonuses. */
 export function battleStats(purchases: Purchase[], at: string = new Date().toISOString(), lv?: SkillLevels): { atk: number; def: number } {
@@ -57,6 +75,8 @@ export interface Battle {
   /** Hero HP at the start of the week, with skill bonuses. */
   heroMax: number;
   status: 'fighting' | 'won' | 'lost';
+  /** Ezy's ATK and DEF when the week started, which set the boss's strength. */
+  scaledTo: { atk: number; def: number };
   /** Days left in the week, today included. */
   daysLeft: number;
   log: BattleEvent[];
@@ -72,7 +92,6 @@ export function bossForWeek(week: string): Boss {
 /** The fight for the week that holds `week` (any day in it). */
 export function battleForWeek(s: History, day: string, now = new Date()): Battle {
   const week = weekStart(day);
-  const boss = bossForWeek(week);
   const today = dayKey(now);
   const end = shiftDay(week, 6);
   const inWeek = (iso: string) => {
@@ -82,6 +101,9 @@ export function battleForWeek(s: History, day: string, now = new Date()): Battle
   const byId = new Map(s.challenges.map((c) => [c.id, c]));
   const events: BattleEvent[] = [];
   const lv = skillLevels(s, now);
+  const [wy, wm, wd] = week.split('-').map(Number);
+  const scaledTo = battleStats(s.purchases, new Date(wy, wm - 1, wd).toISOString(), lv);
+  const boss = scaleBoss(bossForWeek(week), scaledTo.atk, scaledTo.def);
   const dmg = (base: number, at: string, challenge: boolean) =>
     Math.round(base * (1 + boostOn(lv, 'dmgAll', dayKey(at)) + (challenge ? boostOn(lv, 'dmgChallenge', dayKey(at)) : 0)));
 
@@ -104,7 +126,7 @@ export function battleForWeek(s: History, day: string, now = new Date()): Battle
     const [y, m, dd] = d.split('-').map(Number);
     const at = new Date(y, m - 1, dd, 23, 59, 59).toISOString();
     const { def } = battleStats(s.purchases, at, lv);
-    events.push({ at, who: 'boss', dmg: missed * missDamage(def), text: `${missed} quest${missed > 1 ? 's' : ''} skipped` });
+    events.push({ at, who: 'boss', dmg: missed * missDamage(def, boss.power), text: `${missed} quest${missed > 1 ? 's' : ''} skipped` });
   }
   events.sort((a, b) => a.at.localeCompare(b.at));
 
@@ -122,7 +144,7 @@ export function battleForWeek(s: History, day: string, now = new Date()): Battle
     else if (heroHp === 0) status = 'lost';
   }
   if (status === 'fighting' && today > end) status = 'lost'; // the boss got away
-  return { week, boss, bossHp, heroHp, heroMax, status, daysLeft: Math.max(0, daysBetween(today, end) + 1), log };
+  return { week, boss, bossHp, heroHp, heroMax, scaledTo, status, daysLeft: Math.max(0, daysBetween(today, end) + 1), log };
 }
 
 /** Every week since bosses started, oldest first, up to this week. */

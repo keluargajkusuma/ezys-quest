@@ -131,7 +131,7 @@ test('streak guard covers one missed day', () => {
 
 test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a win pays a chest', () => {
   const s = base();
-  // Week of Monday 2026-12-14: Glitch Golem, 550 HP.
+  // Week of Monday 2026-12-14: Glitch Golem, 550 HP, grown to 610 (605, rounded to tens) for starter gear (ATK 1, DEF 1).
   const now = new Date('2026-12-18T20:00:00');
   s.attempts.push({ id: 'q1', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14') });
   s.submissions.push({ id: 'f1', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-14', 11) });
@@ -139,20 +139,24 @@ test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a
   assert.equal(b.boss.name, 'Glitch Golem');
   // 10 correct x (3 + ATK 1) = 40, challenge 20 + 3 = 23; Monday missed one quiz (11 back, DEF 1);
   // Tue, Wed, Thu fully skipped: 3 x 33 = 99, so the hero falls.
-  assert.equal(b.bossHp, 550 - 40 - 23);
+  assert.equal(b.boss.hp, 610);
+  assert.deepEqual(b.scaledTo, { atk: 1, def: 1 });
+  assert.equal(b.bossHp, 610 - 40 - 23);
   assert.equal(b.status, 'lost');
   assert.equal(b.heroHp, 0);
 
-  // With a Dragon Blade bought before the fight, ten big quizzes win it.
+  // With a Dragon Blade (ATK 10) bought before the week, the boss doubles to 1,100 HP and the chest grows 55%,
+  // but each quiz hits for 130, so nine perfect quizzes still win it in a day.
   const t = base();
   t.purchases.push({ id: 'w', itemId: 'weapon-dragon', price: 900, createdAt: at('2026-12-13') });
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 9; i++) {
     t.attempts.push({ id: `a${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14', 8 + i) });
   }
   b = battleForWeek(t, '2026-12-14', new Date('2026-12-14T20:00:00'));
+  assert.equal(b.boss.hp, 1100);
   assert.equal(b.status, 'won');
   const st = computeStats(t, new Date('2026-12-14T20:00:00'));
-  assert.equal(st.coins, 50 + 120 - 900);
+  assert.equal(st.coins, 90 + 186 - 900);
 });
 
 test('skill tree boosts: subject XP, coins from everything, ATK, extra hero HP and bigger chests', () => {
@@ -174,4 +178,19 @@ test('skill tree boosts: subject XP, coins from everything, ATK, extra hero HP a
   assert.equal(b.heroMax, 110);
   assert.equal(b.log[0].dmg, 10 * (3 + 1 + 1));
   assert.equal(battleStats(s.purchases).atk, 1);
+});
+
+test('boss grows with gear: more HP for ATK, harder hit-back for DEF, but gear still helps', () => {
+  const s = base();
+  s.purchases.push({ id: 'a', itemId: 'armor-steel', price: 450, createdAt: at('2026-12-13') });
+  // Monday played fully, Tuesday fully skipped. DEF 6 at week start: boss power 3, so 12 + 3 - 6 = 9 per skipped quest.
+  for (const h of [8, 9]) s.attempts.push({ id: `q${h}`, childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-14', h) });
+  s.submissions.push({ id: 'f', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-14', 10) });
+  const b = battleForWeek(s, '2026-12-14', new Date('2026-12-16T09:00:00'));
+  assert.equal(b.boss.power, 3);
+  const skipped = b.log.filter((e) => e.who === 'boss');
+  assert.equal(skipped.length, 1);
+  assert.equal(skipped[0].dmg, 3 * 9);
+  // Without the armor the same day would cost 3 x 11 = 33.
+  assert.ok(skipped[0].dmg < 33);
 });

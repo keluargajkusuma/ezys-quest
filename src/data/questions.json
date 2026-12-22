@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "curriculum": "Cambridge Lower Secondary Stage 8 (aligned, original questions)",
+  "curriculum": "Cambridge Lower Secondary Stage 8 (aligned, original questions) plus Arabic basics",
   "passages": {
     "mornings-at-the-market": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
   },
@@ -1544,6 +1544,516 @@
       "explanation": "The text is about Arif's early mornings at the fish market.",
       "status": "draft",
       "passage": "Every morning before sunrise, Arif cycled to the fish market with his grandfather. The streets were still dark, and the only sounds were the creak of the bicycle chain and the distant call to prayer. Arif hated the early start at first; he would yawn the whole way and complain about the cold. But slowly he began to notice things: the way the fishermen joked with each other as they unloaded their boats, the silver flash of the catch under the lamps, and the quiet pride on his grandfather's face as he bargained for the best price. By the end of the holiday, Arif was the one waking his grandfather up."
+    },
+    {
+      "id": "ARB-001",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"مَدْرَسَةٌ\" mean?",
+      "options": [
+        "Teacher",
+        "School",
+        "Book",
+        "Classroom"
+      ],
+      "answerIndex": 1,
+      "explanation": "مَدْرَسَةٌ is a school. A teacher is مُدَرِّسٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-002",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"مُدَرِّسٌ\" mean?",
+      "options": [
+        "Student",
+        "School",
+        "Teacher",
+        "Lesson"
+      ],
+      "answerIndex": 2,
+      "explanation": "مُدَرِّسٌ is a (male) teacher. It comes from the same root as دَرْسٌ, a lesson.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-003",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "Which word means \"book\"?",
+      "options": [
+        "قَلَمٌ",
+        "بَابٌ",
+        "بَيْتٌ",
+        "كِتَابٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "كِتَابٌ is a book. قَلَمٌ is a pen, بَابٌ a door and بَيْتٌ a house.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-004",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"قَلَمٌ\" mean?",
+      "options": [
+        "Pen",
+        "Paper",
+        "Bag",
+        "Chair"
+      ],
+      "answerIndex": 0,
+      "explanation": "قَلَمٌ is a pen.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-005",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "Which word means \"house\"?",
+      "options": [
+        "مَسْجِدٌ",
+        "بَيْتٌ",
+        "سُوقٌ",
+        "فَصْلٌ"
+      ],
+      "answerIndex": 1,
+      "explanation": "بَيْتٌ is a house. مَسْجِدٌ is a mosque, سُوقٌ a market and فَصْلٌ a classroom.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-006",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 1,
+      "question": "What does \"أَبٌ\" mean?",
+      "options": [
+        "Mother",
+        "Brother",
+        "Grandfather",
+        "Father"
+      ],
+      "answerIndex": 3,
+      "explanation": "أَبٌ is father. Mother is أُمٌّ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-007",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "Which word means \"sister\"?",
+      "options": [
+        "أُخْتٌ",
+        "أُمٌّ",
+        "أَخٌ",
+        "جَدٌّ"
+      ],
+      "answerIndex": 0,
+      "explanation": "أُخْتٌ is sister. أَخٌ is brother, أُمٌّ mother and جَدٌّ grandfather.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-008",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"مِفْتَاحٌ\" mean?",
+      "options": [
+        "Window",
+        "Table",
+        "Key",
+        "Clock"
+      ],
+      "answerIndex": 2,
+      "explanation": "مِفْتَاحٌ is a key. It comes from فَتَحَ, to open.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-009",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "What does \"نَافِذَةٌ\" mean?",
+      "options": [
+        "Door",
+        "Window",
+        "Wall",
+        "Roof"
+      ],
+      "answerIndex": 1,
+      "explanation": "نَافِذَةٌ is a window. A door is بَابٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-010",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Vocabulary: school, home and family",
+      "difficulty": 2,
+      "question": "Which of these is a room in a house?",
+      "options": [
+        "قَمِيصٌ",
+        "تُفَّاحَةٌ",
+        "سَيَّارَةٌ",
+        "مَطْبَخٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "مَطْبَخٌ is a kitchen. The others are a shirt, an apple and a car.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-011",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "Which pronoun means \"he\"?",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "أَنَا",
+        "نَحْنُ"
+      ],
+      "answerIndex": 0,
+      "explanation": "هُوَ is he, هِيَ is she, أَنَا is I and نَحْنُ is we.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-012",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "What does \"نَحْنُ\" mean?",
+      "options": [
+        "They",
+        "You",
+        "We",
+        "I"
+      ],
+      "answerIndex": 2,
+      "explanation": "نَحْنُ means we.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-013",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 1,
+      "question": "Complete: ___ طَالِبَةٌ (She is a student).",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "هُمْ",
+        "أَنْتَ"
+      ],
+      "answerIndex": 1,
+      "explanation": "طَالِبَةٌ is feminine, so the pronoun is هِيَ (she).",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-014",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the feminine form of \"مُدَرِّسٌ\"?",
+      "options": [
+        "مُدَرِّسُونَ",
+        "مُدَرِّسَانِ",
+        "مَدْرَسَةٌ",
+        "مُدَرِّسَةٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "Add ة (taa marbuta): مُدَرِّسَةٌ is a female teacher. مَدْرَسَةٌ is a school.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-015",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "Which word is feminine (مُؤَنَّث)?",
+      "options": [
+        "كِتَابٌ",
+        "قَلَمٌ",
+        "سَيَّارَةٌ",
+        "بَابٌ"
+      ],
+      "answerIndex": 2,
+      "explanation": "سَيَّارَةٌ ends in ة (taa marbuta), the most common sign of a feminine noun.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-016",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the dual (مُثَنَّى) of \"كِتَابٌ\" (two books)?",
+      "options": [
+        "كِتَابَانِ",
+        "كُتُبٌ",
+        "كِتَابَةٌ",
+        "كَاتِبٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "Add ـَانِ for two: كِتَابَانِ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-017",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "What is the plural of \"كِتَابٌ\"?",
+      "options": [
+        "كِتَابَانِ",
+        "كَاتِبُونَ",
+        "مَكْتَبٌ",
+        "كُتُبٌ"
+      ],
+      "answerIndex": 3,
+      "explanation": "كُتُبٌ is a broken plural: books. كِتَابَانِ is only two books.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-018",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 2,
+      "question": "Complete: ___ سَيَّارَةٌ جَدِيدَةٌ (This is a new car).",
+      "options": [
+        "هٰذَا",
+        "هٰذِهِ",
+        "هٰؤُلَاءِ",
+        "ذٰلِكَ"
+      ],
+      "answerIndex": 1,
+      "explanation": "سَيَّارَةٌ is feminine, so \"this\" is هٰذِهِ. هٰذَا is for masculine nouns.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-019",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "Complete: هِيَ بِنْتٌ ___ (She is a beautiful girl).",
+      "options": [
+        "جَمِيلٌ",
+        "جَمِيلَانِ",
+        "جَمِيلَةٌ",
+        "جُمَلَاءُ"
+      ],
+      "answerIndex": 2,
+      "explanation": "The adjective follows the noun in gender: بِنْتٌ is feminine, so جَمِيلَةٌ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-020",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Grammar: pronouns, gender and number",
+      "difficulty": 3,
+      "question": "What is the masculine plural of \"مُسْلِمٌ\"?",
+      "options": [
+        "مُسْلِمُونَ",
+        "مُسْلِمَاتٌ",
+        "مُسْلِمَانِ",
+        "مُسْلِمَةٌ"
+      ],
+      "answerIndex": 0,
+      "explanation": "The sound masculine plural adds ـُونَ: مُسْلِمُونَ. مُسْلِمَاتٌ is the feminine plural.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-021",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What number is \"ثَلَاثَةٌ\"?",
+      "options": [
+        "2",
+        "5",
+        "3",
+        "8"
+      ],
+      "answerIndex": 2,
+      "explanation": "ثَلَاثَةٌ is three.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-022",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "Which word means seven?",
+      "options": [
+        "تِسْعَةٌ",
+        "سَبْعَةٌ",
+        "سِتَّةٌ",
+        "أَرْبَعَةٌ"
+      ],
+      "answerIndex": 1,
+      "explanation": "سَبْعَةٌ is seven. تِسْعَةٌ is nine, سِتَّةٌ six and أَرْبَعَةٌ four.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-023",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What does \"يَوْمُ الْجُمُعَةِ\" mean?",
+      "options": [
+        "Thursday",
+        "Saturday",
+        "Sunday",
+        "Friday"
+      ],
+      "answerIndex": 3,
+      "explanation": "يَوْمُ الْجُمُعَةِ is Friday, the day of Friday prayer.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-024",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "What does \"صَبَاحُ الْخَيْرِ\" mean?",
+      "options": [
+        "Good morning",
+        "Good night",
+        "Thank you",
+        "Goodbye"
+      ],
+      "answerIndex": 0,
+      "explanation": "صَبَاحُ الْخَيْرِ is good morning. The reply is صَبَاحُ النُّورِ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-025",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 1,
+      "question": "Someone says \"شُكْرًا\". What is a polite reply?",
+      "options": [
+        "مَعَ السَّلَامَةِ",
+        "أَهْلًا",
+        "عَفْوًا",
+        "مَسَاءُ الْخَيْرِ"
+      ],
+      "answerIndex": 2,
+      "explanation": "شُكْرًا is thank you; عَفْوًا is you are welcome.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-026",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "Which day comes after \"الْأَحَدُ\" (Sunday)?",
+      "options": [
+        "السَّبْتُ",
+        "الِاثْنَيْنِ",
+        "الثُّلَاثَاءُ",
+        "الْخَمِيسُ"
+      ],
+      "answerIndex": 1,
+      "explanation": "After Sunday comes Monday, يَوْمُ الِاثْنَيْنِ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-027",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"أَكَلَ\" mean?",
+      "options": [
+        "He drank",
+        "He wrote",
+        "He slept",
+        "He ate"
+      ],
+      "answerIndex": 3,
+      "explanation": "أَكَلَ is he ate. He drank is شَرِبَ.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-028",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 2,
+      "question": "What does \"أَنَا أَشْرَبُ الْمَاءَ\" mean?",
+      "options": [
+        "I drink water",
+        "I eat bread",
+        "I write a letter",
+        "I read a book"
+      ],
+      "answerIndex": 0,
+      "explanation": "أَشْرَبُ is I drink and الْمَاءَ is the water.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-029",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 3,
+      "question": "Which sentence means \"He goes to school\"?",
+      "options": [
+        "هُوَ يَرْجِعُ مِنَ الْمَدْرَسَةِ",
+        "هُوَ يَجْلِسُ فِي الْفَصْلِ",
+        "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
+        "هُوَ يَكْتُبُ الدَّرْسَ"
+      ],
+      "answerIndex": 2,
+      "explanation": "يَذْهَبُ إِلَى means goes to. يَرْجِعُ مِنْ means comes back from.",
+      "status": "draft"
+    },
+    {
+      "id": "ARB-030",
+      "subject": "Arabic",
+      "stage": 8,
+      "topic": "Daily life: numbers, days and verbs",
+      "difficulty": 3,
+      "question": "What does \"السَّاعَةُ الْخَامِسَةُ\" mean?",
+      "options": [
+        "It is four o'clock",
+        "It is five o'clock",
+        "It is three o'clock",
+        "One hour"
+      ],
+      "answerIndex": 1,
+      "explanation": "For the time, Arabic uses ordinal numbers: الْخَامِسَةُ is the fifth, so five o'clock.",
+      "status": "draft"
     }
   ]
 }

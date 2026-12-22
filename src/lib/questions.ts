@@ -6,7 +6,7 @@ export const QUESTIONS: Question[] = (bank as { questions: Question[] }).questio
   (q) => q.status !== 'rejected',
 );
 
-export const SUBJECTS = ['Maths', 'Science', 'English'] as const;
+export const SUBJECTS = ['Maths', 'Science', 'English', 'Arabic'] as const;
 
 export const TOPICS: TopicRef[] = QUESTIONS.reduce<TopicRef[]>((acc, q) => {
   if (!acc.some((t) => t.topic === q.topic)) acc.push({ subject: q.subject, topic: q.topic });

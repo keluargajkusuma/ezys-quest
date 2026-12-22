@@ -58,6 +58,7 @@ export const DEFAULT_CHALLENGES: Omit<Challenge, 'id' | 'active'>[] = [
   { title: 'Sit-up Squad', kind: 'reps', target: 25, xp: 40, coins: 15 },
   { title: 'Plank Titan', kind: 'timed', target: 60, xp: 30, coins: 10 },
   { title: 'Jump Rope', kind: 'reps', target: 100, xp: 40, coins: 15 },
+  { title: 'Dead Hang', kind: 'timed', target: 30, xp: 30, coins: 10 },
   { title: '1 km Run', kind: 'distance', target: 1, xp: 60, coins: 20 },
 ];
 

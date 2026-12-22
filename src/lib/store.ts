@@ -14,16 +14,37 @@ export interface NewReward {
   price: number;
 }
 
+/** A video picked or recorded on the phone. */
+export interface VideoFile {
+  uri: string;
+  mimeType?: string | null;
+  /** Milliseconds. */
+  duration?: number | null;
+  /** Bytes. */
+  size?: number | null;
+}
+
+/** Proof videos: at most this long and this big. */
+export const VIDEO_MAX_SECONDS = 15;
+export const VIDEO_MAX_MB = 50;
+/** Reviewed proof videos are deleted after this many days. */
+export const VIDEO_KEEP_DAYS = 7;
+
 /** Everything the screens need. Implemented by the local demo store and the Supabase store. */
 export interface Store {
   readonly mode: 'demo' | 'supabase';
   load(): Promise<Snapshot>;
   recordQuiz(a: Omit<QuizAttempt, 'id' | 'childId' | 'createdAt'>): Promise<void>;
-  submitChallenge(challengeId: string, value: number): Promise<void>;
+  submitChallenge(challengeId: string, value: number, video?: VideoFile | null): Promise<void>;
+  /** A link the parent can play the proof video from. */
+  videoUrl(path: string): Promise<string>;
+  /** Parent only: deletes proof videos reviewed more than VIDEO_KEEP_DAYS ago. Returns how many. */
+  cleanupVideos(): Promise<number>;
   redeem(rewardId: string): Promise<void>;
   review(kind: 'submission' | 'redemption', id: string, approve: boolean): Promise<void>;
   addChallenge(c: NewChallenge): Promise<void>;
   setChallengeActive(id: string, active: boolean): Promise<void>;
+  setChallengeVideo(id: string, required: boolean): Promise<void>;
   addReward(r: NewReward): Promise<void>;
   setRewardActive(id: string, active: boolean): Promise<void>;
   /** Buys a skill or piece of equipment with coins. */
@@ -37,6 +58,7 @@ export const DEFAULT_CHALLENGES: Omit<Challenge, 'id' | 'active'>[] = [
   { title: 'Sit-up Squad', kind: 'reps', target: 25, xp: 40, coins: 15 },
   { title: 'Plank Titan', kind: 'timed', target: 60, xp: 30, coins: 10 },
   { title: 'Jump Rope', kind: 'reps', target: 100, xp: 40, coins: 15 },
+  { title: 'Dead Hang', kind: 'timed', target: 30, xp: 30, coins: 10 },
   { title: '1 km Run', kind: 'distance', target: 1, xp: 60, coins: 20 },
 ];
 

@@ -12,9 +12,9 @@ def to_data(m):
         return m.group(0)
     if not f.exists():
         return m.group(0)
-    mime = 'font/ttf' if url.endswith('.ttf') else 'image/png'
+    mime = 'font/ttf' if url.endswith('.ttf') else 'image/webp' if url.endswith('.webp') else 'image/png'
     return '"data:%s;base64,%s"' % (mime, base64.b64encode(f.read_bytes()).decode())
-js = re.sub(r'"(/assets/[^"]+\.(?:ttf|png))"', to_data, js)
+js = re.sub(r'"(/assets/[^"]+\.(?:ttf|png|webp))"', to_data, js)
 js = js.replace('</script', '<\\/script')
 html = re.sub(r'<script src="[^"]+" defer></script>', '', html)
 html = html.replace('<link rel="icon" href="/favicon.ico"/>', '')

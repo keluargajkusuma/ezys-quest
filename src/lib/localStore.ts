@@ -1,7 +1,7 @@
 import { storage } from './storage';
 import type { Role, Snapshot } from './types';
-import { DEFAULT_CHALLENGES, DEFAULT_REWARDS, type Store } from './store';
-import { DEFAULT_CHARACTER, GEAR_ITEMS, itemById } from './items';
+import { DEFAULT_CHALLENGES, DEFAULT_REWARDS, VIDEO_KEEP_DAYS, type Store } from './store';
+import { DEFAULT_CHARACTER, GEAR_ITEMS, itemById, skillById, skillItemId } from './items';
 import { TOPICS } from './questions';
 import { quizReward } from './rules';
 
@@ -78,8 +78,27 @@ export function createLocalStore(role: Role): Store {
     async recordQuiz(a) {
       write((d) => d.attempts.push({ ...a, id: uid(), childId: CHILD_ID, createdAt: now() }));
     },
-    async submitChallenge(challengeId, value) {
-      write((d) => d.submissions.push({ id: uid(), challengeId, childId: CHILD_ID, value, status: 'pending', createdAt: now() }));
+    async submitChallenge(challengeId, value, video) {
+      write((d) => {
+        const c = d.challenges.find((x) => x.id === challengeId);
+        if (c?.videoRequired && !video) throw new Error('This challenge needs a video');
+        // Demo mode keeps the video on this device only.
+        d.submissions.push({ id: uid(), challengeId, childId: CHILD_ID, value, status: 'pending', createdAt: now(), videoPath: video?.uri ?? null });
+      });
+    },
+    async videoUrl(path) {
+      return path;
+    },
+    async cleanupVideos() {
+      let n = 0;
+      const cutoff = Date.now() - VIDEO_KEEP_DAYS * 86400000;
+      write((d) => d.submissions.forEach((x) => {
+        if (x.videoPath && x.status !== 'pending' && x.reviewedAt && new Date(x.reviewedAt).getTime() < cutoff) {
+          x.videoPath = null;
+          n += 1;
+        }
+      }));
+      return n;
     },
     async redeem(rewardId) {
       write((d) => {
@@ -104,6 +123,9 @@ export function createLocalStore(role: Role): Store {
     async setChallengeActive(id, active) {
       write((d) => d.challenges.forEach((c) => c.id === id && (c.active = active)));
     },
+    async setChallengeVideo(id, required) {
+      write((d) => d.challenges.forEach((c) => c.id === id && (c.videoRequired = required)));
+    },
     async addReward(r) {
       write((d) => d.rewards.push({ ...r, id: uid(), active: true }));
     },
@@ -125,6 +147,9 @@ export function createLocalStore(role: Role): Store {
           const before = Number(lv[2]) === 2 ? `skill-${lv[1]}` : `skill-${lv[1]}@${Number(lv[2]) - 1}`;
           if (!d.purchases.some((p) => p.itemId === before)) throw new Error('Reach the level before this one first');
         }
+        const missing = (skillById(itemId.replace(/^skill-/, ''))?.requires ?? [])
+          .find((n) => !d.purchases.some((p) => p.itemId === skillItemId(n.skill, n.level)));
+        if (missing) throw new Error(`Reach ${skillById(missing.skill)?.name} level ${missing.level} first`);
         d.purchases.push({ id: uid(), itemId, price: item.price, createdAt: now() });
       });
     },

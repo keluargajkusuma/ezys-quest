@@ -1,3 +1,5 @@
+import { feel } from './feedback';
+import { clearReminders, scheduleReminders } from './reminders';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Role, Snapshot } from './types';
 import type { Store } from './store';
@@ -6,6 +8,7 @@ import { createSupabaseStore } from './supabaseStore';
 import { supabase } from './supabase';
 import { storage } from './storage';
 import { computeStats, type Stats } from './rules';
+import { newCelebrations, type Celebration, type Seen } from './celebrations';
 
 interface AppState {
   ready: boolean;
@@ -21,6 +24,9 @@ interface AppState {
   signInDemo(role: Role): Promise<void>;
   signIn(email: string, password: string): Promise<void>;
   signOut(): Promise<void>;
+  /** The moment to celebrate now (level up, boss chest, new badge), if any. */
+  celebration: Celebration | null;
+  dismissCelebration(): void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -33,10 +39,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const demo = !supabase;
 
+  const [queue, setQueue] = useState<Celebration[]>([]);
+  useEffect(() => {
+    if (snap) void scheduleReminders(snap);
+  }, [snap]);
+
+  /** Shows new data, and queues anything Ezy has not celebrated yet on this phone. */
+  const receive = useCallback((next: Snapshot) => {
+    setSnap(next);
+    if (next.role !== 'child') return;
+    const key = `ezysquest:seen:${next.childId}`;
+    let seen: Seen | null = null;
+    try {
+      const raw = storage.getItem(key);
+      seen = raw ? (JSON.parse(raw) as Seen) : null;
+    } catch {
+      seen = null;
+    }
+    const r = newCelebrations(next, seen);
+    storage.setItem(key, JSON.stringify(r.seen));
+    if (r.show.length) {
+      feel.levelUp();
+      setQueue((q) => [...q, ...r.show]);
+    }
+  }, []);
+
   const open = useCallback(async (s: Store) => {
     setStore(s);
-    setSnap(await s.load());
-  }, []);
+    receive(await s.load());
+  }, [receive]);
 
   useEffect(() => {
     (async () => {
@@ -59,12 +90,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     if (!store) return;
     try {
-      setSnap(await store.load());
+      receive(await store.load());
       setError(null);
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [store]);
+  }, [store, receive]);
 
   const value = useMemo<AppState>(
     () => ({
@@ -78,7 +109,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       async act(fn) {
         if (!store) return;
         await fn(store);
-        setSnap(await store.load());
+        receive(await store.load());
       },
       async signInDemo(role) {
         storage.setItem(DEMO_ROLE_KEY, role);
@@ -91,13 +122,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await open(await createSupabaseStore(supabase));
       },
       async signOut() {
+        await clearReminders();
         await store?.signOut();
         storage.removeItem(DEMO_ROLE_KEY);
         setStore(null);
         setSnap(null);
+        setQueue([]);
+      },
+      celebration: queue[0] ?? null,
+      dismissCelebration() {
+        setQueue((q) => q.slice(1));
       },
     }),
-    [ready, store, snap, error, demo, refresh, open],
+    [ready, store, snap, error, demo, refresh, open, queue, receive],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

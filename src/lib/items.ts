@@ -1,16 +1,34 @@
-// The item catalog. Keep ids and prices in sync with supabase/migrations/002_profile.sql
-// (the SQL rows there are generated from this file).
+// The item catalog. Keep ids and prices in sync with the SQL migrations: gear rows are in
+// supabase/migrations/002_profile.sql, skill rows in 003_skill_tree.sql (both generated from this file).
 import type { Character, ItemKind } from './types';
 
-export type SkillId = 'eagle' | 'second' | 'brain' | 'iron' | 'guard';
+export type SkillId =
+  | 'spark'
+  | 'eagle' | 'iron' | 'guard'
+  | 'numbers' | 'words' | 'golden' | 'treasure' | 'power' | 'endurance'
+  | 'second' | 'lab' | 'brain' | 'quizmaster' | 'zen' | 'daily' | 'phoenix' | 'battlecry' | 'berserker' | 'stoneskin';
+
+export type BranchId = 'core' | 'mind' | 'body' | 'spirit';
+
+/** Where training points come from. */
+export type TrainKind = 'active' | 'maths' | 'science' | 'language' | 'mathsci' | 'language2' | 'correct' | 'highscore' | 'fitness' | 'fullday';
+
+/** A simple bonus that grows with the level: `per` for each level. */
+export type BoostKind =
+  | 'xpAll' | 'xpQuiz' | 'xpMaths' | 'xpScience' | 'xpLanguage' | 'xpHighScore' | 'xpFitness'
+  | 'coinsQuiz' | 'coinsFitness' | 'coinsAll' | 'coinsFullDay'
+  | 'atk' | 'def' | 'dmgChallenge' | 'dmgAll' | 'heroHp' | 'chest';
 
 export interface SkillDef {
   id: SkillId;
   name: string;
-  /** What the skill does, at a given level (1 to 5). */
-  effect(level: number): string;
-  /** How Ezy trains it. */
-  training: string;
+  branch: BranchId;
+  /** Skills that must all reach a paid level before this one can be unlocked. */
+  requires?: { skill: SkillId; level: number }[];
+  /** Where it sits in the tree: ring 0 is the centre, angle in degrees (0 = right, -90 = up). */
+  pos: { ring: number; angle: number };
+  train: TrainKind;
+  boost?: { kind: BoostKind; per: number };
   unlockPrice: number;
 }
 
@@ -25,41 +43,89 @@ export const RUST_AFTER_DAYS = 3;
 export const EAGLE_USES = [1, 2, 1, 2, 3];
 export const EAGLE_REMOVES = [1, 1, 2, 2, 2];
 export const SECOND_RETRIES = [1, 2, 2, 3, 3];
-export const BRAIN_XP_PER_LEVEL = 0.02;
-export const IRON_COINS_PER_LEVEL = 0.04;
 export const GUARD_WINDOW_DAYS = [14, 12, 10, 8, 7];
 
 const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+export const TRAINING_TEXT: Record<TrainKind, string> = {
+  active: 'Any day with a quiz or a fitness challenge.',
+  maths: 'Correct answers in Maths quizzes.',
+  science: 'Correct answers in Science quizzes.',
+  language: 'Correct answers in English or Arabic quizzes.',
+  mathsci: 'Correct answers in Maths and Science quizzes.',
+  language2: 'Correct answers in English or Arabic quizzes (double points).',
+  correct: 'Correct answers in any quiz.',
+  highscore: 'Quizzes with a score of 80% or more.',
+  fitness: 'Fitness challenges approved by a parent.',
+  fullday: 'Days when you finish 2 quizzes and 1 approved challenge.',
+};
+
+const BOOST_TEXT: Record<BoostKind, (v: number) => string> = {
+  xpAll: (v) => `+${pct(v)} XP from everything.`,
+  xpQuiz: (v) => `+${pct(v)} XP from every quiz.`,
+  xpMaths: (v) => `+${pct(v)} XP from Maths quizzes.`,
+  xpScience: (v) => `+${pct(v)} XP from Science quizzes.`,
+  xpLanguage: (v) => `+${pct(v)} XP from English and Arabic quizzes.`,
+  xpHighScore: (v) => `+${pct(v)} XP from quizzes with 80% or more.`,
+  xpFitness: (v) => `+${pct(v)} XP from approved fitness challenges.`,
+  coinsQuiz: (v) => `+${pct(v)} coins from every quiz.`,
+  coinsFitness: (v) => `+${pct(v)} coins from approved fitness challenges.`,
+  coinsAll: (v) => `+${pct(v)} coins from everything.`,
+  coinsFullDay: (v) => `+${v} coins on every day you finish all daily quests.`,
+  atk: (v) => `+${v} ATK against the weekly boss.`,
+  def: (v) => `+${v} DEF against the weekly boss.`,
+  dmgChallenge: (v) => `+${pct(v)} damage from fitness challenges against the boss.`,
+  dmgAll: (v) => `+${pct(v)} damage from everything against the boss.`,
+  heroHp: (v) => `+${v} HP in every boss battle.`,
+  chest: (v) => `+${pct(v)} coins from every boss chest.`,
+};
+
+const need = (skill: SkillId, level: number) => ({ skill, level });
 
 export const SKILLS: SkillDef[] = [
-  {
-    id: 'eagle', name: 'Eagle Eye', unlockPrice: 100,
-    effect: (l) => `Remove ${EAGLE_REMOVES[l - 1]} wrong answer${EAGLE_REMOVES[l - 1] > 1 ? 's' : ''}, ${times(EAGLE_USES[l - 1])} per quiz.`,
-    training: 'Correct answers in Maths and Science quizzes.',
-  },
-  {
-    id: 'second', name: 'Second Chance', unlockPrice: 120,
-    effect: (l) => `Try again after a wrong answer, ${times(SECOND_RETRIES[l - 1])} per quiz.`,
-    training: 'Correct answers in English quizzes.',
-  },
-  {
-    id: 'brain', name: 'Brainpower', unlockPrice: 150,
-    effect: (l) => `+${Math.round(l * BRAIN_XP_PER_LEVEL * 100)}% XP from every quiz.`,
-    training: 'Quizzes with a score of 80% or more.',
-  },
-  {
-    id: 'iron', name: 'Iron Muscle', unlockPrice: 150,
-    effect: (l) => `+${Math.round(l * IRON_COINS_PER_LEVEL * 100)}% coins from approved fitness challenges.`,
-    training: 'Fitness challenges approved by a parent.',
-  },
-  {
-    id: 'guard', name: 'Streak Guard', unlockPrice: 120,
-    effect: (l) => `Your streak survives 1 missed day every ${GUARD_WINDOW_DAYS[l - 1]} days.`,
-    training: 'Days when you finish 2 quizzes and 1 approved challenge.',
-  },
+  // Centre
+  { id: 'spark', name: 'Hero Spark', branch: 'core', pos: { ring: 0, angle: 0 }, train: 'active', boost: { kind: 'xpAll', per: 0.01 }, unlockPrice: 50 },
+  // Ring 1: one root for each branch
+  { id: 'eagle', name: 'Eagle Eye', branch: 'mind', pos: { ring: 1, angle: -90 }, requires: [need('spark', 1)], train: 'mathsci', unlockPrice: 100 },
+  { id: 'guard', name: 'Streak Guard', branch: 'spirit', pos: { ring: 1, angle: 30 }, requires: [need('spark', 1)], train: 'fullday', unlockPrice: 120 },
+  { id: 'iron', name: 'Iron Muscle', branch: 'body', pos: { ring: 1, angle: 150 }, requires: [need('spark', 1)], train: 'fitness', boost: { kind: 'coinsFitness', per: 0.04 }, unlockPrice: 150 },
+  // Ring 2
+  { id: 'numbers', name: 'Number Ninja', branch: 'mind', pos: { ring: 2, angle: -120 }, requires: [need('eagle', 2)], train: 'maths', boost: { kind: 'xpMaths', per: 0.04 }, unlockPrice: 200 },
+  { id: 'words', name: 'Word Wizard', branch: 'mind', pos: { ring: 2, angle: -60 }, requires: [need('eagle', 2)], train: 'language', boost: { kind: 'xpLanguage', per: 0.04 }, unlockPrice: 200 },
+  { id: 'golden', name: 'Golden Touch', branch: 'spirit', pos: { ring: 2, angle: 0 }, requires: [need('guard', 2)], train: 'fullday', boost: { kind: 'coinsAll', per: 0.02 }, unlockPrice: 200 },
+  { id: 'treasure', name: 'Treasure Hunter', branch: 'spirit', pos: { ring: 2, angle: 60 }, requires: [need('guard', 2)], train: 'fullday', boost: { kind: 'chest', per: 0.1 }, unlockPrice: 200 },
+  { id: 'power', name: 'Power Strike', branch: 'body', pos: { ring: 2, angle: 120 }, requires: [need('iron', 2)], train: 'fitness', boost: { kind: 'atk', per: 1 }, unlockPrice: 200 },
+  { id: 'endurance', name: 'Endurance', branch: 'body', pos: { ring: 2, angle: 180 }, requires: [need('iron', 2)], train: 'fitness', boost: { kind: 'xpFitness', per: 0.04 }, unlockPrice: 200 },
+  // Ring 3: branch tips, plus three skills where two branches meet
+  { id: 'second', name: 'Second Chance', branch: 'mind', pos: { ring: 3, angle: -150 }, requires: [need('numbers', 3), need('endurance', 3)], train: 'language2', unlockPrice: 400 },
+  { id: 'lab', name: 'Lab Genius', branch: 'mind', pos: { ring: 3, angle: -115 }, requires: [need('numbers', 3)], train: 'science', boost: { kind: 'xpScience', per: 0.04 }, unlockPrice: 300 },
+  { id: 'brain', name: 'Brainpower', branch: 'mind', pos: { ring: 3, angle: -90 }, requires: [need('numbers', 3), need('words', 3)], train: 'highscore', boost: { kind: 'xpQuiz', per: 0.02 }, unlockPrice: 300 },
+  { id: 'quizmaster', name: 'Quiz Master', branch: 'mind', pos: { ring: 3, angle: -65 }, requires: [need('words', 3)], train: 'correct', boost: { kind: 'coinsQuiz', per: 0.04 }, unlockPrice: 300 },
+  { id: 'zen', name: 'Zen Focus', branch: 'spirit', pos: { ring: 3, angle: -30 }, requires: [need('words', 3), need('golden', 3)], train: 'highscore', boost: { kind: 'xpHighScore', per: 0.04 }, unlockPrice: 400 },
+  { id: 'daily', name: 'Daily Hero', branch: 'spirit', pos: { ring: 3, angle: 15 }, requires: [need('golden', 3)], train: 'fullday', boost: { kind: 'coinsFullDay', per: 5 }, unlockPrice: 300 },
+  { id: 'phoenix', name: 'Phoenix Heart', branch: 'spirit', pos: { ring: 3, angle: 45 }, requires: [need('treasure', 3)], train: 'fullday', boost: { kind: 'heroHp', per: 10 }, unlockPrice: 300 },
+  { id: 'battlecry', name: 'Battle Cry', branch: 'body', pos: { ring: 3, angle: 90 }, requires: [need('treasure', 3), need('power', 3)], train: 'fitness', boost: { kind: 'dmgAll', per: 0.08 }, unlockPrice: 400 },
+  { id: 'berserker', name: 'Berserker', branch: 'body', pos: { ring: 3, angle: 125 }, requires: [need('power', 3)], train: 'fitness', boost: { kind: 'dmgChallenge', per: 0.1 }, unlockPrice: 300 },
+  { id: 'stoneskin', name: 'Stone Skin', branch: 'body', pos: { ring: 3, angle: 165 }, requires: [need('endurance', 3)], train: 'fitness', boost: { kind: 'def', per: 1 }, unlockPrice: 300 },
 ];
 
+/** What a skill does at a level (1 to 5). */
+export function skillEffect(def: SkillDef, l: number): string {
+  if (def.id === 'eagle') return `Remove ${EAGLE_REMOVES[l - 1]} wrong answer${EAGLE_REMOVES[l - 1] > 1 ? 's' : ''}, ${times(EAGLE_USES[l - 1])} per quiz.`;
+  if (def.id === 'second') return `Try again after a wrong answer, ${times(SECOND_RETRIES[l - 1])} per quiz.`;
+  if (def.id === 'guard') return `Your streak survives 1 missed day every ${GUARD_WINDOW_DAYS[l - 1]} days.`;
+  return def.boost ? BOOST_TEXT[def.boost.kind](Math.round(def.boost.per * l * 100) / 100) : '';
+}
+
 export const skillById = (id: string) => SKILLS.find((s) => s.id === id);
+
+/** The three branches around the centre. Deeper skills mix branches through `requires`. */
+export const SKILL_BRANCHES: { id: Exclude<BranchId, 'core'>; name: string; trains: string }[] = [
+  { id: 'mind', name: 'Mind', trains: 'Quizzes' },
+  { id: 'body', name: 'Body', trains: 'Fitness' },
+  { id: 'spirit', name: 'Spirit', trains: 'Daily streak' },
+];
 /** Purchase id for unlocking a skill (level 1) or paying for a level up. */
 export const skillItemId = (id: SkillId, level: number) => (level <= 1 ? `skill-${id}` : `skill-${id}@${level}`);
 

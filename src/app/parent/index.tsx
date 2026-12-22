@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
@@ -7,16 +7,19 @@ import { formatValue } from '@/lib/rules';
 import { SUBJECTS, shortTopic } from '@/lib/questions';
 import { Button, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
+import { VideoProof } from '@/components/VideoProof';
 import { C, F } from '@/lib/theme';
 
 const WEEK = 7 * 86400000;
 
 export default function ParentHome() {
-  const { snap, stats, refresh, act, signOut, demo } = useSignedIn();
+  const { snap, stats, refresh, act, signOut, demo, store } = useSignedIn();
   const [busy, setBusy] = useState<string | null>(null);
   const [pulling, setPulling] = useState(false);
   const [since, setSince] = useState(0);
   useFocusEffect(useCallback(() => { setSince(Date.now() - WEEK); refresh(); }, [refresh]));
+  // Old proof videos are deleted a week after review, whenever a parent opens this screen.
+  useEffect(() => { store.cleanupVideos().catch(() => {}); }, [store]);
 
   const week = snap.attempts.filter((a) => new Date(a.createdAt).getTime() >= since);
   const avg = week.length ? Math.round((week.reduce((t, a) => t + a.correct / a.total, 0) / week.length) * 100) : null;
@@ -31,7 +34,8 @@ export default function ParentHome() {
     ...snap.submissions.filter((x) => x.status === 'pending').map((x) => {
       const c = snap.challenges.find((y) => y.id === x.challengeId);
       return {
-        kind: 'submission' as const, id: x.id, createdAt: x.createdAt, label: 'FITNESS CHALLENGE',
+        kind: 'submission' as const, id: x.id, createdAt: x.createdAt, label: x.videoPath ? 'FITNESS CHALLENGE · VIDEO' : 'FITNESS CHALLENGE',
+        video: x.videoPath ?? null,
         title: `${c?.title ?? 'Challenge'}: ${c ? formatValue(c.kind, x.value) : x.value}`,
         detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c ? ` · target ${formatValue(c.kind, c.target)} · +${c.xp} XP, +${c.coins} coins` : ''}`,
       };
@@ -39,7 +43,7 @@ export default function ParentHome() {
     ...snap.redemptions.filter((x) => x.status === 'pending').map((x) => {
       const r = snap.rewards.find((y) => y.id === x.rewardId);
       return {
-        kind: 'redemption' as const, id: x.id, createdAt: x.createdAt, label: 'REWARD REDEMPTION',
+        kind: 'redemption' as const, id: x.id, createdAt: x.createdAt, label: 'REWARD REDEMPTION', video: null,
         title: r?.name ?? 'Reward',
         detail: `${x.price.toLocaleString('en-US')} coins · ${snap.childName} now has ${stats.coins.toLocaleString('en-US')} coins`,
       };
@@ -95,6 +99,7 @@ export default function ParentHome() {
               <Text style={[s.bodyMd, { color: C.pText }]}>{p.title}</Text>
               <Text style={[s.muted, { color: C.pMuted }]}>{p.detail}</Text>
             </View>
+            {p.video ? <VideoProof key={p.video} load={() => store.videoUrl(p.video!)} /> : null}
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Button title="Reject" kind="light" style={{ flex: 1 }} disabled={busy === p.id} onPress={() => review(p.kind, p.id, false)} />
               <Button title="Approve" kind="dark" style={{ flex: 1 }} busy={busy === p.id} onPress={() => review(p.kind, p.id, true)} />
@@ -103,7 +108,7 @@ export default function ParentHome() {
         ))}
 
         <Text style={[s.h2, { color: C.pText }]}>Recent activity</Text>
-        {[...snap.attempts].reverse().slice(0, 5).map((a) => (
+        {[...snap.attempts].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5).map((a) => (
           <Text key={a.id} style={[s.muted, { color: C.pMuted }]}>
             {new Date(a.createdAt).toLocaleDateString('en-GB')} · {a.subject} {shortTopic(a.topic)}: {a.correct}/{a.total}
           </Text>

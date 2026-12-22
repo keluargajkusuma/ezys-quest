@@ -1,0 +1,28 @@
+# Supabase's free plan pauses a project after about a week without requests.
+# This makes one small read every day so Ezy's data stays online even during a holiday.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 2 * * *' # every day at 09:17 Jakarta time
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Touch the database and the sign-in service
+        env:
+          BASE: https://qxmsowgijoaaxvwbioxk.supabase.co
+          # The same public (publishable) key that ships inside the app. Row-level security still applies,
+          # so the database answers "not allowed" (401) without sign-in, which is still a real request to it.
+          KEY: sb_publishable_uOwlnw5THTnUe1HiBNKyow_I9NtkV1H
+        run: |
+          db=$(curl -s -o /dev/null -w '%{http_code}' -H "apikey: $KEY" "$BASE/rest/v1/challenges?select=id&limit=1")
+          auth=$(curl -s -o /dev/null -w '%{http_code}' -H "apikey: $KEY" "$BASE/auth/v1/health")
+          echo "database $db, sign-in $auth"
+          case "$db" in 200|401) ;; *) exit 1 ;; esac
+          test "$auth" = "200"

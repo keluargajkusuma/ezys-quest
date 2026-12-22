@@ -49,7 +49,11 @@ export default function Manage() {
       <Text style={[s.h2, { color: C.pText }]}>Fitness challenges</Text>
       {snap.challenges.map((c) => (
         <Row key={c.id} title={c.title} sub={`${formatValue(c.kind, c.target)} · +${c.xp} XP · +${c.coins} coins`}
-          on={c.active} onToggle={(v) => run(() => act((st) => st.setChallengeActive(c.id, v)))} />
+          on={c.active} onToggle={(v) => run(() => act((st) => st.setChallengeActive(c.id, v)))}
+          extra={{
+            title: 'Video proof required', label: `Require a video for ${c.title}`, on: !!c.videoRequired,
+            onToggle: (v) => run(() => act((st) => st.setChallengeVideo(c.id, v))),
+          }} />
       ))}
       <View style={box}>
         <Text style={[s.bodyMd, { color: C.pText }]}>Add a challenge</Text>
@@ -95,14 +99,24 @@ export default function Manage() {
 
 const box = { backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, borderRadius: 8, padding: 14, gap: 10 };
 
-function Row({ title, sub, on, onToggle }: { title: string; sub: string; on: boolean; onToggle: (v: boolean) => void }) {
+type Toggle = { title: string; label: string; on: boolean; onToggle: (v: boolean) => void };
+
+function Row({ title, sub, on, onToggle, extra }: { title: string; sub: string; on: boolean; onToggle: (v: boolean) => void; extra?: Toggle }) {
   return (
-    <View style={[box, { flexDirection: 'row', alignItems: 'center' }]}>
-      <View style={{ flex: 1 }}>
-        <Text style={[s.bodyMd, { color: on ? C.pText : C.pMuted }]}>{title}</Text>
-        <Text style={[s.muted, { color: C.pMuted }]}>{sub}</Text>
+    <View style={box}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ flex: 1 }}>
+          <Text style={[s.bodyMd, { color: on ? C.pText : C.pMuted }]}>{title}</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>{sub}</Text>
+        </View>
+        <Switch accessibilityLabel={`Turn on ${title}`} value={on} onValueChange={onToggle} trackColor={{ true: C.pOk, false: '#C9C2B3' }} />
       </View>
-      <Switch accessibilityLabel={`Turn on ${title}`} value={on} onValueChange={onToggle} trackColor={{ true: C.pOk, false: '#C9C2B3' }} />
+      {extra ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, borderTopColor: C.pLine, marginTop: 8, paddingTop: 8 }}>
+          <Text style={{ flex: 1, fontFamily: F.body, fontSize: 13, color: extra.on ? C.pText : C.pMuted }}>{extra.title}</Text>
+          <Switch accessibilityLabel={extra.label} value={extra.on} onValueChange={extra.onToggle} trackColor={{ true: C.pOk, false: '#C9C2B3' }} />
+        </View>
+      ) : null}
     </View>
   );
 }

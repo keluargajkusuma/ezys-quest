@@ -5,6 +5,7 @@ import { ChakraPetch_600SemiBold, ChakraPetch_700Bold } from '@expo-google-fonts
 import { Inter_400Regular, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { AppProvider } from '@/lib/AppContext';
 import { Loading } from '@/components/ui';
+import { Celebrate } from '@/components/Celebrate';
 import { C } from '@/lib/theme';
 
 export default function RootLayout() {
@@ -14,6 +15,7 @@ export default function RootLayout() {
     <AppProvider>
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }} />
+      <Celebrate />
     </AppProvider>
   );
 }

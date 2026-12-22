@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import * as ImagePicker from 'expo-image-picker';
 import { useSignedIn } from '@/lib/AppContext';
-import { dayKey, formatValue, skillState } from '@/lib/rules';
-import { IRON_COINS_PER_LEVEL } from '@/lib/items';
+import { dayKey, fitnessBoost, formatValue, skillLevels } from '@/lib/rules';
 import { Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
 import { C, F } from '@/lib/theme';
+import { VIDEO_MAX_MB, VIDEO_MAX_SECONDS, type VideoFile } from '@/lib/store';
 
 export default function ChallengeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -17,6 +18,7 @@ export default function ChallengeScreen() {
   const [running, setRunning] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [video, setVideo] = useState<VideoFile | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
@@ -31,9 +33,10 @@ export default function ChallengeScreen() {
   }
 
   const k = KIND_LABEL[c.kind];
-  const iron = skillState(snap, 'iron').level;
-  const coins = c.coins + Math.ceil(c.coins * iron * IRON_COINS_PER_LEVEL);
   const today = dayKey(new Date());
+  const boost = fitnessBoost(skillLevels(snap), today);
+  const xp = c.xp + Math.round(c.xp * boost.xp);
+  const coins = c.coins + Math.ceil(c.coins * boost.coins);
   const pendingToday = snap.submissions.find(
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
   );
@@ -51,12 +54,41 @@ export default function ChallengeScreen() {
   const step = c.kind === 'distance' ? 0.1 : c.kind === 'timed' ? 5 : 1;
   const bump = (d: number) => setValue((v) => Math.max(0, Math.round((v + d) * 10) / 10));
 
+  const pickVideo = async (from: 'camera' | 'library') => {
+    setError(null);
+    try {
+      const perm = from === 'camera'
+        ? await ImagePicker.requestCameraPermissionsAsync()
+        : await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) {
+        setError(from === 'camera' ? 'Allow the camera in your phone settings to record a video.' : 'Allow access to your videos in your phone settings.');
+        return;
+      }
+      const opts: ImagePicker.ImagePickerOptions = { mediaTypes: ['videos'], videoMaxDuration: VIDEO_MAX_SECONDS, quality: 0.7 };
+      const res = from === 'camera' ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
+      const a = res.canceled ? null : res.assets[0];
+      if (!a) return;
+      // Some camera apps ignore the limit, so check the clip here too.
+      if (a.duration && a.duration > (VIDEO_MAX_SECONDS + 0.9) * 1000) {
+        setError(`That video is ${Math.round(a.duration / 1000)} seconds. Keep it to ${VIDEO_MAX_SECONDS} seconds or less.`);
+        return;
+      }
+      if (a.fileSize && a.fileSize > VIDEO_MAX_MB * 1024 * 1024) {
+        setError(`That video is too big (${Math.round(a.fileSize / 1048576)} MB). Record a shorter clip.`);
+        return;
+      }
+      setVideo({ uri: a.uri, mimeType: a.mimeType, duration: a.duration, size: a.fileSize });
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
   const send = async () => {
     if (running) toggleTimer();
     setBusy(true);
     setError(null);
     try {
-      await act((st) => st.submitChallenge(c.id, value));
+      await act((st) => st.submitChallenge(c.id, value, video));
       router.back();
     } catch (e) {
       setError((e as Error).message);
@@ -79,9 +111,11 @@ export default function ChallengeScreen() {
             <Label color={k.color}>{k.label}</Label>
             <Text style={{ fontFamily: F.head, fontSize: 24, color: C.text }}>{c.title}</Text>
           </View>
-          <Muted style={{ textAlign: 'right' }}>+{c.xp} XP{'\n'}+{coins} coins</Muted>
+          <Muted style={{ textAlign: 'right' }}>+{xp} XP{'\n'}+{coins} coins</Muted>
         </View>
-        {iron > 0 ? <Label color={C.amber}>IRON MUSCLE LV {iron}: +{Math.round(iron * IRON_COINS_PER_LEVEL * 100)}% COINS</Label> : null}
+        {boost.xp > 0 || boost.coins > 0 ? (
+          <Label color={C.amber}>SKILL BONUS: +{Math.round(boost.xp * 100)}% XP, +{Math.round(boost.coins * 100)}% COINS</Label>
+        ) : null}
 
         {pendingToday ? (
           <View style={[s.row, { backgroundColor: C.amberDim, borderRadius: 6, padding: 12 }]}>
@@ -110,8 +144,32 @@ export default function ChallengeScreen() {
               {c.kind === 'timed' && 'Start the timer, hold the position, then tap Stop. The time is logged automatically.'}
               {c.kind === 'distance' && 'Log the distance from your running app or watch. Automatic sensor sync is coming later.'}
             </Muted>
+            <View style={{ gap: 8, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 14 }}>
+              <Label color={c.videoRequired ? C.amber : C.muted}>
+                {c.videoRequired ? `VIDEO PROOF NEEDED · UP TO ${VIDEO_MAX_SECONDS} SEC` : `VIDEO PROOF · OPTIONAL · UP TO ${VIDEO_MAX_SECONDS} SEC`}
+              </Label>
+              {video ? (
+                <View style={[s.row, { backgroundColor: C.cyanDim, borderRadius: 6, padding: 12 }]}>
+                  <Icon name="check" color={C.cyan} />
+                  <Text style={[s.body, { flex: 1, fontSize: 14 }]}>
+                    Video attached{video.duration && video.duration >= 1000 ? ` (${Math.round(video.duration / 1000)} sec)` : ''}
+                  </Text>
+                  <Pressable accessibilityRole="button" onPress={() => setVideo(null)} style={{ padding: 6 }}>
+                    <Text style={{ fontFamily: F.bodyMd, color: C.muted }}>Remove</Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <Button title="Record video" kind="ghost" onPress={() => pickVideo('camera')} style={{ flex: 1 }} />
+                  <Button title="From gallery" kind="ghost" onPress={() => pickVideo('library')} style={{ flex: 1 }} />
+                </View>
+              )}
+            </View>
             {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>{error}</Text> : null}
-            <Button title="Send for approval" onPress={send} busy={busy} disabled={value <= 0} />
+            <Button
+              title={busy && video ? 'Uploading video…' : 'Send for approval'}
+              onPress={send} busy={busy} disabled={value <= 0 || (!!c.videoRequired && !video)}
+            />
           </>
         )}
       </Card>

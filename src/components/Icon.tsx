@@ -2,12 +2,14 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 export type IconName =
   | 'home' | 'book' | 'dumbbell' | 'gift' | 'user' | 'coin' | 'flame' | 'check' | 'chevron' | 'back'
-  | 'clock' | 'run' | 'plus' | 'minus' | 'logout' | 'shield';
+  | 'clock' | 'run' | 'plus' | 'minus' | 'logout' | 'shield' | 'sigma' | 'flask';
 
 export function Icon({ name, size = 22, color = '#EEF2F6', stroke = 2 }: { name: IconName; size?: number; color?: string; stroke?: number }) {
   const p = { stroke: color, strokeWidth: stroke, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no">
+      {name === 'sigma' && <Path d="M17 5H7l6 7-6 7h10" {...p} />}
+      {name === 'flask' && <Path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9" {...p} />}
       {name === 'home' && <Path d="M4 11l8-7 8 7v9H4z" {...p} />}
       {name === 'book' && <Path d="M5 4h14v16l-7-4-7 4z" {...p} />}
       {name === 'dumbbell' && <Path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12" {...p} />}

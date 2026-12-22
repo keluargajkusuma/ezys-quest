@@ -1,3 +1,4 @@
+import { SubjectIcon } from '@/components/SubjectIcon';
 import { useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
@@ -89,6 +90,7 @@ export default function Home() {
         <QuestRow
           key={t.topic}
           icon="book"
+          subject={t.subject}
           color={C.cyan}
           title={`${t.subject}: ${shortTopic(t.topic)}`}
           sub="10-question quiz · up to +120 XP"
@@ -114,6 +116,7 @@ export default function Home() {
           const cleared = topics.filter((t) => snap.attempts.some((a) => a.topic === t.topic && a.correct / a.total >= 0.8)).length;
           return (
             <Pressable key={subj} onPress={() => router.push('/learn')} style={[s.card, { flex: 1, padding: 12, gap: 8 }]} accessibilityRole="button">
+              <SubjectIcon subject={subj} size={30} />
               <Text style={[s.bodyMd, { fontSize: 14 }]}>{subj}</Text>
               <Muted style={{ fontSize: 12 }}>{cleared} of {topics.length} topics</Muted>
               <Bar ratio={cleared / Math.max(topics.length, 1)} height={6} />
@@ -130,16 +133,20 @@ export default function Home() {
   );
 }
 
-function QuestRow({ icon, color, title, sub, done, href }: { icon: IconName; color: string; title: string; sub: string; done: boolean; href: Href }) {
+function QuestRow({ icon, subject, color, title, sub, done, href }: { icon: IconName; subject?: string; color: string; title: string; sub: string; done: boolean; href: Href }) {
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() => router.push(href)}
       style={({ pressed }) => [s.card, s.row, { padding: 12, opacity: pressed ? 0.85 : 1 }, done && { backgroundColor: C.cardDim }]}
     >
-      <View style={{ width: 42, height: 42, borderRadius: 4, backgroundColor: done ? C.cyanDim : C.line, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name={done ? 'check' : icon} color={done ? C.cyan : color} />
-      </View>
+      {subject && !done ? (
+        <SubjectIcon subject={subject} />
+      ) : (
+        <View style={{ width: 42, height: 42, borderRadius: 4, backgroundColor: done ? C.cyanDim : C.line, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name={done ? 'check' : icon} color={done ? C.cyan : color} />
+        </View>
+      )}
       <View style={{ flex: 1 }}>
         <Text style={[s.bodyMd, done && { color: C.muted, textDecorationLine: 'line-through' }]}>{title}</Text>
         <Muted style={done ? { color: C.cyan } : undefined}>{done ? 'Done today' : sub}</Muted>

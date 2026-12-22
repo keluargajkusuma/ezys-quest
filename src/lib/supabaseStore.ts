@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Challenge, Character, Purchase, QuizAttempt, Redemption, Reward, Role, Submission } from './types';
 import { DEFAULT_CHARACTER } from './items';
-import type { Store } from './store';
+import { VIDEO_KEEP_DAYS, type Store } from './store';
 
 function check<T>(res: { data: T; error: { message: string } | null }): NonNullable<T> {
   if (res.error) throw new Error(res.error.message);
@@ -15,10 +15,11 @@ function ok(res: { error: { message: string } | null }): void {
 
 const toChallenge = (r: any): Challenge => ({
   id: r.id, title: r.title, kind: r.kind, target: Number(r.target), xp: r.xp, coins: r.coins, active: r.active,
+  videoRequired: !!r.video_required,
 });
 const toSubmission = (r: any): Submission => ({
   id: r.id, challengeId: r.challenge_id, childId: r.child_id, value: Number(r.value), status: r.status,
-  createdAt: r.created_at, reviewedAt: r.reviewed_at,
+  createdAt: r.created_at, reviewedAt: r.reviewed_at, videoPath: r.video_path ?? null,
 });
 const toAttempt = (r: any): QuizAttempt => ({
   id: r.id, childId: r.child_id, subject: r.subject, topic: r.topic, correct: r.correct, total: r.total,
@@ -79,8 +80,37 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
     async recordQuiz(a) {
       ok(await sb.from('quiz_attempts').insert({ family_id: family, child_id: auth.user!.id, ...a }));
     },
-    async submitChallenge(challengeId, value) {
-      ok(await sb.from('challenge_submissions').insert({ family_id: family, child_id: auth.user!.id, challenge_id: challengeId, value }));
+    async submitChallenge(challengeId, value, video) {
+      const row: Record<string, unknown> = { family_id: family, child_id: auth.user!.id, challenge_id: challengeId, value };
+      let path: string | null = null;
+      if (video) {
+        // Videos live in a private bucket, in a folder per family and child (see migration 004).
+        const type = video.mimeType || 'video/mp4';
+        const ext = type.split('/')[1]?.replace('quicktime', 'mov') || 'mp4';
+        path = `${family}/${auth.user!.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const body = await (await fetch(video.uri)).arrayBuffer();
+        const up = await sb.storage.from('proofs').upload(path, body, { contentType: type });
+        if (up.error) throw new Error(`Video upload failed: ${up.error.message}`);
+        row.video_path = path;
+      }
+      const res = await sb.from('challenge_submissions').insert(row);
+      ok(res);
+    },
+    async videoUrl(path) {
+      const res = await sb.storage.from('proofs').createSignedUrl(path, 3600);
+      if (res.error || !res.data) throw new Error(res.error?.message ?? 'Video not found');
+      return res.data.signedUrl;
+    },
+    async cleanupVideos() {
+      if (role !== 'parent') return 0;
+      const cutoff = new Date(Date.now() - VIDEO_KEEP_DAYS * 86400000).toISOString();
+      const old = await sb.from('challenge_submissions').select('id, video_path')
+        .not('video_path', 'is', null).neq('status', 'pending').lt('reviewed_at', cutoff);
+      if (old.error || !old.data?.length) return 0;
+      const rm = await sb.storage.from('proofs').remove(old.data.map((r: any) => r.video_path));
+      if (rm.error) return 0;
+      ok(await sb.from('challenge_submissions').update({ video_path: null }).in('id', old.data.map((r: any) => r.id)));
+      return old.data.length;
     },
     async redeem(rewardId) {
       // The price is filled in by a database trigger from the rewards table.
@@ -99,6 +129,9 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
     },
     async setChallengeActive(id, active) {
       ok(await sb.from('challenges').update({ active }).eq('id', id));
+    },
+    async setChallengeVideo(id, required) {
+      ok(await sb.from('challenges').update({ video_required: required }).eq('id', id));
     },
     async addReward(r) {
       ok(await sb.from('rewards').insert({ family_id: family, ...r }));

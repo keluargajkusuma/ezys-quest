@@ -2,7 +2,7 @@
   "expo": {
     "name": "Ezy's Quest",
     "slug": "ezys-quest",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -26,7 +26,22 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ezy's Quest needs your videos to attach proof to a fitness challenge.",
+          "cameraPermission": "Ezy's Quest uses the camera to record proof of a fitness challenge.",
+          "microphonePermission": "Ezy's Quest records sound with your challenge video."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2DE2FF"
+        }
+      ]
     ],
     "scheme": "ezysquest",
     "experiments": {

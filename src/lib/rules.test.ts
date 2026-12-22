@@ -4,6 +4,9 @@ import { computeStats, dailyQuests, quizReward, streak, bonusDays, owns, skillSt
 import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
 import { battleForWeek, battleStats } from './boss.ts';
+import { reminderPlan } from './reminderPlan.ts';
+import { badges } from './badges.ts';
+import { newCelebrations } from './celebrations.ts';
 
 const base = (): Snapshot => ({
   role: 'child', userName: 'Ezy', childId: 'k', childName: 'Ezy',
@@ -131,7 +134,7 @@ test('streak guard covers one missed day', () => {
 
 test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a win pays a chest', () => {
   const s = base();
-  // Week of Monday 2026-12-14: Glitch Golem, 550 HP.
+  // Week of Monday 2026-12-14: Glitch Golem, 550 HP, grown to 610 (605, rounded to tens) for starter gear (ATK 1, DEF 1).
   const now = new Date('2026-12-18T20:00:00');
   s.attempts.push({ id: 'q1', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14') });
   s.submissions.push({ id: 'f1', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-14', 11) });
@@ -139,18 +142,117 @@ test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a
   assert.equal(b.boss.name, 'Glitch Golem');
   // 10 correct x (3 + ATK 1) = 40, challenge 20 + 3 = 23; Monday missed one quiz (11 back, DEF 1);
   // Tue, Wed, Thu fully skipped: 3 x 33 = 99, so the hero falls.
-  assert.equal(b.bossHp, 550 - 40 - 23);
+  assert.equal(b.boss.hp, 610);
+  assert.deepEqual(b.scaledTo, { atk: 1, def: 1 });
+  assert.equal(b.bossHp, 610 - 40 - 23);
   assert.equal(b.status, 'lost');
   assert.equal(b.heroHp, 0);
 
-  // With a Dragon Blade bought before the fight, ten big quizzes win it.
+  // With a Dragon Blade (ATK 10) bought before the week, the boss doubles to 1,100 HP and the chest grows 55%,
+  // but each quiz hits for 130, so nine perfect quizzes still win it in a day.
   const t = base();
   t.purchases.push({ id: 'w', itemId: 'weapon-dragon', price: 900, createdAt: at('2026-12-13') });
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 9; i++) {
     t.attempts.push({ id: `a${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14', 8 + i) });
   }
   b = battleForWeek(t, '2026-12-14', new Date('2026-12-14T20:00:00'));
+  assert.equal(b.boss.hp, 1100);
   assert.equal(b.status, 'won');
   const st = computeStats(t, new Date('2026-12-14T20:00:00'));
-  assert.equal(st.coins, 50 + 120 - 900);
+  assert.equal(st.coins, 90 + 186 - 900);
+});
+
+test('skill tree boosts: subject XP, coins from everything, ATK, extra hero HP and bigger chests', () => {
+  const s = base();
+  const day = '2026-12-14';
+  for (const id of ['skill-spark', 'skill-numbers', 'skill-golden', 'skill-power', 'skill-phoenix', 'skill-treasure']) {
+    s.purchases.push({ id, itemId: id, price: 0, createdAt: at('2026-12-13') });
+  }
+  s.attempts.push({ id: 'm', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 100, coins: 10, createdAt: at(day) });
+  s.attempts.push({ id: 'e', childId: 'k', subject: 'English', topic: 't', correct: 10, total: 10, xp: 100, coins: 10, createdAt: at(day, 11) });
+  const now = new Date(`${day}T20:00:00`);
+  const st = computeStats(s, now);
+  // Level 1 each: Hero Spark +1% XP on everything, Number Ninja +4% XP on Maths, Golden Touch +2% coins.
+  // Maths 100 -> 105, English 100 -> 101. Coins 10 -> ceil(0.2) = 1 extra each.
+  assert.equal(st.xp, 105 + 101);
+  assert.equal(st.coins, 11 + 11);
+  // Word Wizard counts Arabic too.
+  const w = base();
+  for (const id of ['skill-spark', 'skill-eagle', 'skill-words']) w.purchases.push({ id, itemId: id, price: 0, createdAt: at('2026-12-13') });
+  w.attempts.push({ id: 'ar', childId: 'k', subject: 'Arabic', topic: 't', correct: 10, total: 10, xp: 100, coins: 10, createdAt: at(day) });
+  // Hero Spark +1% and Word Wizard +4%: 100 -> 105.
+  assert.equal(computeStats(w, now).xp, 105);
+  // Power Strike adds 1 ATK, Phoenix Heart adds 10 hero HP.
+  const b = battleForWeek(s, day, now);
+  assert.equal(b.heroMax, 110);
+  assert.equal(b.log[0].dmg, 10 * (3 + 1 + 1));
+  assert.equal(battleStats(s.purchases).atk, 1);
+});
+
+test('boss grows with gear: more HP for ATK, harder hit-back for DEF, but gear still helps', () => {
+  const s = base();
+  s.purchases.push({ id: 'a', itemId: 'armor-steel', price: 450, createdAt: at('2026-12-13') });
+  // Monday played fully, Tuesday fully skipped. DEF 6 at week start: boss power 3, so 12 + 3 - 6 = 9 per skipped quest.
+  for (const h of [8, 9]) s.attempts.push({ id: `q${h}`, childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-14', h) });
+  s.submissions.push({ id: 'f', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-14', 10) });
+  const b = battleForWeek(s, '2026-12-14', new Date('2026-12-16T09:00:00'));
+  assert.equal(b.boss.power, 3);
+  const skipped = b.log.filter((e) => e.who === 'boss');
+  assert.equal(skipped.length, 1);
+  assert.equal(skipped[0].dmg, 3 * 9);
+  // Without the armor the same day would cost 3 x 11 = 33.
+  assert.ok(skipped[0].dmg < 33);
+});
+
+test('reminders: today at 16:00 and 19:30 while quests are left, then the next three afternoons', () => {
+  const s = base();
+  const topics = [{ subject: 'Maths', topic: 'M1' }, { subject: 'Science', topic: 'S1' }];
+  let plan = reminderPlan(s, topics, new Date('2026-12-22T10:00:00'));
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[22, 16], [22, 19], [23, 16], [24, 16], [25, 16]]);
+  assert.match(plan[0].title, /quests left today/);
+  // After 16:00 only the evening call is left for today.
+  plan = reminderPlan(s, topics, new Date('2026-12-22T17:00:00'));
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[22, 19], [23, 16], [24, 16], [25, 16]]);
+  // With today's quests done, nothing more today.
+  for (const t of topics) s.attempts.push({ id: t.topic, childId: 'k', subject: t.subject, topic: t.topic, correct: 8, total: 10, xp: 80, coins: 8, createdAt: '2026-12-22T09:00:00' });
+  s.submissions.push({ id: 'x', challengeId: 'c1', childId: 'k', value: 20, status: 'pending', createdAt: '2026-12-22T09:30:00' });
+  plan = reminderPlan(s, topics, new Date('2026-12-22T10:00:00'));
+  assert.deepEqual(plan.map((p) => p.when.getDate()), [23, 24, 25]);
+});
+
+test('badges: progress counts up and earned badges show as earned', () => {
+  const s = base();
+  const now = new Date('2026-12-16T20:00:00');
+  let b = new Map(badges(s, now).map((x) => [x.id, x]));
+  assert.equal(b.get('first')!.earned, false);
+  s.attempts.push({ id: 'p', childId: 'k', subject: 'English', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-15') });
+  s.attempts.push({ id: 'r', childId: 'k', subject: 'Arabic', topic: 'a', correct: 8, total: 10, xp: 80, coins: 8, createdAt: at('2026-12-15', 11) });
+  s.submissions.push({ id: 'f', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-15', 12) });
+  s.purchases.push({ id: 'g', itemId: 'armor-steel', price: 450, createdAt: at('2026-12-15') });
+  b = new Map(badges(s, now).map((x) => [x.id, x]));
+  assert.equal(b.get('first')!.earned, true);
+  assert.equal(b.get('perfect')!.earned, true);
+  assert.equal(b.get('polyglot')!.earned, true);
+  assert.equal(b.get('sharp')!.have, 18);
+  assert.equal(b.get('quests')!.have, 1);
+  assert.equal(b.get('armed')!.have, 1);
+  assert.equal(b.get('armed')!.earned, false);
+});
+
+test('celebrations: nothing on a new phone, then each new level, badge and chest once', () => {
+  const s = base();
+  const now = new Date('2026-12-14T20:00:00');
+  let r = newCelebrations(s, null, now);
+  assert.deepEqual(r.show, []);
+  s.purchases.push({ id: 'w', itemId: 'weapon-dragon', price: 0, createdAt: at('2026-12-13') });
+  for (let i = 0; i < 9; i++) {
+    s.attempts.push({ id: `a${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14', 8 + i) });
+  }
+  r = newCelebrations(s, r.seen, now);
+  const kinds = r.show.map((c) => c.kind);
+  assert.ok(kinds.includes('chest'));
+  assert.ok(kinds.includes('badge'));
+  assert.equal(kinds[kinds.length - 1], 'level');
+  // Seen once, never again.
+  assert.deepEqual(newCelebrations(s, r.seen, now).show, []);
 });

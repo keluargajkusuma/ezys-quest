@@ -11,6 +11,8 @@ export interface Challenge {
   xp: number;
   coins: number;
   active: boolean;
+  /** Ezy must attach a short video to send this challenge. */
+  videoRequired?: boolean;
 }
 
 export interface Submission {
@@ -21,6 +23,8 @@ export interface Submission {
   status: ReviewStatus;
   createdAt: string;
   reviewedAt?: string | null;
+  /** Where the proof video is stored, until it is cleaned up. */
+  videoPath?: string | null;
 }
 
 export interface QuizAttempt {

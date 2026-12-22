@@ -1,8 +1,10 @@
+import { feel } from '@/lib/feedback';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { allBattles, battleStats, challengeDamage, HERO_HP, missDamage } from '@/lib/boss';
+import { allBattles, battleStats, challengeDamage, missDamage } from '@/lib/boss';
+import { skillLevels } from '@/lib/rules';
 import { storage } from '@/lib/storage';
 import { Card, H2, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { BossArt } from '@/components/BossArt';
@@ -19,7 +21,7 @@ export default function BossScreen() {
   const battles = allBattles(snap);
   const b = battles[battles.length - 1];
   const last = battles.length > 1 ? battles[battles.length - 2] : null;
-  const { atk, def } = battleStats(snap.purchases);
+  const { atk, def } = battleStats(snap.purchases, undefined, skillLevels(snap));
 
   useFocusEffect(useCallback(() => {
     refresh();
@@ -29,12 +31,15 @@ export default function BossScreen() {
   const key = `${SEEN_KEY}:${b.week}`;
   const [from] = useState(() => {
     const raw = storage.getItem(key);
-    return raw ? (JSON.parse(raw) as { bossHp: number; heroHp: number }) : { bossHp: b.boss.hp, heroHp: HERO_HP };
+    return raw ? (JSON.parse(raw) as { bossHp: number; heroHp: number }) : { bossHp: b.boss.hp, heroHp: b.heroMax };
   });
   useEffect(() => {
     storage.setItem(key, JSON.stringify({ bossHp: b.bossHp, heroHp: b.heroHp }));
   }, [key, b.bossHp, b.heroHp]);
   const hit = from.bossHp > b.bossHp ? 1 : 0;
+  useEffect(() => {
+    if (hit) feel.hit();
+  }, [hit]);
 
   return (
     <Screen>
@@ -43,6 +48,7 @@ export default function BossScreen() {
       <Card style={{ alignItems: 'center', borderWidth: 1, borderColor: b.boss.color + '66', gap: 8 }}>
         <Label color={b.boss.color}>BOSS</Label>
         <Text style={{ fontFamily: F.head, fontSize: 26, color: C.text, letterSpacing: 1 }}>{b.boss.name.toUpperCase()}</Text>
+        <Muted>Powered up to match your ATK {b.scaledTo.atk} · DEF {b.scaledTo.def}</Muted>
         <Hit trigger={hit}>
           <Float distance={6} duration={1300}>
             <BossArt boss={b.boss} size={180} defeated={b.status === 'won'} />
@@ -63,9 +69,9 @@ export default function BossScreen() {
           <Text style={{ fontFamily: F.head, fontSize: 18, color: C.text }}>{snap.childName.toUpperCase()}</Text>
           <View style={[s.row, { justifyContent: 'space-between' }]}>
             <Muted>Your HP</Muted>
-            <Muted>{b.heroHp} / {HERO_HP}</Muted>
+            <Muted>{b.heroHp} / {b.heroMax}</Muted>
           </View>
-          <SlideBar from={from.heroHp / HERO_HP} to={b.heroHp / HERO_HP} color={C.cyan} track={C.bg} />
+          <SlideBar from={from.heroHp / b.heroMax} to={b.heroHp / b.heroMax} color={C.cyan} track={C.bg} />
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Label color={C.fire}>ATK {atk}</Label>
             <Label color={C.cyan}>DEF {def}</Label>
@@ -88,8 +94,9 @@ export default function BossScreen() {
           <H2>How to fight</H2>
           <Muted>Every correct quiz answer hits for {3 + atk}. Every approved fitness challenge hits for {challengeDamage(atk)}.</Muted>
           <Muted>
-            At the end of each day the boss hits back for {missDamage(def)} for every daily quest you skipped
+            At the end of each day the boss hits back for {missDamage(def, b.boss.power)} for every daily quest you skipped
             (2 quizzes and 1 challenge). A stronger weapon raises ATK, stronger armor raises DEF.
+            Each Monday the new boss grows to match your gear, and so does its treasure chest.
           </Muted>
           <Muted>Win before Sunday ends to open a chest: +{b.boss.coins} coins and +{b.boss.xp} XP.</Muted>
         </Card>

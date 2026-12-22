@@ -1,10 +1,12 @@
+import { feel } from '@/lib/feedback';
+import { MixedText } from '@/components/MixedText';
 import { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { questionsFor, shortTopic } from '@/lib/questions';
-import { quizReward, shuffle, skillState } from '@/lib/rules';
-import { BRAIN_XP_PER_LEVEL, EAGLE_REMOVES, EAGLE_USES, SECOND_RETRIES } from '@/lib/items';
+import { dayKey, quizBoost, quizReward, shuffle, skillLevels, skillState } from '@/lib/rules';
+import { EAGLE_REMOVES, EAGLE_USES, SECOND_RETRIES } from '@/lib/items';
 import { Button, Card, Muted, Screen, TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
 
@@ -23,8 +25,8 @@ export default function Quiz() {
   const [lv] = useState(() => ({
     eagle: skillState(snap, 'eagle').level,
     second: skillState(snap, 'second').level,
-    brain: skillState(snap, 'brain').level,
   }));
+  const [levels] = useState(() => skillLevels(snap));
   const eagleUses = lv.eagle ? EAGLE_USES[lv.eagle - 1] : 0;
   const eagleRemoves = lv.eagle ? EAGLE_REMOVES[lv.eagle - 1] : 0;
   const retries = lv.second ? SECOND_RETRIES[lv.second - 1] : 0;
@@ -49,12 +51,16 @@ export default function Quiz() {
   const pick = (idx: number) => {
     if (picked !== null || hidden.includes(idx) || idx === firstWrong) return;
     if (idx !== q.answerIndex && firstWrong === null && retriesUsed < retries) {
+      feel.wrong();
       setRetriesUsed((n) => n + 1);
       setFirstWrong(idx);
       return;
     }
     setPicked(idx);
-    if (idx === q.answerIndex) setCorrect((c) => c + 1);
+    if (idx === q.answerIndex) {
+      feel.correct();
+      setCorrect((c) => c + 1);
+    } else feel.wrong();
   };
 
   const finish = async () => {
@@ -89,15 +95,20 @@ export default function Quiz() {
 
   if (done) {
     const base = quizReward(correct, total);
-    const r = { ...base, xp: base.xp + Math.round(base.xp * lv.brain * BRAIN_XP_PER_LEVEL) };
     const pct = Math.round((correct / total) * 100);
+    const boost = quizBoost(levels, dayKey(new Date()), subject, pct >= 80);
+    const r = { xp: base.xp + Math.round(base.xp * boost.xp), coins: base.coins + Math.ceil(base.coins * boost.coins) };
     return (
       <Screen>
         <View style={{ alignItems: 'center', gap: 10, marginTop: 40 }}>
           <Text style={{ fontFamily: F.head, fontSize: 18, color: C.cyan, letterSpacing: 2 }}>QUEST COMPLETE</Text>
           <Text style={{ fontFamily: F.head, fontSize: 56, color: C.text }}>{correct}/{total}</Text>
           <Muted>{pct >= 80 ? '80% or more: +20 XP bonus!' : 'Score 80% next time to earn the bonus.'}</Muted>
-          {lv.brain > 0 ? <Muted style={{ color: C.cyan }}>Brainpower Lv {lv.brain}: +{Math.round(lv.brain * BRAIN_XP_PER_LEVEL * 100)}% XP</Muted> : null}
+          {boost.xp > 0 || boost.coins > 0 ? (
+            <Muted style={{ color: C.cyan }}>
+              Skill bonus: +{Math.round(boost.xp * 100)}% XP, +{Math.round(boost.coins * 100)}% coins
+            </Muted>
+          ) : null}
         </View>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <Card style={{ flex: 1, alignItems: 'center' }}>
@@ -118,7 +129,7 @@ export default function Quiz() {
   const right = picked === q.answerIndex;
   return (
     <Screen>
-      <TopBar title={shortTopic(q.topic)} sub={`${subject} · Cambridge Stage 8`} />
+      <TopBar title={shortTopic(q.topic)} sub={subject === 'Arabic' ? 'Arabic · Grade 8' : `${subject} · Cambridge Stage 8`} />
       <View style={{ gap: 8 }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Muted>Question {i + 1} of {total}</Muted>
@@ -141,7 +152,7 @@ export default function Quiz() {
       ) : null}
 
       <Card style={{ paddingVertical: 22 }}>
-        <Text style={{ fontFamily: F.head, fontSize: 22, color: C.text, lineHeight: 30 }}>{q.question}</Text>
+        <MixedText style={{ fontFamily: F.head, fontSize: 22, color: C.text, lineHeight: 30 }}>{q.question}</MixedText>
       </Card>
 
       {(eagleUses > 0 || retries > 0) && picked === null ? (
@@ -188,7 +199,7 @@ export default function Quiz() {
               <View style={{ width: 32, height: 32, borderRadius: 4, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontFamily: F.bodyBold, color: C.text }}>{'ABCD'[idx]}</Text>
               </View>
-              <Text style={[s.bodyMd, { flex: 1, fontSize: 16 }]}>{opt}</Text>
+              <MixedText style={[s.bodyMd, { flex: 1, fontSize: 16 }]}>{opt}</MixedText>
             </Pressable>
           );
         })}
@@ -199,7 +210,7 @@ export default function Quiz() {
           <Text style={[s.bodyMd, { fontFamily: F.bodyBold }]}>
             {right ? 'Correct! +10 XP, +1 coin' : `Not quite. The answer is ${'ABCD'[q.answerIndex]}.`}
           </Text>
-          <Text style={[s.body, { fontSize: 14, color: '#D5DCE6' }]}>{q.explanation}</Text>
+          <MixedText style={[s.body, { fontSize: 14, color: '#D5DCE6' }]} arabicScale={1.25}>{q.explanation}</MixedText>
         </View>
       ) : null}
       {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>Could not save: {error}</Text> : null}

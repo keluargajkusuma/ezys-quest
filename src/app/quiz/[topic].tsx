@@ -5,7 +5,10 @@ import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { questionsFor, shortTopic } from '@/lib/questions';
-import { dayKey, quizBoost, quizReward, shuffle, skillLevels, skillState } from '@/lib/rules';
+import { coinQuizzesLeft, COIN_QUIZZES_PER_DAY, dayKey, quizBoost, quizReward, shuffle, skillLevels, skillState } from '@/lib/rules';
+import { buildQuiz, dueIds, updateReview } from '@/lib/review';
+import { loadReview, saveReview } from '@/lib/reviewStore';
+import type { Question } from '@/lib/types';
 import { EAGLE_REMOVES, EAGLE_USES, SECOND_RETRIES } from '@/lib/items';
 import { Button, Card, Muted, Screen, TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
@@ -13,7 +16,15 @@ import { C, F } from '@/lib/theme';
 export default function Quiz() {
   const { topic } = useLocalSearchParams<{ topic: string }>();
   const { snap, act } = useSignedIn();
-  const questions = useMemo(() => shuffle(questionsFor(topic ?? '')).slice(0, 10), [topic]);
+  // Decided when the quiz opens, so finishing it does not change the answer.
+  const [paysCoins] = useState(() => coinQuizzesLeft(snap) > 0);
+  // Questions missed yesterday or earlier come back first; the rest are random.
+  const questions = useMemo(
+    () => buildQuiz(questionsFor(topic ?? ''), dueIds(loadReview(snap.childId), topic ?? '')),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [topic],
+  );
+  const [results, setResults] = useState<{ q: Question; right: boolean }[]>([]);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
@@ -57,6 +68,7 @@ export default function Quiz() {
       return;
     }
     setPicked(idx);
+    setResults((r) => [...r, { q, right: idx === q.answerIndex }]);
     if (idx === q.answerIndex) {
       feel.correct();
       setCorrect((c) => c + 1);
@@ -67,7 +79,8 @@ export default function Quiz() {
     setSaving(true);
     setError(null);
     try {
-      await act((st) => st.recordQuiz({ subject, topic: topic!, correct, total, ...quizReward(correct, total) }));
+      saveReview(snap.childId, updateReview(loadReview(snap.childId), results));
+      await act((st) => st.recordQuiz({ subject, topic: topic!, correct, total, ...quizReward(correct, total), ...(paysCoins ? {} : { coins: 0 }) }));
       setDone(true);
     } catch (e) {
       setError((e as Error).message);
@@ -97,7 +110,7 @@ export default function Quiz() {
     const base = quizReward(correct, total);
     const pct = Math.round((correct / total) * 100);
     const boost = quizBoost(levels, dayKey(new Date()), subject, pct >= 80);
-    const r = { xp: base.xp + Math.round(base.xp * boost.xp), coins: base.coins + Math.ceil(base.coins * boost.coins) };
+    const r = { xp: base.xp + Math.round(base.xp * boost.xp), coins: paysCoins ? base.coins + Math.ceil(base.coins * boost.coins) : 0 };
     return (
       <Screen>
         <View style={{ alignItems: 'center', gap: 10, marginTop: 40 }}>
@@ -120,8 +133,12 @@ export default function Quiz() {
             <Muted>coins</Muted>
           </Card>
         </View>
+        {!paysCoins ? (
+          <Muted style={{ textAlign: 'center' }}>
+            Only the first {COIN_QUIZZES_PER_DAY} quizzes each day earn coins. Extra practice still earns XP and trains your skills.
+          </Muted>
+        ) : null}
         <Button title="Back to home" onPress={() => router.dismissTo('/home')} />
-        <Button title="Retry quiz" kind="ghost" onPress={() => router.replace({ pathname: '/quiz/[topic]', params: { topic: topic! } })} />
       </Screen>
     );
   }
@@ -186,7 +203,7 @@ export default function Quiz() {
           if (hidden.includes(idx)) return null;
           let bg = C.card;
           let border = C.line;
-          if (picked !== null && idx === q.answerIndex) { bg = C.cyanDim; border = C.cyan; }
+          if (picked !== null && picked === q.answerIndex && idx === q.answerIndex) { bg = C.cyanDim; border = C.cyan; }
           else if (picked === idx || firstWrong === idx) { bg = C.dangerDim; border = C.danger; }
           return (
             <Pressable
@@ -208,9 +225,13 @@ export default function Quiz() {
       {picked !== null ? (
         <View style={{ borderRadius: 6, padding: 14, gap: 4, backgroundColor: right ? C.cyanDim : C.dangerDim }}>
           <Text style={[s.bodyMd, { fontFamily: F.bodyBold }]}>
-            {right ? 'Correct! +10 XP, +1 coin' : `Not quite. The answer is ${'ABCD'[q.answerIndex]}.`}
+            {right ? 'Correct! +10 XP, +1 coin' : 'Not quite.'}
           </Text>
-          <MixedText style={[s.body, { fontSize: 14, color: '#D5DCE6' }]} arabicScale={1.25}>{q.explanation}</MixedText>
+          {right ? (
+            <MixedText style={[s.body, { fontSize: 14, color: '#D5DCE6' }]} arabicScale={1.25}>{q.explanation}</MixedText>
+          ) : (
+            <Muted>This question will come back tomorrow. Get it right then to clear it.</Muted>
+          )}
         </View>
       ) : null}
       {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>Could not save: {error}</Text> : null}

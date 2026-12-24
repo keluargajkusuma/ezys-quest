@@ -12,7 +12,7 @@ export default function Learn() {
   return (
     <Screen>
       <Text style={s.h1}>Study quests</Text>
-      <Muted>Cambridge Stage 8 for Maths, Science and English, plus Arabic. Score 80% or more for a 20 XP bonus and to clear the topic.</Muted>
+      <Muted>Cambridge Stage 8 for Maths, Science and English, plus Arabic. Score 80% or more for a 20 XP bonus and to clear the topic. The first 4 quizzes each day earn coins; after that, XP only.</Muted>
       {SUBJECTS.map((subj) => (
         <View key={subj} style={{ gap: 10 }}>
           <View style={[s.row, { gap: 10 }]}>

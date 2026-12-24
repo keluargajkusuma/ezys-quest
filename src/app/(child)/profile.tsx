@@ -161,14 +161,27 @@ export default function Profile() {
 
 function Badges({ snap }: { snap: Snapshot }) {
   const list = badges(snap);
-  const got = list.filter((b) => b.earned).length;
+  const got = list.filter((b) => b.earned);
+  const [open, setOpen] = useState(false);
   return (
     <>
-      <View style={[s.row, { justifyContent: 'space-between' }]}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen((o) => !o)}
+        style={[s.row, { justifyContent: 'space-between' }]}>
         <H2>Badges</H2>
-        <Muted>{got} of {list.length}</Muted>
-      </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        <View style={[s.row, { gap: 6 }]}>
+          <Muted>{got.length} of {list.length}</Muted>
+          <Text style={{ fontFamily: F.bodyMd, fontSize: 13, color: C.cyan }}>{open ? 'Hide' : 'Show all'}</Text>
+        </View>
+      </Pressable>
+      {!open ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Show all badges" onPress={() => setOpen(true)}
+          style={[s.card, { flexDirection: 'row', flexWrap: 'wrap', gap: 6, padding: 10 }]}>
+          {got.length ? got.map((b) => <BadgeMedal key={b.id} id={b.id} color={b.color} size={38} />) : (
+            <Muted>No badges yet. Tap to see how to earn them.</Muted>
+          )}
+        </Pressable>
+      ) : null}
+      {open ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {list.map((b) => (
           <View key={b.id} style={[s.card, { width: '30%', flexGrow: 1, maxWidth: '32%', alignItems: 'center', padding: 10, gap: 4 }, !b.earned && { backgroundColor: C.cardDim }]}>
             <BadgeMedal id={b.id} color={b.color} size={52} locked={!b.earned} />
@@ -182,7 +195,7 @@ function Badges({ snap }: { snap: Snapshot }) {
             ) : null}
           </View>
         ))}
-      </View>
+      </View> : null}
     </>
   );
 }

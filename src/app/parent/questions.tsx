@@ -81,7 +81,7 @@ function Chip({ label, count, on, onPress }: { label: string; count?: number; on
 function QuestionCard({ q, n, showKey }: { q: Question; n: number; showKey: boolean }) {
   return (
     <View style={box}>
-      <Text style={[s.muted, { color: C.pMuted }]}>{n}. {q.id} · Level {q.difficulty}</Text>
+      <Text style={[s.muted, { color: C.pMuted }]}>{n}. {q.id} · {q.cefr ? `CEFR ${q.cefr}` : `Level ${q.difficulty}`}</Text>
       <MixedText style={{ fontFamily: F.bodyMd, fontSize: 16, lineHeight: 23, color: C.pText }}>{q.question}</MixedText>
       <View style={{ gap: 6 }}>
         {q.options.map((opt, idx) => {

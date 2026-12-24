@@ -10,7 +10,8 @@ export function MixedText({ children, style, arabicScale = 1.35 }: { children: s
   if (!ARABIC.test(children)) return <Text style={style}>{children}</Text>;
   const base = (Array.isArray(style) ? Object.assign({}, ...style.flat(Infinity as 1)) : style ?? {}) as TextStyle;
   const size = Math.round((base.fontSize ?? 16) * arabicScale);
-  const parts = children.split(ARABIC);
+  // An English sentence that starts with an Arabic word must still read left to right, so mark it as such.
+  const parts = (/[A-Za-z]/.test(children) ? '\u200E' + children : children).split(ARABIC);
   return (
     <Text style={[style, base.lineHeight ? { lineHeight: Math.max(base.lineHeight, size * 1.6) } : { lineHeight: size * 1.6 }]}>
       {parts.map((p, i) =>

@@ -21,3 +21,8 @@ export function questionsFor(topic: string): Question[] {
 export function shortTopic(topic: string): string {
   return topic.split(':')[0];
 }
+
+/** Full topic name for lists. Reading topics are told apart by their passage: "Reading: The last lap". */
+export function topicName(topic: string): string {
+  return topic.replace(/^Reading comprehension: /, 'Reading: ');
+}

@@ -116,6 +116,7 @@ export default function ParentHome() {
         {snap.attempts.length === 0 ? <Text style={[s.muted, { color: C.pMuted }]}>No quizzes yet.</Text> : null}
 
         <Button title="Manage challenges and rewards" kind="dark" onPress={() => router.push('/parent/manage')} />
+        <Button title="Question bank and answer key" kind="light" onPress={() => router.push('/parent/questions')} />
         {demo ? (
           <Text style={[s.muted, { color: C.pMuted }]}>Demo mode: data stays on this phone. Sign out and sign in as Ezy to try the child side.</Text>
         ) : null}

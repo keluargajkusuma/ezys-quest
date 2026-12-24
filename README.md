@@ -7,7 +7,7 @@ Dibuat dengan Expo (React Native, Expo Router) dan Supabase.
 ## Fitur pilot
 
 - **Anak:** beranda dengan level, XP, koin, streak, dan 3 quest harian; 90 soal pilihan ganda (9 topik); tantangan fisik dengan penghitung, timer, atau catatan jarak; toko hadiah.
-- **Orang tua:** ringkasan mingguan, persetujuan tantangan fisik dan penukaran hadiah, menambah atau menyembunyikan tantangan dan hadiah.
+- **Orang tua:** ringkasan mingguan, persetujuan tantangan fisik dan penukaran hadiah, menambah atau menyembunyikan tantangan dan hadiah, melihat bank soal dan kunci jawaban.
 - **Mode demo:** tanpa kunci Supabase, aplikasi berjalan dengan data di HP saja dan bisa masuk sebagai anak atau orang tua.
 
 ## Aturan game

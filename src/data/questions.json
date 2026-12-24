@@ -1553,16 +1553,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"مَدْرَسَةٌ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"هٰذَا بَيْتِي، فِيهِ أَرْبَعُ غُرَفٍ\". What is the speaker describing?",
       "options": [
-        "Teacher",
-        "School",
-        "Book",
-        "Classroom"
+        "Their family",
+        "Their classroom",
+        "Their school",
+        "Their house"
       ],
-      "answerIndex": 1,
-      "explanation": "مَدْرَسَةٌ is a school. A teacher is مُدَرِّسٌ.",
+      "answerIndex": 3,
+      "explanation": "بَيْتِي is my house, and فِيهِ أَرْبَعُ غُرَفٍ says it has four rooms.",
       "status": "draft"
     },
     {
@@ -1570,16 +1570,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"مُدَرِّسٌ\" mean?",
+      "difficulty": 2,
+      "question": "Which word does NOT belong in this group?",
       "options": [
-        "Student",
-        "School",
-        "Teacher",
-        "Lesson"
+        "قَلَمٌ",
+        "كِتَابٌ",
+        "سَرِيرٌ",
+        "دَفْتَرٌ"
       ],
       "answerIndex": 2,
-      "explanation": "مُدَرِّسٌ is a (male) teacher. It comes from the same root as دَرْسٌ, a lesson.",
+      "explanation": "A pen, a notebook and a book are school things. سَرِيرٌ is a bed.",
       "status": "draft"
     },
     {
@@ -1587,16 +1587,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "Which word means \"book\"?",
+      "difficulty": 2,
+      "question": "Which word does NOT belong in this group?",
       "options": [
-        "قَلَمٌ",
+        "أَبٌ",
         "بَابٌ",
-        "بَيْتٌ",
-        "كِتَابٌ"
+        "أُمٌّ",
+        "أُخْتٌ"
       ],
-      "answerIndex": 3,
-      "explanation": "كِتَابٌ is a book. قَلَمٌ is a pen, بَابٌ a door and بَيْتٌ a house.",
+      "answerIndex": 1,
+      "explanation": "Father, mother and sister are family members. بَابٌ is a door.",
       "status": "draft"
     },
     {
@@ -1604,16 +1604,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"قَلَمٌ\" mean?",
+      "difficulty": 2,
+      "question": "Which word does NOT belong in this group?",
       "options": [
-        "Pen",
-        "Paper",
-        "Bag",
-        "Chair"
+        "مُدَرِّسٌ",
+        "حَمَّامٌ",
+        "مَطْبَخٌ",
+        "غُرْفَةٌ"
       ],
       "answerIndex": 0,
-      "explanation": "قَلَمٌ is a pen.",
+      "explanation": "A kitchen, a bathroom and a room are parts of a house. مُدَرِّسٌ is a teacher.",
       "status": "draft"
     },
     {
@@ -1621,16 +1621,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "Which word means \"house\"?",
+      "difficulty": 2,
+      "question": "\"هُوَ أَبُو أَبِي\" (He is my father's father). Who is he?",
       "options": [
-        "مَسْجِدٌ",
-        "بَيْتٌ",
-        "سُوقٌ",
-        "فَصْلٌ"
+        "أَخِي",
+        "عَمِّي",
+        "جَدِّي",
+        "خَالِي"
       ],
-      "answerIndex": 1,
-      "explanation": "بَيْتٌ is a house. مَسْجِدٌ is a mosque, سُوقٌ a market and فَصْلٌ a classroom.",
+      "answerIndex": 2,
+      "explanation": "Your father's father is your grandfather: جَدِّي.",
       "status": "draft"
     },
     {
@@ -1638,16 +1638,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"أَبٌ\" mean?",
+      "difficulty": 2,
+      "question": "\"هِيَ أُخْتُ أُمِّي\" (She is my mother's sister). Who is she?",
       "options": [
-        "Mother",
-        "Brother",
-        "Grandfather",
-        "Father"
+        "خَالَتِي",
+        "جَدَّتِي",
+        "عَمَّتِي",
+        "أُخْتِي"
       ],
-      "answerIndex": 3,
-      "explanation": "أَبٌ is father. Mother is أُمٌّ.",
+      "answerIndex": 0,
+      "explanation": "A mother's sister is خَالَةٌ. A father's sister is عَمَّةٌ.",
       "status": "draft"
     },
     {
@@ -1656,15 +1656,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "Which word means \"sister\"?",
+      "question": "\"هُوَ أَخُو أَبِي\" (He is my father's brother). Who is he?",
       "options": [
-        "أُخْتٌ",
-        "أُمٌّ",
-        "أَخٌ",
-        "جَدٌّ"
+        "خَالِي",
+        "عَمِّي",
+        "أَخِي",
+        "جَدِّي"
       ],
-      "answerIndex": 0,
-      "explanation": "أُخْتٌ is sister. أَخٌ is brother, أُمٌّ mother and جَدٌّ grandfather.",
+      "answerIndex": 1,
+      "explanation": "A father's brother is عَمٌّ. A mother's brother is خَالٌ.",
       "status": "draft"
     },
     {
@@ -1673,15 +1673,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"مِفْتَاحٌ\" mean?",
+      "question": "Read: \"أُمِّي فِي الْمَطْبَخِ\". What is she most likely doing?",
       "options": [
-        "Window",
-        "Table",
-        "Key",
-        "Clock"
+        "Teaching a class",
+        "Taking a shower",
+        "Sleeping",
+        "Cooking food"
       ],
-      "answerIndex": 2,
-      "explanation": "مِفْتَاحٌ is a key. It comes from فَتَحَ, to open.",
+      "answerIndex": 3,
+      "explanation": "الْمَطْبَخُ is the kitchen, so cooking is the most likely activity.",
       "status": "draft"
     },
     {
@@ -1690,15 +1690,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"نَافِذَةٌ\" mean?",
+      "question": "Read: \"أَخِي فِي الْمَكْتَبَةِ\". What is he most likely doing?",
       "options": [
-        "Door",
-        "Window",
-        "Wall",
-        "Roof"
+        "Cooking rice",
+        "Playing football",
+        "Sleeping",
+        "Reading a book"
       ],
-      "answerIndex": 1,
-      "explanation": "نَافِذَةٌ is a window. A door is بَابٌ.",
+      "answerIndex": 3,
+      "explanation": "الْمَكْتَبَةُ is the library, a place for reading.",
       "status": "draft"
     },
     {
@@ -1707,15 +1707,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "Which of these is a room in a house?",
+      "question": "You want to write in class. Which two things do you need?",
       "options": [
-        "قَمِيصٌ",
-        "تُفَّاحَةٌ",
-        "سَيَّارَةٌ",
-        "مَطْبَخٌ"
+        "قَلَمٌ وَدَفْتَرٌ",
+        "سَرِيرٌ وَكُرْسِيٌّ",
+        "مِفْتَاحٌ وَسَاعَةٌ",
+        "بَابٌ وَنَافِذَةٌ"
       ],
-      "answerIndex": 3,
-      "explanation": "مَطْبَخٌ is a kitchen. The others are a shirt, an apple and a car.",
+      "answerIndex": 0,
+      "explanation": "You need a pen (قَلَمٌ) and a notebook (دَفْتَرٌ).",
       "status": "draft"
     },
     {
@@ -1723,16 +1723,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "Which pronoun means \"he\"?",
+      "difficulty": 2,
+      "question": "Which pronoun can replace \"أَحْمَدُ\" in \"أَحْمَدُ طَالِبٌ\"?",
       "options": [
         "هُوَ",
-        "هِيَ",
-        "أَنَا",
-        "نَحْنُ"
+        "هُمْ",
+        "أَنْتِ",
+        "هِيَ"
       ],
       "answerIndex": 0,
-      "explanation": "هُوَ is he, هِيَ is she, أَنَا is I and نَحْنُ is we.",
+      "explanation": "Ahmad is one male who is being talked about, so use هُوَ.",
       "status": "draft"
     },
     {
@@ -1740,16 +1740,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "What does \"نَحْنُ\" mean?",
+      "difficulty": 2,
+      "question": "Which pronoun can replace \"مَرْيَمُ\" in \"مَرْيَمُ مُدَرِّسَةٌ\"?",
       "options": [
-        "They",
-        "You",
-        "We",
-        "I"
+        "هُنَّ",
+        "هِيَ",
+        "أَنْتَ",
+        "هُوَ"
       ],
-      "answerIndex": 2,
-      "explanation": "نَحْنُ means we.",
+      "answerIndex": 1,
+      "explanation": "Maryam is one female who is being talked about, so use هِيَ.",
       "status": "draft"
     },
     {
@@ -1757,16 +1757,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "Complete: ___ طَالِبَةٌ (She is a student).",
+      "difficulty": 2,
+      "question": "Which pronoun can replace \"أَحْمَدُ وَعَلِيٌّ وَحَسَنٌ\"?",
       "options": [
+        "هُنَّ",
         "هُوَ",
-        "هِيَ",
         "هُمْ",
-        "أَنْتَ"
+        "هُمَا"
       ],
-      "answerIndex": 1,
-      "explanation": "طَالِبَةٌ is feminine, so the pronoun is هِيَ (she).",
+      "answerIndex": 2,
+      "explanation": "Three males are a group: هُمْ. For exactly two, use هُمَا.",
       "status": "draft"
     },
     {
@@ -1775,15 +1775,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the feminine form of \"مُدَرِّسٌ\"?",
+      "question": "Which pronoun can replace \"أَحْمَدُ وَعَلِيٌّ\"?",
       "options": [
-        "مُدَرِّسُونَ",
-        "مُدَرِّسَانِ",
-        "مَدْرَسَةٌ",
-        "مُدَرِّسَةٌ"
+        "هُمْ",
+        "هُوَ",
+        "هُمَا",
+        "نَحْنُ"
       ],
-      "answerIndex": 3,
-      "explanation": "Add ة (taa marbuta): مُدَرِّسَةٌ is a female teacher. مَدْرَسَةٌ is a school.",
+      "answerIndex": 2,
+      "explanation": "هُمَا is used for exactly two people.",
       "status": "draft"
     },
     {
@@ -1792,15 +1792,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "Which word is feminine (مُؤَنَّث)?",
+      "question": "Which pronoun would you use for yourself together with your friends?",
       "options": [
-        "كِتَابٌ",
-        "قَلَمٌ",
-        "سَيَّارَةٌ",
-        "بَابٌ"
+        "أَنْتُمْ",
+        "نَحْنُ",
+        "هُمْ",
+        "أَنَا"
       ],
-      "answerIndex": 2,
-      "explanation": "سَيَّارَةٌ ends in ة (taa marbuta), the most common sign of a feminine noun.",
+      "answerIndex": 1,
+      "explanation": "نَحْنُ means we, a group that includes the speaker.",
       "status": "draft"
     },
     {
@@ -1809,15 +1809,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the dual (مُثَنَّى) of \"كِتَابٌ\" (two books)?",
+      "question": "Someone asks you: \"هَلْ أَنْتَ طَالِبٌ؟\" Which reply is correct?",
       "options": [
-        "كِتَابَانِ",
-        "كُتُبٌ",
-        "كِتَابَةٌ",
-        "كَاتِبٌ"
+        "نَعَمْ، هُوَ طَالِبٌ",
+        "نَعَمْ، أَنْتَ طَالِبٌ",
+        "نَعَمْ، هِيَ طَالِبَةٌ",
+        "نَعَمْ، أَنَا طَالِبٌ"
       ],
-      "answerIndex": 0,
-      "explanation": "Add ـَانِ for two: كِتَابَانِ.",
+      "answerIndex": 3,
+      "explanation": "The question is about you, so answer with أَنَا (I).",
       "status": "draft"
     },
     {
@@ -1826,15 +1826,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the plural of \"كِتَابٌ\"?",
+      "question": "Your friend asks: \"أَأَنْتُمْ طُلَّابٌ؟\" Which reply is correct?",
       "options": [
-        "كِتَابَانِ",
-        "كَاتِبُونَ",
-        "مَكْتَبٌ",
-        "كُتُبٌ"
+        "نَعَمْ، نَحْنُ طُلَّابٌ",
+        "نَعَمْ، هُمْ طُلَّابٌ",
+        "نَعَمْ، أَنَا طَالِبٌ",
+        "نَعَمْ، أَنْتُمْ طُلَّابٌ"
       ],
-      "answerIndex": 3,
-      "explanation": "كُتُبٌ is a broken plural: books. كِتَابَانِ is only two books.",
+      "answerIndex": 0,
+      "explanation": "أَنْتُمْ asks about a group of 'you', so the group answers with نَحْنُ (we).",
       "status": "draft"
     },
     {
@@ -1843,15 +1843,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "Complete: ___ سَيَّارَةٌ جَدِيدَةٌ (This is a new car).",
+      "question": "A teacher says: \"أَنْتِ طَالِبَةٌ مُجْتَهِدَةٌ\". Who is the teacher talking to?",
       "options": [
-        "هٰذَا",
-        "هٰذِهِ",
-        "هٰؤُلَاءِ",
-        "ذٰلِكَ"
+        "One girl",
+        "One boy",
+        "Two girls",
+        "A group of boys"
       ],
-      "answerIndex": 1,
-      "explanation": "سَيَّارَةٌ is feminine, so \"this\" is هٰذِهِ. هٰذَا is for masculine nouns.",
+      "answerIndex": 0,
+      "explanation": "أَنْتِ and the feminine endings show the listener is one female.",
       "status": "draft"
     },
     {
@@ -1859,16 +1859,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "Complete: هِيَ بِنْتٌ ___ (She is a beautiful girl).",
+      "difficulty": 2,
+      "question": "A teacher says: \"أَنْتَ طَالِبٌ جَدِيدٌ\". Who is the teacher talking to?",
       "options": [
-        "جَمِيلٌ",
-        "جَمِيلَانِ",
-        "جَمِيلَةٌ",
-        "جُمَلَاءُ"
+        "A group of students",
+        "One boy",
+        "One girl",
+        "Two boys"
       ],
-      "answerIndex": 2,
-      "explanation": "The adjective follows the noun in gender: بِنْتٌ is feminine, so جَمِيلَةٌ.",
+      "answerIndex": 1,
+      "explanation": "أَنْتَ and طَالِبٌ are masculine singular.",
       "status": "draft"
     },
     {
@@ -1876,16 +1876,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "What is the masculine plural of \"مُسْلِمٌ\"?",
+      "difficulty": 2,
+      "question": "Which sentence is about a girl?",
       "options": [
-        "مُسْلِمُونَ",
-        "مُسْلِمَاتٌ",
-        "مُسْلِمَانِ",
-        "مُسْلِمَةٌ"
+        "هُمْ صِغَارٌ",
+        "هُوَ صَغِيرٌ",
+        "هِيَ صَغِيرَةٌ",
+        "أَنْتَ صَغِيرٌ"
       ],
-      "answerIndex": 0,
-      "explanation": "The sound masculine plural adds ـُونَ: مُسْلِمُونَ. مُسْلِمَاتٌ is the feminine plural.",
+      "answerIndex": 2,
+      "explanation": "هِيَ and صَغِيرَةٌ are both feminine singular.",
       "status": "draft"
     },
     {
@@ -1893,16 +1893,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What number is \"ثَلَاثَةٌ\"?",
+      "difficulty": 2,
+      "question": "Read: \"عِنْدِي خَمْسَةُ أَقْلَامٍ\". You borrow two. How many pens are left?",
       "options": [
-        "2",
-        "5",
-        "3",
-        "8"
+        "أَرْبَعَةٌ",
+        "اِثْنَانِ",
+        "سَبْعَةٌ",
+        "ثَلَاثَةٌ"
       ],
-      "answerIndex": 2,
-      "explanation": "ثَلَاثَةٌ is three.",
+      "answerIndex": 3,
+      "explanation": "خَمْسَةٌ is five, and 5 - 2 = 3: ثَلَاثَةٌ.",
       "status": "draft"
     },
     {
@@ -1910,16 +1910,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "Which word means seven?",
+      "difficulty": 2,
+      "question": "Which list goes from smallest to largest?",
       "options": [
-        "تِسْعَةٌ",
-        "سَبْعَةٌ",
-        "سِتَّةٌ",
-        "أَرْبَعَةٌ"
+        "تِسْعَةٌ، خَمْسَةٌ، ثَلَاثَةٌ",
+        "ثَلَاثَةٌ، خَمْسَةٌ، تِسْعَةٌ",
+        "ثَلَاثَةٌ، تِسْعَةٌ، خَمْسَةٌ",
+        "خَمْسَةٌ، ثَلَاثَةٌ، تِسْعَةٌ"
       ],
       "answerIndex": 1,
-      "explanation": "سَبْعَةٌ is seven. تِسْعَةٌ is nine, سِتَّةٌ six and أَرْبَعَةٌ four.",
+      "explanation": "The numbers are 3, 5 and 9.",
       "status": "draft"
     },
     {
@@ -1927,16 +1927,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What does \"يَوْمُ الْجُمُعَةِ\" mean?",
+      "difficulty": 2,
+      "question": "Which number is missing? \"اِثْنَانِ، أَرْبَعَةٌ، ـــــــ ، ثَمَانِيَةٌ\"",
       "options": [
-        "Thursday",
-        "Saturday",
-        "Sunday",
-        "Friday"
+        "سَبْعَةٌ",
+        "خَمْسَةٌ",
+        "سِتَّةٌ",
+        "تِسْعَةٌ"
       ],
-      "answerIndex": 3,
-      "explanation": "يَوْمُ الْجُمُعَةِ is Friday, the day of Friday prayer.",
+      "answerIndex": 2,
+      "explanation": "The pattern goes up by two: 2, 4, 6, 8.",
       "status": "draft"
     },
     {
@@ -1944,16 +1944,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What does \"صَبَاحُ الْخَيْرِ\" mean?",
+      "difficulty": 2,
+      "question": "Which number is missing? \"عَشَرَةٌ، عِشْرُونَ، ـــــــ ، أَرْبَعُونَ\"",
       "options": [
-        "Good morning",
-        "Good night",
-        "Thank you",
-        "Goodbye"
+        "خَمْسُونَ",
+        "ثَلَاثَةٌ",
+        "مِائَةٌ",
+        "ثَلَاثُونَ"
       ],
-      "answerIndex": 0,
-      "explanation": "صَبَاحُ الْخَيْرِ is good morning. The reply is صَبَاحُ النُّورِ.",
+      "answerIndex": 3,
+      "explanation": "The pattern goes up by ten: 10, 20, 30, 40.",
       "status": "draft"
     },
     {
@@ -1961,16 +1961,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "Someone says \"شُكْرًا\". What is a polite reply?",
+      "difficulty": 2,
+      "question": "How are \"ثَلَاثَةٌ\" and \"ثَلَاثُونَ\" related?",
       "options": [
-        "مَعَ السَّلَامَةِ",
-        "أَهْلًا",
-        "عَفْوًا",
-        "مَسَاءُ الْخَيْرِ"
+        "The second is half of the first",
+        "The second is ten times the first",
+        "They are the same number",
+        "The second is one more than the first"
       ],
-      "answerIndex": 2,
-      "explanation": "شُكْرًا is thank you; عَفْوًا is you are welcome.",
+      "answerIndex": 1,
+      "explanation": "ثَلَاثَةٌ is 3 and ثَلَاثُونَ is 30.",
       "status": "draft"
     },
     {
@@ -1979,15 +1979,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "Which day comes after \"الْأَحَدُ\" (Sunday)?",
+      "question": "Read: \"الْيَوْمَ يَوْمُ الْأَحَدِ\". What day will it be tomorrow?",
       "options": [
-        "السَّبْتُ",
-        "الِاثْنَيْنِ",
-        "الثُّلَاثَاءُ",
-        "الْخَمِيسُ"
+        "يَوْمُ الْجُمُعَةِ",
+        "يَوْمُ السَّبْتِ",
+        "يَوْمُ الِاثْنَيْنِ",
+        "يَوْمُ الثُّلَاثَاءِ"
       ],
-      "answerIndex": 1,
-      "explanation": "After Sunday comes Monday, يَوْمُ الِاثْنَيْنِ.",
+      "answerIndex": 2,
+      "explanation": "Today is Sunday, so tomorrow is Monday: يَوْمُ الِاثْنَيْنِ.",
       "status": "draft"
     },
     {
@@ -1996,15 +1996,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"أَكَلَ\" mean?",
+      "question": "Read: \"أَمْسِ كَانَ يَوْمَ الْخَمِيسِ\". What day is it today?",
       "options": [
-        "He drank",
-        "He wrote",
-        "He slept",
-        "He ate"
+        "يَوْمُ السَّبْتِ",
+        "يَوْمُ الْأَرْبِعَاءِ",
+        "يَوْمُ الْأَحَدِ",
+        "يَوْمُ الْجُمُعَةِ"
       ],
       "answerIndex": 3,
-      "explanation": "أَكَلَ is he ate. He drank is شَرِبَ.",
+      "explanation": "أَمْسِ is yesterday. After Thursday comes Friday: يَوْمُ الْجُمُعَةِ.",
       "status": "draft"
     },
     {
@@ -2013,15 +2013,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"أَنَا أَشْرَبُ الْمَاءَ\" mean?",
+      "question": "On which day do Muslims gather for the special midday prayer at the mosque?",
       "options": [
-        "I drink water",
-        "I eat bread",
-        "I write a letter",
-        "I read a book"
+        "يَوْمُ السَّبْتِ",
+        "يَوْمُ الْأَرْبِعَاءِ",
+        "يَوْمُ الْجُمُعَةِ",
+        "يَوْمُ الِاثْنَيْنِ"
       ],
-      "answerIndex": 0,
-      "explanation": "أَشْرَبُ is I drink and الْمَاءَ is the water.",
+      "answerIndex": 2,
+      "explanation": "The Friday prayer is held on يَوْمُ الْجُمُعَةِ.",
       "status": "draft"
     },
     {
@@ -2029,16 +2029,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 3,
-      "question": "Which sentence means \"He goes to school\"?",
+      "difficulty": 2,
+      "question": "Why does the name \"الْخَمِيسُ\" remind us of \"خَمْسَةٌ\"?",
       "options": [
-        "هُوَ يَرْجِعُ مِنَ الْمَدْرَسَةِ",
-        "هُوَ يَجْلِسُ فِي الْفَصْلِ",
-        "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
-        "هُوَ يَكْتُبُ الدَّرْسَ"
+        "It is the fifth day, counting from Sunday",
+        "It is the shortest day",
+        "It comes five days after Friday",
+        "It has five letters in English"
       ],
-      "answerIndex": 2,
-      "explanation": "يَذْهَبُ إِلَى means goes to. يَرْجِعُ مِنْ means comes back from.",
+      "answerIndex": 0,
+      "explanation": "Counting from Sunday, Thursday is the fifth day.",
       "status": "draft"
     },
     {
@@ -2046,16 +2046,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 3,
-      "question": "What does \"السَّاعَةُ الْخَامِسَةُ\" mean?",
+      "difficulty": 2,
+      "question": "You meet your teacher at 7 a.m. What should you say?",
       "options": [
-        "It is four o'clock",
-        "It is five o'clock",
-        "It is three o'clock",
-        "One hour"
+        "تُصْبِحُ عَلَى خَيْرٍ",
+        "صَبَاحُ الْخَيْرِ",
+        "مَعَ السَّلَامَةِ",
+        "مَسَاءُ الْخَيْرِ"
       ],
       "answerIndex": 1,
-      "explanation": "For the time, Arabic uses ordinal numbers: الْخَامِسَةُ is the fifth, so five o'clock.",
+      "explanation": "صَبَاحُ الْخَيْرِ is good morning. The others are for the evening, bedtime and leaving.",
       "status": "draft"
     },
     {
@@ -2743,16 +2743,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"سَبُّورَةٌ\" mean?",
+      "difficulty": 2,
+      "question": "The door is locked. Which thing do you need?",
       "options": [
-        "Board (in a classroom)",
-        "Desk",
-        "Bag",
-        "Ruler"
+        "مِفْتَاحٌ",
+        "وَرَقَةٌ",
+        "مِسْطَرَةٌ",
+        "كُرْسِيٌّ"
       ],
       "answerIndex": 0,
-      "explanation": "سَبُّورَةٌ is the board the teacher writes on.",
+      "explanation": "مِفْتَاحٌ is a key.",
       "status": "draft"
     },
     {
@@ -2760,16 +2760,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "Which word means \"chair\"?",
+      "difficulty": 2,
+      "question": "Read: \"الْكِتَابُ فِي الْحَقِيبَةِ\". Where should you look for the book?",
       "options": [
-        "مَكْتَبٌ",
-        "كُرْسِيٌّ",
-        "سَرِيرٌ",
-        "بَابٌ"
+        "Under the chair",
+        "Behind the door",
+        "On the desk",
+        "Inside the bag"
       ],
-      "answerIndex": 1,
-      "explanation": "كُرْسِيٌّ is a chair. مَكْتَبٌ is a desk or office and سَرِيرٌ is a bed.",
+      "answerIndex": 3,
+      "explanation": "فِي means in, and الْحَقِيبَةُ is the bag.",
       "status": "draft"
     },
     {
@@ -2777,16 +2777,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"حَقِيبَةٌ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"الْقَلَمُ تَحْتَ الْكُرْسِيِّ\". Which description matches?",
       "options": [
-        "Shoe",
-        "Book",
-        "Bag",
-        "Pencil"
+        "The pen is below the chair",
+        "The pen is on the chair",
+        "The chair is on the desk",
+        "The pen is in the bag"
       ],
-      "answerIndex": 2,
-      "explanation": "حَقِيبَةٌ is a bag, such as a school bag.",
+      "answerIndex": 0,
+      "explanation": "تَحْتَ means under, so the pen is below the chair.",
       "status": "draft"
     },
     {
@@ -2794,16 +2794,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"جَدَّةٌ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"الْحَقِيبَةُ عَلَى الْمَكْتَبِ\". Which description matches?",
       "options": [
-        "Aunt",
-        "Mother",
-        "Sister",
-        "Grandmother"
+        "The bag is on top of the desk",
+        "The book is on the desk",
+        "The bag is under the desk",
+        "The desk is in the office"
       ],
-      "answerIndex": 3,
-      "explanation": "جَدَّةٌ is grandmother. جَدٌّ is grandfather.",
+      "answerIndex": 0,
+      "explanation": "عَلَى means on, and الْمَكْتَبُ is the desk.",
       "status": "draft"
     },
     {
@@ -2812,15 +2812,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "Which word means \"bed\"?",
+      "question": "Read: \"لِي أَخٌ وَأُخْتَانِ\". How many brothers and sisters does the speaker have?",
       "options": [
-        "سَرِيرٌ",
-        "غُرْفَةٌ",
-        "حَمَّامٌ",
-        "مَطْبَخٌ"
+        "Two",
+        "One",
+        "Four",
+        "Three"
       ],
-      "answerIndex": 0,
-      "explanation": "سَرِيرٌ is a bed. غُرْفَةٌ is a room, حَمَّامٌ a bathroom and مَطْبَخٌ a kitchen.",
+      "answerIndex": 3,
+      "explanation": "One brother (أَخٌ) and two sisters (أُخْتَانِ) make three.",
       "status": "draft"
     },
     {
@@ -2828,16 +2828,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "What does \"أَنْتِ\" mean?",
+      "difficulty": 2,
+      "question": "Why do we say \"هٰذِهِ سَاعَةٌ\" and not \"هٰذَا سَاعَةٌ\"?",
       "options": [
-        "You (to a male)",
-        "You (to a female)",
-        "They",
-        "She"
+        "Because سَاعَةٌ is plural",
+        "Because سَاعَةٌ is a person",
+        "Because سَاعَةٌ is feminine",
+        "Because سَاعَةٌ is far away"
       ],
-      "answerIndex": 1,
-      "explanation": "أَنْتِ, with a kasra, is you for a girl or woman. أَنْتَ, with a fatha, is for a boy or man.",
+      "answerIndex": 2,
+      "explanation": "سَاعَةٌ ends in ة, so it is feminine and takes هٰذِهِ.",
       "status": "draft"
     },
     {
@@ -2846,15 +2846,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "Complete: ___ طُلَّابٌ (They are students).",
+      "question": "Why do we say \"هٰذَا بَيْتٌ\" and not \"هٰذِهِ بَيْتٌ\"?",
       "options": [
-        "هُوَ",
-        "هِيَ",
-        "هُمْ",
-        "أَنَا"
+        "Because بَيْتٌ is feminine",
+        "Because بَيْتٌ is masculine",
+        "Because بَيْتٌ is dual",
+        "Because بَيْتٌ is a name"
       ],
-      "answerIndex": 2,
-      "explanation": "طُلَّابٌ is plural, so the pronoun is هُمْ (they).",
+      "answerIndex": 1,
+      "explanation": "بَيْتٌ is a masculine noun, so it takes هٰذَا.",
       "status": "draft"
     },
     {
@@ -2863,15 +2863,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the feminine plural of \"مُعَلِّمَةٌ\"?",
+      "question": "What is the difference between \"هٰذَا كِتَابٌ\" and \"ذٰلِكَ كِتَابٌ\"?",
       "options": [
-        "مُعَلِّمُونَ",
-        "مُعَلِّمَتَانِ",
-        "مُعَلِّمٌ",
-        "مُعَلِّمَاتٌ"
+        "The first is old, the second is new",
+        "The first book is near, the second is farther away",
+        "There is no difference",
+        "The first is one book, the second is two"
       ],
-      "answerIndex": 3,
-      "explanation": "The sound feminine plural replaces ة with ـَاتٌ: مُعَلِّمَاتٌ.",
+      "answerIndex": 1,
+      "explanation": "هٰذَا is this (near) and ذٰلِكَ is that (far).",
       "status": "draft"
     },
     {
@@ -2879,16 +2879,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "Complete: ___ قَلَمٌ (This is a pen).",
+      "difficulty": 2,
+      "question": "What is the difference between \"كِتَابَانِ\" and \"كُتُبٌ\"?",
       "options": [
-        "هٰذَا",
-        "هٰذِهِ",
-        "هِيَ",
-        "هُمْ"
+        "The first is one book, the second is two",
+        "There is no difference",
+        "The first is exactly two books, the second is three or more",
+        "The first is feminine, the second is masculine"
       ],
-      "answerIndex": 0,
-      "explanation": "قَلَمٌ is masculine, so \"this\" is هٰذَا.",
+      "answerIndex": 2,
+      "explanation": "ـَانِ marks the dual. كُتُبٌ is the plural.",
       "status": "draft"
     },
     {
@@ -2896,16 +2896,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "Which phrase means \"a big house\"?",
+      "difficulty": 2,
+      "question": "What is the difference between \"بَيْتٌ\" and \"الْبَيْتُ\"?",
       "options": [
-        "كَبِيرٌ بَيْتٌ",
-        "بَيْتٌ كَبِيرَةٌ",
-        "بَيْتٌ كَبِيرٌ",
-        "بُيُوتٌ كَبِيرٌ"
+        "'My house' and 'your house'",
+        "'A small house' and 'a big house'",
+        "'One house' and 'two houses'",
+        "'A house' and 'the house'"
       ],
-      "answerIndex": 2,
-      "explanation": "In Arabic the adjective comes after the noun and matches it: بَيْتٌ is masculine, so كَبِيرٌ.",
+      "answerIndex": 3,
+      "explanation": "الْ makes the noun definite, like 'the' in English.",
       "status": "draft"
     },
     {
@@ -2913,16 +2913,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What number is \"عَشَرَةٌ\"?",
+      "difficulty": 2,
+      "question": "You are leaving your friend's house. What should you say?",
       "options": [
-        "10",
-        "4",
-        "6",
-        "2"
+        "عَفْوًا",
+        "أَهْلًا وَسَهْلًا",
+        "صَبَاحُ الْخَيْرِ",
+        "مَعَ السَّلَامَةِ"
       ],
-      "answerIndex": 0,
-      "explanation": "عَشَرَةٌ is ten.",
+      "answerIndex": 3,
+      "explanation": "مَعَ السَّلَامَةِ is goodbye. أَهْلًا وَسَهْلًا is a welcome.",
       "status": "draft"
     },
     {
@@ -2930,16 +2930,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What does \"مَعَ السَّلَامَةِ\" mean?",
+      "difficulty": 2,
+      "question": "A friend gives you a present. What should you say?",
       "options": [
-        "Welcome",
-        "Good evening",
-        "Goodbye",
-        "Please"
+        "شُكْرًا",
+        "مَعَ السَّلَامَةِ",
+        "كَيْفَ حَالُكَ؟",
+        "عَفْوًا"
       ],
-      "answerIndex": 2,
-      "explanation": "مَعَ السَّلَامَةِ means goodbye (literally \"with safety\").",
+      "answerIndex": 0,
+      "explanation": "شُكْرًا is thank you.",
       "status": "draft"
     },
     {
@@ -2947,16 +2947,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "Which day is \"يَوْمُ السَّبْتِ\"?",
+      "difficulty": 2,
+      "question": "A guest arrives at your home. What should you say?",
       "options": [
-        "Sunday",
-        "Saturday",
-        "Friday",
-        "Tuesday"
+        "أَهْلًا وَسَهْلًا",
+        "تُصْبِحُ عَلَى خَيْرٍ",
+        "مَعَ السَّلَامَةِ",
+        "عَفْوًا"
       ],
-      "answerIndex": 1,
-      "explanation": "يَوْمُ السَّبْتِ is Saturday.",
+      "answerIndex": 0,
+      "explanation": "أَهْلًا وَسَهْلًا welcomes someone.",
       "status": "draft"
     },
     {
@@ -2965,15 +2965,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"كَتَبَ\" mean?",
+      "question": "Someone answers \"أَنَا بِخَيْرٍ، وَالْحَمْدُ لِلّٰهِ\". What was the question?",
       "options": [
-        "He read",
-        "He went",
-        "He sat",
-        "He wrote"
+        "كَمْ عُمْرُكَ؟",
+        "أَيْنَ بَيْتُكَ؟",
+        "كَيْفَ حَالُكَ؟",
+        "مَا اسْمُكَ؟"
       ],
-      "answerIndex": 3,
-      "explanation": "كَتَبَ is he wrote. It shares its root with كِتَابٌ (book).",
+      "answerIndex": 2,
+      "explanation": "The answer means 'I am well, praise be to God', so the question was 'How are you?'.",
       "status": "draft"
     },
     {
@@ -2982,15 +2982,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"أَنَا أَقْرَأُ كِتَابًا\" mean?",
+      "question": "Someone answers \"اِسْمِي يُوسُفُ\". What was the question?",
       "options": [
-        "I write a book",
-        "I read a book",
-        "I buy a book",
-        "I open a book"
+        "كَيْفَ حَالُكَ؟",
+        "مِنْ أَيْنَ أَنْتَ؟",
+        "مَا اسْمُكَ؟",
+        "مَتَى تَنَامُ؟"
       ],
-      "answerIndex": 1,
-      "explanation": "أَقْرَأُ is I read, and كِتَابًا is a book.",
+      "answerIndex": 2,
+      "explanation": "اِسْمِي means my name, so the question was 'What is your name?'.",
       "status": "draft"
     },
     {
@@ -6938,16 +6938,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"أُمٌّ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"فِي أُسْرَتِي أَبٌ وَأُمٌّ وَأَخٌ وَأَنَا\". How many people are in this family?",
       "options": [
-        "Aunt",
-        "Father",
-        "Mother",
-        "Sister"
+        "Five",
+        "Four",
+        "Three",
+        "Six"
       ],
-      "answerIndex": 2,
-      "explanation": "أُمٌّ is mother. Father is أَبٌ.",
+      "answerIndex": 1,
+      "explanation": "Father, mother, brother and me: four people.",
       "status": "draft"
     },
     {
@@ -6955,16 +6955,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "Which word means \"brother\"?",
+      "difficulty": 2,
+      "question": "Which sentence would a teacher most likely say?",
       "options": [
-        "أُخْتٌ",
-        "أَخٌ",
-        "جَدٌّ",
-        "عَمٌّ"
+        "أُمِّي فِي الْبَيْتِ",
+        "هٰذَا سَرِيرِي",
+        "أَنَا طَالِبٌ جَدِيدٌ",
+        "اِفْتَحُوا الْكِتَابَ"
       ],
-      "answerIndex": 1,
-      "explanation": "أَخٌ is brother and أُخْتٌ is sister. جَدٌّ is grandfather and عَمٌّ is uncle.",
+      "answerIndex": 3,
+      "explanation": "اِفْتَحُوا الْكِتَابَ means 'Open the book', an instruction to a class.",
       "status": "draft"
     },
     {
@@ -6972,16 +6972,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"جَدٌّ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"أَبِي طَبِيبٌ\". Where does he most likely work?",
       "options": [
-        "Uncle",
-        "Grandfather",
-        "Brother",
-        "Son"
+        "In a school",
+        "In a hospital",
+        "In a library",
+        "In a market"
       ],
       "answerIndex": 1,
-      "explanation": "جَدٌّ is grandfather. Grandmother is جَدَّةٌ.",
+      "explanation": "طَبِيبٌ is a doctor.",
       "status": "draft"
     },
     {
@@ -6990,15 +6990,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"عَمٌّ\" mean?",
+      "question": "Read: \"أُمِّي مُدَرِّسَةٌ\". Where does she most likely work?",
       "options": [
-        "Uncle (father's brother)",
-        "Grandfather",
-        "Son",
-        "Cousin"
+        "فِي الْمَدْرَسَةِ",
+        "فِي الْمُسْتَشْفَى",
+        "فِي الْمَطْعَمِ",
+        "فِي السُّوقِ"
       ],
       "answerIndex": 0,
-      "explanation": "عَمٌّ is the father's brother. The mother's brother is خَالٌ.",
+      "explanation": "A مُدَرِّسَةٌ (teacher) works in a school. The others are a hospital, a market and a restaurant.",
       "status": "draft"
     },
     {
@@ -7007,15 +7007,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"عَمَّةٌ\" mean?",
+      "question": "The words \"كِتَابٌ\", \"كَاتِبٌ\" and \"مَكْتَبَةٌ\" share the root ك ت ب. What idea connects them?",
       "options": [
-        "Aunt (father's sister)",
-        "Mother",
-        "Grandmother",
-        "Daughter"
+        "Eating",
+        "Writing",
+        "Travelling",
+        "Sleeping"
       ],
-      "answerIndex": 0,
-      "explanation": "عَمَّةٌ is the father's sister. The mother's sister is خَالَةٌ.",
+      "answerIndex": 1,
+      "explanation": "A book, a writer and a library are all linked to writing.",
       "status": "draft"
     },
     {
@@ -7023,16 +7023,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "Which word means \"boy\"?",
+      "difficulty": 2,
+      "question": "The words \"دَرْسٌ\", \"مُدَرِّسٌ\" and \"مَدْرَسَةٌ\" share the root د ر س. What idea connects them?",
       "options": [
-        "أُمٌّ",
-        "بِنْتٌ",
-        "رَجُلٌ",
-        "وَلَدٌ"
+        "Buying",
+        "Playing",
+        "Cooking",
+        "Studying"
       ],
       "answerIndex": 3,
-      "explanation": "وَلَدٌ is a boy, بِنْتٌ a girl and رَجُلٌ a man.",
+      "explanation": "A lesson, a teacher and a school are all linked to studying.",
       "status": "draft"
     },
     {
@@ -7040,16 +7040,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"بِنْتٌ\" mean?",
+      "difficulty": 2,
+      "question": "Which English sentence has the same meaning as \"الْمُدَرِّسُ فِي الْفَصْلِ\"?",
       "options": [
-        "Woman",
-        "Boy",
-        "Girl",
-        "Baby"
+        "The student is in the classroom",
+        "The teacher is in the classroom",
+        "The teacher is in the school yard",
+        "The lesson is about the teacher"
       ],
-      "answerIndex": 2,
-      "explanation": "بِنْتٌ is a girl or a daughter.",
+      "answerIndex": 1,
+      "explanation": "الْمُدَرِّسُ is the teacher and الْفَصْلُ is the classroom.",
       "status": "draft"
     },
     {
@@ -7058,15 +7058,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"أُسْرَةٌ\" mean?",
+      "question": "Which Arabic sentence matches 'My sister is in the garden'?",
       "options": [
-        "Friend",
-        "Neighbour",
-        "House",
-        "Family"
+        "أَخِي فِي الْحَدِيقَةِ",
+        "أُخْتِي فِي الْغُرْفَةِ",
+        "أُخْتِي فِي الْحَدِيقَةِ",
+        "أُمِّي فِي الْحَدِيقَةِ"
       ],
-      "answerIndex": 3,
-      "explanation": "أُسْرَةٌ is a family.",
+      "answerIndex": 2,
+      "explanation": "أُخْتِي is my sister and الْحَدِيقَةُ is the garden.",
       "status": "draft"
     },
     {
@@ -7074,16 +7074,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"بَابٌ\" mean?",
+      "difficulty": 2,
+      "question": "Which Arabic sentence matches 'The clock is on the wall'?",
       "options": [
-        "Wall",
-        "Floor",
-        "Door",
-        "Window"
+        "الصُّورَةُ عَلَى الْجِدَارِ",
+        "السَّاعَةُ عَلَى الْمَكْتَبِ",
+        "السَّاعَةُ تَحْتَ الْجِدَارِ",
+        "السَّاعَةُ عَلَى الْجِدَارِ"
       ],
-      "answerIndex": 2,
-      "explanation": "بَابٌ is a door. A window is نَافِذَةٌ.",
+      "answerIndex": 3,
+      "explanation": "السَّاعَةُ is the clock, عَلَى is on and الْجِدَارُ is the wall.",
       "status": "draft"
     },
     {
@@ -7091,16 +7091,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "Which word means \"table\"?",
+      "difficulty": 2,
+      "question": "You feel hot in class and want fresh air. What should you open?",
       "options": [
-        "قَلَمٌ",
-        "طَاوِلَةٌ",
-        "سَرِيرٌ",
-        "بَابٌ"
+        "النَّافِذَةَ",
+        "الْحَقِيبَةَ",
+        "الدَّفْتَرَ",
+        "الْكِتَابَ"
       ],
-      "answerIndex": 1,
-      "explanation": "طَاوِلَةٌ is a table and سَرِيرٌ is a bed.",
+      "answerIndex": 0,
+      "explanation": "النَّافِذَةُ is the window. The others are a notebook, a bag and a book.",
       "status": "draft"
     },
     {
@@ -7108,16 +7108,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"مَكْتَبٌ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"أَنَا فِي غُرْفَتِي، عَلَى سَرِيرِي\". What time of day does this best fit?",
       "options": [
-        "Writer",
-        "Desk",
-        "Library",
-        "Book"
+        "Sports practice",
+        "Maths lesson",
+        "Bedtime",
+        "Lunch break"
       ],
-      "answerIndex": 1,
-      "explanation": "مَكْتَبٌ is a desk or office. A library is مَكْتَبَةٌ.",
+      "answerIndex": 2,
+      "explanation": "The speaker is in their room, on their bed.",
       "status": "draft"
     },
     {
@@ -7126,15 +7126,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "Which word means \"library\"?",
+      "question": "Read: \"عِنْدِي امْتِحَانٌ غَدًا\". What should this student do today?",
       "options": [
-        "مَدْرَسَةٌ",
-        "مَكْتَبٌ",
-        "كِتَابٌ",
-        "مَكْتَبَةٌ"
+        "Go on holiday",
+        "Buy a car",
+        "Study",
+        "Clean the kitchen"
       ],
-      "answerIndex": 3,
-      "explanation": "مَكْتَبَةٌ is a library. It shares its root with كِتَابٌ (book).",
+      "answerIndex": 2,
+      "explanation": "اِمْتِحَانٌ is an exam and غَدًا is tomorrow, so today is for studying.",
       "status": "draft"
     },
     {
@@ -7142,16 +7142,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"غُرْفَةٌ\" mean?",
+      "difficulty": 2,
+      "question": "Which pair are opposites?",
       "options": [
-        "Kitchen",
-        "Garden",
-        "Room",
-        "Street"
+        "كِتَابٌ / دَفْتَرٌ",
+        "كَبِيرٌ / صَغِيرٌ",
+        "أَبٌ / جَدٌّ",
+        "بَيْتٌ / غُرْفَةٌ"
       ],
-      "answerIndex": 2,
-      "explanation": "غُرْفَةٌ is a room.",
+      "answerIndex": 1,
+      "explanation": "كَبِيرٌ is big and صَغِيرٌ is small.",
       "status": "draft"
     },
     {
@@ -7160,15 +7160,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "Which word means \"bathroom\"?",
+      "question": "Which pair are opposites?",
       "options": [
-        "مَطْبَخٌ",
-        "حَدِيقَةٌ",
-        "فَصْلٌ",
-        "حَمَّامٌ"
+        "بَابٌ / نَافِذَةٌ",
+        "جَمِيلٌ / كَبِيرٌ",
+        "قَلَمٌ / وَرَقَةٌ",
+        "جَدِيدٌ / قَدِيمٌ"
       ],
       "answerIndex": 3,
-      "explanation": "حَمَّامٌ is a bathroom, مَطْبَخٌ a kitchen and حَدِيقَةٌ a garden.",
+      "explanation": "جَدِيدٌ is new and قَدِيمٌ is old.",
       "status": "draft"
     },
     {
@@ -7177,15 +7177,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"حَدِيقَةٌ\" mean?",
+      "question": "Read: \"الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ\". What does the speaker think of the house?",
       "options": [
-        "Roof",
-        "Room",
-        "Garden",
-        "Market"
+        "It is too expensive",
+        "It is small, but they like how it looks",
+        "It is big and beautiful",
+        "It is small and ugly"
       ],
-      "answerIndex": 2,
-      "explanation": "حَدِيقَةٌ is a garden or park.",
+      "answerIndex": 1,
+      "explanation": "صَغِيرٌ is small, لٰكِنَّهُ is but it, and جَمِيلٌ is beautiful.",
       "status": "draft"
     },
     {
@@ -7193,16 +7193,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "Which word means \"student\" (male)?",
+      "difficulty": 2,
+      "question": "A dialogue: \"مَنْ هٰذِهِ؟\" / \"هٰذِهِ جَدَّتِي\". What are the speakers talking about?",
       "options": [
-        "طَالِبٌ",
-        "مُدَرِّسٌ",
-        "طَبِيبٌ",
-        "كَاتِبٌ"
+        "A grandfather",
+        "A new book",
+        "A classroom",
+        "A grandmother"
       ],
-      "answerIndex": 0,
-      "explanation": "طَالِبٌ is a student, مُدَرِّسٌ a teacher, طَبِيبٌ a doctor and كَاتِبٌ a writer.",
+      "answerIndex": 3,
+      "explanation": "مَنْ هٰذِهِ asks 'Who is this (female)?' and جَدَّتِي is my grandmother.",
       "status": "draft"
     },
     {
@@ -7210,16 +7210,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"دَرْسٌ\" mean?",
+      "difficulty": 2,
+      "question": "A dialogue: \"أَيْنَ الْمُدَرِّسُ؟\" / \"فِي الْمَكْتَبَةِ\". What did the first person want to know?",
       "options": [
-        "Lesson",
-        "School",
-        "Teacher",
-        "Exam"
+        "The teacher's location",
+        "The teacher's name",
+        "The price of a book",
+        "The teacher's age"
       ],
       "answerIndex": 0,
-      "explanation": "دَرْسٌ is a lesson. It has the same root as مَدْرَسَةٌ (school).",
+      "explanation": "أَيْنَ asks where. The answer is: in the library.",
       "status": "draft"
     },
     {
@@ -7227,16 +7227,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 1,
-      "question": "What does \"فَصْلٌ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"هٰذَا قَلَمُ أَخِي\". Who owns the pen?",
       "options": [
-        "Desk",
-        "Classroom",
-        "Homework",
-        "Pen"
+        "The speaker's brother",
+        "The speaker's father",
+        "The speaker",
+        "The teacher"
       ],
-      "answerIndex": 1,
-      "explanation": "فَصْلٌ is a classroom.",
+      "answerIndex": 0,
+      "explanation": "قَلَمُ أَخِي means my brother's pen.",
       "status": "draft"
     },
     {
@@ -7245,15 +7245,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"دَفْتَرٌ\" mean?",
+      "question": "Read: \"هٰذِهِ حَقِيبَةُ الْمُدَرِّسَةِ\". Whose bag is it?",
       "options": [
-        "Board",
-        "Ruler",
-        "Eraser",
-        "Notebook"
+        "The student's",
+        "The school's",
+        "The female teacher's",
+        "The male teacher's"
       ],
-      "answerIndex": 3,
-      "explanation": "دَفْتَرٌ is a notebook. A book to read is كِتَابٌ.",
+      "answerIndex": 2,
+      "explanation": "الْمُدَرِّسَةُ ends in ة, so it is a female teacher.",
       "status": "draft"
     },
     {
@@ -7262,15 +7262,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "Which word means \"ruler\" (for measuring)?",
+      "question": "Which group contains only family members?",
       "options": [
-        "مِمْحَاةٌ",
-        "مِسْطَرَةٌ",
-        "حَقِيبَةٌ",
-        "سَبُّورَةٌ"
+        "أَخٌ، عَمٌّ، جَدَّةٌ",
+        "عَمٌّ، سَرِيرٌ، أُخْتٌ",
+        "أَخٌ، بَابٌ، جَدَّةٌ",
+        "أُمٌّ، قَلَمٌ، أَبٌ"
       ],
-      "answerIndex": 1,
-      "explanation": "مِسْطَرَةٌ is a ruler and مِمْحَاةٌ is an eraser.",
+      "answerIndex": 0,
+      "explanation": "Brother, uncle and grandmother. The other groups include a door, a pen or a bed.",
       "status": "draft"
     },
     {
@@ -7279,15 +7279,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"وَرَقَةٌ\" mean?",
+      "question": "Which group contains only things found in a classroom?",
       "options": [
-        "Picture",
-        "Bag",
-        "Sheet of paper",
-        "Pencil case"
+        "سَبُّورَةٌ، سَرِيرٌ، كُرْسِيٌّ",
+        "حَمَّامٌ، مَكْتَبٌ، قَلَمٌ",
+        "سَبُّورَةٌ، مَكْتَبٌ، كُرْسِيٌّ",
+        "مَطْبَخٌ، كِتَابٌ، سَبُّورَةٌ"
       ],
       "answerIndex": 2,
-      "explanation": "وَرَقَةٌ is a sheet of paper. It can also mean a leaf.",
+      "explanation": "Board, desk and chair. The other groups include a bed, a bathroom or a kitchen.",
       "status": "draft"
     },
     {
@@ -7296,15 +7296,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "What does \"اِمْتِحَانٌ\" mean?",
+      "question": "Read: \"أَحْمَدُ طَالِبٌ، وَأَبُوهُ مُدَرِّسٌ\". Which statement is true?",
       "options": [
-        "Answer",
-        "Question",
-        "Exam",
-        "Holiday"
+        "Ahmad's brother is a teacher",
+        "Ahmad and his father are both students",
+        "Ahmad teaches his father",
+        "Ahmad's father teaches"
       ],
-      "answerIndex": 2,
-      "explanation": "اِمْتِحَانٌ is an exam or test.",
+      "answerIndex": 3,
+      "explanation": "أَبُوهُ is his father, who is a teacher. Ahmad is a student.",
       "status": "draft"
     },
     {
@@ -7313,15 +7313,15 @@
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
       "difficulty": 2,
-      "question": "Which word means \"clock\" or \"watch\"?",
+      "question": "Read: \"فَاطِمَةُ بِنْتٌ صَغِيرَةٌ، وَعَلِيٌّ أَخُوهَا\". How is Ali related to Fatimah?",
       "options": [
-        "سَاعَةٌ",
-        "مِفْتَاحٌ",
-        "طَاوِلَةٌ",
-        "صُورَةٌ"
+        "He is her father",
+        "He is her brother",
+        "He is her teacher",
+        "He is her uncle"
       ],
-      "answerIndex": 0,
-      "explanation": "سَاعَةٌ is a clock, a watch or an hour. صُورَةٌ is a picture and طَاوِلَةٌ a table.",
+      "answerIndex": 1,
+      "explanation": "أَخُوهَا means her brother.",
       "status": "draft"
     },
     {
@@ -7329,16 +7329,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 3,
-      "question": "What does \"وَالِدَانِ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"لَيْسَ عِنْدِي قَلَمٌ\". What would be a helpful reply?",
       "options": [
-        "Parents",
-        "Grandparents",
-        "Brothers",
-        "Two boys"
+        "أَنَا فِي الْبَيْتِ",
+        "هٰذَا بَيْتِي",
+        "هٰذِهِ أُخْتِي",
+        "تَفَضَّلْ، هٰذَا قَلَمِي"
       ],
-      "answerIndex": 0,
-      "explanation": "وَالِدَانِ is the dual form: the two parents. Two boys is وَلَدَانِ.",
+      "answerIndex": 3,
+      "explanation": "The speaker has no pen, so 'Here you are, this is my pen' helps.",
       "status": "draft"
     },
     {
@@ -7346,16 +7346,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Vocabulary: school, home and family",
-      "difficulty": 3,
-      "question": "What does \"الْكِتَابُ عَلَى الْمَكْتَبِ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"الْمَدْرَسَةُ قَرِيبَةٌ مِنَ الْبَيْتِ\". What can you conclude?",
       "options": [
-        "The book is under the desk",
-        "The book is in the library",
-        "The pen is on the desk",
-        "The book is on the desk"
+        "The house is far from the school",
+        "The student lives in the school",
+        "The student does not have to travel far",
+        "The school is very old"
       ],
-      "answerIndex": 3,
-      "explanation": "عَلَى means on. Under is تَحْتَ and in is فِي.",
+      "answerIndex": 2,
+      "explanation": "قَرِيبَةٌ مِنْ means near to, so the journey is short.",
       "status": "draft"
     },
     {
@@ -7363,16 +7363,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "What does \"أَنَا\" mean?",
+      "difficulty": 2,
+      "question": "What is the difference between \"كِتَابُهُ\" and \"كِتَابُهَا\"?",
       "options": [
-        "He",
-        "I",
-        "You",
-        "We"
+        "'His book' and 'her book'",
+        "'One book' and 'two books'",
+        "'My book' and 'his book'",
+        "'This book' and 'that book'"
       ],
-      "answerIndex": 1,
-      "explanation": "أَنَا means I. نَحْنُ means we.",
+      "answerIndex": 0,
+      "explanation": "The ending ـهُ means his and ـهَا means her.",
       "status": "draft"
     },
     {
@@ -7380,16 +7380,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "What does \"هِيَ\" mean?",
+      "difficulty": 2,
+      "question": "There are two pens on the desk. Which phrase describes them?",
       "options": [
-        "I",
-        "They",
-        "She",
-        "He"
+        "الْقَلَمُ",
+        "قَلَمَانِ",
+        "أَقْلَامٌ",
+        "قَلَمٌ"
       ],
-      "answerIndex": 2,
-      "explanation": "هِيَ is she and هُوَ is he.",
+      "answerIndex": 1,
+      "explanation": "The dual قَلَمَانِ is used for exactly two.",
       "status": "draft"
     },
     {
@@ -7397,16 +7397,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "What does \"أَنْتَ\" mean?",
+      "difficulty": 2,
+      "question": "There are five female students in the room. Which word describes them?",
       "options": [
-        "He",
-        "I",
-        "You (to a female)",
-        "You (to a male)"
+        "طَالِبَةٌ",
+        "طَالِبَاتٌ",
+        "طَالِبَتَانِ",
+        "طَالِبٌ"
       ],
-      "answerIndex": 3,
-      "explanation": "أَنْتَ is for one male. For one female, say أَنْتِ.",
+      "answerIndex": 1,
+      "explanation": "Three or more females take the plural ending ـَاتٌ.",
       "status": "draft"
     },
     {
@@ -7415,15 +7415,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "Which pronoun means \"they\" (a group of males)?",
+      "question": "You see many male teachers. Which word describes them?",
       "options": [
-        "أَنْتُمْ",
-        "هُمْ",
-        "هُنَّ",
-        "نَحْنُ"
+        "مُدَرِّسَةٌ",
+        "مُدَرِّسَانِ",
+        "مُدَرِّسُونَ",
+        "مُدَرِّسَاتٌ"
       ],
-      "answerIndex": 1,
-      "explanation": "هُمْ is they (masculine). هُنَّ is they (feminine) and أَنْتُمْ is you (plural).",
+      "answerIndex": 2,
+      "explanation": "ـُونَ is the masculine plural ending.",
       "status": "draft"
     },
     {
@@ -7431,16 +7431,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "Which pronoun means \"they\" (a group of females)?",
+      "difficulty": 2,
+      "question": "Which change follows the same pattern as \"طَالِبٌ becomes طَالِبَةٌ\"?",
       "options": [
-        "هِيَ",
-        "أَنْتُنَّ",
-        "هُمْ",
-        "هُنَّ"
+        "طَبِيبٌ becomes طَبِيبَةٌ",
+        "كِتَابٌ becomes كُتُبٌ",
+        "قَلَمٌ becomes قَلَمَانِ",
+        "بَيْتٌ becomes الْبَيْتُ"
       ],
-      "answerIndex": 3,
-      "explanation": "هُنَّ is they (feminine). أَنْتُنَّ is you for a group of females.",
+      "answerIndex": 0,
+      "explanation": "Both pairs change a masculine noun to feminine by adding ة.",
       "status": "draft"
     },
     {
@@ -7449,15 +7449,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What does \"أَنْتُمْ\" mean?",
+      "question": "Which change follows the same pattern as \"بَابٌ becomes بَابَانِ\"?",
       "options": [
-        "We",
-        "You (plural)",
-        "You (one female)",
-        "They"
+        "كِتَابٌ becomes كِتَابِي",
+        "وَلَدٌ becomes أَوْلَادٌ",
+        "بَيْتٌ becomes بَيْتَانِ",
+        "طَالِبٌ becomes طَالِبَةٌ"
       ],
-      "answerIndex": 1,
-      "explanation": "أَنْتُمْ is used when speaking to a group.",
+      "answerIndex": 2,
+      "explanation": "Both pairs change one into two with the ending ـَانِ.",
       "status": "draft"
     },
     {
@@ -7465,16 +7465,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "Complete: ___ طَالِبٌ (I am a student).",
+      "difficulty": 2,
+      "question": "Which change follows the same pattern as \"مُسْلِمَةٌ becomes مُسْلِمَاتٌ\"?",
       "options": [
-        "أَنَا",
-        "نَحْنُ",
-        "هِيَ",
-        "هُوَ"
+        "وَلَدٌ becomes وَلَدَانِ",
+        "مُدَرِّسَةٌ becomes مُدَرِّسَاتٌ",
+        "كِتَابٌ becomes كُتُبٌ",
+        "مُسْلِمٌ becomes مُسْلِمُونَ"
       ],
-      "answerIndex": 0,
-      "explanation": "أَنَا طَالِبٌ means I am a student. Arabic needs no word for 'am' here.",
+      "answerIndex": 1,
+      "explanation": "Both pairs change feminine singular to feminine plural with ـَاتٌ.",
       "status": "draft"
     },
     {
@@ -7482,16 +7482,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "Complete: ___ مُدَرِّسٌ (He is a teacher).",
+      "difficulty": 2,
+      "question": "Which sentence is correct for a male student?",
       "options": [
-        "هِيَ",
-        "أَنَا",
-        "هُوَ",
-        "هُمْ"
+        "هُوَ طَالِبٌ مُجْتَهِدٌ",
+        "هُوَ طَالِبَةٌ مُجْتَهِدَةٌ",
+        "هُوَ طَالِبٌ مُجْتَهِدَةٌ",
+        "هِيَ طَالِبٌ مُجْتَهِدٌ"
       ],
-      "answerIndex": 2,
-      "explanation": "هُوَ is he, and it matches the masculine noun مُدَرِّسٌ.",
+      "answerIndex": 0,
+      "explanation": "The pronoun, the noun and the adjective must all be masculine.",
       "status": "draft"
     },
     {
@@ -7499,16 +7499,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "What is the feminine form of \"طَالِبٌ\"?",
+      "difficulty": 2,
+      "question": "Which sentence is correct for a new car?",
       "options": [
-        "طَالِبَةٌ",
-        "طُلَّابٌ",
-        "طَالِبَانِ",
-        "مَطْلُوبٌ"
+        "هٰذَا سَيَّارَةٌ جَدِيدَةٌ",
+        "هٰذَا سَيَّارَةٌ جَدِيدٌ",
+        "هٰذِهِ سَيَّارَةٌ جَدِيدٌ",
+        "هٰذِهِ سَيَّارَةٌ جَدِيدَةٌ"
       ],
-      "answerIndex": 0,
-      "explanation": "Add ة (taa marbuta): طَالِبَةٌ is a female student.",
+      "answerIndex": 3,
+      "explanation": "سَيَّارَةٌ is feminine, so هٰذِهِ and جَدِيدَةٌ must be feminine too.",
       "status": "draft"
     },
     {
@@ -7516,16 +7516,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 1,
-      "question": "Which word is masculine (مُذَكَّر)?",
+      "difficulty": 2,
+      "question": "Someone wrote \"بِنْتٌ جَمِيلٌ\". What is wrong with it?",
       "options": [
-        "كِتَابٌ",
-        "غُرْفَةٌ",
-        "حَقِيبَةٌ",
-        "سَاعَةٌ"
+        "Nothing is wrong",
+        "The word order is wrong",
+        "The noun should be plural",
+        "The adjective should be feminine"
       ],
-      "answerIndex": 0,
-      "explanation": "كِتَابٌ has no taa marbuta. The other three end in ة and are feminine.",
+      "answerIndex": 3,
+      "explanation": "بِنْتٌ is feminine, so it should be بِنْتٌ جَمِيلَةٌ.",
       "status": "draft"
     },
     {
@@ -7534,15 +7534,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "Which ending is the most common sign of a feminine noun?",
+      "question": "Someone wrote \"كَبِيرٌ بَيْتٌ\" to say 'a big house'. What is wrong with it?",
       "options": [
-        "ي",
-        "ة",
-        "ن",
-        "و"
+        "The adjective should be feminine",
+        "Nothing is wrong",
+        "The noun should be dual",
+        "The adjective should come after the noun"
       ],
-      "answerIndex": 1,
-      "explanation": "Taa marbuta (ة) at the end usually shows a feminine noun.",
+      "answerIndex": 3,
+      "explanation": "In Arabic the adjective follows the noun: بَيْتٌ كَبِيرٌ.",
       "status": "draft"
     },
     {
@@ -7551,15 +7551,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the dual of \"قَلَمٌ\" (two pens)?",
+      "question": "Read: \"هُمَا طَالِبَتَانِ\". Who is being described?",
       "options": [
-        "قَلَمَةٌ",
-        "أَقْلَامٌ",
-        "قَلَمَانِ",
-        "قَلَمُونَ"
+        "Many girls",
+        "Two girls",
+        "One girl",
+        "Two boys"
       ],
-      "answerIndex": 2,
-      "explanation": "Add ـَانِ for two: قَلَمَانِ. أَقْلَامٌ is the plural.",
+      "answerIndex": 1,
+      "explanation": "طَالِبَتَانِ is the dual of طَالِبَةٌ, so two female students.",
       "status": "draft"
     },
     {
@@ -7568,15 +7568,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the plural of \"قَلَمٌ\"?",
+      "question": "Read: \"هُنَّ مُدَرِّسَاتٌ\". Who is being described?",
       "options": [
-        "قَلَمَانِ",
-        "قَلَمَةٌ",
-        "قَلَمُونَ",
-        "أَقْلَامٌ"
+        "Two men",
+        "A group of men",
+        "A group of women",
+        "One woman"
       ],
-      "answerIndex": 3,
-      "explanation": "أَقْلَامٌ is a broken plural: pens.",
+      "answerIndex": 2,
+      "explanation": "هُنَّ and the ending ـَاتٌ are both feminine plural.",
       "status": "draft"
     },
     {
@@ -7584,16 +7584,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "What is the plural of \"بَيْتٌ\"?",
+      "difficulty": 2,
+      "question": "Read: \"هٰؤُلَاءِ مُدَرِّسُونَ\". Who is being shown?",
       "options": [
-        "بُيُوتٌ",
-        "بَيْتَانِ",
-        "بَيْتُونَ",
-        "بَيْتَةٌ"
+        "A group of male teachers nearby",
+        "One female teacher far away",
+        "One male teacher nearby",
+        "Two female teachers"
       ],
       "answerIndex": 0,
-      "explanation": "بُيُوتٌ is a broken plural: houses. بَيْتَانِ is two houses.",
+      "explanation": "هٰؤُلَاءِ is these, and ـُونَ marks the masculine plural.",
       "status": "draft"
     },
     {
@@ -7601,16 +7601,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "What is the plural of \"وَلَدٌ\"?",
+      "difficulty": 2,
+      "question": "Which question asks about a person?",
       "options": [
-        "وَلَدُونَ",
-        "وَالِدٌ",
-        "أَوْلَادٌ",
-        "وَلَدَانِ"
+        "مَا هٰذَا؟",
+        "أَيْنَ هٰذَا؟",
+        "مَنْ هٰذَا؟",
+        "كَمْ هٰذَا؟"
       ],
       "answerIndex": 2,
-      "explanation": "أَوْلَادٌ is boys or children. وَلَدَانِ is two boys and وَالِدٌ is a father.",
+      "explanation": "مَنْ means who. مَا means what, أَيْنَ where and كَمْ how much.",
       "status": "draft"
     },
     {
@@ -7619,15 +7619,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the feminine plural of \"طَالِبَةٌ\"?",
+      "question": "You point to a pen and ask \"مَا هٰذَا؟\" Which answer fits?",
       "options": [
-        "طَالِبُونَ",
-        "طَالِبَتَانِ",
-        "طَالِبٌ",
-        "طَالِبَاتٌ"
+        "هٰذَا قَلَمٌ",
+        "هُوَ فِي الْبَيْتِ",
+        "هٰذِهِ بِنْتٌ",
+        "هٰذَا أَحْمَدُ"
       ],
-      "answerIndex": 3,
-      "explanation": "Replace ة with ـَاتٌ for the sound feminine plural: طَالِبَاتٌ.",
+      "answerIndex": 0,
+      "explanation": "مَا هٰذَا asks 'What is this?', so the answer names the thing.",
       "status": "draft"
     },
     {
@@ -7636,15 +7636,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What is the dual of \"طَالِبَةٌ\" (two female students)?",
+      "question": "You speak to your friend Ali about his bag. Which phrase is right?",
       "options": [
-        "طَالِبُونَ",
-        "طَالِبَتَانِ",
-        "طَالِبَاتٌ",
-        "طَالِبَانِ"
+        "حَقِيبَتِي",
+        "حَقِيبَتُكِ",
+        "حَقِيبَتُهُ",
+        "حَقِيبَتُكَ"
       ],
-      "answerIndex": 1,
-      "explanation": "The ة becomes ت before the dual ending: طَالِبَتَانِ. طَالِبَانِ is two students (masculine).",
+      "answerIndex": 3,
+      "explanation": "ـكَ means your when speaking to one male. ـكِ is for one female.",
       "status": "draft"
     },
     {
@@ -7653,15 +7653,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "Complete: ___ بَيْتٌ (That is a house).",
+      "question": "You speak to your friend Sara about her book. Which phrase is right?",
       "options": [
-        "هٰؤُلَاءِ",
-        "تِلْكَ",
-        "هٰذِهِ",
-        "ذٰلِكَ"
+        "كِتَابُكَ",
+        "كِتَابُكِ",
+        "كِتَابِي",
+        "كِتَابُهَا"
       ],
-      "answerIndex": 3,
-      "explanation": "ذٰلِكَ is that for masculine nouns. تِلْكَ is that for feminine nouns.",
+      "answerIndex": 1,
+      "explanation": "You are talking to Sara, so use ـكِ (your, to one female), not ـهَا (her).",
       "status": "draft"
     },
     {
@@ -7670,15 +7670,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "Complete: ___ مَدْرَسَةٌ (That is a school).",
+      "question": "Read: \"هٰذَا بَيْتُنَا\". Who does the house belong to?",
       "options": [
-        "هٰذَا",
-        "ذٰلِكَ",
-        "هٰؤُلَاءِ",
-        "تِلْكَ"
+        "The speaker and others",
+        "One other person",
+        "Only the speaker",
+        "Nobody"
       ],
-      "answerIndex": 3,
-      "explanation": "مَدْرَسَةٌ is feminine, so use تِلْكَ.",
+      "answerIndex": 0,
+      "explanation": "The ending ـنَا means our.",
       "status": "draft"
     },
     {
@@ -7686,16 +7686,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "Complete: ___ طُلَّابٌ (These are students).",
+      "difficulty": 2,
+      "question": "Which group contains only feminine words?",
       "options": [
-        "ذٰلِكَ",
-        "هٰذِهِ",
-        "هٰؤُلَاءِ",
-        "هٰذَا"
+        "وَلَدٌ، كِتَابٌ، بَابٌ",
+        "قَلَمٌ، غُرْفَةٌ، سَاعَةٌ",
+        "سَيَّارَةٌ، غُرْفَةٌ، بِنْتٌ",
+        "سَيَّارَةٌ، بَيْتٌ، بِنْتٌ"
       ],
       "answerIndex": 2,
-      "explanation": "هٰؤُلَاءِ means these and is used for a group of people.",
+      "explanation": "Two end in ة, and بِنْتٌ (girl) is feminine by meaning.",
       "status": "draft"
     },
     {
@@ -7704,15 +7704,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What does the ending in \"كِتَابِي\" mean?",
+      "question": "Which group contains only masculine words?",
       "options": [
-        "your (your book)",
-        "his (his book)",
-        "my (my book)",
-        "her (her book)"
+        "أُمٌّ، بَيْتٌ، كُرْسِيٌّ",
+        "كِتَابٌ، بَابٌ، وَلَدٌ",
+        "كِتَابٌ، سَاعَةٌ، وَلَدٌ",
+        "مَدْرَسَةٌ، بَابٌ، قَلَمٌ"
       ],
-      "answerIndex": 2,
-      "explanation": "The ending ـِي means my: كِتَابِي is my book.",
+      "answerIndex": 1,
+      "explanation": "The other groups include سَاعَةٌ, مَدْرَسَةٌ or أُمٌّ, which are feminine.",
       "status": "draft"
     },
     {
@@ -7721,15 +7721,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "How do you say \"his book\"?",
+      "question": "\"أُمٌّ\" has no ة at the end. Why is it still feminine?",
       "options": [
-        "كِتَابُكَ",
-        "كِتَابُهُ",
-        "كِتَابِي",
-        "كِتَابُهَا"
+        "Because it is short",
+        "Because it starts with أ",
+        "Because it is plural",
+        "Because it means a female person"
       ],
-      "answerIndex": 1,
-      "explanation": "The ending ـهُ means his. كِتَابُهَا is her book and كِتَابُكَ is your book.",
+      "answerIndex": 3,
+      "explanation": "Words for female people, such as أُمٌّ, أُخْتٌ and بِنْتٌ, are feminine by meaning.",
       "status": "draft"
     },
     {
@@ -7737,16 +7737,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "Which phrase means \"a big car\"?",
+      "difficulty": 2,
+      "question": "Which group is ordered: one, two, many?",
       "options": [
-        "سَيَّارَةٌ كَبِيرَةٌ",
-        "سَيَّارَةٌ كَبِيرٌ",
-        "كَبِيرَةٌ سَيَّارَةٌ",
-        "سَيَّارَةٌ صَغِيرَةٌ"
+        "وَلَدٌ، وَلَدَانِ، أَوْلَادٌ",
+        "أَوْلَادٌ، وَلَدٌ، وَلَدَانِ",
+        "وَلَدَانِ، وَلَدٌ، أَوْلَادٌ",
+        "وَلَدٌ، أَوْلَادٌ، وَلَدَانِ"
       ],
       "answerIndex": 0,
-      "explanation": "The adjective comes after the noun and matches its gender. صَغِيرَةٌ means small.",
+      "explanation": "وَلَدٌ is one boy, وَلَدَانِ is two boys and أَوْلَادٌ is boys.",
       "status": "draft"
     },
     {
@@ -7755,15 +7755,15 @@
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
       "difficulty": 2,
-      "question": "What does adding \"الْ\" to \"بَيْتٌ\" (الْبَيْتُ) do?",
+      "question": "Which sentence means the same as 'We are not teachers. We are students'?",
       "options": [
-        "It means \"the house\"",
-        "It means \"my house\"",
-        "It means \"a small house\"",
-        "It means \"two houses\""
+        "هُمْ طُلَّابٌ",
+        "أَنَا طَالِبٌ",
+        "لَسْنَا مُدَرِّسِينَ، نَحْنُ طُلَّابٌ",
+        "نَحْنُ مُدَرِّسُونَ وَطُلَّابٌ"
       ],
-      "answerIndex": 0,
-      "explanation": "الْ means the. The tanween (ـٌ) becomes a single damma: الْبَيْتُ.",
+      "answerIndex": 2,
+      "explanation": "لَسْنَا means we are not, and نَحْنُ طُلَّابٌ means we are students.",
       "status": "draft"
     },
     {
@@ -7771,16 +7771,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Grammar: pronouns, gender and number",
-      "difficulty": 3,
-      "question": "Which word is a \"sun letter\" word, where the ل of الْ is not pronounced?",
+      "difficulty": 2,
+      "question": "In \"الشَّمْسُ\" the ل is silent, but in \"الْقَمَرُ\" it is heard. Which word behaves like \"الشَّمْسُ\"?",
       "options": [
-        "الْبَيْتُ",
-        "الشَّمْسُ",
-        "الْقَمَرُ",
-        "الْكِتَابُ"
+        "الْمَدْرَسَةُ",
+        "السَّيَّارَةُ",
+        "الْكِتَابُ",
+        "الْبَيْتُ"
       ],
       "answerIndex": 1,
-      "explanation": "In الشَّمْسُ we say ash-shams, not al-shams. ق, ب and ك are moon letters, so the ل is heard.",
+      "explanation": "س is a sun letter like ش, so we say as-sayyarah. ك, ب and م are moon letters.",
       "status": "draft"
     },
     {
@@ -7788,16 +7788,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What number is \"وَاحِدٌ\"?",
+      "difficulty": 2,
+      "question": "Someone answers \"أَنَا مِنْ إِنْدُونِيسِيَا\". What was the question?",
       "options": [
-        "9",
-        "10",
-        "2",
-        "1"
+        "كَمْ عُمْرُكَ؟",
+        "مَا اسْمُكَ؟",
+        "مَاذَا تَأْكُلُ؟",
+        "مِنْ أَيْنَ أَنْتَ؟"
       ],
       "answerIndex": 3,
-      "explanation": "وَاحِدٌ is one.",
+      "explanation": "The answer means 'I am from Indonesia', so the question was 'Where are you from?'.",
       "status": "draft"
     },
     {
@@ -7805,16 +7805,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What number is \"خَمْسَةٌ\"?",
+      "difficulty": 2,
+      "question": "Someone answers \"فِي السَّاعَةِ السَّابِعَةِ\". What was the question?",
       "options": [
-        "5",
-        "15",
-        "6",
-        "4"
+        "مَتَى تَذْهَبُ إِلَى الْمَدْرَسَةِ؟",
+        "أَيْنَ تَذْهَبُ؟",
+        "مَنْ يَذْهَبُ إِلَى الْمَدْرَسَةِ؟",
+        "مَاذَا تَشْرَبُ؟"
       ],
       "answerIndex": 0,
-      "explanation": "خَمْسَةٌ is five.",
+      "explanation": "The answer gives a time (at seven o'clock), so the question starts with مَتَى (when).",
       "status": "draft"
     },
     {
@@ -7822,16 +7822,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "Which word means eight?",
+      "difficulty": 2,
+      "question": "Read: \"عُمْرِي ثَلَاثَ عَشْرَةَ سَنَةً\". What is the speaker telling you?",
       "options": [
-        "ثَمَانِيَةٌ",
-        "ثَلَاثَةٌ",
-        "تِسْعَةٌ",
-        "سَبْعَةٌ"
+        "They have 13 friends",
+        "They are 30 years old",
+        "They live at number 13",
+        "They are 13 years old"
       ],
-      "answerIndex": 0,
-      "explanation": "ثَمَانِيَةٌ is eight. ثَلَاثَةٌ is three, سَبْعَةٌ seven and تِسْعَةٌ nine.",
+      "answerIndex": 3,
+      "explanation": "عُمْرِي is my age, and ثَلَاثَ عَشْرَةَ is thirteen.",
       "status": "draft"
     },
     {
@@ -7839,16 +7839,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "Which word means four?",
+      "difficulty": 2,
+      "question": "Read: \"أَنَا جَائِعٌ\". What does the speaker need?",
       "options": [
-        "سِتَّةٌ",
-        "اِثْنَانِ",
-        "أَرْبَعَةٌ",
-        "خَمْسَةٌ"
+        "طَعَامٌ",
+        "سَاعَةٌ",
+        "مِفْتَاحٌ",
+        "كِتَابٌ"
       ],
-      "answerIndex": 2,
-      "explanation": "أَرْبَعَةٌ is four. خَمْسَةٌ is five, سِتَّةٌ six and اِثْنَانِ two.",
+      "answerIndex": 0,
+      "explanation": "جَائِعٌ is hungry, so the speaker needs food (طَعَامٌ).",
       "status": "draft"
     },
     {
@@ -7857,15 +7857,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What is ثَلَاثَةٌ + أَرْبَعَةٌ?",
+      "question": "Read: \"أَنَا عَطْشَانُ\". What will the speaker most likely do?",
       "options": [
-        "ثَمَانِيَةٌ",
-        "سَبْعَةٌ",
-        "سِتَّةٌ",
-        "تِسْعَةٌ"
+        "أَلْعَبُ الْكُرَةَ",
+        "أَقْرَأُ الْكِتَابَ",
+        "أَشْرَبُ الْمَاءَ",
+        "أَكْتُبُ الدَّرْسَ"
       ],
-      "answerIndex": 1,
-      "explanation": "3 + 4 = 7, and seven is سَبْعَةٌ.",
+      "answerIndex": 2,
+      "explanation": "عَطْشَانُ is thirsty, so 'I drink water' fits.",
       "status": "draft"
     },
     {
@@ -7874,15 +7874,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What number is \"عِشْرُونَ\"?",
+      "question": "What is the difference between \"كَتَبَ\" and \"يَكْتُبُ\"?",
       "options": [
-        "12",
-        "10",
-        "20",
-        "30"
+        "'He writes' and 'she writes'",
+        "'He wrote' and 'he read'",
+        "'He wrote' and 'he writes'",
+        "'I write' and 'we write'"
       ],
       "answerIndex": 2,
-      "explanation": "عِشْرُونَ is twenty. عَشَرَةٌ is ten and ثَلَاثُونَ is thirty.",
+      "explanation": "كَتَبَ is a completed action. يَكْتُبُ happens now or regularly.",
       "status": "draft"
     },
     {
@@ -7890,16 +7890,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 3,
-      "question": "What number is \"مِائَةٌ\"?",
+      "difficulty": 2,
+      "question": "What is the difference between \"أَكَلَ\" and \"أَكَلَتْ\"?",
       "options": [
-        "10",
-        "1000",
-        "50",
-        "100"
+        "'He ate' and 'he eats'",
+        "'He ate' and 'she ate'",
+        "'He ate' and 'he drank'",
+        "'I ate' and 'we ate'"
       ],
-      "answerIndex": 3,
-      "explanation": "مِائَةٌ is one hundred. أَلْفٌ is one thousand.",
+      "answerIndex": 1,
+      "explanation": "The ending ـَتْ shows that a female did the action.",
       "status": "draft"
     },
     {
@@ -7907,16 +7907,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What does \"يَوْمُ الْأَحَدِ\" mean?",
+      "difficulty": 2,
+      "question": "Which sentence is about something that already happened?",
       "options": [
-        "Monday",
-        "Sunday",
-        "Saturday",
-        "Friday"
+        "يَذْهَبُ أَحْمَدُ إِلَى السُّوقِ",
+        "سَيَذْهَبُ أَحْمَدُ إِلَى السُّوقِ",
+        "اِذْهَبْ إِلَى السُّوقِ",
+        "ذَهَبَ أَحْمَدُ إِلَى السُّوقِ"
       ],
-      "answerIndex": 1,
-      "explanation": "يَوْمُ الْأَحَدِ is Sunday. The name comes from the number one.",
+      "answerIndex": 3,
+      "explanation": "ذَهَبَ is past: he went. The others mean he goes, he will go and 'Go!'.",
       "status": "draft"
     },
     {
@@ -7925,15 +7925,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"يَوْمُ الْخَمِيسِ\" mean?",
+      "question": "Which sentence is about the future?",
       "options": [
-        "Thursday",
-        "Tuesday",
-        "Wednesday",
-        "Friday"
+        "لَعِبْتُ أَمْسِ",
+        "سَأَلْعَبُ غَدًا",
+        "لَعِبَ أَخِي",
+        "أَلْعَبُ الْآنَ"
       ],
-      "answerIndex": 0,
-      "explanation": "الْخَمِيسُ is linked to خَمْسَةٌ (five): the fifth day, counting from Sunday.",
+      "answerIndex": 1,
+      "explanation": "سَـ marks the future, and غَدًا is tomorrow.",
       "status": "draft"
     },
     {
@@ -7942,15 +7942,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "Which day comes before \"يَوْمُ الْخَمِيسِ\" (Thursday)?",
+      "question": "Read: \"أَشْرَبُ الْحَلِيبَ كُلَّ صَبَاحٍ\". What is this sentence about?",
       "options": [
-        "يَوْمُ الْجُمُعَةِ",
-        "يَوْمُ الْأَرْبِعَاءِ",
-        "يَوْمُ السَّبْتِ",
-        "يَوْمُ الثُّلَاثَاءِ"
+        "An order to a friend",
+        "Something that happened once",
+        "A daily habit",
+        "A plan for next year"
       ],
-      "answerIndex": 1,
-      "explanation": "Wednesday, يَوْمُ الْأَرْبِعَاءِ, comes before Thursday.",
+      "answerIndex": 2,
+      "explanation": "كُلَّ صَبَاحٍ means every morning.",
       "status": "draft"
     },
     {
@@ -7959,15 +7959,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"الْيَوْمَ\" mean?",
+      "question": "Read: \"أَسْتَيْقِظُ، ثُمَّ أَتَوَضَّأُ، ثُمَّ أُصَلِّي\". What does the speaker do second?",
       "options": [
-        "Tomorrow",
-        "Every week",
-        "Yesterday",
-        "Today"
+        "Eats breakfast",
+        "Wakes up",
+        "Prays",
+        "Performs wudu (washing before prayer)"
       ],
       "answerIndex": 3,
-      "explanation": "الْيَوْمَ is today. غَدًا is tomorrow and أَمْسِ is yesterday.",
+      "explanation": "ثُمَّ means then. The order is: wake up, perform wudu, pray.",
       "status": "draft"
     },
     {
@@ -7976,15 +7976,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"غَدًا\" mean?",
+      "question": "Read: \"آكُلُ الْفَطُورَ، ثُمَّ أَذْهَبُ إِلَى الْمَدْرَسَةِ\". What happens first?",
       "options": [
-        "Today",
-        "Tomorrow",
-        "Yesterday",
-        "Now"
+        "The speaker goes to school",
+        "The speaker comes home",
+        "The speaker sleeps",
+        "The speaker eats breakfast"
       ],
-      "answerIndex": 1,
-      "explanation": "غَدًا is tomorrow. Now is الْآنَ.",
+      "answerIndex": 3,
+      "explanation": "ثُمَّ (then) shows that school comes after breakfast.",
       "status": "draft"
     },
     {
@@ -7992,16 +7992,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What does \"مَسَاءُ الْخَيْرِ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"ذَهَبَتْ مَرْيَمُ إِلَى السُّوقِ وَاشْتَرَتْ تُفَّاحًا\". What did Maryam bring home?",
       "options": [
-        "Goodbye",
-        "Good morning",
-        "Welcome",
-        "Good evening"
+        "Books",
+        "Apples",
+        "A bag",
+        "Water"
       ],
-      "answerIndex": 3,
-      "explanation": "مَسَاءٌ is evening. Good morning is صَبَاحُ الْخَيْرِ.",
+      "answerIndex": 1,
+      "explanation": "اِشْتَرَتْ is she bought, and تُفَّاحٌ is apples.",
       "status": "draft"
     },
     {
@@ -8009,16 +8009,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What is the reply to \"السَّلَامُ عَلَيْكُمْ\"?",
+      "difficulty": 2,
+      "question": "Read: \"رَجَعَ أَبِي مِنَ الْمَكْتَبِ\". What does this tell you?",
       "options": [
-        "شُكْرًا",
-        "مَعَ السَّلَامَةِ",
-        "وَعَلَيْكُمُ السَّلَامُ",
-        "صَبَاحُ الْخَيْرِ"
+        "Father bought a desk",
+        "Father has come back from the office",
+        "Father is working in the office",
+        "Father is going to the office"
       ],
-      "answerIndex": 2,
-      "explanation": "وَعَلَيْكُمُ السَّلَامُ means 'and peace be upon you too'.",
+      "answerIndex": 1,
+      "explanation": "رَجَعَ مِنْ means came back from.",
       "status": "draft"
     },
     {
@@ -8026,16 +8026,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 1,
-      "question": "What does \"كَيْفَ حَالُكَ؟\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"لَا أَلْعَبُ الْيَوْمَ، أَنَا مَرِيضٌ\". Why is the speaker not playing?",
       "options": [
-        "How are you?",
-        "What is your name?",
-        "Where are you from?",
-        "How old are you?"
+        "They are ill",
+        "It is raining",
+        "They lost the ball",
+        "They have an exam"
       ],
       "answerIndex": 0,
-      "explanation": "كَيْفَ means how. The question asks how you are.",
+      "explanation": "مَرِيضٌ means ill.",
       "status": "draft"
     },
     {
@@ -8044,15 +8044,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"مَا اسْمُكَ؟\" mean?",
+      "question": "Read: \"أَخِي يَنَامُ\". What should you do?",
       "options": [
-        "Where do you live?",
-        "What is this?",
-        "What is your name?",
-        "How are you?"
+        "Turn on loud music",
+        "Give him food",
+        "Be quiet",
+        "Ask him a question"
       ],
       "answerIndex": 2,
-      "explanation": "اِسْمٌ is a name, and the ending ـكَ means your.",
+      "explanation": "يَنَامُ means he is sleeping.",
       "status": "draft"
     },
     {
@@ -8061,15 +8061,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "Which question word means \"where\"?",
+      "question": "Which pair are opposites?",
       "options": [
-        "أَيْنَ",
-        "مَنْ",
-        "مَتَى",
-        "كَيْفَ"
+        "ذَهَبَ / رَجَعَ",
+        "كَتَبَ / قَرَأَ",
+        "جَلَسَ / نَامَ",
+        "أَكَلَ / شَرِبَ"
       ],
       "answerIndex": 0,
-      "explanation": "أَيْنَ is where, مَتَى when, مَنْ who and كَيْفَ how.",
+      "explanation": "ذَهَبَ is he went and رَجَعَ is he came back.",
       "status": "draft"
     },
     {
@@ -8078,15 +8078,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"شَرِبَ\" mean?",
+      "question": "Which pair are opposites?",
       "options": [
-        "He read",
-        "He drank",
-        "He ate",
-        "He wrote"
+        "الصَّبَاحُ / الْفَطُورُ",
+        "الْيَوْمُ / الْأُسْبُوعُ",
+        "اللَّيْلُ / النَّهَارُ",
+        "السَّاعَةُ / الدَّقِيقَةُ"
       ],
-      "answerIndex": 1,
-      "explanation": "شَرِبَ is he drank. أَكَلَ is he ate.",
+      "answerIndex": 2,
+      "explanation": "اللَّيْلُ is night and النَّهَارُ is daytime.",
       "status": "draft"
     },
     {
@@ -8095,15 +8095,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"ذَهَبَ\" mean?",
+      "question": "Which word does NOT belong in this group?",
       "options": [
-        "He went",
-        "He sat",
-        "He slept",
-        "He came back"
+        "الْأَحَدُ",
+        "سَبْعَةٌ",
+        "السَّبْتُ",
+        "الْخَمِيسُ"
       ],
-      "answerIndex": 0,
-      "explanation": "ذَهَبَ is he went. رَجَعَ is he came back.",
+      "answerIndex": 1,
+      "explanation": "Saturday, Sunday and Thursday are days. سَبْعَةٌ is the number seven.",
       "status": "draft"
     },
     {
@@ -8112,15 +8112,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"قَرَأَ\" mean?",
+      "question": "Which word does NOT belong in this group?",
       "options": [
-        "He listened",
-        "He wrote",
-        "He played",
-        "He read"
+        "يَكْتُبُ",
+        "يَلْعَبُ",
+        "بَيْتٌ",
+        "يَقْرَأُ"
       ],
-      "answerIndex": 3,
-      "explanation": "قَرَأَ is he read. كَتَبَ is he wrote.",
+      "answerIndex": 2,
+      "explanation": "Writes, reads and plays are verbs. بَيْتٌ (house) is a noun.",
       "status": "draft"
     },
     {
@@ -8129,15 +8129,15 @@
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
       "difficulty": 2,
-      "question": "What does \"أَلْعَبُ كُرَةَ الْقَدَمِ\" mean?",
+      "question": "Who says \"أَكْتُبُ الدَّرْسَ\"?",
       "options": [
-        "I play basketball",
-        "I watch football",
-        "I play football",
-        "I buy a ball"
+        "A person giving an order",
+        "A person talking about themselves",
+        "A person talking about their brother",
+        "A group talking about themselves"
       ],
-      "answerIndex": 2,
-      "explanation": "أَلْعَبُ is I play, and كُرَةُ الْقَدَمِ is football.",
+      "answerIndex": 1,
+      "explanation": "The prefix أَ shows 'I': I write the lesson.",
       "status": "draft"
     },
     {
@@ -8145,16 +8145,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 3,
-      "question": "Which word means \"she writes\"?",
+      "difficulty": 2,
+      "question": "Read: \"نَلْعَبُ كُرَةَ الْقَدَمِ بَعْدَ الْمَدْرَسَةِ\". Which statement is true?",
       "options": [
-        "يَكْتُبُ",
-        "نَكْتُبُ",
-        "تَكْتُبُ",
-        "أَكْتُبُ"
+        "A girl plays football at home",
+        "One person plays football before school",
+        "A group watches football at school",
+        "A group plays football after school"
       ],
-      "answerIndex": 2,
-      "explanation": "تَـ is used for she: هِيَ تَكْتُبُ. يَكْتُبُ is he writes, أَكْتُبُ I write and نَكْتُبُ we write.",
+      "answerIndex": 3,
+      "explanation": "The prefix نَـ means we, and بَعْدَ means after.",
       "status": "draft"
     },
     {
@@ -8162,16 +8162,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 3,
-      "question": "Which word means \"we go\"?",
+      "difficulty": 2,
+      "question": "Which activity fits \"فِي الْمَسْجِدِ\" best?",
       "options": [
-        "أَذْهَبُ",
-        "نَذْهَبُ",
-        "تَذْهَبُ",
-        "يَذْهَبُ"
+        "أُصَلِّي",
+        "أَسْبَحُ",
+        "أَطْبُخُ",
+        "أَنَامُ"
       ],
-      "answerIndex": 1,
-      "explanation": "The prefix نَـ shows we: نَحْنُ نَذْهَبُ.",
+      "answerIndex": 0,
+      "explanation": "الْمَسْجِدُ is the mosque, where people pray. The others are cook, swim and sleep.",
       "status": "draft"
     },
     {
@@ -8179,16 +8179,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 3,
-      "question": "What does \"أَنَامُ فِي السَّاعَةِ التَّاسِعَةِ\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"السَّاعَةُ الْآنَ الثَّامِنَةُ، وَالدَّرْسُ فِي السَّاعَةِ التَّاسِعَةِ\". How long until the lesson?",
       "options": [
-        "I wake up at nine o'clock",
-        "I eat at nine o'clock",
-        "I sleep at seven o'clock",
-        "I sleep at nine o'clock"
+        "Eight hours",
+        "Two hours",
+        "Nine hours",
+        "One hour"
       ],
       "answerIndex": 3,
-      "explanation": "أَنَامُ is I sleep. التَّاسِعَةُ is the ninth, so nine o'clock.",
+      "explanation": "It is eight o'clock now and the lesson is at nine.",
       "status": "draft"
     },
     {
@@ -8196,16 +8196,16 @@
       "subject": "Arabic",
       "stage": 8,
       "topic": "Daily life: numbers, days and verbs",
-      "difficulty": 3,
-      "question": "What does \"أَسْتَيْقِظُ مُبَكِّرًا\" mean?",
+      "difficulty": 2,
+      "question": "Read: \"يَوْمُ الْأَحَدِ عُطْلَةٌ\". What is true about Sunday here?",
       "options": [
-        "I study at night",
-        "I arrive early",
-        "I wake up early",
-        "I sleep late"
+        "There is no school",
+        "There is an exam",
+        "It is a sports day",
+        "It is the first school day"
       ],
-      "answerIndex": 2,
-      "explanation": "أَسْتَيْقِظُ is I wake up and مُبَكِّرًا is early.",
+      "answerIndex": 0,
+      "explanation": "عُطْلَةٌ is a holiday or day off.",
       "status": "draft"
     }
   ]

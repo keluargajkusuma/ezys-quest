@@ -72,7 +72,7 @@ export interface Snapshot {
   rewards: Reward[];
   redemptions: Redemption[];
   purchases: Purchase[];
-  /** Days (YYYY-MM-DD) Ezy ticked as wearing the Myobrace. */
+  /** Days (YYYY-MM-DD) Ezy gave the weekly Myobrace tick. */
   braceDays: string[];
   character: Character;
   /** False when the database has not been updated for the profile yet. */

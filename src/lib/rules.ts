@@ -98,7 +98,7 @@ export interface Stats {
 /**
  * XP and coins from the full history. Coins per week, without the boss and skills, add up to at most 1,040:
  * 480 from quest questions (4 subjects x 30 x 4), 400 from 5 fitness sessions (x 80), 60 for wearing the
- * Myobrace every day and 100 for a perfect week.
+ * Myobrace all week and 100 for a perfect week.
  * Coin skills add their percentage on top.
  */
 export function computeStats(s: Snapshot, now = new Date()): Stats {

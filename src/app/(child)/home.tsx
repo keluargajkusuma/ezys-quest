@@ -90,7 +90,7 @@ export default function Home() {
             <BossArt boss={boss.boss} size={64} defeated={boss.status === 'won'} />
           </Float>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={{ fontFamily: F.bodyBold, fontSize: 11, letterSpacing: 1, color: boss.boss.color }}>{boss.kind === 'month' ? 'MONTHLY BOSS' : 'WEEKLY BOSS'}</Text>
+            <Text style={{ fontFamily: F.bodyBold, fontSize: 11, letterSpacing: 1, color: boss.boss.color }}>MONTHLY BOSS</Text>
             <Text style={[s.bodyMd, { fontFamily: F.head }]}>{boss.boss.name}</Text>
             {boss.status === 'fighting' ? (
               <>
@@ -99,7 +99,7 @@ export default function Home() {
               </>
             ) : (
               <Muted style={{ color: boss.status === 'won' ? C.amber : C.danger }}>
-                {boss.status === 'won' ? 'Defeated! Chest opened.' : `You were knocked out. A new boss comes ${boss.kind === 'month' ? 'next month' : 'on Monday'}.`}
+                {boss.status === 'won' ? 'Defeated! Chest opened.' : 'You were knocked out. A new boss comes next month.'}
               </Muted>
             )}
           </View>
@@ -137,24 +137,16 @@ export default function Home() {
       <Card style={{ gap: 8, borderWidth: 1, borderColor: q.brace.done ? C.cyan : C.amber + '66' }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Label color={C.amber}>SPECIAL QUEST</Label>
-          <Muted>{q.brace.days} of {q.brace.goal} days</Muted>
+          <Muted>+{BRACE_COINS} coins</Muted>
         </View>
         <Text style={s.bodyMd}>Wear my Myobrace</Text>
-        <Muted>
-          Wear your Myobrace every day, no skipping. Tick it each day you wear it; a missed day can&apos;t be ticked later.
-          All {q.brace.goal} days earn +{BRACE_COINS} coins.
-        </Muted>
-        <View style={{ flexDirection: 'row', gap: 6 }}>
-          {Array.from({ length: q.brace.goal }, (_, k) => (
-            <View key={k} style={{ flex: 1, height: 8, borderRadius: 2, backgroundColor: k < q.brace.days ? C.amber : C.line }} />
-          ))}
-        </View>
+        <Muted>Wear your Myobrace every day, no skipping. One tick at the end covers the whole {q.start === GAME_START ? 'quest' : 'week'}.</Muted>
         {q.brace.done ? (
-          <Muted style={{ color: C.cyan }}>Worn every day. Great job!</Muted>
-        ) : q.brace.today ? (
-          <Muted style={{ color: C.cyan }}>Ticked for today. See you tomorrow!</Muted>
+          <Muted style={{ color: C.cyan }}>Ticked. Great job!</Muted>
+        ) : q.brace.open ? (
+          <Button title="I wore my Myobrace every day" onPress={wearBrace} busy={braceBusy} />
         ) : (
-          <Button title="I wore my Myobrace today" onPress={wearBrace} busy={braceBusy} />
+          <Muted style={{ color: C.amber }}>You can tick it from {dayName(q.brace.opens)}.</Muted>
         )}
         {braceError ? <Muted style={{ color: C.danger }}>{braceError}</Muted> : null}
       </Card>

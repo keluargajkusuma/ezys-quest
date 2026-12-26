@@ -1,4 +1,4 @@
-// Boss battles: weekly until the weekly quests started, monthly since. Like the rest of the rules,
+// Boss battles: one boss a month. Like the rest of the rules,
 // the fight is worked out from the full history every time, so there is nothing extra to store or sync.
 import type { Purchase, Snapshot } from './types';
 import { GEAR_ITEMS } from './items.ts';
@@ -26,13 +26,10 @@ export const BOSSES: Boss[] = [
 ];
 
 export const HERO_HP = 100;
-/** Bosses start with the week of this Monday. */
-export const BOSS_START = '2026-12-14';
 
 export const quizDamage = (correct: number, atk: number) => correct * (3 + atk);
 export const challengeDamage = (atk: number) => 20 + 3 * atk;
-/** Old weekly boss: hit for each daily quest left undone (2 quizzes and 1 challenge a day). */
-export const missDamage = (def: number, power = 0) => Math.max(3, 12 + power - def);
+const missDamage = (def: number, power = 0) => Math.max(3, 12 + power - def);
 /** Monthly boss: hit at the end of each week for every weekly quest left unfinished (4 subjects and fitness). */
 // A whole week of a quest left undone; a fully skipped week (6 quests) costs most, but not all, of the hero's HP.
 export const weekMissDamage = (def: number, power = 0) => Math.round(1.4 * missDamage(def, power));
@@ -79,11 +76,10 @@ export interface BattleEvent {
 }
 
 export interface Battle {
-  /** First day of the fight: a Monday for a weekly boss, the month's start for a monthly one. */
+  /** First day of the fight. */
   week: string;
   /** Last day of the fight. */
   end: string;
-  kind: 'week' | 'month';
   boss: Boss;
   bossHp: number;
   heroHp: number;
@@ -102,21 +98,16 @@ type History = Pick<Snapshot, 'attempts' | 'submissions' | 'purchases' | 'challe
 export interface Period {
   start: string;
   end: string;
-  kind: 'week' | 'month';
 }
 
 /**
- * Every fight up to `day`. In the trial: weekly ones, then one from the start of the weekly quests to the
- * end of the trial. The real game starts over with the first boss, one per calendar month.
+ * Every fight up to `day`: one boss for the trial, then the real game starts over with the first boss,
+ * one per calendar month.
  */
 export function periodsUntil(day: string): Period[] {
+  if (day < GAME_START) return [{ start: WEEKLY_START, end: TRIAL_END }];
   const out: Period[] = [];
-  if (day >= GAME_START) {
-    for (let m = GAME_START; m <= day; m = nextMonth(m)) out.push({ start: m, end: shiftDay(nextMonth(m), -1), kind: 'month' });
-    return out;
-  }
-  for (let w = BOSS_START; w < WEEKLY_START && w <= day; w = shiftDay(w, 7)) out.push({ start: w, end: shiftDay(w, 6), kind: 'week' });
-  if (WEEKLY_START <= day) out.push({ start: WEEKLY_START, end: TRIAL_END, kind: 'month' });
+  for (let m = GAME_START; m <= day; m = nextMonth(m)) out.push({ start: m, end: shiftDay(nextMonth(m), -1) });
   return out;
 }
 
@@ -136,9 +127,7 @@ function fight(s: History, p: Period, index: number, now: Date): Battle {
   const [wy, wm, wd] = p.start.split('-').map(Number);
   const scaledTo = battleStats(s.purchases, new Date(wy, wm - 1, wd).toISOString(), lv);
   const base = bossForPeriod(index);
-  const hk = p.kind === 'month' ? MONTHLY_HP_SCALE : 1;
-  const ck = p.kind === 'month' ? MONTHLY_CHEST_SCALE : 1;
-  const boss = scaleBoss({ ...base, hp: base.hp * hk, coins: base.coins * ck, xp: base.xp * ck }, scaledTo.atk, scaledTo.def);
+  const boss = scaleBoss({ ...base, hp: base.hp * MONTHLY_HP_SCALE, coins: base.coins * MONTHLY_CHEST_SCALE, xp: base.xp * MONTHLY_CHEST_SCALE }, scaledTo.atk, scaledTo.def);
   const dmg = (amount: number, at: string, challenge: boolean) =>
     Math.round(amount * (1 + boostOn(lv, 'dmgAll', dayKey(at)) + (challenge ? boostOn(lv, 'dmgChallenge', dayKey(at)) : 0)));
 
@@ -157,29 +146,16 @@ function fight(s: History, p: Period, index: number, now: Date): Battle {
     const [y, m, dd] = d.split('-').map(Number);
     return new Date(y, m - 1, dd, 23, 59, 59).toISOString();
   };
-  if (p.kind === 'week') {
-    // The old weekly boss struck at the end of each finished day, once for every daily quest left undone.
-    for (let d = p.start; d <= p.end && d < today; d = shiftDay(d, 1)) {
-      const quizzes = Math.min(2, s.attempts.filter((a) => dayKey(a.createdAt) === d).length);
-      const fit = s.submissions.some((x) => dayKey(x.createdAt) === d && x.status !== 'rejected') ? 1 : 0;
-      const missed = 3 - quizzes - fit;
-      if (missed <= 0) continue;
-      const at = endOf(d);
-      const { def } = battleStats(s.purchases, at, lv);
-      events.push({ at, who: 'boss', dmg: missed * missDamage(def, boss.power), text: `${missed} quest${missed > 1 ? 's' : ''} skipped` });
-    }
-  } else {
-    // The monthly boss strikes at the end of each finished week, once for every weekly quest left unfinished.
-    for (let w = questWeek(p.start); w <= p.end; w = shiftDay(w, 7)) {
-      const sunday = questSpan(w).end;
-      if (sunday < p.start || sunday > p.end || sunday >= today) continue;
-      const q = weeklyQuests(s, QUEST_SUBJECTS, now, w);
-      const missed = q.total - q.doneCount;
-      if (missed <= 0) continue;
-      const at = endOf(sunday);
-      const { def } = battleStats(s.purchases, at, lv);
-      events.push({ at, who: 'boss', dmg: missed * weekMissDamage(def, boss.power), text: `${missed} weekly quest${missed > 1 ? 's' : ''} unfinished` });
-    }
+  // The monthly boss strikes at the end of each finished week, once for every weekly quest left unfinished.
+  for (let w = questWeek(p.start); w <= p.end; w = shiftDay(w, 7)) {
+    const sunday = questSpan(w).end;
+    if (sunday < p.start || sunday > p.end || sunday >= today) continue;
+    const q = weeklyQuests(s, QUEST_SUBJECTS, now, w);
+    const missed = q.total - q.doneCount;
+    if (missed <= 0) continue;
+    const at = endOf(sunday);
+    const { def } = battleStats(s.purchases, at, lv);
+    events.push({ at, who: 'boss', dmg: missed * weekMissDamage(def, boss.power), text: `${missed} weekly quest${missed > 1 ? 's' : ''} unfinished` });
   }
   events.sort((a, b) => a.at.localeCompare(b.at));
 
@@ -198,7 +174,7 @@ function fight(s: History, p: Period, index: number, now: Date): Battle {
   }
   if (status === 'fighting' && today > p.end) status = 'lost'; // the boss got away
   return {
-    week: p.start, end: p.end, kind: p.kind, boss, bossHp, heroHp, heroMax, scaledTo, status,
+    week: p.start, end: p.end, boss, bossHp, heroHp, heroMax, scaledTo, status,
     daysLeft: Math.max(0, daysBetween(today, p.end) + 1), log,
   };
 }

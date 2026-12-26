@@ -74,7 +74,7 @@ export default function ParentHome() {
             <Text style={[s.h1, { color: C.pText }]}>Parent mode</Text>
             <Text style={[s.muted, { color: C.pMuted }]}>
               {snap.childName}: Level {stats.level} · {stats.xp.toLocaleString('en-US')} XP · {stats.coins.toLocaleString('en-US')} coins
-              {stats.streak ? ` · ${stats.streak}-day streak` : ''}
+              {stats.streak ? ` · ${stats.streak}-weekend streak` : ''}
             </Text>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Sign out" onPress={signOut} style={{ padding: 10 }}>

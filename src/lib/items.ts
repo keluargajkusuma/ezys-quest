@@ -37,13 +37,14 @@ export const MAX_SKILL_LEVEL = 5;
 export const SKILL_THRESHOLDS = [0, 60, 150, 300, 500];
 /** Coins to pay for each level up, after the points are there. Index 0 is level 2. */
 export const LEVEL_UP_PRICES = [200, 400, 700, 1000];
-/** Days without training before a skill starts to get rusty. */
-export const RUST_AFTER_DAYS = 3;
+/** Days without training before a skill starts to get rusty. Ezy plays at weekends, so a normal week never causes rust. */
+export const RUST_AFTER_DAYS = 8;
 
 export const EAGLE_USES = [1, 2, 1, 2, 3];
 export const EAGLE_REMOVES = [1, 1, 2, 2, 2];
 export const SECOND_RETRIES = [1, 2, 2, 3, 3];
-export const GUARD_WINDOW_DAYS = [14, 12, 10, 8, 7];
+/** Streak Guard forgives one missed weekend in this many, per level. */
+export const GUARD_WINDOW_WEEKENDS = [6, 5, 4, 3, 2];
 
 const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -114,7 +115,7 @@ export const SKILLS: SkillDef[] = [
 export function skillEffect(def: SkillDef, l: number): string {
   if (def.id === 'eagle') return `Remove ${EAGLE_REMOVES[l - 1]} wrong answer${EAGLE_REMOVES[l - 1] > 1 ? 's' : ''}, ${times(EAGLE_USES[l - 1])} per quiz.`;
   if (def.id === 'second') return `Your first ${SECOND_RETRIES[l - 1]} second tr${SECOND_RETRIES[l - 1] > 1 ? 'ies' : 'y'} in each quest stage pay${SECOND_RETRIES[l - 1] > 1 ? '' : 's'} full rewards.`;
-  if (def.id === 'guard') return `Your streak survives 1 missed day every ${GUARD_WINDOW_DAYS[l - 1]} days.`;
+  if (def.id === 'guard') return `Your streak survives 1 missed weekend every ${GUARD_WINDOW_WEEKENDS[l - 1]} weekends.`;
   return def.boost ? BOOST_TEXT[def.boost.kind](Math.round(def.boost.per * l * 100) / 100) : '';
 }
 
@@ -124,7 +125,7 @@ export const skillById = (id: string) => SKILLS.find((s) => s.id === id);
 export const SKILL_BRANCHES: { id: Exclude<BranchId, 'core'>; name: string; trains: string }[] = [
   { id: 'mind', name: 'Mind', trains: 'Quizzes' },
   { id: 'body', name: 'Body', trains: 'Fitness' },
-  { id: 'spirit', name: 'Spirit', trains: 'Daily streak' },
+  { id: 'spirit', name: 'Spirit', trains: 'Weekend streak' },
 ];
 /** Purchase id for unlocking a skill (level 1) or paying for a level up. */
 export const skillItemId = (id: SkillId, level: number) => (level <= 1 ? `skill-${id}` : `skill-${id}@${level}`);

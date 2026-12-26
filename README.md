@@ -19,6 +19,7 @@ Ada di `src/lib/rules.ts` (dengan tes di `src/lib/rules.test.ts`):
 - Bonus harian 50 XP dan 15 koin: 2 kuis dan 1 tantangan fisik yang disetujui di hari yang sama.
 - Masa trial sampai 31 Desember 2026. Mulai 1 Januari 2027 aplikasi hanya menghitung aktivitas sejak tanggal itu (`src/lib/season.ts`); data trial tidak dihapus. Quest pertama berjalan 1 sampai 10 Januari.
 - Level mulai dari 0 dan naik setiap 500 XP. Gelar: Pemula (0 sampai 4), Penjelajah (5 sampai 9), Ksatria (10 sampai 14), Legenda (15+).
+- Streak menghitung akhir pekan berturut-turut, bukan hari. Skill mulai berkurang setelah 8 hari tanpa latihan. Pengingat hanya muncul hari Sabtu dan Minggu.
 - Penukaran hadiah menahan koin sampai disetujui; jika ditolak, koin kembali.
 
 ## Menjalankan

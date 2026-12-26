@@ -26,6 +26,11 @@ export function weekStart(day: string): string {
   return shiftDay(day, -dow);
 }
 
+/** A day for people: "1 January". */
+export function dayName(key: string): string {
+  return new Date(`${key}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+}
+
 /** First day of the month that holds this day. */
 export function monthStart(day: string): string {
   return `${day.slice(0, 7)}-01`;

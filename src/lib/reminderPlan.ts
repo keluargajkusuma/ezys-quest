@@ -1,6 +1,6 @@
 import { allBattles } from './boss.ts';
-import { QUEST_SUBJECTS, weeklyQuests } from './weekly.ts';
-import { dayKey, weekStart } from './days.ts';
+import { QUEST_SUBJECTS, questWeek, weeklyQuests } from './weekly.ts';
+import { dayKey } from './days.ts';
 import type { Snapshot } from './types.ts';
 
 export interface Reminder {
@@ -25,10 +25,10 @@ export function reminderPlan(s: Snapshot, now = new Date()): Reminder[] {
     plan.push({
       when: at(now, 16, 0),
       title: `${left} weekly quest${left > 1 ? 's' : ''} left`,
-      body: `${q.daysLeft} day${q.daysLeft === 1 ? '' : 's'} left this week. A stage of 10 questions takes about 10 minutes.${q.brace.today ? '' : ' And tick your Myobrace!'}`,
+      body: `${q.daysLeft} day${q.daysLeft === 1 ? '' : 's'} left for this quest. A stage of 10 questions takes about 10 minutes.${q.brace.today ? '' : ' And tick your Myobrace!'}`,
     });
     const boss = allBattles(s, now).at(-1);
-    if (now.getDay() === 0 && boss?.status === 'fighting') {
+    if (now.getDay() === 0 && q.daysLeft === 1 && boss?.status === 'fighting') {
       plan.push({
         when: at(now, 19, 30),
         title: `${boss.boss.name} strikes at midnight`,
@@ -38,7 +38,7 @@ export function reminderPlan(s: Snapshot, now = new Date()): Reminder[] {
   }
   for (let d = 1; d <= 3; d++) {
     const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
-    if (q.complete && weekStart(dayKey(day)) === q.week) continue;
+    if (q.complete && questWeek(dayKey(day)) === q.week) continue;
     plan.push({ when: at(day, 16, 0), title: 'Your weekly quests are waiting', body: 'Do a quest stage, a fitness session and wear your Myobrace today.' });
   }
   return plan.filter((p) => p.when.getTime() > now.getTime() + 60_000);

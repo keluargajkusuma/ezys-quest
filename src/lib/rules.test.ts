@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildQuiz, dueIds, updateReview } from './review.ts';
 import { computeStats, legacyBonusDays, quizReward, streak, owns, skillState } from './rules.ts';
-import { paidSessionIds, questQuestions, stageReward, weeklyQuests, QUEST_SUBJECTS } from './weekly.ts';
+import { paidSessionIds, questQuestions, questSpan, questWeek, stageReward, weeklyQuests, QUEST_SUBJECTS } from './weekly.ts';
+import { currentSeason } from './season.ts';
+import { dayKey } from './days.ts';
 import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
 import { allBattles, battleOn, battleStats } from './boss.ts';
@@ -213,14 +215,14 @@ test('reminders: 16:00 while weekly quests are left, a Sunday evening boss call,
   assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[31, 16], [1, 16], [2, 16], [3, 16]]);
   assert.match(plan[0].title, /6 weekly quests left/);
   // Sunday adds the 19:30 last call.
-  plan = reminderPlan(s, new Date('2027-01-03T17:00:00'));
-  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[3, 19], [4, 16], [5, 16], [6, 16]]);
+  plan = reminderPlan(s, new Date('2027-01-17T17:00:00'));
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[17, 19], [18, 16], [19, 16], [20, 16]]);
   // With the week done on Sunday morning, nothing until Monday.
-  for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push(wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2026-12-29', 8 + st)));
-  for (let i = 0; i < 5; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-30', 8 + i) });
-  s.braceDays = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
-  plan = reminderPlan(s, new Date('2027-01-03T10:00:00'));
-  assert.deepEqual(plan.map((p) => p.when.getDate()), [4, 5, 6]);
+  for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push({ ...wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2027-01-12', 8 + st)), questWeek: '2027-01-11' });
+  for (let i = 0; i < 5; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2027-01-13', 8 + i) });
+  s.braceDays = ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15', '2027-01-16', '2027-01-17'];
+  plan = reminderPlan(s, new Date('2027-01-17T10:00:00'));
+  assert.deepEqual(plan.map((p) => p.when.getDate()), [18, 19, 20]);
 });
 
 test('badges: progress counts up and earned badges show as earned', () => {
@@ -318,22 +320,22 @@ test('weekly quest: 30 fixed questions per subject, different from last week whe
 
 test('weekly quests: 4 subjects of 3 stages, 5 fitness sessions and the Myobrace, then a perfect-week bonus', () => {
   const s = base();
-  const now = new Date('2027-01-02T20:00:00');
+  const now = new Date('2027-01-16T20:00:00');
   let w = weeklyQuests(s, QUEST_SUBJECTS, now);
-  assert.equal(w.week, '2026-12-28');
+  assert.equal(w.week, '2027-01-11');
   assert.equal(w.total, 6);
   assert.equal(w.doneCount, 0);
   assert.equal(w.daysLeft, 2);
-  for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push(wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2026-12-29', 8 + st)));
-  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-30', 8 + i) });
+  for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push({ ...wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2027-01-12', 8 + st)), questWeek: '2027-01-11' });
+  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2027-01-13', 8 + i) });
   w = weeklyQuests(s, QUEST_SUBJECTS, now);
   // Six days of Myobrace are not enough.
-  s.braceDays = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'];
+  s.braceDays = ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15', '2027-01-16'];
   w = weeklyQuests(s, QUEST_SUBJECTS, now);
   assert.equal(w.complete, false);
   assert.equal(w.brace.days, 6);
   assert.equal(w.brace.today, true);
-  s.braceDays.push('2027-01-03');
+  s.braceDays.push('2027-01-17');
   w = weeklyQuests(s, QUEST_SUBJECTS, now);
   assert.equal(w.complete, true);
   // Only the first 5 approved sessions of a week pay coins.
@@ -344,20 +346,68 @@ test('weekly quests: 4 subjects of 3 stages, 5 fitness sessions and the Myobrace
   assert.equal(st.coins - chests, 480 + 400 + 60 + 100);
 });
 
-test('monthly boss: one boss from 28 December to the end of January, hitting back each Sunday', () => {
+test('monthly boss: the real game starts with the first boss, one per calendar month, hitting back when a quest ends', () => {
   const s = base();
-  const now = new Date('2027-01-12T09:00:00');
-  const b = battleOn(s, '2027-01-12', now);
+  const b = battleOn(s, '2027-01-19', new Date('2027-01-19T09:00:00'));
   assert.equal(b.kind, 'month');
-  assert.equal(b.week, '2026-12-28');
-  assert.equal(b.end, '2027-01-31');
-  // Weeks ending 3 and 10 January were fully skipped: 6 unfinished quests each, 6 x 15 = 90 per week (DEF 1).
+  assert.equal(b.boss.name, 'Glitch Golem');
+  assert.deepEqual([b.week, b.end], ['2027-01-01', '2027-01-31']);
+  // The quests ending 10 and 17 January were fully skipped: 6 unfinished each, 6 x 15 = 90 (DEF 1).
   const back = b.log.filter((e) => e.who === 'boss');
-  assert.deepEqual(back.map((e) => e.dmg), [90, 90]);
+  assert.deepEqual(back.map((e) => [dayKey(e.at), e.dmg]), [['2027-01-10', 90], ['2027-01-17', 90]]);
   assert.equal(b.status, 'lost');
   const next = battleOn(s, '2027-02-02', new Date('2027-02-02T09:00:00'));
-  assert.equal(next.week, '2027-02-01');
-  assert.equal(next.end, '2027-02-28');
-  // The boss before the switch stays weekly.
+  assert.deepEqual([next.week, next.end, next.boss.name], ['2027-02-01', '2027-02-28', 'Shadow Hydra']);
+  // Trial: weekly bosses, then one from 28 to 31 December.
   assert.equal(battleOn(s, '2026-12-22', new Date('2026-12-22T09:00:00')).kind, 'week');
+  const trial = battleOn(s, '2026-12-31', new Date('2026-12-31T09:00:00'));
+  assert.deepEqual([trial.week, trial.end, trial.daysLeft], ['2026-12-28', '2026-12-31', 1]);
+  assert.equal(allBattles(s, new Date('2027-01-01T09:00:00')).length, 1);
+});
+
+test('quest dates: the trial ends on 31 December and the first real quest runs from 1 to 10 January', () => {
+  assert.deepEqual(['2026-12-27', '2026-12-28', '2026-12-31', '2027-01-01', '2027-01-03', '2027-01-04', '2027-01-10', '2027-01-11'].map(questWeek),
+    ['2026-12-21', '2026-12-28', '2026-12-28', '2027-01-04', '2027-01-04', '2027-01-04', '2027-01-04', '2027-01-11']);
+  assert.deepEqual(questSpan('2026-12-21'), { start: '2026-12-21', end: '2026-12-27', days: 7 });
+  assert.deepEqual(questSpan('2026-12-28'), { start: '2026-12-28', end: '2026-12-31', days: 4 });
+  assert.deepEqual(questSpan('2027-01-04'), { start: '2027-01-01', end: '2027-01-10', days: 10 });
+  assert.deepEqual(questSpan('2027-01-11'), { start: '2027-01-11', end: '2027-01-17', days: 7 });
+  const s = base();
+  assert.equal(weeklyQuests(s, QUEST_SUBJECTS, new Date('2026-12-31T20:00:00')).daysLeft, 1);
+  const first = weeklyQuests(s, QUEST_SUBJECTS, new Date('2027-01-01T08:00:00'));
+  assert.deepEqual([first.daysLeft, first.brace.goal, first.week], [10, 10, '2027-01-04']);
+});
+
+test('the real game: on 1 January everything from the trial stops counting, and days since then add up', () => {
+  const s = base();
+  for (let i = 0; i < 6; i++) s.attempts.push(wq(`t${i}`, 'Maths', 1, 10, 40, 100, at('2026-12-31', 10 + i)));
+  s.submissions.push({ id: 'tf', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-31') });
+  s.purchases.push({ id: 'tp', itemId: 'armor-leather', price: 100, createdAt: at('2026-12-31') });
+  s.redemptions.push({ id: 'tr', rewardId: 'r1', childId: 'k', price: 50, status: 'approved', createdAt: at('2026-12-31') });
+  s.braceDays = ['2026-12-30', '2026-12-31'];
+  s.character = { ...DEFAULT_CHARACTER, armor: 'armor-leather' };
+  const eve = new Date('2026-12-31T23:59:00');
+  assert.equal(currentSeason(s, eve), s);
+  assert.ok(computeStats(s, eve).level >= 1);
+  const day1 = new Date('2027-01-01T00:01:00');
+  const fresh = currentSeason(s, day1);
+  const st = computeStats(fresh, day1);
+  assert.deepEqual([st.level, st.xp, st.coins, st.streak], [0, 0, 0, 0]);
+  assert.equal(fresh.character.armor, 'armor-basic');
+  assert.equal(badges(fresh, day1).filter((b) => b.earned).length, 0);
+  // A full first quest, including every one of its ten days with the Myobrace, pays the usual week.
+  for (const subj of QUEST_SUBJECTS) for (let n = 1; n <= 3; n++) s.attempts.push({ ...wq(`${subj}${n}`, subj, n, 10, 40, 100, at('2027-01-02', 8 + n)), questWeek: '2027-01-04' });
+  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at(i < 3 ? '2027-01-01' : '2027-01-08', 8 + i) });
+  for (let d = 1; d <= 10; d++) s.braceDays.push(`2027-01-${String(d).padStart(2, '0')}`);
+  const end = new Date('2027-01-10T20:00:00');
+  const real = currentSeason(s, end);
+  assert.equal(weeklyQuests(real, QUEST_SUBJECTS, end).complete, true);
+  assert.equal(computeStats(real, end).coins, 480 + 400 + 60 + 100);
+});
+
+test('reminders: the boss call waits for the Sunday the first quest ends', () => {
+  const s = base();
+  const hours = (d: string) => reminderPlan(s, new Date(d)).map((p) => [p.when.getDate(), p.when.getHours()]);
+  assert.deepEqual(hours('2027-01-03T17:00:00')[0], [4, 16]);
+  assert.deepEqual(hours('2027-01-10T17:00:00')[0], [10, 19]);
 });

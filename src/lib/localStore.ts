@@ -5,6 +5,7 @@ import { DEFAULT_CHARACTER, GEAR_ITEMS, itemById, skillById, skillItemId } from 
 import { TOPICS } from './questions';
 import { quizReward } from './rules';
 import { dayKey } from './days';
+import { inSeason } from './season';
 
 const KEY = 'ezysquest:demo:v2';
 const CHILD_ID = 'demo-child';
@@ -140,7 +141,7 @@ export function createLocalStore(role: Role): Store {
       write((d) => {
         const item = itemById(itemId);
         if (!item) throw new Error('Item not found');
-        if (d.purchases.some((p) => p.itemId === itemId)) throw new Error('Already owned');
+        if (d.purchases.some((p) => p.itemId === itemId && inSeason(p.createdAt))) throw new Error('Already owned');
         if (item.kind !== 'skill') {
           const tier = GEAR_ITEMS.filter((g) => g.kind === item.kind).sort((x, y) => x.price - y.price);
           const prev = tier[tier.findIndex((g) => g.id === itemId) - 1];

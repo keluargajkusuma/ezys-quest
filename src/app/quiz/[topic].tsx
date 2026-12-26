@@ -8,8 +8,8 @@ import { QUESTIONS, questionsFor, shortTopic } from '@/lib/questions';
 import { dayKey, quizBoost, shuffle, skillLevels, skillState } from '@/lib/rules';
 import { buildQuiz, dueIds, updateReview } from '@/lib/review';
 import { loadReview, saveReview } from '@/lib/reviewStore';
-import { weekStart } from '@/lib/days';
-import { COIN_STEPS, questQuestions, STAGES, stageQuestions, stageReward, stepFor, weeklyQuests, XP_STEPS, QUEST_SUBJECTS } from '@/lib/weekly';
+import { dayName, shiftDay } from '@/lib/days';
+import { COIN_STEPS, QUEST_QUESTIONS, questQuestions, questSpan, questWeek, STAGES, stageQuestions, stageReward, stepFor, weeklyQuests, XP_STEPS, QUEST_SUBJECTS } from '@/lib/weekly';
 import { EAGLE_REMOVES, EAGLE_USES, SECOND_RETRIES } from '@/lib/items';
 import { Button, Card, Muted, Screen, TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
@@ -23,7 +23,7 @@ export default function Quiz() {
     const raw = param ?? '';
     if (raw.startsWith('quest:')) {
       const subject = raw.slice(6);
-      const week = weekStart(dayKey(new Date()));
+      const week = questWeek(dayKey(new Date()));
       const done = weeklyQuests(snap, QUEST_SUBJECTS).subjects.find((x) => x.subject === subject)?.stages ?? 0;
       const stage = done + 1;
       const pool = stage <= STAGES ? stageQuestions(questQuestions(QUESTIONS, subject, week, snap.childId), stage) : [];
@@ -73,7 +73,7 @@ export default function Quiz() {
         <Card>
           <Text style={[s.bodyMd, { fontFamily: F.head }]}>All {STAGES} stages done this week</Text>
           <Muted>
-            Great work. A new {run.subject} quest with 40 new questions starts on Monday. You can still practise any topic in Quests for XP.
+            Great work. A new {run.subject} quest with {QUEST_QUESTIONS} new questions starts on {dayName(shiftDay(questSpan(run.week).end, 1))}. You can still practise any topic in Quests for XP.
           </Muted>
         </Card>
         <Button title="Back to home" onPress={() => router.dismissTo('/home')} />

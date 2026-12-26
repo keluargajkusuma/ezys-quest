@@ -5,7 +5,7 @@ import { router, useFocusEffect, type Href } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { XP_PER_LEVEL } from '@/lib/rules';
 import { TOPICS, SUBJECTS } from '@/lib/questions';
-import { BRACE_COINS, BRACE_DAYS, FITNESS_COINS, FITNESS_SESSIONS, QUEST_QUESTIONS, STAGE_SIZE, STAGES, WEEK_BONUS_COINS, weeklyQuests } from '@/lib/weekly';
+import { BRACE_COINS, FITNESS_COINS, FITNESS_SESSIONS, QUEST_QUESTIONS, STAGE_SIZE, STAGES, WEEK_BONUS_COINS, weeklyQuests } from '@/lib/weekly';
 import { Bar, Button, Card, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
 import { feel } from '@/lib/feedback';
 import { Icon, type IconName } from '@/components/Icon';
@@ -13,6 +13,8 @@ import { Hero } from '@/components/Hero';
 import { BossArt } from '@/components/BossArt';
 import { Float } from '@/components/motion';
 import { allBattles } from '@/lib/boss';
+import { dayName } from '@/lib/days';
+import { GAME_START, isTrial, TRIAL_END } from '@/lib/season';
 import { C, F } from '@/lib/theme';
 
 export default function Home() {
@@ -75,6 +77,13 @@ export default function Home() {
         </Muted>
       </Card>
 
+      {isTrial() ? (
+        <Card style={{ gap: 4, borderWidth: 1, borderColor: C.amber + '66' }}>
+          <Label color={C.amber}>TRIAL UNTIL {dayName(TRIAL_END).toUpperCase()}</Label>
+          <Muted>Try everything out! On {dayName(GAME_START)} the real game begins: you start again at level 0 with 0 coins, and your quests count.</Muted>
+        </Card>
+      ) : null}
+
       <Pressable accessibilityRole="button" onPress={() => router.push('/boss')}>
         <Card style={[s.row, { borderWidth: 1, borderColor: boss.boss.color + '66' }]}>
           <Float distance={3} duration={1300}>
@@ -90,7 +99,7 @@ export default function Home() {
               </>
             ) : (
               <Muted style={{ color: boss.status === 'won' ? C.amber : C.danger }}>
-                {boss.status === 'won' ? 'Defeated! Chest opened.' : 'You were knocked out. A new boss comes next month.'}
+                {boss.status === 'won' ? 'Defeated! Chest opened.' : `You were knocked out. A new boss comes ${boss.kind === 'month' ? 'next month' : 'on Monday'}.`}
               </Muted>
             )}
           </View>
@@ -102,6 +111,7 @@ export default function Home() {
         <H2>This week&apos;s quests</H2>
         <Muted>{q.doneCount} of {q.total} done</Muted>
       </View>
+      {q.start === GAME_START ? <Muted>Your first quests run from {dayName(q.start)} to {dayName(q.end)}.</Muted> : null}
       {q.subjects.map((t) => (
         <QuestRow
           key={t.subject}
@@ -127,20 +137,20 @@ export default function Home() {
       <Card style={{ gap: 8, borderWidth: 1, borderColor: q.brace.done ? C.cyan : C.amber + '66' }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Label color={C.amber}>SPECIAL QUEST</Label>
-          <Muted>{q.brace.days} of {BRACE_DAYS} days</Muted>
+          <Muted>{q.brace.days} of {q.brace.goal} days</Muted>
         </View>
         <Text style={s.bodyMd}>Wear my Myobrace</Text>
         <Muted>
           Wear your Myobrace every day, no skipping. Tick it each day you wear it; a missed day can&apos;t be ticked later.
-          All {BRACE_DAYS} days this week earn +{BRACE_COINS} coins.
+          All {q.brace.goal} days earn +{BRACE_COINS} coins.
         </Muted>
         <View style={{ flexDirection: 'row', gap: 6 }}>
-          {Array.from({ length: BRACE_DAYS }, (_, k) => (
+          {Array.from({ length: q.brace.goal }, (_, k) => (
             <View key={k} style={{ flex: 1, height: 8, borderRadius: 2, backgroundColor: k < q.brace.days ? C.amber : C.line }} />
           ))}
         </View>
         {q.brace.done ? (
-          <Muted style={{ color: C.cyan }}>Worn every day this week. Great job!</Muted>
+          <Muted style={{ color: C.cyan }}>Worn every day. Great job!</Muted>
         ) : q.brace.today ? (
           <Muted style={{ color: C.cyan }}>Ticked for today. See you tomorrow!</Muted>
         ) : (
@@ -189,7 +199,7 @@ function QuestRow({ icon, subject, color, title, sub, done, href, ratio }: { ico
       )}
       <View style={{ flex: 1 }}>
         <Text style={[s.bodyMd, done && { color: C.muted, textDecorationLine: 'line-through' }]}>{title}</Text>
-        <Muted style={done ? { color: C.cyan } : undefined}>{done ? 'Done this week' : sub}</Muted>
+        <Muted style={done ? { color: C.cyan } : undefined}>{done ? 'Done' : sub}</Muted>
         {!done && ratio !== undefined ? <View style={{ marginTop: 6 }}><Bar ratio={ratio} height={6} color={color} /></View> : null}
       </View>
       <Icon name="chevron" size={18} color={C.muted} />

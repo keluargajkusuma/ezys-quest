@@ -18986,6 +18986,4188 @@
       "answerIndex": 1,
       "explanation": "Infrared is absorbed by the skin and heats it.",
       "status": "draft"
+    },
+    {
+      "id": "SCI-548",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 1,
+      "question": "Which of these is a characteristic of all living things?",
+      "options": [
+        "Growth",
+        "Having legs",
+        "Having a backbone",
+        "Making food from light"
+      ],
+      "answerIndex": 0,
+      "explanation": "All living things move, respire, sense, grow, reproduce, excrete and need nutrition.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-549",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 1,
+      "question": "What does 'excretion' mean?",
+      "options": [
+        "Making offspring",
+        "Taking in food",
+        "Responding to light",
+        "Getting rid of waste made by the body's cells"
+      ],
+      "answerIndex": 3,
+      "explanation": "Carbon dioxide and urea are wastes made inside the body.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-550",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 2,
+      "question": "A plant grows towards a window. Which characteristic does this show best?",
+      "options": [
+        "Sensitivity",
+        "Nutrition",
+        "Reproduction",
+        "Excretion"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sensitivity means detecting changes and responding to them. Here the plant responds to light.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-551",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 2,
+      "question": "A car moves, uses fuel and gives out gases. Why is it not alive?",
+      "options": [
+        "It is too fast",
+        "It needs a driver",
+        "It cannot grow or reproduce",
+        "It is made of metal"
+      ],
+      "answerIndex": 2,
+      "explanation": "A living thing must show all seven characteristics, not just some of them.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-552",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 2,
+      "question": "Why do some scientists say that viruses are not living?",
+      "options": [
+        "They are always harmless",
+        "They can only reproduce inside a host cell",
+        "They are made of many cells",
+        "They are too large"
+      ],
+      "answerIndex": 1,
+      "explanation": "Viruses do not respire, feed or grow by themselves. They do have genetic material, so scientists still discuss this.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-553",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 2,
+      "question": "What is a species?",
+      "options": [
+        "A group of organisms that eat the same food",
+        "All organisms of the same colour",
+        "Any group of animals that live in one place",
+        "A group of organisms that can breed to produce fertile offspring"
+      ],
+      "answerIndex": 3,
+      "explanation": "'Fertile' means that the offspring can also reproduce.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-554",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 3,
+      "question": "A horse and a donkey can produce a mule, but mules are almost always infertile. What does this show?",
+      "options": [
+        "Horses and donkeys are the same species",
+        "Horses and donkeys are different species",
+        "Mules are not alive",
+        "Donkeys are young horses"
+      ],
+      "answerIndex": 1,
+      "explanation": "Members of the same species produce fertile offspring.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-555",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 1,
+      "question": "What is a dichotomous key used for?",
+      "options": [
+        "Measuring growth",
+        "Opening a laboratory",
+        "Identifying organisms",
+        "Counting cells"
+      ],
+      "answerIndex": 2,
+      "explanation": "Each step gives two choices until you reach the name of the organism.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-556",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 2,
+      "question": "Which question works best in a dichotomous key?",
+      "options": [
+        "Is it beautiful?",
+        "Is it quite big?",
+        "Does it have wings?",
+        "Do you like it?"
+      ],
+      "answerIndex": 2,
+      "explanation": "A good question has a clear yes or no answer that does not depend on opinion.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-557",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 3,
+      "question": "Key: 1. Has a backbone, go to 2; no backbone, go to 3. 2. Feathers: bird; no feathers: fish. 3. Six legs: insect; eight legs: spider. An animal has no backbone and eight legs. What is it?",
+      "options": [
+        "Spider",
+        "Bird",
+        "Insect",
+        "Fish"
+      ],
+      "answerIndex": 0,
+      "explanation": "No backbone leads to step 3, and eight legs gives 'spider'.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-558",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 3,
+      "question": "What is the smallest number of yes/no questions needed to separate 4 different animals completely in a key?",
+      "options": [
+        "1",
+        "3",
+        "8",
+        "6"
+      ],
+      "answerIndex": 1,
+      "explanation": "Each question splits one group into two, so 4 animals need 3 splits.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-559",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Living things: characteristics, species and keys",
+      "difficulty": 1,
+      "question": "Which of these is a microorganism?",
+      "options": [
+        "A bacterium",
+        "A fern",
+        "An ant",
+        "A goldfish"
+      ],
+      "answerIndex": 0,
+      "explanation": "Microorganisms are too small to see clearly without a microscope. Most have only one cell.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-560",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 1,
+      "question": "What does the nucleus of a cell do?",
+      "options": [
+        "Makes food from light",
+        "Stops everything entering",
+        "Controls the cell and holds its genetic material",
+        "Holds the cell sap"
+      ],
+      "answerIndex": 2,
+      "explanation": "The nucleus contains DNA, the instructions for the cell.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-561",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 1,
+      "question": "Which structure controls what enters and leaves a cell?",
+      "options": [
+        "Vacuole",
+        "Cell membrane",
+        "Cell wall",
+        "Nucleus"
+      ],
+      "answerIndex": 1,
+      "explanation": "The cell wall gives support, but the membrane controls what passes through.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-562",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 1,
+      "question": "Which structure is found in plant cells but not in animal cells?",
+      "options": [
+        "Cytoplasm",
+        "Cell membrane",
+        "Nucleus",
+        "Cell wall"
+      ],
+      "answerIndex": 3,
+      "explanation": "Plant cells also have a large vacuole, and many have chloroplasts.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-563",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "Where does photosynthesis take place?",
+      "options": [
+        "Mitochondria",
+        "Nucleus",
+        "Cell wall",
+        "Chloroplasts"
+      ],
+      "answerIndex": 3,
+      "explanation": "Chloroplasts contain chlorophyll, which absorbs light.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-564",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "What does the cell wall do?",
+      "options": [
+        "Releases energy",
+        "Supports the cell and keeps its shape",
+        "Makes sugar",
+        "Stores genetic information"
+      ],
+      "answerIndex": 1,
+      "explanation": "In plants the wall is made of cellulose.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-565",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "Why do muscle cells have many mitochondria?",
+      "options": [
+        "They store water",
+        "They make food from light",
+        "They need a lot of energy",
+        "They need a strong wall"
+      ],
+      "answerIndex": 2,
+      "explanation": "Respiration in the mitochondria releases energy for the muscle to contract.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-566",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "How is a root hair cell suited to its job?",
+      "options": [
+        "It has a large surface area to absorb water",
+        "It has many chloroplasts",
+        "It has no membrane",
+        "It is round and smooth"
+      ],
+      "answerIndex": 0,
+      "explanation": "The long, thin part reaches between soil particles.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-567",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "Why does a red blood cell have no nucleus?",
+      "options": [
+        "It is not a real cell",
+        "The nucleus was used as food",
+        "It moves without blood",
+        "It leaves more room for haemoglobin"
+      ],
+      "answerIndex": 3,
+      "explanation": "Haemoglobin carries oxygen, so more of it means that more oxygen can be carried.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-568",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "How is a nerve cell (neurone) suited to its job?",
+      "options": [
+        "It has a thick cell wall",
+        "It is hollow and filled with air",
+        "It is long and can carry electrical signals",
+        "It is full of chlorophyll"
+      ],
+      "answerIndex": 2,
+      "explanation": "A long cell can carry a signal quickly from one part of the body to another.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-569",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 1,
+      "question": "What is a tissue?",
+      "options": [
+        "A group of organs",
+        "A group of similar cells working together",
+        "A single large cell",
+        "A type of food"
+      ],
+      "answerIndex": 1,
+      "explanation": "Muscle tissue, for example, is made of many muscle cells.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-570",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "Which list goes from smallest to largest?",
+      "options": [
+        "Cell, tissue, organ, organ system",
+        "Tissue, cell, organ system, organ",
+        "Cell, organ, tissue, organ system",
+        "Organ, tissue, cell, organ system"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cells form tissues, tissues form organs, and organs work together in a system.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-571",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 1,
+      "question": "Which of these is an organ?",
+      "options": [
+        "Red blood cell",
+        "Oxygen",
+        "Muscle fibre",
+        "Stomach"
+      ],
+      "answerIndex": 3,
+      "explanation": "The stomach is made of several tissues that work together to digest food.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-572",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Cells: structures, specialised cells, tissues and organs",
+      "difficulty": 2,
+      "question": "Why can a leaf cell make food but a root cell cannot?",
+      "options": [
+        "A root cell has no chloroplasts",
+        "A leaf cell is dead",
+        "A root cell has no nucleus",
+        "A leaf cell has no wall"
+      ],
+      "answerIndex": 0,
+      "explanation": "Roots are underground where there is no light, so chloroplasts would be useless.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-573",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 1,
+      "question": "What is the liquid part of blood called?",
+      "options": [
+        "Bile",
+        "Haemoglobin",
+        "Platelets",
+        "Plasma"
+      ],
+      "answerIndex": 3,
+      "explanation": "Plasma carries blood cells, dissolved food, carbon dioxide and other wastes.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-574",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "Which part of blood carries most of the dissolved carbon dioxide and glucose?",
+      "options": [
+        "Platelets",
+        "Bone marrow",
+        "Plasma",
+        "White blood cells"
+      ],
+      "answerIndex": 2,
+      "explanation": "Plasma is mostly water, so many substances dissolve in it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-575",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "Some white blood cells protect you by making which substance?",
+      "options": [
+        "Haemoglobin",
+        "Antibodies",
+        "Starch",
+        "Bile"
+      ],
+      "answerIndex": 1,
+      "explanation": "Other white blood cells surround and digest the microorganisms.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-576",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "A person has very few platelets. What problem may they have?",
+      "options": [
+        "They cannot see at night",
+        "They cannot digest food",
+        "Cuts bleed for a long time",
+        "Their bones become longer"
+      ],
+      "answerIndex": 2,
+      "explanation": "Platelets help the blood to clot.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-577",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 1,
+      "question": "What type of joint is in the knee?",
+      "options": [
+        "Hinge joint",
+        "Ball-and-socket joint",
+        "Fixed joint",
+        "There is no joint"
+      ],
+      "answerIndex": 0,
+      "explanation": "A hinge joint moves mainly in one direction, like a door.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-578",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 1,
+      "question": "Where can you find a ball-and-socket joint?",
+      "options": [
+        "The elbow",
+        "The finger tip",
+        "The skull",
+        "The hip"
+      ],
+      "answerIndex": 3,
+      "explanation": "The hip and the shoulder can move in many directions.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-579",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "What does the cartilage in a joint do?",
+      "options": [
+        "Joins muscle to bone",
+        "Reduces friction and absorbs shock",
+        "Carries messages",
+        "Makes the bone move"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cartilage is a smooth layer on the ends of the bones.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-580",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "What joins a muscle to a bone?",
+      "options": [
+        "Artery",
+        "Cartilage",
+        "Tendon",
+        "Ligament"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ligaments join bone to bone.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-581",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "Why do muscles work in pairs?",
+      "options": [
+        "Muscles push in two directions",
+        "Muscles can pull but cannot push",
+        "One muscle rests for a day",
+        "Bones have two ends"
+      ],
+      "answerIndex": 1,
+      "explanation": "One muscle pulls the bone one way, and its partner pulls it back.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-582",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "What do we call a pair of muscles that work in opposite ways?",
+      "options": [
+        "Hinge muscles",
+        "Antagonistic muscles",
+        "Double muscles",
+        "Balanced muscles"
+      ],
+      "answerIndex": 1,
+      "explanation": "The biceps and triceps are an example.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-583",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 2,
+      "question": "You bend your arm at the elbow. What do the muscles do?",
+      "options": [
+        "Both relax",
+        "The biceps relaxes and the triceps contracts",
+        "Both contract fully",
+        "The biceps contracts and the triceps relaxes"
+      ],
+      "answerIndex": 3,
+      "explanation": "A contracting muscle becomes shorter and pulls on the bone.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-584",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Blood, joints and muscles: how the body moves and transports",
+      "difficulty": 3,
+      "question": "Which muscles straighten the arm?",
+      "options": [
+        "The triceps contracts and the biceps relaxes",
+        "The biceps contracts and the triceps relaxes",
+        "Both relax",
+        "Only the shoulder muscle works"
+      ],
+      "answerIndex": 0,
+      "explanation": "The triceps pulls the lower arm down.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-585",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 1,
+      "question": "Which nutrients are the main energy stores in the body?",
+      "options": [
+        "Fats and carbohydrates",
+        "Minerals and fibre",
+        "Vitamins and water",
+        "Water and fibre"
+      ],
+      "answerIndex": 0,
+      "explanation": "Fat is a long-term store. Carbohydrate is a quicker source of energy.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-586",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 1,
+      "question": "Which food is a good source of fibre?",
+      "options": [
+        "Fried chicken skin",
+        "Sugar",
+        "Butter",
+        "Brown rice and vegetables"
+      ],
+      "answerIndex": 3,
+      "explanation": "Fibre comes from plants and helps food move through the gut.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-587",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 2,
+      "question": "A lack of iron can cause which problem?",
+      "options": [
+        "Weak eyesight at night only",
+        "Strong bones",
+        "Anaemia, which makes you tired",
+        "Too much energy"
+      ],
+      "answerIndex": 2,
+      "explanation": "Iron is needed to make haemoglobin, which carries oxygen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-588",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 2,
+      "question": "A child does not get enough vitamin D. What may happen?",
+      "options": [
+        "The bones become soft and weak",
+        "The hair turns blue",
+        "The blood stops flowing",
+        "The lungs become larger"
+      ],
+      "answerIndex": 0,
+      "explanation": "Vitamin D helps the body to absorb calcium. A lack of it can cause rickets.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-589",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 2,
+      "question": "Which vitamin helps you to see in dim light?",
+      "options": [
+        "Vitamin D",
+        "Vitamin K",
+        "Vitamin C",
+        "Vitamin A"
+      ],
+      "answerIndex": 3,
+      "explanation": "Carrots, eggs and dark green vegetables are good sources.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-590",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 2,
+      "question": "Why does the body need water?",
+      "options": [
+        "Water gives energy",
+        "Water is a type of vitamin",
+        "Water builds muscle fibres",
+        "Reactions in cells happen in water"
+      ],
+      "answerIndex": 3,
+      "explanation": "Water also carries substances in the blood and cools us when we sweat.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-591",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 2,
+      "question": "Who usually needs the most energy each day?",
+      "options": [
+        "A person asleep all day",
+        "A builder doing heavy work",
+        "A newborn baby",
+        "A person who sits at a desk all day"
+      ],
+      "answerIndex": 1,
+      "explanation": "The amount of energy depends on body size, age and activity.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-592",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 2,
+      "question": "How does tar in cigarette smoke harm the body?",
+      "options": [
+        "It lowers the heart rate",
+        "It can cause lung cancer",
+        "It cleans the lungs",
+        "It makes bones stronger"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tar also damages the tiny hairs that keep the lungs clean.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-593",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 1,
+      "question": "Which substance makes smoking addictive?",
+      "options": [
+        "Carbon dioxide",
+        "Tar",
+        "Nicotine",
+        "Oxygen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Nicotine affects the brain and makes it hard to stop.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-594",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 2,
+      "question": "How does regular exercise help your heart?",
+      "options": [
+        "It makes the heart muscle stronger",
+        "It stops the heart from beating",
+        "It makes the heart smaller and weaker",
+        "It fills the heart with fat"
+      ],
+      "answerIndex": 0,
+      "explanation": "A stronger heart pumps more blood with each beat.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-595",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Health: diet, lifestyle and how animals use food",
+      "difficulty": 3,
+      "question": "A meal has 80 g of carbohydrate (17 kJ per g) and 10 g of fat (37 kJ per g). How much energy is this?",
+      "options": [
+        "370 kJ",
+        "1 360 kJ",
+        "1 730 kJ",
+        "4 860 kJ"
+      ],
+      "answerIndex": 2,
+      "explanation": "80 × 17 + 10 × 37 = 1 360 + 370 = 1 730 kJ.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-596",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 1,
+      "question": "What do plants make during photosynthesis?",
+      "options": [
+        "Carbon dioxide and water",
+        "Glucose and oxygen",
+        "Salt and water",
+        "Protein and nitrogen"
+      ],
+      "answerIndex": 1,
+      "explanation": "The glucose is food for the plant, and oxygen is released.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-597",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "Which is the word equation for photosynthesis?",
+      "options": [
+        "carbon dioxide + oxygen -> glucose + water",
+        "glucose + oxygen -> carbon dioxide + water",
+        "carbon dioxide + water -> glucose + oxygen",
+        "oxygen + water -> glucose + carbon dioxide"
+      ],
+      "answerIndex": 2,
+      "explanation": "Light energy is needed, and it is absorbed by chlorophyll.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-598",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 1,
+      "question": "What is the job of chlorophyll?",
+      "options": [
+        "To absorb light energy",
+        "To make roots grow",
+        "To carry sugar",
+        "To absorb water"
+      ],
+      "answerIndex": 0,
+      "explanation": "Chlorophyll is the green pigment in chloroplasts.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-599",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 1,
+      "question": "Where does the carbon dioxide for photosynthesis come from?",
+      "options": [
+        "The soil",
+        "The Sun",
+        "The roots",
+        "The air"
+      ],
+      "answerIndex": 3,
+      "explanation": "It enters the leaf through tiny holes called stomata.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-600",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "Why do plants need magnesium?",
+      "options": [
+        "To make chlorophyll",
+        "To absorb light at night",
+        "To make starch dissolve",
+        "To attract insects"
+      ],
+      "answerIndex": 0,
+      "explanation": "Without enough magnesium, the leaves turn yellow.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-601",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "Why do plants need nitrates?",
+      "options": [
+        "To make light",
+        "To keep roots warm",
+        "To make proteins for growth",
+        "To make water"
+      ],
+      "answerIndex": 2,
+      "explanation": "A plant without enough nitrate grows slowly and stays small.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-602",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "Which path does water take through a plant?",
+      "options": [
+        "Leaves, roots, stem",
+        "Leaves, stem, roots",
+        "Stem, roots, leaves",
+        "Roots, stem, leaves"
+      ],
+      "answerIndex": 3,
+      "explanation": "Root hairs absorb water, and xylem vessels carry it up to the leaves.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-603",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "Which vessels carry water and minerals up a plant?",
+      "options": [
+        "Veins of the heart",
+        "Xylem",
+        "Arteries",
+        "Phloem"
+      ],
+      "answerIndex": 1,
+      "explanation": "Xylem vessels are like thin, hollow tubes.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-604",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "A white flower is put in blue water, and its petals turn blue. What does this show?",
+      "options": [
+        "The petals make blue pigment",
+        "Water moves up through the stem",
+        "Flowers absorb water from the air",
+        "Water moves down to the roots"
+      ],
+      "answerIndex": 1,
+      "explanation": "The coloured water travels up in the xylem.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-605",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "How is a leaf suited to photosynthesis?",
+      "options": [
+        "It is thick and white",
+        "It is round like a ball",
+        "It has no veins",
+        "It is broad and flat to catch more light"
+      ],
+      "answerIndex": 3,
+      "explanation": "Leaves are also thin, so carbon dioxide does not have far to travel.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-606",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "A leaf turns blue-black with iodine solution. What does this show?",
+      "options": [
+        "It is dead",
+        "It has no chlorophyll",
+        "It has made starch",
+        "It has made oxygen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Plants store some of their glucose as starch.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-607",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 3,
+      "question": "Pondweed in bright light gives off bubbles of gas. What is the gas?",
+      "options": [
+        "Mostly oxygen",
+        "Mostly carbon dioxide",
+        "Only water vapour",
+        "Mostly nitrogen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Oxygen is a product of photosynthesis. It relights a glowing splint.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-608",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 3,
+      "question": "The lamp is moved further away from pondweed. What happens to the number of bubbles per minute?",
+      "options": [
+        "It stays the same",
+        "It doubles",
+        "It decreases",
+        "It increases"
+      ],
+      "answerIndex": 2,
+      "explanation": "Less light means a slower rate of photosynthesis.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-609",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plants: photosynthesis, minerals and water transport",
+      "difficulty": 2,
+      "question": "Which processes happen in a green plant in daylight?",
+      "options": [
+        "Photosynthesis and respiration",
+        "Neither",
+        "Only respiration",
+        "Only photosynthesis"
+      ],
+      "answerIndex": 0,
+      "explanation": "Plants respire all the time, but they photosynthesise only in light.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-610",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 1,
+      "question": "What is the main job of the kidneys?",
+      "options": [
+        "To digest food",
+        "To absorb oxygen",
+        "To pump blood",
+        "To filter the blood and make urine"
+      ],
+      "answerIndex": 3,
+      "explanation": "The kidneys remove urea, extra water and extra salts.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-611",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 1,
+      "question": "Where is urine stored before it leaves the body?",
+      "options": [
+        "Stomach",
+        "Bladder",
+        "Kidney",
+        "Liver"
+      ],
+      "answerIndex": 1,
+      "explanation": "The bladder is a stretchy bag of muscle.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-612",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 2,
+      "question": "What do the ureters do?",
+      "options": [
+        "Carry blood to the heart",
+        "Carry food to the stomach",
+        "Carry air to the lungs",
+        "Carry urine from the kidneys to the bladder"
+      ],
+      "answerIndex": 3,
+      "explanation": "The urethra then carries urine out of the body.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-613",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 2,
+      "question": "Which waste substance do the kidneys remove from the blood?",
+      "options": [
+        "Oxygen",
+        "Urea",
+        "Starch",
+        "Haemoglobin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Urea is made in the liver when the body breaks down extra protein.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-614",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 3,
+      "question": "Why do you make less urine on a hot day if you do not drink more?",
+      "options": [
+        "Heat turns urine into blood",
+        "Your bladder becomes smaller",
+        "You lose more water in sweat",
+        "Your kidneys stop working"
+      ],
+      "answerIndex": 2,
+      "explanation": "The kidneys keep more water in the body to balance the loss.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-615",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 1,
+      "question": "What is a gamete?",
+      "options": [
+        "A baby",
+        "A muscle cell",
+        "A type of hormone",
+        "A sex cell"
+      ],
+      "answerIndex": 3,
+      "explanation": "In humans, the gametes are the sperm and the egg.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-616",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 1,
+      "question": "What happens at fertilisation?",
+      "options": [
+        "An egg divides into two eggs",
+        "A sperm becomes an egg",
+        "The nuclei of a sperm and an egg join",
+        "A baby is born"
+      ],
+      "answerIndex": 2,
+      "explanation": "The fertilised egg has a new mix of DNA from both parents.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-617",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 2,
+      "question": "Why does a child have features from both parents?",
+      "options": [
+        "Half of the child's DNA comes from each parent",
+        "DNA is made from food",
+        "All the DNA comes from the father",
+        "All the DNA comes from the mother"
+      ],
+      "answerIndex": 0,
+      "explanation": "The sperm and the egg each bring half of the DNA.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-618",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 2,
+      "question": "How can smoking during pregnancy affect the baby?",
+      "options": [
+        "The baby may be born too small",
+        "The baby grows faster",
+        "The baby has stronger lungs",
+        "There is no effect"
+      ],
+      "answerIndex": 0,
+      "explanation": "Carbon monoxide in smoke means that less oxygen reaches the baby.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-619",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 2,
+      "question": "Why should a pregnant woman eat a balanced diet?",
+      "options": [
+        "It changes the baby's chromosomes",
+        "The fetus gets its nutrients from her blood",
+        "The fetus eats from her stomach",
+        "It makes the pregnancy shorter"
+      ],
+      "answerIndex": 1,
+      "explanation": "The fetus needs protein, calcium, iron and vitamins to grow.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-620",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Kidneys and new life: excretion, fertilisation and pregnancy",
+      "difficulty": 2,
+      "question": "Why should a pregnant woman check with a doctor before taking medicine?",
+      "options": [
+        "All medicine is made for babies",
+        "Medicine never works in pregnancy",
+        "Medicine stops the baby from moving",
+        "Some drugs can pass to the fetus and harm it"
+      ],
+      "answerIndex": 3,
+      "explanation": "Some substances cross from the mother's blood to the baby's blood.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-621",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 1,
+      "question": "What are chromosomes made of?",
+      "options": [
+        "DNA",
+        "Fat",
+        "Water",
+        "Starch"
+      ],
+      "answerIndex": 0,
+      "explanation": "Chromosomes are long, coiled threads of DNA in the nucleus.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-622",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 1,
+      "question": "What is a gene?",
+      "options": [
+        "A whole cell",
+        "A section of DNA that controls a characteristic",
+        "A kind of food",
+        "A type of blood cell"
+      ],
+      "answerIndex": 1,
+      "explanation": "Genes affect features such as eye colour and blood group.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-623",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "Which list goes from smallest to largest?",
+      "options": [
+        "Chromosome, gene, cell, nucleus",
+        "Nucleus, gene, chromosome, cell",
+        "Gene, chromosome, nucleus, cell",
+        "Cell, nucleus, chromosome, gene"
+      ],
+      "answerIndex": 2,
+      "explanation": "A chromosome carries many genes, and chromosomes are in the nucleus.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-624",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "Which sex chromosomes does a human female usually have?",
+      "options": [
+        "X only",
+        "XY",
+        "YY",
+        "XX"
+      ],
+      "answerIndex": 3,
+      "explanation": "Males usually have XY.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-625",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "Which parent's gamete decides whether a baby is XX or XY?",
+      "options": [
+        "The mother's egg",
+        "Both equally",
+        "The father's sperm",
+        "Neither"
+      ],
+      "answerIndex": 2,
+      "explanation": "All eggs carry an X. A sperm carries either an X or a Y.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-626",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "What is the chance that a baby will be XY?",
+      "options": [
+        "1/2",
+        "1/4",
+        "1",
+        "3/4"
+      ],
+      "answerIndex": 0,
+      "explanation": "About half of the sperm carry a Y chromosome.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-627",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 1,
+      "question": "What does 'variation' mean?",
+      "options": [
+        "The death of a species",
+        "Differences between individuals",
+        "Moving to a new place",
+        "Growing older"
+      ],
+      "answerIndex": 1,
+      "explanation": "Height, eye colour and blood group vary between people.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-628",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "Which feature is controlled only by genes?",
+      "options": [
+        "A scar",
+        "The language you speak",
+        "Blood group",
+        "Body mass"
+      ],
+      "answerIndex": 2,
+      "explanation": "The environment does not change your blood group.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-629",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "Which feature is caused only by the environment?",
+      "options": [
+        "A scar",
+        "Number of fingers at birth",
+        "Eye colour",
+        "Blood group"
+      ],
+      "answerIndex": 0,
+      "explanation": "A scar comes from an injury and is not passed on to children.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-630",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "What is natural selection?",
+      "options": [
+        "All individuals survive equally",
+        "Better adapted individuals survive and reproduce more",
+        "Animals choose what they eat",
+        "People choose which animals to breed"
+      ],
+      "answerIndex": 1,
+      "explanation": "Over many generations, useful features become more common.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-631",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 3,
+      "question": "Dark moths are harder for birds to see on dark trees. What will probably happen over many generations?",
+      "options": [
+        "Pale moths become more common",
+        "All moths die",
+        "Birds become dark",
+        "Dark moths become more common"
+      ],
+      "answerIndex": 3,
+      "explanation": "Dark moths survive more often and pass on the genes for dark colour.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-632",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "What does 'extinct' mean?",
+      "options": [
+        "The species is hiding",
+        "No members of the species are alive",
+        "The species has moved to a zoo",
+        "The species has only a few members"
+      ],
+      "answerIndex": 1,
+      "explanation": "The dodo is an example of an extinct animal.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-633",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 2,
+      "question": "Which change could make a species extinct?",
+      "options": [
+        "Its habitat is destroyed",
+        "It has more food",
+        "It has fewer predators",
+        "It has more genetic variation"
+      ],
+      "answerIndex": 0,
+      "explanation": "If a species cannot adapt or move, it may die out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-634",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Genes and natural selection: chromosomes, variation and extinction",
+      "difficulty": 3,
+      "question": "Why does variation help a species to survive when the climate changes?",
+      "options": [
+        "Variation stops the climate from changing",
+        "Variation makes every animal stronger",
+        "Some individuals may already be suited to the new conditions",
+        "All individuals change at once"
+      ],
+      "answerIndex": 2,
+      "explanation": "Those individuals survive and pass on their genes.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-635",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 1,
+      "question": "What is an ecosystem?",
+      "options": [
+        "A list of plants",
+        "Only the animals in a forest",
+        "The weather in one place",
+        "Living things and their environment, and how they interact"
+      ],
+      "answerIndex": 3,
+      "explanation": "A pond, a mangrove forest and a coral reef are examples.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-636",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 1,
+      "question": "What is a habitat?",
+      "options": [
+        "A type of climate",
+        "The place where an organism lives",
+        "A group of animals",
+        "The food an animal eats"
+      ],
+      "answerIndex": 1,
+      "explanation": "A rice field is a habitat for frogs, insects and snakes.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-637",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 1,
+      "question": "What do the arrows in a food chain show?",
+      "options": [
+        "The direction in which energy is transferred",
+        "Where the animals walk",
+        "Which animal is older",
+        "Which animal is larger"
+      ],
+      "answerIndex": 0,
+      "explanation": "The arrow points from the food to the animal that eats it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-638",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 2,
+      "question": "Food chain: rice -> mouse -> snake -> eagle. Which is the producer?",
+      "options": [
+        "Mouse",
+        "Snake",
+        "Eagle",
+        "Rice"
+      ],
+      "answerIndex": 3,
+      "explanation": "A producer makes its own food by photosynthesis.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-639",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 2,
+      "question": "Food chain: rice -> mouse -> snake -> eagle. All the snakes die. What probably happens first?",
+      "options": [
+        "The number of eagles goes up",
+        "The number of mice goes down",
+        "The number of mice goes up",
+        "The rice grows better"
+      ],
+      "answerIndex": 2,
+      "explanation": "Fewer mice are eaten, so there are more of them. The rice may then be eaten faster.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-640",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 1,
+      "question": "What do decomposers do?",
+      "options": [
+        "Make food from light",
+        "Hunt other animals",
+        "Break down dead plants, animals and waste",
+        "Carry pollen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Many bacteria and fungi are decomposers.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-641",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 2,
+      "question": "Why are decomposers important for plants?",
+      "options": [
+        "They return minerals to the soil",
+        "They eat insects on the leaves",
+        "They make seeds",
+        "They give plants light"
+      ],
+      "answerIndex": 0,
+      "explanation": "Plants absorb these minerals through their roots.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-642",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 2,
+      "question": "What is bioaccumulation?",
+      "options": [
+        "Plants growing very close together",
+        "An increase in rainfall",
+        "Animals moving to a new home",
+        "Poison building up in the bodies of living things"
+      ],
+      "answerIndex": 3,
+      "explanation": "Some substances, such as mercury, are not broken down or removed by the body.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-643",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 2,
+      "question": "Mercury gets into a river. Which organism will probably have the highest concentration?",
+      "options": [
+        "The small fish",
+        "The top predator",
+        "The water plants",
+        "The tiny animals that eat plants"
+      ],
+      "answerIndex": 1,
+      "explanation": "Each predator eats many smaller animals, so the poison increases along the food chain.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-644",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 3,
+      "question": "Each small fish holds 2 units of a poison that is never removed. A big fish eats 50 small fish. How much poison does it take in?",
+      "options": [
+        "2 units",
+        "52 units",
+        "25 units",
+        "100 units"
+      ],
+      "answerIndex": 3,
+      "explanation": "50 × 2 = 100 units.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-645",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 2,
+      "question": "What is an invasive species?",
+      "options": [
+        "A new species that spreads and harms the ecosystem",
+        "Any species with sharp teeth",
+        "A species that lives only in zoos",
+        "A species that is extinct"
+      ],
+      "answerIndex": 0,
+      "explanation": "It may have no natural predators in its new home.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-646",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 2,
+      "question": "Water hyacinth covers the surface of a lake. How does it harm plants under the water?",
+      "options": [
+        "It makes the water salty",
+        "It eats their roots",
+        "It blocks the light",
+        "It gives them too much oxygen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Without light the plants cannot photosynthesise, and they die.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-647",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 3,
+      "question": "Why can an invasive species spread so quickly?",
+      "options": [
+        "It never dies",
+        "It has few predators or diseases in the new place",
+        "It does not need food",
+        "It is always larger than other animals"
+      ],
+      "answerIndex": 1,
+      "explanation": "It can also compete with native species for food and space.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-648",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Ecosystems: food webs, decomposers, poisons and invasive species",
+      "difficulty": 1,
+      "question": "In a food web, what is a herbivore?",
+      "options": [
+        "An animal that eats only meat",
+        "A fungus",
+        "A plant that eats insects",
+        "An animal that eats plants"
+      ],
+      "answerIndex": 3,
+      "explanation": "Animals that eat both plants and animals are omnivores.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-649",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 2,
+      "question": "Which feature do all mammals share?",
+      "options": [
+        "They have moist skin with no hair",
+        "They feed their young on milk",
+        "They breathe with gills",
+        "They lay eggs with hard shells"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mammals also have hair or fur and keep a constant body temperature.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-650",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 2,
+      "question": "In the name Panthera tigris, what does 'Panthera' show?",
+      "options": [
+        "The genus",
+        "The kingdom",
+        "The species only",
+        "The country"
+      ],
+      "answerIndex": 0,
+      "explanation": "The first word is the genus and the second is the species.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-651",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 2,
+      "question": "Which group has a backbone, scales, dry skin and lays eggs with soft shells?",
+      "options": [
+        "Fish",
+        "Mammals",
+        "Reptiles",
+        "Amphibians"
+      ],
+      "answerIndex": 2,
+      "explanation": "Amphibians have moist skin with no scales.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-652",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 2,
+      "question": "Which list has all five kingdoms?",
+      "options": [
+        "Mammals, reptiles, fungi, viruses, plants",
+        "Animals, plants, fungi, protoctists, prokaryotes",
+        "Plants, trees, ferns, fungi, animals",
+        "Animals, plants, fish, birds, insects"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bacteria belong to the prokaryotes. Viruses are not in any kingdom.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-653",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 2,
+      "question": "Which structure is missing in a bacterial cell?",
+      "options": [
+        "Cytoplasm",
+        "A cell membrane",
+        "A nucleus",
+        "A cell wall"
+      ],
+      "answerIndex": 2,
+      "explanation": "Its DNA is a loop in the cytoplasm.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-654",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 2,
+      "question": "Which part of the cell makes proteins?",
+      "options": [
+        "Ribosomes",
+        "Cell wall",
+        "Vacuole",
+        "Chloroplasts"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ribosomes are very small and are found in all living cells.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-655",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 2,
+      "question": "Which equation gives magnification?",
+      "options": [
+        "image size - actual size",
+        "actual size ÷ image size",
+        "image size × actual size",
+        "image size ÷ actual size"
+      ],
+      "answerIndex": 3,
+      "explanation": "Both sizes must be in the same unit.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-656",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 3,
+      "question": "A cell is 0.05 mm wide. In a drawing it is 40 mm wide. What is the magnification?",
+      "options": [
+        "× 200",
+        "× 800",
+        "× 80",
+        "× 2"
+      ],
+      "answerIndex": 1,
+      "explanation": "40 ÷ 0.05 = 800.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-657",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 3,
+      "question": "How many micrometres (μm) are in 0.02 mm?",
+      "options": [
+        "200 μm",
+        "2 μm",
+        "20 μm",
+        "0.2 μm"
+      ],
+      "answerIndex": 2,
+      "explanation": "1 mm = 1 000 μm, so 0.02 × 1 000 = 20 μm.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-658",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Classification and cell size: binomial names, kingdoms and magnification",
+      "difficulty": 3,
+      "question": "Why do scientists compare DNA to classify organisms?",
+      "options": [
+        "Closely related species have more similar DNA",
+        "All species have the same DNA",
+        "DNA shows where an animal lives",
+        "DNA shows the colour of an animal"
+      ],
+      "answerIndex": 0,
+      "explanation": "More similar base sequences mean a more recent common ancestor.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-659",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 2,
+      "question": "Which change makes diffusion slower?",
+      "options": [
+        "A larger surface area",
+        "A steeper concentration gradient",
+        "A thinner membrane",
+        "A lower temperature"
+      ],
+      "answerIndex": 3,
+      "explanation": "Particles move more slowly at a lower temperature.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-660",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 2,
+      "question": "What does 'partially permeable' mean?",
+      "options": [
+        "Some substances can pass through but others cannot",
+        "Only light can pass through",
+        "Everything can pass through",
+        "Nothing can pass through"
+      ],
+      "answerIndex": 0,
+      "explanation": "Small water molecules pass through a cell membrane, but large molecules such as starch cannot.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-661",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 2,
+      "question": "What is osmosis?",
+      "options": [
+        "The movement of gas in the air",
+        "The movement of water through a partially permeable membrane",
+        "The movement of salt through a cell wall",
+        "The movement of blood in a vein"
+      ],
+      "answerIndex": 1,
+      "explanation": "Water moves from a dilute solution to a more concentrated one.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-662",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 2,
+      "question": "A strip of potato is placed in very salty water. What happens to it?",
+      "options": [
+        "It dissolves",
+        "Nothing",
+        "It loses water and gets shorter",
+        "It takes in water and gets longer"
+      ],
+      "answerIndex": 2,
+      "explanation": "Water leaves the cells by osmosis.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-663",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 2,
+      "question": "A strip of potato is placed in pure water. What happens to its mass?",
+      "options": [
+        "It increases",
+        "It stays the same",
+        "It becomes zero",
+        "It decreases"
+      ],
+      "answerIndex": 0,
+      "explanation": "Water enters the cells by osmosis.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-664",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 2,
+      "question": "What does active transport need that diffusion does not?",
+      "options": [
+        "A gas",
+        "Energy from respiration",
+        "Light",
+        "A higher temperature"
+      ],
+      "answerIndex": 1,
+      "explanation": "It moves particles from a low to a high concentration.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-665",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 2,
+      "question": "Which is an example of active transport?",
+      "options": [
+        "Carbon dioxide leaving the blood",
+        "Oxygen entering the blood in the lungs",
+        "A smell spreading in a room",
+        "Root hairs absorbing mineral ions from soil"
+      ],
+      "answerIndex": 3,
+      "explanation": "The ions are more concentrated inside the root, so energy is needed.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-666",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 3,
+      "question": "An animal cell is placed in pure water. What may happen?",
+      "options": [
+        "It shrinks",
+        "It makes a cell wall",
+        "Nothing",
+        "It bursts"
+      ],
+      "answerIndex": 3,
+      "explanation": "Water enters by osmosis, and there is no cell wall to support the membrane.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-667",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 3,
+      "question": "What is a turgid plant cell?",
+      "options": [
+        "A cell without a nucleus",
+        "A cell that has lost water",
+        "A cell that is full of water and firm",
+        "A dead cell"
+      ],
+      "answerIndex": 2,
+      "explanation": "Turgid cells help to hold up the plant.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-668",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Osmosis and active transport: movement in and out of cells",
+      "difficulty": 3,
+      "question": "A potato piece changes from 5.0 g to 5.5 g. What is the percentage change?",
+      "options": [
+        "+50%",
+        "+5%",
+        "+0.5%",
+        "+10%"
+      ],
+      "answerIndex": 3,
+      "explanation": "0.5 ÷ 5.0 × 100 = 10%.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-669",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 2,
+      "question": "What are proteins made from?",
+      "options": [
+        "Minerals",
+        "Glucose",
+        "Fatty acids",
+        "Amino acids"
+      ],
+      "answerIndex": 3,
+      "explanation": "Many amino acids join to form a long chain.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-670",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 2,
+      "question": "What are fats and oils made from?",
+      "options": [
+        "Glucose only",
+        "Fatty acids and glycerol",
+        "Nitrates and water",
+        "Amino acids"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lipase breaks them down into these smaller molecules.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-671",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 2,
+      "question": "Which element is found in all proteins but not in carbohydrates?",
+      "options": [
+        "Nitrogen",
+        "Carbon",
+        "Hydrogen",
+        "Oxygen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Carbohydrates contain only carbon, hydrogen and oxygen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-672",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 2,
+      "question": "Which test shows that a food contains protein?",
+      "options": [
+        "Iodine solution turns blue-black",
+        "Litmus turns red",
+        "Biuret solution turns purple",
+        "Limewater turns cloudy"
+      ],
+      "answerIndex": 2,
+      "explanation": "Biuret solution is blue at the start.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-673",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 2,
+      "question": "Benedict's solution is heated with a food and turns brick red. What is in the food?",
+      "options": [
+        "Fat",
+        "Reducing sugar",
+        "Protein",
+        "Only water"
+      ],
+      "answerIndex": 1,
+      "explanation": "Green or yellow shows a smaller amount of sugar.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-674",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 2,
+      "question": "What is an enzyme?",
+      "options": [
+        "A sugar that stores energy",
+        "A mineral in the blood",
+        "A protein that speeds up reactions in living things",
+        "A cell that fights disease"
+      ],
+      "answerIndex": 2,
+      "explanation": "Enzymes are biological catalysts, so they are not used up.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-675",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 3,
+      "question": "What happens to most human enzymes at 80°C?",
+      "options": [
+        "They are denatured and stop working",
+        "They become living cells",
+        "They turn into sugar",
+        "They work faster"
+      ],
+      "answerIndex": 0,
+      "explanation": "The shape of the active site changes, so the substrate no longer fits.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-676",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 3,
+      "question": "Why does one enzyme usually work on only one substrate?",
+      "options": [
+        "Enzymes are very small",
+        "The substrate is always larger",
+        "The substrate must fit the shape of the active site",
+        "Each cell has one enzyme"
+      ],
+      "answerIndex": 2,
+      "explanation": "This is sometimes compared to a lock and key.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-677",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 3,
+      "question": "Which enzyme works best in the acid of the stomach?",
+      "options": [
+        "Lipase from the pancreas",
+        "Pepsin, a protease",
+        "None of them",
+        "Amylase"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pepsin works best at about pH 2.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-678",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Biological molecules and enzymes: food tests, DNA and active sites",
+      "difficulty": 3,
+      "question": "In DNA, which base pairs with A?",
+      "options": [
+        "G",
+        "A",
+        "C",
+        "T"
+      ],
+      "answerIndex": 3,
+      "explanation": "A pairs with T, and C pairs with G.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-679",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 2,
+      "question": "How do root hairs help a plant to take in water?",
+      "options": [
+        "They make water from oxygen",
+        "They increase the surface area of the root",
+        "They pump water with a tiny heart",
+        "They keep the soil warm"
+      ],
+      "answerIndex": 1,
+      "explanation": "A larger surface area lets the root absorb more water and mineral ions.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-680",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 3,
+      "question": "In translocation, what is a 'source'?",
+      "options": [
+        "A part of the plant that releases sucrose",
+        "The Sun",
+        "The water in the soil",
+        "A part of the plant that uses sucrose"
+      ],
+      "answerIndex": 0,
+      "explanation": "Leaves are usually sources. Growing roots, fruits and seeds are sinks.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-681",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 2,
+      "question": "What is transpiration?",
+      "options": [
+        "Growth of roots",
+        "Absorption of light",
+        "Movement of sugar in the stem",
+        "Loss of water vapour from leaves"
+      ],
+      "answerIndex": 3,
+      "explanation": "Water evaporates inside the leaf and leaves through the stomata.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-682",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 2,
+      "question": "Which vessels carry sucrose and amino acids?",
+      "options": [
+        "Phloem",
+        "Root hairs",
+        "Stomata",
+        "Xylem"
+      ],
+      "answerIndex": 0,
+      "explanation": "This movement is called translocation.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-683",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 2,
+      "question": "Which conditions give the fastest transpiration?",
+      "options": [
+        "Cold, humid and still",
+        "Cold, dry and still",
+        "Hot, dry and windy",
+        "Hot, humid and still"
+      ],
+      "answerIndex": 2,
+      "explanation": "Wind carries water vapour away, and heat makes evaporation faster.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-684",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 2,
+      "question": "Which cells open and close the stomata?",
+      "options": [
+        "Guard cells",
+        "Root hair cells",
+        "Phloem cells",
+        "Palisade cells"
+      ],
+      "answerIndex": 0,
+      "explanation": "They let carbon dioxide in and control the loss of water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-685",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 3,
+      "question": "Why does a plant wilt on a hot day?",
+      "options": [
+        "It makes too much oxygen",
+        "It has too much sugar",
+        "It loses water faster than it absorbs it",
+        "Its xylem turns into phloem"
+      ],
+      "answerIndex": 2,
+      "explanation": "The cells are no longer firm, so the leaves and stem hang down.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-686",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 3,
+      "question": "Which layer of the leaf does most of the photosynthesis?",
+      "options": [
+        "Lower epidermis",
+        "Palisade mesophyll",
+        "Xylem",
+        "Waxy cuticle"
+      ],
+      "answerIndex": 1,
+      "explanation": "Its cells are near the top of the leaf and are full of chloroplasts.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-687",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 3,
+      "question": "What is a limiting factor in photosynthesis?",
+      "options": [
+        "A gas made by the plant",
+        "A chemical that kills the plant",
+        "The largest leaf on a plant",
+        "Something in short supply that holds back the rate"
+      ],
+      "answerIndex": 3,
+      "explanation": "Light, carbon dioxide or temperature can limit the rate.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-688",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Plant transport and leaves: transpiration, xylem and phloem",
+      "difficulty": 3,
+      "question": "What is the balanced equation for photosynthesis?",
+      "options": [
+        "6CO2 + 6H2O -> C6H12O6 + 6O2",
+        "C6H12O6 + 6O2 -> 6CO2 + 6H2O",
+        "CO2 + H2O -> C6H12O6 + O2",
+        "6CO2 + 6O2 -> C6H12O6 + 6H2O"
+      ],
+      "answerIndex": 0,
+      "explanation": "There are 6 C, 12 H and 18 O atoms on each side.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-689",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "What are the products when protease digests protein?",
+      "options": [
+        "Fatty acids",
+        "Glycerol",
+        "Simple sugars",
+        "Amino acids"
+      ],
+      "answerIndex": 3,
+      "explanation": "Amino acids are small enough to be absorbed into the blood.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-690",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "Which list shows the path of food through the body?",
+      "options": [
+        "Oesophagus, mouth, small intestine, stomach, large intestine",
+        "Mouth, oesophagus, stomach, small intestine, large intestine",
+        "Mouth, oesophagus, small intestine, stomach, large intestine",
+        "Mouth, stomach, oesophagus, large intestine, small intestine"
+      ],
+      "answerIndex": 1,
+      "explanation": "The liver and the pancreas help digestion, but food does not pass through them.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-691",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "What is mechanical digestion?",
+      "options": [
+        "Absorbing food into the blood",
+        "Changing starch into sugar",
+        "Breaking food into smaller pieces without changing its molecules",
+        "Removing faeces"
+      ],
+      "answerIndex": 2,
+      "explanation": "Chewing is an example. It gives enzymes a larger surface area.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-692",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "Which teeth are best for grinding food?",
+      "options": [
+        "Incisors",
+        "Molars",
+        "Canines",
+        "Milk teeth only"
+      ],
+      "answerIndex": 1,
+      "explanation": "Incisors cut food, and canines hold and tear it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-693",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "Where is bile made?",
+      "options": [
+        "Pancreas",
+        "Stomach",
+        "Gall bladder",
+        "Liver"
+      ],
+      "answerIndex": 3,
+      "explanation": "It is stored in the gall bladder.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-694",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 3,
+      "question": "What does bile do?",
+      "options": [
+        "Digests protein",
+        "Changes starch into maltose",
+        "Breaks fat into small drops and neutralises stomach acid",
+        "Kills white blood cells"
+      ],
+      "answerIndex": 2,
+      "explanation": "Smaller drops give lipase a larger surface area.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-695",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "Which enzyme digests fats?",
+      "options": [
+        "Catalase",
+        "Protease",
+        "Lipase",
+        "Amylase"
+      ],
+      "answerIndex": 2,
+      "explanation": "It produces fatty acids and glycerol.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-696",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "What is one job of the acid in the stomach?",
+      "options": [
+        "It digests fibre",
+        "It kills harmful microorganisms",
+        "It makes bile",
+        "It absorbs water"
+      ],
+      "answerIndex": 1,
+      "explanation": "It also gives the right pH for the stomach's protease.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-697",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 2,
+      "question": "Which organ makes amylase, protease and lipase?",
+      "options": [
+        "Pancreas",
+        "Kidney",
+        "Large intestine",
+        "Gall bladder"
+      ],
+      "answerIndex": 0,
+      "explanation": "They pass into the first part of the small intestine.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-698",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Digestion: teeth, enzymes and absorption",
+      "difficulty": 3,
+      "question": "What does the lacteal in a villus absorb?",
+      "options": [
+        "Glucose",
+        "Fibre",
+        "Amino acids",
+        "Digested fats"
+      ],
+      "answerIndex": 3,
+      "explanation": "Glucose and amino acids go into the blood capillaries.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-699",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 2,
+      "question": "Which blood vessels carry blood away from the heart?",
+      "options": [
+        "Arteries",
+        "Veins",
+        "Lacteals",
+        "Capillaries"
+      ],
+      "answerIndex": 0,
+      "explanation": "Their thick walls can resist the high pressure.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-700",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 2,
+      "question": "Why do veins have valves?",
+      "options": [
+        "To make blood flow faster than in arteries",
+        "To let oxygen in",
+        "To make red blood cells",
+        "To stop blood flowing backwards"
+      ],
+      "answerIndex": 3,
+      "explanation": "Blood in veins has a low pressure.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-701",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 2,
+      "question": "Why are capillary walls only one cell thick?",
+      "options": [
+        "To store fat",
+        "To resist high pressure",
+        "So that substances can pass through easily",
+        "To stop all diffusion"
+      ],
+      "answerIndex": 2,
+      "explanation": "Oxygen and glucose move out to the cells, and wastes move in.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-702",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 3,
+      "question": "Which side of the heart pumps blood to the lungs?",
+      "options": [
+        "Neither side",
+        "Both sides",
+        "The right side",
+        "The left side"
+      ],
+      "answerIndex": 2,
+      "explanation": "The left side pumps oxygenated blood to the rest of the body.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-703",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 3,
+      "question": "Why is the wall of the left ventricle thicker than the right?",
+      "options": [
+        "It has no valves",
+        "It pumps blood all around the body",
+        "It holds less blood",
+        "It pumps blood only to the lungs"
+      ],
+      "answerIndex": 1,
+      "explanation": "A thicker muscle makes a higher pressure.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-704",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 3,
+      "question": "What is a double circulation?",
+      "options": [
+        "Blood passes through the heart twice in each circuit",
+        "Blood flows in both directions in a vein",
+        "The heart beats twice each second",
+        "There are two hearts"
+      ],
+      "answerIndex": 0,
+      "explanation": "One loop goes to the lungs and the other goes to the body.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-705",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 2,
+      "question": "What causes coronary heart disease?",
+      "options": [
+        "The heart becomes too small",
+        "There is too much oxygen in the blood",
+        "The veins have too many valves",
+        "The arteries of the heart become narrow or blocked"
+      ],
+      "answerIndex": 3,
+      "explanation": "Risks include smoking, a fatty diet, stress and lack of exercise.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-706",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE heart and circulation: vessels, valves and heart disease",
+      "difficulty": 2,
+      "question": "A heart beats 18 times in 15 seconds. What is the heart rate?",
+      "options": [
+        "270 beats per minute",
+        "72 beats per minute",
+        "60 beats per minute",
+        "33 beats per minute"
+      ],
+      "answerIndex": 1,
+      "explanation": "18 × 4 = 72, because there are four lots of 15 s in a minute.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-707",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 2,
+      "question": "What is a pathogen?",
+      "options": [
+        "An organism that causes disease",
+        "A person who is ill",
+        "A white blood cell",
+        "A medicine"
+      ],
+      "answerIndex": 0,
+      "explanation": "Pathogens include some bacteria, viruses, fungi and protoctists.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-708",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 2,
+      "question": "Which disease is spread by mosquitoes?",
+      "options": [
+        "Scurvy",
+        "Asthma",
+        "Dengue fever",
+        "Diabetes"
+      ],
+      "answerIndex": 2,
+      "explanation": "The mosquito carries the virus from one person to another.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-709",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 2,
+      "question": "Which is an example of direct transmission of a pathogen?",
+      "options": [
+        "Eating contaminated food",
+        "Drinking dirty water",
+        "Touching a dirty door handle",
+        "Contact with an infected person's blood"
+      ],
+      "answerIndex": 3,
+      "explanation": "Indirect transmission happens through food, water, air, surfaces or animals.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-710",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 2,
+      "question": "Which is a barrier that stops pathogens entering the body?",
+      "options": [
+        "Nerves",
+        "Red blood cells",
+        "Bones",
+        "Skin"
+      ],
+      "answerIndex": 3,
+      "explanation": "Mucus, nose hairs and stomach acid also protect us.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-711",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 2,
+      "question": "How does washing your hands help to prevent disease?",
+      "options": [
+        "It removes pathogens before they enter the body",
+        "It kills white blood cells",
+        "It makes the skin thicker",
+        "It makes antibodies"
+      ],
+      "answerIndex": 0,
+      "explanation": "This is very important before eating and after using the toilet.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-712",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 3,
+      "question": "How do antibodies protect the body?",
+      "options": [
+        "They digest food",
+        "They attach to antigens on a pathogen",
+        "They carry oxygen",
+        "They make the pathogen grow"
+      ],
+      "answerIndex": 1,
+      "explanation": "This destroys the pathogen or marks it for white blood cells to destroy.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-713",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 3,
+      "question": "How does a vaccine give protection?",
+      "options": [
+        "It replaces the blood",
+        "It makes the body produce memory cells",
+        "It kills all bacteria in the body",
+        "It stops the heart from beating faster"
+      ],
+      "answerIndex": 1,
+      "explanation": "If the real pathogen arrives later, antibodies are made very quickly.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-714",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 3,
+      "question": "Which is an example of passive immunity?",
+      "options": [
+        "A baby gets antibodies from breast milk",
+        "A person recovers from measles",
+        "A child has a vaccine",
+        "A person washes their hands"
+      ],
+      "answerIndex": 0,
+      "explanation": "The body did not make these antibodies, so the protection does not last long.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-715",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE diseases and immunity: pathogens, antibodies and vaccines",
+      "difficulty": 2,
+      "question": "Why do antibiotics not cure a cold?",
+      "options": [
+        "Antibiotics are a type of food",
+        "Colds have no cause",
+        "A cold is caused by a virus",
+        "A cold is caused by bacteria"
+      ],
+      "answerIndex": 2,
+      "explanation": "Antibiotics work against bacteria but not against viruses.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-716",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE breathing and respiration: rib muscles, yeast and oxygen debt",
+      "difficulty": 3,
+      "question": "What happens to the ribs and diaphragm when you breathe in?",
+      "options": [
+        "Nothing moves",
+        "The ribs move up and out, and the diaphragm flattens",
+        "The ribs move up, and the diaphragm rises",
+        "The ribs move down and in, and the diaphragm rises"
+      ],
+      "answerIndex": 1,
+      "explanation": "The chest volume increases, the pressure falls and air flows in.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-717",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE breathing and respiration: rib muscles, yeast and oxygen debt",
+      "difficulty": 2,
+      "question": "About how much oxygen is in the air we breathe in?",
+      "options": [
+        "21%",
+        "78%",
+        "4%",
+        "0.04%"
+      ],
+      "answerIndex": 0,
+      "explanation": "The air we breathe out has about 16% oxygen.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-718",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE breathing and respiration: rib muscles, yeast and oxygen debt",
+      "difficulty": 3,
+      "question": "What makes you breathe faster during exercise?",
+      "options": [
+        "The lungs become smaller",
+        "The bones need more air",
+        "The blood has no water",
+        "The brain detects more carbon dioxide in the blood"
+      ],
+      "answerIndex": 3,
+      "explanation": "More respiration in the muscles makes more carbon dioxide.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-719",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE breathing and respiration: rib muscles, yeast and oxygen debt",
+      "difficulty": 2,
+      "question": "How do mucus and cilia protect the lungs?",
+      "options": [
+        "Cilia close the lungs",
+        "Mucus traps dust, and cilia move it up and away",
+        "Mucus digests air",
+        "Cilia make mucus into oxygen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Goblet cells make the mucus. Cilia are tiny moving hairs.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-720",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE breathing and respiration: rib muscles, yeast and oxygen debt",
+      "difficulty": 3,
+      "question": "What is the balanced equation for aerobic respiration?",
+      "options": [
+        "C6H12O6 -> 2C2H5OH + 2CO2",
+        "C6H12O6 + O2 -> CO2 + H2O",
+        "C6H12O6 + 6O2 -> 6CO2 + 6H2O",
+        "6CO2 + 6H2O -> C6H12O6 + 6O2"
+      ],
+      "answerIndex": 2,
+      "explanation": "There are 6 C, 12 H and 18 O atoms on each side.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-721",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE breathing and respiration: rib muscles, yeast and oxygen debt",
+      "difficulty": 2,
+      "question": "Why does bread dough rise when yeast is added?",
+      "options": [
+        "Yeast produces carbon dioxide",
+        "Yeast makes water boil",
+        "Yeast absorbs the flour",
+        "Yeast produces oxygen"
+      ],
+      "answerIndex": 0,
+      "explanation": "The bubbles of gas are trapped in the dough.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-722",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE breathing and respiration: rib muscles, yeast and oxygen debt",
+      "difficulty": 3,
+      "question": "Where is lactic acid broken down after exercise?",
+      "options": [
+        "Lungs",
+        "Bladder",
+        "Liver",
+        "Stomach"
+      ],
+      "answerIndex": 2,
+      "explanation": "Extra oxygen is needed for this. It is called the oxygen debt.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-723",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "Which two parts make up the central nervous system?",
+      "options": [
+        "Muscles and nerves",
+        "Brain and heart",
+        "Eyes and ears",
+        "Brain and spinal cord"
+      ],
+      "answerIndex": 3,
+      "explanation": "All other nerves make up the peripheral nervous system.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-724",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "What is the correct order in a reflex arc?",
+      "options": [
+        "Relay neurone, receptor, effector, motor neurone, sensory neurone",
+        "Receptor, sensory neurone, relay neurone, motor neurone, effector",
+        "Effector, motor neurone, relay neurone, sensory neurone, receptor",
+        "Receptor, motor neurone, relay neurone, sensory neurone, effector"
+      ],
+      "answerIndex": 1,
+      "explanation": "A reflex is quick and automatic, so it protects the body.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-725",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "What is a synapse?",
+      "options": [
+        "A junction between two neurones",
+        "A part of the eye",
+        "A type of muscle",
+        "The end of a bone"
+      ],
+      "answerIndex": 0,
+      "explanation": "Chemicals called neurotransmitters carry the signal across the gap.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-726",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "Which part of the eye controls how much light enters?",
+      "options": [
+        "Optic nerve",
+        "Retina",
+        "Lens",
+        "Iris"
+      ],
+      "answerIndex": 3,
+      "explanation": "In bright light, the iris makes the pupil smaller.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-727",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "Which part of the eye contains light receptors?",
+      "options": [
+        "Pupil",
+        "Iris",
+        "Retina",
+        "Cornea"
+      ],
+      "answerIndex": 2,
+      "explanation": "The receptors are called rods and cones.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-728",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "Which hormone prepares the body for 'fight or flight'?",
+      "options": [
+        "Adrenaline",
+        "Insulin",
+        "Oestrogen",
+        "Testosterone"
+      ],
+      "answerIndex": 0,
+      "explanation": "It increases the heart rate, breathing rate and blood glucose.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-729",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "How do hormones travel around the body?",
+      "options": [
+        "Along nerves",
+        "In the air",
+        "In the blood",
+        "Through the bones"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hormones act more slowly than nerves, but their effects last longer.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-730",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 2,
+      "question": "A plant root grows downwards. What is this response called?",
+      "options": [
+        "Transpiration",
+        "Photosynthesis",
+        "Phototropism",
+        "Gravitropism"
+      ],
+      "answerIndex": 3,
+      "explanation": "A tropism is a growth response. Here the plant responds to gravity.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-731",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE coordination: nerves, senses, hormones and tropisms",
+      "difficulty": 3,
+      "question": "How does auxin make a shoot bend towards light?",
+      "options": [
+        "It pulls water out of the shoot",
+        "It collects on the shaded side and makes those cells grow longer",
+        "It kills cells on the shaded side",
+        "It collects on the light side and stops photosynthesis"
+      ],
+      "answerIndex": 1,
+      "explanation": "The shaded side grows faster, so the shoot bends towards the light.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-732",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 2,
+      "question": "What is homeostasis?",
+      "options": [
+        "Keeping conditions inside the body constant",
+        "Breaking down food",
+        "Growing taller",
+        "Moving to a warmer place"
+      ],
+      "answerIndex": 0,
+      "explanation": "Temperature, water and blood glucose must stay within narrow limits.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-733",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 2,
+      "question": "How does sweating cool the body?",
+      "options": [
+        "Sweat blocks the sunlight",
+        "Sweat stops respiration",
+        "Sweat is very cold",
+        "Evaporation of sweat takes heat from the skin"
+      ],
+      "answerIndex": 3,
+      "explanation": "The energy for evaporation comes from the skin.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-734",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 3,
+      "question": "What happens to blood vessels near the skin when you are too hot?",
+      "options": [
+        "They become wider",
+        "They move to the lungs",
+        "They close completely",
+        "They become narrower"
+      ],
+      "answerIndex": 0,
+      "explanation": "More blood flows near the surface and loses heat. This is vasodilation.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-735",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 2,
+      "question": "Which organ makes insulin?",
+      "options": [
+        "Liver",
+        "Pancreas",
+        "Brain",
+        "Kidney"
+      ],
+      "answerIndex": 1,
+      "explanation": "Insulin is released when blood glucose is too high.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-736",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 3,
+      "question": "What does insulin do?",
+      "options": [
+        "It makes the liver release glucose",
+        "It digests protein",
+        "It makes the liver store glucose as glycogen",
+        "It raises the blood glucose"
+      ],
+      "answerIndex": 2,
+      "explanation": "Glucagon has the opposite effect.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-737",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 3,
+      "question": "What is negative feedback?",
+      "options": [
+        "A nerve stops working",
+        "A change is detected and then reversed",
+        "A person feels sad",
+        "A change is made larger and larger"
+      ],
+      "answerIndex": 1,
+      "explanation": "It brings the condition back to its normal level.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-738",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 3,
+      "question": "Where is urea made?",
+      "options": [
+        "Kidney",
+        "Bladder",
+        "Liver",
+        "Lungs"
+      ],
+      "answerIndex": 2,
+      "explanation": "The liver breaks down extra amino acids. This is called deamination.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-739",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE homeostasis and excretion: temperature, blood sugar and the kidney",
+      "difficulty": 3,
+      "question": "Which substance is filtered in the kidney and then all reabsorbed in a healthy person?",
+      "options": [
+        "Protein",
+        "Urea",
+        "Red blood cells",
+        "Glucose"
+      ],
+      "answerIndex": 3,
+      "explanation": "Glucose in the urine can be a sign of diabetes.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-740",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 2,
+      "question": "Which part of the flower makes pollen?",
+      "options": [
+        "Stigma",
+        "Sepal",
+        "Anther",
+        "Ovary"
+      ],
+      "answerIndex": 2,
+      "explanation": "The anther and the filament together form the stamen.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-741",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 2,
+      "question": "What is pollination?",
+      "options": [
+        "Spreading of seeds by the wind",
+        "Growth of a seed",
+        "Joining of two nuclei",
+        "Transfer of pollen from an anther to a stigma"
+      ],
+      "answerIndex": 3,
+      "explanation": "Fertilisation happens later, inside the ovule.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-742",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 2,
+      "question": "Which features do insect-pollinated flowers often have?",
+      "options": [
+        "Tiny green petals and light pollen",
+        "Feathery stigmas that hang outside",
+        "Bright petals and scent",
+        "No petals and no nectar"
+      ],
+      "answerIndex": 2,
+      "explanation": "They attract insects, which carry sticky pollen.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-743",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 2,
+      "question": "Which conditions do most seeds need to germinate?",
+      "options": [
+        "Water, oxygen and a suitable temperature",
+        "Carbon dioxide and light",
+        "Only soil",
+        "Light, soil and wind"
+      ],
+      "answerIndex": 0,
+      "explanation": "Many seeds germinate in the dark because they have their own food store.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-744",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 2,
+      "question": "What does asexual reproduction produce?",
+      "options": [
+        "Offspring from two parents",
+        "Genetically identical offspring",
+        "Gametes",
+        "Offspring that are all different"
+      ],
+      "answerIndex": 1,
+      "explanation": "Only one parent is needed. Ginger and potatoes can reproduce in this way.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-745",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 3,
+      "question": "How does the pollen nucleus reach the ovule?",
+      "options": [
+        "Through the xylem",
+        "Through a pollen tube",
+        "It is carried by an insect",
+        "It is blown by the wind into the ovary"
+      ],
+      "answerIndex": 1,
+      "explanation": "The tube grows down from the stigma to the ovule.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-746",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 3,
+      "question": "What does the ovule become after fertilisation?",
+      "options": [
+        "A root",
+        "A petal",
+        "A fruit",
+        "A seed"
+      ],
+      "answerIndex": 3,
+      "explanation": "The ovary becomes the fruit.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-747",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE plant reproduction: flowers, pollination and seeds",
+      "difficulty": 3,
+      "question": "What is one advantage of cross-pollination?",
+      "options": [
+        "It gives more genetic variation",
+        "It needs only one plant",
+        "It needs no pollen",
+        "It always produces identical plants"
+      ],
+      "answerIndex": 0,
+      "explanation": "Variation helps a species survive if conditions change.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-748",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 2,
+      "question": "Where are sperm made?",
+      "options": [
+        "Bladder",
+        "Testes",
+        "Prostate gland",
+        "Urethra"
+      ],
+      "answerIndex": 1,
+      "explanation": "The testes also produce the hormone testosterone.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-749",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 2,
+      "question": "Where are eggs released from?",
+      "options": [
+        "Cervix",
+        "Uterus",
+        "Placenta",
+        "Ovaries"
+      ],
+      "answerIndex": 3,
+      "explanation": "An egg is usually released about every 28 days. This is ovulation.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-750",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 2,
+      "question": "Where does fertilisation usually take place?",
+      "options": [
+        "Oviduct",
+        "Cervix",
+        "Uterus",
+        "Ovary"
+      ],
+      "answerIndex": 0,
+      "explanation": "The embryo then moves to the uterus and implants in its lining.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-751",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 2,
+      "question": "Which hormone causes changes in girls at puberty?",
+      "options": [
+        "Testosterone",
+        "Insulin",
+        "Oestrogen",
+        "Adrenaline"
+      ],
+      "answerIndex": 2,
+      "explanation": "Testosterone causes the changes in boys.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-752",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 3,
+      "question": "What does the placenta do?",
+      "options": [
+        "Exchanges substances between the blood of mother and fetus",
+        "Mixes the blood of mother and fetus",
+        "Makes the egg",
+        "Protects the fetus from sound"
+      ],
+      "answerIndex": 0,
+      "explanation": "Oxygen and nutrients pass to the fetus, and wastes pass to the mother.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-753",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 2,
+      "question": "What does the amniotic fluid do?",
+      "options": [
+        "Gives the fetus oxygen",
+        "Carries waste to the mother's heart",
+        "Protects the fetus from bumps",
+        "Feeds the fetus"
+      ],
+      "answerIndex": 2,
+      "explanation": "The fluid is held in the amniotic sac.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-754",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 3,
+      "question": "What happens during menstruation?",
+      "options": [
+        "The placenta forms",
+        "The ovaries stop growing",
+        "An egg is fertilised",
+        "The lining of the uterus breaks down"
+      ],
+      "answerIndex": 3,
+      "explanation": "It happens when no embryo has implanted, and is a normal part of the cycle.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-755",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human reproduction: puberty, the placenta and hormones",
+      "difficulty": 3,
+      "question": "How many chromosomes are in a human sperm or egg?",
+      "options": [
+        "2",
+        "23",
+        "92",
+        "46"
+      ],
+      "answerIndex": 1,
+      "explanation": "After fertilisation the zygote has 23 + 23 = 46.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-756",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 2,
+      "question": "What is an allele?",
+      "options": [
+        "A type of cell",
+        "A sex cell",
+        "A whole chromosome",
+        "A version of a gene"
+      ],
+      "answerIndex": 3,
+      "explanation": "For example, a gene for flower colour may have a red allele and a white allele.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-757",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 2,
+      "question": "What does 'heterozygous' mean?",
+      "options": [
+        "Having no alleles",
+        "Having two identical alleles",
+        "Having two different alleles of a gene",
+        "Having one chromosome"
+      ],
+      "answerIndex": 2,
+      "explanation": "Bb is heterozygous. BB and bb are homozygous.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-758",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 2,
+      "question": "What does a recessive allele need to show its effect?",
+      "options": [
+        "A dominant allele beside it",
+        "A Y chromosome",
+        "Two copies of it",
+        "One copy of it"
+      ],
+      "answerIndex": 2,
+      "explanation": "A dominant allele shows even with only one copy.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-759",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 3,
+      "question": "Two Bb parents have offspring. What fraction is expected to be bb?",
+      "options": [
+        "1/4",
+        "1/2",
+        "0",
+        "3/4"
+      ],
+      "answerIndex": 0,
+      "explanation": "The cross gives BB, Bb, Bb and bb.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-760",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 3,
+      "question": "A Tt plant is crossed with a tt plant. T (tall) is dominant. What percentage is expected to be tall?",
+      "options": [
+        "75%",
+        "50%",
+        "25%",
+        "100%"
+      ],
+      "answerIndex": 1,
+      "explanation": "The cross gives Tt, Tt, tt and tt. Half are Tt, so half are tall.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-761",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 2,
+      "question": "What does mitosis produce?",
+      "options": [
+        "Two gametes",
+        "Four different cells",
+        "One larger cell",
+        "Two genetically identical cells"
+      ],
+      "answerIndex": 3,
+      "explanation": "Mitosis is used for growth, repair and asexual reproduction.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-762",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 3,
+      "question": "What does meiosis produce?",
+      "options": [
+        "Cells with twice the number of chromosomes",
+        "Cells with half the number of chromosomes",
+        "Cells with no chromosomes",
+        "Identical body cells"
+      ],
+      "answerIndex": 1,
+      "explanation": "Meiosis makes gametes, and all of them are genetically different.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-763",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE inheritance: alleles, crosses, mitosis and meiosis",
+      "difficulty": 3,
+      "question": "What does the order of bases in a gene decide?",
+      "options": [
+        "The order of amino acids in a protein",
+        "The amount of water in a cell",
+        "The size of the nucleus",
+        "The number of cells"
+      ],
+      "answerIndex": 0,
+      "explanation": "The shape of the protein depends on its order of amino acids.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-764",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE variation and selection: mutation, adaptation and resistance",
+      "difficulty": 2,
+      "question": "Which is an example of continuous variation?",
+      "options": [
+        "Sex chromosomes",
+        "Blood group",
+        "Height",
+        "Being able to roll your tongue"
+      ],
+      "answerIndex": 2,
+      "explanation": "Continuous variation has a full range of values with no clear groups.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-765",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE variation and selection: mutation, adaptation and resistance",
+      "difficulty": 2,
+      "question": "What is a mutation?",
+      "options": [
+        "A change in diet",
+        "A type of cell division",
+        "A change of habitat",
+        "A change in DNA"
+      ],
+      "answerIndex": 3,
+      "explanation": "Mutations can create new alleles. Radiation and some chemicals increase their rate.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-766",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE variation and selection: mutation, adaptation and resistance",
+      "difficulty": 2,
+      "question": "How is a cactus adapted to the desert?",
+      "options": [
+        "Its leaves are spines, which lose little water",
+        "It grows only at night",
+        "It has no roots",
+        "It has large, thin leaves"
+      ],
+      "answerIndex": 0,
+      "explanation": "It also stores water in its thick stem.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-767",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE variation and selection: mutation, adaptation and resistance",
+      "difficulty": 2,
+      "question": "What is artificial selection?",
+      "options": [
+        "Animals choose their food",
+        "Nature chooses the best adapted individuals",
+        "People choose which animals or plants to breed",
+        "Plants grow in plastic pots"
+      ],
+      "answerIndex": 2,
+      "explanation": "Farmers use it to get cows with more milk or rice with more grain.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-768",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE variation and selection: mutation, adaptation and resistance",
+      "difficulty": 3,
+      "question": "How do bacteria become resistant to an antibiotic?",
+      "options": [
+        "All bacteria learn to avoid the drug",
+        "Bacteria with a resistance mutation survive and multiply",
+        "The antibiotic feeds the bacteria",
+        "People become resistant"
+      ],
+      "answerIndex": 1,
+      "explanation": "This is natural selection. It is one reason to use antibiotics only when needed.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-769",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE variation and selection: mutation, adaptation and resistance",
+      "difficulty": 3,
+      "question": "Which feature helps a water lily, a plant that lives in water?",
+      "options": [
+        "Spines instead of leaves",
+        "Stomata on the upper surface of its leaves",
+        "A very thick waxy layer under the leaf",
+        "Stomata only on the lower surface"
+      ],
+      "answerIndex": 1,
+      "explanation": "The lower surface touches the water, so gases are exchanged at the top.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-770",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy and cycles: pyramids, carbon and nitrogen",
+      "difficulty": 2,
+      "question": "What is a trophic level?",
+      "options": [
+        "The height of a tree",
+        "The depth of a lake",
+        "The age of an animal",
+        "The position of an organism in a food chain"
+      ],
+      "answerIndex": 3,
+      "explanation": "Producers are at the first level.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-771",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy and cycles: pyramids, carbon and nitrogen",
+      "difficulty": 3,
+      "question": "Why do most food chains have fewer than five trophic levels?",
+      "options": [
+        "Too little energy is left at the higher levels",
+        "The animals run out of space",
+        "Plants make too much energy",
+        "Large animals do not eat meat"
+      ],
+      "answerIndex": 0,
+      "explanation": "Energy is lost by respiration, movement and waste at each level.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-772",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy and cycles: pyramids, carbon and nitrogen",
+      "difficulty": 3,
+      "question": "Grass holds 20 000 kJ. 10% passes to rabbits and 10% of that passes to foxes. How much energy reaches the foxes?",
+      "options": [
+        "20 kJ",
+        "4 000 kJ",
+        "200 kJ",
+        "2 000 kJ"
+      ],
+      "answerIndex": 2,
+      "explanation": "20 000 × 0.1 = 2 000, and 2 000 × 0.1 = 200 kJ.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-773",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy and cycles: pyramids, carbon and nitrogen",
+      "difficulty": 2,
+      "question": "Which process removes carbon dioxide from the air?",
+      "options": [
+        "Respiration",
+        "Combustion",
+        "Photosynthesis",
+        "Decomposition"
+      ],
+      "answerIndex": 2,
+      "explanation": "The other three release carbon dioxide.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-774",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy and cycles: pyramids, carbon and nitrogen",
+      "difficulty": 3,
+      "question": "What do nitrogen-fixing bacteria do?",
+      "options": [
+        "Make carbon dioxide",
+        "Change nitrogen gas into compounds that plants can use",
+        "Break down starch",
+        "Change nitrates into nitrogen gas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Many live in the roots of beans and other legumes.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-775",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy and cycles: pyramids, carbon and nitrogen",
+      "difficulty": 2,
+      "question": "What is a population?",
+      "options": [
+        "All the members of one species in an area at the same time",
+        "All the plants on Earth",
+        "One family of animals",
+        "All the species in an area"
+      ],
+      "answerIndex": 0,
+      "explanation": "All the populations in an ecosystem make up a community.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-776",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy and cycles: pyramids, carbon and nitrogen",
+      "difficulty": 2,
+      "question": "Which factor can limit the growth of a population?",
+      "options": [
+        "Lack of food",
+        "Fewer predators",
+        "More space",
+        "Fewer diseases"
+      ],
+      "answerIndex": 0,
+      "explanation": "Predation and disease can also limit it.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-777",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 2,
+      "question": "What is a monoculture?",
+      "options": [
+        "A forest with many trees",
+        "A farm with many crops",
+        "A single animal in a zoo",
+        "A large area with only one crop"
+      ],
+      "answerIndex": 3,
+      "explanation": "It gives a high yield, but pests spread easily and biodiversity is low.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-778",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 2,
+      "question": "What is biodiversity?",
+      "options": [
+        "The number of people in a city",
+        "The amount of rain in a year",
+        "The size of the largest animal",
+        "The number of different species in an area"
+      ],
+      "answerIndex": 3,
+      "explanation": "Tropical rainforests have a very high biodiversity.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-779",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 2,
+      "question": "Which is an effect of cutting down forests?",
+      "options": [
+        "More habitats",
+        "More soil erosion",
+        "Less carbon dioxide in the air",
+        "Fewer floods"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tree roots hold the soil, and trees absorb carbon dioxide.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-780",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 3,
+      "question": "Fertiliser washes into a lake. What happens first?",
+      "options": [
+        "All bacteria die",
+        "Algae grow quickly",
+        "The water freezes",
+        "Fish grow larger"
+      ],
+      "answerIndex": 1,
+      "explanation": "The algae block the light. Later, bacteria decompose the dead plants and use up the oxygen.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-781",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 2,
+      "question": "Which two gases add most to the enhanced greenhouse effect?",
+      "options": [
+        "Oxygen and nitrogen",
+        "Helium and argon",
+        "Hydrogen and neon",
+        "Carbon dioxide and methane"
+      ],
+      "answerIndex": 3,
+      "explanation": "Cattle and rice fields release methane.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-782",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 2,
+      "question": "How can fish stocks be protected?",
+      "options": [
+        "Use fishing quotas",
+        "Fish all year without limits",
+        "Use nets with smaller holes",
+        "Catch more young fish"
+      ],
+      "answerIndex": 0,
+      "explanation": "Quotas limit the catch. Larger holes in nets let young fish escape.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-783",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 2,
+      "question": "What is captive breeding used for?",
+      "options": [
+        "To teach animals to live only in cages",
+        "To increase the number of an endangered species",
+        "To produce more pollution",
+        "To make animals extinct"
+      ],
+      "answerIndex": 1,
+      "explanation": "Some of the animals can later be released into the wild.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-784",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE human impact: farming, pollution and conservation",
+      "difficulty": 2,
+      "question": "What is a sustainable resource?",
+      "options": [
+        "One that is always free",
+        "One that is found only underground",
+        "One that is produced as fast as it is used",
+        "One that will run out soon"
+      ],
+      "answerIndex": 2,
+      "explanation": "Forests are sustainable if new trees replace those that are cut.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-785",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 2,
+      "question": "Why are bacteria useful in biotechnology?",
+      "options": [
+        "They reproduce quickly and can make complex molecules",
+        "They have the same cells as humans",
+        "They never need food",
+        "They are large and easy to see"
+      ],
+      "answerIndex": 0,
+      "explanation": "Bacteria also have plasmids, which are easy to modify.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-786",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 2,
+      "question": "What does yeast produce for biofuel?",
+      "options": [
+        "Glucose",
+        "Methane",
+        "Oxygen",
+        "Ethanol"
+      ],
+      "answerIndex": 3,
+      "explanation": "Yeast makes ethanol by anaerobic respiration of sugar.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-787",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 2,
+      "question": "Why do some washing powders contain enzymes?",
+      "options": [
+        "To change the colour of clothes",
+        "To make water boil",
+        "To break down food stains",
+        "To make clothes smell nice"
+      ],
+      "answerIndex": 2,
+      "explanation": "Proteases remove protein stains and lipases remove fat stains.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-788",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 2,
+      "question": "What does pectinase do in making fruit juice?",
+      "options": [
+        "Makes the juice cold",
+        "Adds sugar",
+        "Helps to release more juice from the fruit",
+        "Adds vitamin C"
+      ],
+      "answerIndex": 2,
+      "explanation": "It breaks down pectin, which holds the plant cells together.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-789",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 2,
+      "question": "What is genetic modification?",
+      "options": [
+        "Choosing the largest seeds",
+        "Feeding an animal more protein",
+        "Growing plants in a greenhouse",
+        "Changing an organism's DNA by removing, changing or adding genes"
+      ],
+      "answerIndex": 3,
+      "explanation": "For example, a gene from another species may be added.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-790",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 2,
+      "question": "Which medicine do modified bacteria make for people with diabetes?",
+      "options": [
+        "Aspirin",
+        "Penicillin",
+        "Vitamin C",
+        "Insulin"
+      ],
+      "answerIndex": 3,
+      "explanation": "The human gene for insulin is put into the bacteria.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-791",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 3,
+      "question": "Which tool cuts DNA at a specific place?",
+      "options": [
+        "Insulin",
+        "A restriction enzyme",
+        "DNA ligase",
+        "Lipase"
+      ],
+      "answerIndex": 1,
+      "explanation": "DNA ligase then joins the pieces together.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-792",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 3,
+      "question": "Which is a possible advantage of a GM crop that resists insects?",
+      "options": [
+        "Farmers can use less insecticide",
+        "It makes insects grow faster",
+        "It never needs sunlight",
+        "It needs no water"
+      ],
+      "answerIndex": 0,
+      "explanation": "A possible concern is that it may affect other species.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-793",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE biotechnology and genetic modification: yeast, enzymes and GM crops",
+      "difficulty": 3,
+      "question": "Why must a fermenter be cooled?",
+      "options": [
+        "Oxygen makes it freeze",
+        "The steel is too heavy",
+        "Respiration of the microorganisms releases heat",
+        "Cooling kills all the microorganisms"
+      ],
+      "answerIndex": 2,
+      "explanation": "High temperatures would denature the enzymes.",
+      "status": "hidden"
     }
   ]
 }

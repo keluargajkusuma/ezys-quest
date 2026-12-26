@@ -65,13 +65,17 @@ test('daily bonus needs 2 quizzes and an approved challenge on the same day', ()
   assert.deepEqual(legacyBonusDays(s), ['2026-12-10']);
 });
 
-test('streak survives until the end of today', () => {
+test('streak counts weekends in a row and survives until the end of the running week', () => {
   const s = base();
-  for (const d of ['2026-12-12', '2026-12-13', '2026-12-14']) {
-    s.attempts.push({ id: d, childId: 'k', subject: 'M', topic: 't', correct: 1, total: 1, xp: 0, coins: 0, createdAt: at(d) });
-  }
-  assert.equal(streak(s, new Date('2026-12-15T08:00:00')), 3);
-  assert.equal(streak(s, new Date('2026-12-16T08:00:00')), 0);
+  const play = (d: string) => s.attempts.push({ id: d, childId: 'k', subject: 'M', topic: 't', correct: 1, total: 1, xp: 0, coins: 0, createdAt: at(d) });
+  // Saturday and Sunday of one weekend, then only a Sunday, then only a Saturday.
+  for (const d of ['2027-01-09', '2027-01-10', '2027-01-17', '2027-01-23']) play(d);
+  assert.equal(streak(s, new Date('2027-01-23T20:00:00')), 3);
+  assert.equal(streak(s, new Date('2027-01-31T23:00:00')), 3);
+  assert.equal(streak(s, new Date('2027-02-01T08:00:00')), 0);
+  // A holiday in the week counts for that week.
+  play('2027-01-27');
+  assert.equal(streak(s, new Date('2027-02-01T08:00:00')), 4);
 });
 
 test('purchases cost coins, and a skill boosts activity only from the day it was unlocked', () => {
@@ -102,16 +106,20 @@ test('skills level up with training points plus a paid level, and get rusty when
   st = skillState(s, 'eagle', day7);
   assert.equal(st.level, 2);
   assert.equal(st.rusty, false);
-  // Five idle days: rust starts on day 3 and takes 10% (at least 5) a day.
-  st = skillState(s, 'eagle', new Date('2026-12-12T20:00:00'));
+  // A normal week without the phone costs nothing.
+  st = skillState(s, 'eagle', new Date('2026-12-14T20:00:00'));
+  assert.equal(st.rusty, false);
+  assert.equal(st.points, 63);
+  // Ten idle days: rust starts on day 8 and takes 10% (at least 5) a day.
+  st = skillState(s, 'eagle', new Date('2026-12-17T20:00:00'));
   assert.equal(st.rusty, true);
   assert.equal(st.points, 63 - 7 - 6 - 5);
   assert.equal(st.level, 1);
   assert.equal(st.paidLevel, 2);
   // Training again brings it back without paying twice.
-  s.attempts.push({ id: 'z', childId: 'k', subject: 'Science', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-13') });
-  s.attempts.push({ id: 'z2', childId: 'k', subject: 'Science', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-13') });
-  st = skillState(s, 'eagle', new Date('2026-12-13T20:00:00'));
+  s.attempts.push({ id: 'z', childId: 'k', subject: 'Science', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-18') });
+  s.attempts.push({ id: 'z2', childId: 'k', subject: 'Science', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-18') });
+  st = skillState(s, 'eagle', new Date('2026-12-18T20:00:00'));
   assert.equal(st.level, 2);
   assert.equal(st.rusty, false);
 });
@@ -125,15 +133,18 @@ test('starter gear is owned and battles use the best gear owned', () => {
   assert.deepEqual(battleStats(s.purchases), { atk: 1, def: 10 });
 });
 
-test('streak guard covers one missed day', () => {
+test('streak guard covers one missed weekend per window', () => {
   const s = base();
-  for (const d of ['2026-12-10', '2026-12-11', '2026-12-13', '2026-12-14']) {
-    s.attempts.push({ id: d, childId: 'k', subject: 'M', topic: 't', correct: 1, total: 1, xp: 0, coins: 0, createdAt: at(d) });
-  }
-  const now = new Date('2026-12-14T20:00:00');
+  const play = (d: string) => s.attempts.push({ id: d, childId: 'k', subject: 'M', topic: 't', correct: 1, total: 1, xp: 0, coins: 0, createdAt: at(d) });
+  // The weekend of 16 January is missed.
+  for (const d of ['2027-01-02', '2027-01-09', '2027-01-23', '2027-01-30']) play(d);
+  const now = new Date('2027-01-30T20:00:00');
   assert.equal(streak(s, now), 2);
-  s.purchases.push({ id: 'p', itemId: 'skill-guard', price: 120, createdAt: at('2026-12-09') });
+  s.purchases.push({ id: 'p', itemId: 'skill-guard', price: 120, createdAt: at('2027-01-02') });
   assert.equal(streak(s, now), 4);
+  // Level 1 forgives one in six, so a second miss two weekends later still breaks it.
+  play('2027-02-13');
+  assert.equal(streak(s, new Date('2027-02-13T20:00:00')), 3);
 });
 
 test('monthly boss: right answers and challenges hit it, unfinished weekly quests hit back, and a win pays a chest', () => {
@@ -204,21 +215,24 @@ test('boss grows with gear: more HP for ATK, harder hit-back for DEF, but gear s
   assert.ok(back[0].dmg < 6 * 15);
 });
 
-test('reminders: 16:00 while weekly quests are left, a Sunday evening boss call, then the next afternoons', () => {
+test('reminders: only Saturday and Sunday, at 16:00 for two weekends ahead, plus a Sunday evening boss call', () => {
   const s = base();
   // Thursday 31 December.
   let plan = reminderPlan(s, new Date('2026-12-31T10:00:00'));
-  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[31, 16], [1, 16], [2, 16], [3, 16]]);
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[2, 16], [3, 16], [9, 16], [10, 16]]);
+  // Saturday: today's reminder names what is left.
+  plan = reminderPlan(s, new Date('2027-01-16T10:00:00'));
+  assert.deepEqual(plan.map((p) => p.when.getDate()), [16, 17, 23, 24, 30]);
   assert.match(plan[0].title, /6 weekly quests left/);
   // Sunday adds the 19:30 last call.
   plan = reminderPlan(s, new Date('2027-01-17T17:00:00'));
-  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[17, 19], [18, 16], [19, 16], [20, 16]]);
-  // With the week done on Sunday morning, nothing until Monday.
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[17, 19], [23, 16], [24, 16], [30, 16], [31, 16]]);
+  // With the week done on Sunday morning, nothing until next Saturday.
   for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push({ ...wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2027-01-12', 8 + st)), questWeek: '2027-01-11' });
   for (let i = 0; i < 5; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2027-01-13', 8 + i) });
   s.braceDays = ['2027-01-16'];
   plan = reminderPlan(s, new Date('2027-01-17T10:00:00'));
-  assert.deepEqual(plan.map((p) => p.when.getDate()), [18, 19, 20]);
+  assert.deepEqual(plan.map((p) => p.when.getDate()), [23, 24, 30, 31]);
 });
 
 test('badges: progress counts up and earned badges show as earned', () => {
@@ -402,6 +416,6 @@ test('the real game: on 1 January everything from the trial stops counting, and 
 test('reminders: the boss call waits for the Sunday the first quest ends', () => {
   const s = base();
   const hours = (d: string) => reminderPlan(s, new Date(d)).map((p) => [p.when.getDate(), p.when.getHours()]);
-  assert.deepEqual(hours('2027-01-03T17:00:00')[0], [4, 16]);
+  assert.deepEqual(hours('2027-01-03T17:00:00')[0], [9, 16]);
   assert.deepEqual(hours('2027-01-10T17:00:00')[0], [10, 19]);
 });

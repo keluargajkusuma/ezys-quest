@@ -13,7 +13,7 @@ export async function scheduleReminders(s: Snapshot, now = new Date()): Promise<
   if (Platform.OS === 'web' || s.role !== 'child') return;
   try {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
-      name: 'Daily quest reminders',
+      name: 'Weekend quest reminders',
       importance: AndroidImportance.DEFAULT,
     });
     let { status } = await Notifications.getPermissionsAsync();

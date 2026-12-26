@@ -1,7 +1,7 @@
 // Game rules: pure functions only, so they can be unit tested with plain Node.
 import type { Challenge, Snapshot } from './types';
-import { GUARD_WINDOW_DAYS, STARTER_IDS } from './items.ts';
-import { dayKey, shiftDay } from './days.ts';
+import { GUARD_WINDOW_WEEKENDS, STARTER_IDS } from './items.ts';
+import { dayKey, shiftDay, weekStart } from './days.ts';
 import { allBattles } from './boss.ts';
 import { boostOn, skillLevels, skillState, type SkillLevels } from './skills.ts';
 import { BRACE_COINS, BRACE_XP, braceWeeks, FITNESS_COINS, paidSessionIds, perfectWeeks, QUEST_SUBJECTS, WEEK_BONUS_COINS, WEEK_BONUS_XP, WEEKLY_START } from './weekly.ts';
@@ -41,29 +41,31 @@ export function rankTitle(level: number): string {
   return 'Rookie';
 }
 
-
-
+/**
+ * Weekends in a row that Ezy played. A quiz or a fitness challenge on any day of the week (Monday to Sunday)
+ * counts for that week's weekend, and the running week cannot break the streak before it ends.
+ */
 export function streak(s: Pick<Snapshot, 'attempts' | 'submissions'> & Partial<Pick<Snapshot, 'purchases'>>, now = new Date()): number {
   const guard = s.purchases ? skillState({ attempts: s.attempts, submissions: s.submissions, purchases: s.purchases }, 'guard', now) : null;
   const active = new Set([
-    ...s.attempts.map((a) => dayKey(a.createdAt)),
-    ...s.submissions.filter((x) => x.status !== 'rejected').map((x) => dayKey(x.createdAt)),
+    ...s.attempts.map((a) => weekStart(dayKey(a.createdAt))),
+    ...s.submissions.filter((x) => x.status !== 'rejected').map((x) => weekStart(dayKey(x.createdAt))),
   ]);
-  let day = dayKey(now);
-  if (!active.has(day)) day = shiftDay(day, -1); // today not done yet keeps yesterday's streak alive
-  // Streak Guard: one missed day inside each window of days does not break the streak.
+  let week = weekStart(dayKey(now));
+  if (!active.has(week)) week = shiftDay(week, -7);
+  // Streak Guard: one missed weekend inside each window of weekends does not break the streak.
   let n = 0;
   let lastSkip = -Infinity;
   for (;;) {
-    const lv = guard?.levelOn(day) ?? 0;
-    if (active.has(day)) {
+    const lv = guard?.levelOn(week) ?? 0;
+    if (active.has(week)) {
       n += 1;
-    } else if (lv > 0 && n > 0 && n - lastSkip >= GUARD_WINDOW_DAYS[lv - 1] && active.has(shiftDay(day, -1))) {
+    } else if (lv > 0 && n > 0 && n - lastSkip >= GUARD_WINDOW_WEEKENDS[lv - 1] && active.has(shiftDay(week, -7))) {
       lastSkip = n;
     } else {
       break;
     }
-    day = shiftDay(day, -1);
+    week = shiftDay(week, -7);
   }
   return n;
 }
@@ -92,6 +94,7 @@ export interface Stats {
   level: number;
   xpInLevel: number;
   title: string;
+  /** Weekends in a row. */
   streak: number;
 }
 

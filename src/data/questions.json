@@ -17699,7 +17699,7 @@
       "id": "SCI-472",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
       "difficulty": 2,
       "question": "What is the wavelength of a wave?",
       "options": [
@@ -17710,13 +17710,13 @@
       ],
       "answerIndex": 2,
       "explanation": "It is measured in metres.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-473",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
       "difficulty": 2,
       "question": "Which equation gives the speed of a wave?",
       "options": [
@@ -17727,13 +17727,13 @@
       ],
       "answerIndex": 0,
       "explanation": "In symbols: v = fλ.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-474",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
       "difficulty": 2,
       "question": "A wave has a frequency of 5 Hz and a wavelength of 3 m. What is its speed?",
       "options": [
@@ -17744,13 +17744,13 @@
       ],
       "answerIndex": 2,
       "explanation": "v = 5 × 3 = 15 m/s.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-475",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
       "difficulty": 3,
       "question": "Sound travels at 340 m/s. What is the wavelength of a 170 Hz sound?",
       "options": [
@@ -17761,13 +17761,13 @@
       ],
       "answerIndex": 2,
       "explanation": "Wavelength = speed ÷ frequency = 340 ÷ 170 = 2 m.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-476",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
       "difficulty": 2,
       "question": "Which of these is a longitudinal wave?",
       "options": [
@@ -17778,13 +17778,13 @@
       ],
       "answerIndex": 0,
       "explanation": "In a longitudinal wave, the particles vibrate along the direction of travel.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-477",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
       "difficulty": 3,
       "question": "What is diffraction?",
       "options": [
@@ -17795,13 +17795,13 @@
       ],
       "answerIndex": 3,
       "explanation": "It is greatest when the gap is about the same size as the wavelength.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-478",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "IGCSE light: critical angle, total internal reflection and lenses",
       "difficulty": 3,
       "question": "What is the critical angle?",
       "options": [
@@ -17818,7 +17818,7 @@
       "id": "SCI-479",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "IGCSE light: critical angle, total internal reflection and lenses",
       "difficulty": 3,
       "question": "When does total internal reflection happen?",
       "options": [
@@ -17835,7 +17835,7 @@
       "id": "SCI-480",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "IGCSE light: critical angle, total internal reflection and lenses",
       "difficulty": 2,
       "question": "Which device uses total internal reflection?",
       "options": [
@@ -17852,7 +17852,7 @@
       "id": "SCI-481",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "IGCSE light: critical angle, total internal reflection and lenses",
       "difficulty": 2,
       "question": "What does a converging lens do to parallel rays?",
       "options": [
@@ -17869,7 +17869,7 @@
       "id": "SCI-482",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "topic": "IGCSE light: critical angle, total internal reflection and lenses",
       "difficulty": 3,
       "question": "Which lens corrects short sight?",
       "options": [
@@ -17886,7 +17886,7 @@
       "id": "SCI-483",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 2,
       "question": "Which electromagnetic wave has the longest wavelength?",
       "options": [
@@ -17897,13 +17897,13 @@
       ],
       "answerIndex": 0,
       "explanation": "The order is radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-484",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 2,
       "question": "Which electromagnetic wave has the highest frequency?",
       "options": [
@@ -17914,13 +17914,13 @@
       ],
       "answerIndex": 1,
       "explanation": "The shortest wavelength has the highest frequency.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-485",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 2,
       "question": "What do all electromagnetic waves have in common?",
       "options": [
@@ -17931,13 +17931,13 @@
       ],
       "answerIndex": 2,
       "explanation": "The speed is 3 × 10^8 m/s.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-486",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 2,
       "question": "Which waves carry signals to and from satellites?",
       "options": [
@@ -17948,13 +17948,13 @@
       ],
       "answerIndex": 2,
       "explanation": "Microwaves can pass through the atmosphere.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-487",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 2,
       "question": "Which wave does a TV remote control usually use?",
       "options": [
@@ -17965,13 +17965,13 @@
       ],
       "answerIndex": 0,
       "explanation": "Infrared is also given out by all warm objects.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-488",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 2,
       "question": "What damage can too much ultraviolet light cause?",
       "options": [
@@ -17982,13 +17982,13 @@
       ],
       "answerIndex": 3,
       "explanation": "Sun cream and clothes reduce the risk.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-489",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 2,
       "question": "Why are X-rays used to look at bones?",
       "options": [
@@ -17999,13 +17999,13 @@
       ],
       "answerIndex": 1,
       "explanation": "Bones appear white on the image.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-490",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 3,
       "question": "A radio wave travels at 3 × 10^8 m/s and has a wavelength of 3 m. What is its frequency?",
       "options": [
@@ -18016,13 +18016,13 @@
       ],
       "answerIndex": 1,
       "explanation": "f = v ÷ λ = 3 × 10^8 ÷ 3 = 1 × 10^8 Hz.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-491",
       "subject": "Science",
       "stage": 8,
-      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
       "difficulty": 3,
       "question": "What is an advantage of digital signals over analogue signals?",
       "options": [
@@ -18033,7 +18033,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A digital signal has only two values, so it can be made clean again.",
-      "status": "hidden"
+      "status": "draft"
     },
     {
       "id": "SCI-492",
@@ -18833,6 +18833,159 @@
       "answerIndex": 1,
       "explanation": "The four planets nearest the Sun are small and rocky.",
       "status": "hidden"
+    },
+    {
+      "id": "SCI-539",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
+      "difficulty": 1,
+      "question": "What do waves transfer from one place to another?",
+      "options": [
+        "Water",
+        "Energy",
+        "Matter",
+        "Electrons"
+      ],
+      "answerIndex": 1,
+      "explanation": "A wave carries energy without carrying the material along with it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-540",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
+      "difficulty": 2,
+      "question": "What is the amplitude of a wave?",
+      "options": [
+        "The distance between two crests",
+        "The time for one wave to pass",
+        "The greatest distance from the rest position",
+        "The number of waves each second"
+      ],
+      "answerIndex": 2,
+      "explanation": "On a drawing, it is the height from the middle line to a crest.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-541",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
+      "difficulty": 2,
+      "question": "Which of these is a transverse wave?",
+      "options": [
+        "A push wave along a slinky spring",
+        "Ultrasound",
+        "Sound in air",
+        "Light"
+      ],
+      "answerIndex": 3,
+      "explanation": "In a transverse wave, the vibration is at right angles to the direction of travel.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-542",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
+      "difficulty": 2,
+      "question": "12 waves pass a buoy in 4 seconds. What is their frequency?",
+      "options": [
+        "3 Hz",
+        "48 Hz",
+        "0.33 Hz",
+        "8 Hz"
+      ],
+      "answerIndex": 0,
+      "explanation": "Frequency = number of waves ÷ time = 12 ÷ 4 = 3 Hz.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-543",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
+      "difficulty": 3,
+      "question": "A water wave moves at 6 m/s and has a wavelength of 1.5 m. What is its frequency?",
+      "options": [
+        "7.5 Hz",
+        "4 Hz",
+        "0.25 Hz",
+        "9 Hz"
+      ],
+      "answerIndex": 1,
+      "explanation": "f = v ÷ λ = 6 ÷ 1.5 = 4 Hz.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-544",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Waves: speed, frequency, wavelength and diffraction",
+      "difficulty": 3,
+      "question": "Water waves move from deep water into shallow water. What happens?",
+      "options": [
+        "They stop at the boundary",
+        "Their frequency doubles",
+        "They slow down and their wavelength gets shorter",
+        "They speed up and their wavelength gets longer"
+      ],
+      "answerIndex": 2,
+      "explanation": "The frequency stays the same, so a lower speed gives a shorter wavelength. This is refraction.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-545",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "Which list goes from longest to shortest wavelength?",
+      "options": [
+        "Infrared, radio, gamma, ultraviolet",
+        "Gamma, ultraviolet, infrared, radio",
+        "Ultraviolet, radio, gamma, infrared",
+        "Radio, infrared, ultraviolet, gamma"
+      ],
+      "answerIndex": 3,
+      "explanation": "The full order is radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-546",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "Why are gamma rays used to sterilise medical equipment?",
+      "options": [
+        "They kill bacteria",
+        "They cool the equipment",
+        "They make metal shiny",
+        "They are easy to see"
+      ],
+      "answerIndex": 0,
+      "explanation": "Gamma rays carry a lot of energy, which damages living cells.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-547",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "What can strong infrared radiation do to your skin?",
+      "options": [
+        "Freeze it",
+        "Burn it",
+        "Nothing at all",
+        "Make it magnetic"
+      ],
+      "answerIndex": 1,
+      "explanation": "Infrared is absorbed by the skin and heats it.",
+      "status": "draft"
     }
   ]
 }

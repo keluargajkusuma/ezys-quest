@@ -3,7 +3,8 @@ import { Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { useApp } from '@/lib/AppContext';
 import { Button, Card, Muted, Screen, s } from '@/components/ui';
-import { Avatar } from '@/components/Icon';
+import { Hero } from '@/components/Hero';
+import { DEFAULT_CHARACTER } from '@/lib/items';
 import { C, F } from '@/lib/theme';
 
 export default function Login() {
@@ -28,10 +29,8 @@ export default function Login() {
 
   return (
     <Screen>
-      <View style={{ alignItems: 'center', gap: 12, marginTop: 40, marginBottom: 12 }}>
-        <View style={{ borderWidth: 2, borderColor: C.cyan, borderRadius: 8, padding: 8, backgroundColor: C.card }}>
-          <Avatar size={88} />
-        </View>
+      <View style={{ alignItems: 'center', gap: 12, marginTop: 16, marginBottom: 12 }}>
+        <Hero c={SPLASH_HERO} mode="full" size={260} animated />
         <Text style={{ fontFamily: F.head, fontSize: 32, color: C.text, letterSpacing: 1 }}>EZY&apos;S QUEST</Text>
         <Muted>Learn, train, level up.</Muted>
       </View>
@@ -72,6 +71,9 @@ export default function Login() {
     </Screen>
   );
 }
+
+/** The front page shows Ezy in the top gear, as something to aim for. */
+const SPLASH_HERO = { ...DEFAULT_CHARACTER, armor: 'armor-dragon', weapon: 'weapon-dragon' };
 
 const input = {
   minHeight: 50, borderRadius: 6, borderWidth: 1, borderColor: C.line, backgroundColor: C.bg,

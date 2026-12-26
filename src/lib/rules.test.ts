@@ -8,6 +8,7 @@ import { battleForWeek, battleStats } from './boss.ts';
 import { reminderPlan } from './reminderPlan.ts';
 import { badges } from './badges.ts';
 import { newCelebrations } from './celebrations.ts';
+import { inLastDays, scoreOf, topicStats, weeklyStats } from './progress.ts';
 
 const base = (): Snapshot => ({
   role: 'child', userName: 'Ezy', childId: 'k', childName: 'Ezy',
@@ -285,4 +286,21 @@ test('review: a wrong answer comes back tomorrow, first in the quiz, until answe
   }
   list = updateReview(list, [{ q: pool[7], right: true }], day2);
   assert.deepEqual(list, []);
+});
+
+test('parent stats: scores by period, topic and week', () => {
+  const now = new Date('2026-12-26T18:00:00'); // a Saturday
+  const quiz = (day: string, topic: string, correct: number, total = 10, hour = 10) =>
+    ({ id: day + topic + hour, childId: 'k', subject: 'Maths', topic, correct, total, xp: 0, coins: 0, createdAt: at(day, hour) });
+  const xs = [quiz('2026-12-26', 'A', 9), quiz('2026-12-20', 'A', 5), quiz('2026-12-19', 'B', 2, 5), quiz('2026-12-07', 'C', 8)];
+  assert.equal(scoreOf([]), null);
+  assert.equal(scoreOf([xs[0], xs[2]]), 73); // 11 of 15 questions, not the mean of 90% and 40%
+  assert.equal(inLastDays(xs, 7, now).length, 2);
+  assert.equal(inLastDays(xs, null, now).length, 4);
+  assert.deepEqual(topicStats(xs).map((t) => [t.topic, t.tries, t.score, t.last]), [['B', 1, 40, 40], ['A', 2, 70, 90], ['C', 1, 80, 80]]);
+  assert.deepEqual(weeklyStats(xs, 3, now), [
+    { start: '2026-12-07', quizzes: 1, score: 80 },
+    { start: '2026-12-14', quizzes: 2, score: 47 },
+    { start: '2026-12-21', quizzes: 1, score: 90 },
+  ]);
 });

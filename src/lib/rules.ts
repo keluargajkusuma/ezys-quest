@@ -139,7 +139,7 @@ export function computeStats(s: Snapshot, now = new Date()): Stats {
   for (const p of s.purchases) coins -= p.price;
   // Pending redemptions reserve coins; rejected ones give them back.
   for (const r of s.redemptions) if (r.status !== 'rejected') coins -= r.price;
-  const level = Math.floor(xp / XP_PER_LEVEL) + 1;
+  const level = Math.floor(xp / XP_PER_LEVEL); // a new hero starts at level 0
   return { xp, coins, level, xpInLevel: xp % XP_PER_LEVEL, title: rankTitle(level), streak: streak(s, now) };
 }
 

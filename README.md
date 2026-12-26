@@ -17,7 +17,7 @@ Ada di `src/lib/rules.ts` (dengan tes di `src/lib/rules.test.ts`):
 - Kuis: 10 XP dan 1 koin per jawaban benar, bonus 20 XP jika skor 80% ke atas.
 - Tantangan fisik: XP dan koin sesuai tantangan, masuk setelah orang tua menyetujui.
 - Bonus harian 50 XP dan 15 koin: 2 kuis dan 1 tantangan fisik yang disetujui di hari yang sama.
-- Level naik setiap 500 XP. Gelar: Pemula (1 sampai 4), Penjelajah (5 sampai 9), Ksatria (10 sampai 14), Legenda (15+).
+- Level mulai dari 0 dan naik setiap 500 XP. Gelar: Pemula (0 sampai 4), Penjelajah (5 sampai 9), Ksatria (10 sampai 14), Legenda (15+).
 - Penukaran hadiah menahan koin sampai disetujui; jika ditolak, koin kembali.
 
 ## Menjalankan

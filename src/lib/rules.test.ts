@@ -39,7 +39,19 @@ test('stats count only approved challenges and reserve coins for pending redempt
   const st = computeStats(s, new Date('2026-12-12T12:00:00'));
   assert.equal(st.xp, 160);
   assert.equal(st.coins, 10 + 15 - 20);
-  assert.equal(st.level, 1);
+  assert.equal(st.level, 0);
+});
+
+test('a new hero starts at level 0 and reaches level 1 at 500 XP', () => {
+  const s = base();
+  const now = new Date('2026-12-26T12:00:00');
+  const fresh = computeStats(s, now);
+  assert.deepEqual([fresh.level, fresh.xp, fresh.coins, fresh.xpInLevel, fresh.title], [0, 0, 0, 0, 'Rookie']);
+  const seen = newCelebrations(s, null, now).seen;
+  for (let i = 0; i < 5; i++) s.attempts.push({ id: `a${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 8, total: 10, xp: 100, coins: 8, createdAt: at('2026-12-26', 8) });
+  const st = computeStats(s, now);
+  assert.deepEqual([st.level, st.xp, st.xpInLevel], [1, 500, 0]);
+  assert.ok(newCelebrations(s, seen, now).show.some((c) => c.kind === 'level' && c.level === 1));
 });
 
 test('daily bonus needs 2 quizzes and an approved challenge on the same day', () => {

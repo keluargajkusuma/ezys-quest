@@ -2,8 +2,9 @@
 // the fight is worked out from the full history every time, so there is nothing extra to store or sync.
 import type { Purchase, Snapshot } from './types';
 import { GEAR_ITEMS } from './items.ts';
-import { dayKey, daysBetween, nextMonth, shiftDay, weekStart } from './days.ts';
-import { QUEST_SUBJECTS, WEEKLY_START, weeklyQuests } from './weekly.ts';
+import { dayKey, daysBetween, nextMonth, shiftDay } from './days.ts';
+import { GAME_START, TRIAL_END } from './season.ts';
+import { QUEST_SUBJECTS, questSpan, questWeek, WEEKLY_START, weeklyQuests } from './weekly.ts';
 import { boostOn, skillLevels, type SkillLevels } from './skills.ts';
 
 export interface Boss {
@@ -105,19 +106,17 @@ export interface Period {
 }
 
 /**
- * Every fight up to `day`: weekly ones before the weekly quests started, then monthly ones.
- * The first monthly fight starts with the weekly quests and runs to the end of the next month;
- * after that each fight is one calendar month.
+ * Every fight up to `day`. In the trial: weekly ones, then one from the start of the weekly quests to the
+ * end of the trial. The real game starts over with the first boss, one per calendar month.
  */
 export function periodsUntil(day: string): Period[] {
   const out: Period[] = [];
-  for (let w = BOSS_START; w < WEEKLY_START && w <= day; w = shiftDay(w, 7)) out.push({ start: w, end: shiftDay(w, 6), kind: 'week' });
-  let start = WEEKLY_START;
-  while (start <= day) {
-    const next = start.endsWith('-01') ? nextMonth(start) : nextMonth(nextMonth(start));
-    out.push({ start, end: shiftDay(next, -1), kind: 'month' });
-    start = next;
+  if (day >= GAME_START) {
+    for (let m = GAME_START; m <= day; m = nextMonth(m)) out.push({ start: m, end: shiftDay(nextMonth(m), -1), kind: 'month' });
+    return out;
   }
+  for (let w = BOSS_START; w < WEEKLY_START && w <= day; w = shiftDay(w, 7)) out.push({ start: w, end: shiftDay(w, 6), kind: 'week' });
+  if (WEEKLY_START <= day) out.push({ start: WEEKLY_START, end: TRIAL_END, kind: 'month' });
   return out;
 }
 
@@ -171,8 +170,8 @@ function fight(s: History, p: Period, index: number, now: Date): Battle {
     }
   } else {
     // The monthly boss strikes at the end of each finished week, once for every weekly quest left unfinished.
-    for (let w = weekStart(p.start); w <= p.end; w = shiftDay(w, 7)) {
-      const sunday = shiftDay(w, 6);
+    for (let w = questWeek(p.start); w <= p.end; w = shiftDay(w, 7)) {
+      const sunday = questSpan(w).end;
       if (sunday < p.start || sunday > p.end || sunday >= today) continue;
       const q = weeklyQuests(s, QUEST_SUBJECTS, now, w);
       const missed = q.total - q.doneCount;

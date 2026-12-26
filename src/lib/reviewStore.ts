@@ -1,7 +1,8 @@
 import { storage } from './storage';
 import type { ReviewItem } from './review';
+import { seasonKey } from './season';
 
-const key = (childId: string) => `ezysquest:review:${childId}`;
+const key = (childId: string) => `ezysquest:review:${childId}${seasonKey()}`;
 
 export function loadReview(childId: string): ReviewItem[] {
   try {

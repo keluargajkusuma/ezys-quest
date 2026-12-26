@@ -1,7 +1,8 @@
 // Weekly quests: every week, 30 questions in each subject (3 stages of 10) and 5 approved
 // fitness sessions. Pure functions, unit tested with Node.
 import type { Question, Snapshot } from './types.ts';
-import { dayKey, shiftDay, weekStart } from './days.ts';
+import { dayKey, daysBetween, shiftDay, weekStart } from './days.ts';
+import { GAME_START, TRIAL_END } from './season.ts';
 
 /** The weekly system starts with this Monday. Days before it keep the old daily rules. */
 export const WEEKLY_START = '2026-12-28';
@@ -15,8 +16,7 @@ export const QUEST_QUESTIONS = STAGE_SIZE * STAGES;
 export const FITNESS_SESSIONS = 5;
 export const FITNESS_COINS = 80;
 export const WEEK_BONUS_COINS = 100;
-/** Special quest: wear the Myobrace every day of the week. Ezy ticks each day on that day itself. */
-export const BRACE_DAYS = 7;
+/** Special quest: wear the Myobrace every day of the quest. Ezy ticks each day on that day itself. */
 export const BRACE_COINS = 60;
 export const BRACE_XP = 70;
 export const WEEK_BONUS_XP = 200;
@@ -48,6 +48,23 @@ export function stageReward(tries: number[], freeRetries = 0, paysCoins = true):
     coins += paysCoins ? stepFor(COIN_STEPS, n) : 0;
   }
   return { xp, coins, firstTry: tries.filter((t) => t === 1).length };
+}
+
+/**
+ * The Monday that names the weekly quest a day belongs to. The real game starts on a Friday, so its first
+ * quest takes in the days before the first Monday (1 to 10 January) instead of being a three-day week.
+ */
+export function questWeek(day: string): string {
+  const week = weekStart(day);
+  return day >= GAME_START && week < GAME_START ? shiftDay(week, 7) : week;
+}
+
+/** First and last day of a weekly quest: Monday to Sunday, except around the start of the real game. */
+export function questSpan(week: string): { start: string; end: string; days: number } {
+  const start = week > GAME_START && shiftDay(week, -7) < GAME_START ? GAME_START : week;
+  const sunday = shiftDay(week, 6);
+  const end = week < GAME_START && sunday >= GAME_START ? TRIAL_END : sunday;
+  return { start, end, days: daysBetween(start, end) + 1 };
 }
 
 /** A repeatable random number source, so every phone builds the same weekly questions. */
@@ -103,20 +120,24 @@ export interface WeeklyQuests {
   subjects: SubjectQuest[];
   /** Fitness sessions this week: approved ones, and ones still waiting for a parent. */
   fitness: { approved: number; pending: number; done: boolean };
-  /** Days this week Ezy wore the Myobrace, and whether today is ticked. */
-  brace: { days: number; today: boolean; done: boolean };
+  /** Days of this quest Ezy wore the Myobrace, out of all its days, and whether today is ticked. */
+  brace: { days: number; goal: number; today: boolean; done: boolean };
   doneCount: number;
   total: number;
   /** Every quest finished: the week bonus is earned. */
   complete: boolean;
   daysLeft: number;
+  /** First and last day of this quest. */
+  start: string;
+  end: string;
 }
 
 type History = Pick<Snapshot, 'attempts' | 'submissions'> & { braceDays?: string[] };
 
 export function weeklyQuests(s: History, subjects: readonly string[], now = new Date(), day = dayKey(now)): WeeklyQuests {
-  const week = weekStart(day);
-  const inWeek = (iso: string) => weekStart(dayKey(iso)) === week;
+  const week = questWeek(day);
+  const span = questSpan(week);
+  const inWeek = (iso: string) => questWeek(dayKey(iso)) === week;
   const subs = subjects.map((subject) => {
     const stages = new Set(s.attempts.filter((a) => a.questWeek === week && a.subject === subject && a.stage).map((a) => a.stage)).size;
     return { subject, stages: Math.min(STAGES, stages), done: stages >= STAGES };
@@ -126,19 +147,18 @@ export function weeklyQuests(s: History, subjects: readonly string[], now = new 
   const pending = mine.filter((x) => x.status === 'pending').length;
   const fitness = { approved, pending, done: approved >= FITNESS_SESSIONS };
   const today = dayKey(now);
-  const worn = new Set((s.braceDays ?? []).filter((d) => weekStart(d) === week));
-  const brace = { days: worn.size, today: worn.has(today), done: worn.size >= BRACE_DAYS };
+  const worn = new Set((s.braceDays ?? []).filter((d) => questWeek(d) === week));
+  const brace = { days: worn.size, goal: span.days, today: worn.has(today), done: worn.size >= span.days };
   const items = [...subs.map((x) => x.done), fitness.done, brace.done];
   const doneCount = items.filter(Boolean).length;
-  const end = shiftDay(week, 6);
-  const daysLeft = today > end ? 0 : Math.round((new Date(end).getTime() - new Date(today).getTime()) / 86_400_000) + 1;
-  return { week, subjects: subs, fitness, brace, doneCount, total: items.length, complete: doneCount === items.length, daysLeft };
+  const daysLeft = Math.max(0, daysBetween(today, span.end) + 1);
+  return { week, subjects: subs, fitness, brace, doneCount, total: items.length, complete: doneCount === items.length, daysLeft, start: span.start, end: span.end };
 }
 
 /** Mondays of every week since the weekly system started, up to the week of `now`. */
 export function weeksSinceStart(now = new Date()): string[] {
   const out: string[] = [];
-  const last = weekStart(dayKey(now));
+  const last = questWeek(dayKey(now));
   for (let w = WEEKLY_START; w <= last; w = shiftDay(w, 7)) out.push(w);
   return out;
 }
@@ -158,7 +178,7 @@ export function paidSessionIds(s: Pick<Snapshot, 'submissions'>): Set<string> {
   const byWeek = new Map<string, string[]>();
   for (const x of [...s.submissions].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
     if (x.status !== 'approved' || dayKey(x.createdAt) < WEEKLY_START) continue;
-    const w = weekStart(dayKey(x.createdAt));
+    const w = questWeek(dayKey(x.createdAt));
     const list = byWeek.get(w) ?? [];
     if (list.length < FITNESS_SESSIONS) list.push(x.id);
     byWeek.set(w, list);

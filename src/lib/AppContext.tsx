@@ -8,6 +8,7 @@ import { createSupabaseStore } from './supabaseStore';
 import { supabase } from './supabase';
 import { storage } from './storage';
 import { computeStats, type Stats } from './rules';
+import { currentSeason, seasonKey } from './season';
 import { newCelebrations, type Celebration, type Seen } from './celebrations';
 
 interface AppState {
@@ -45,10 +46,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [snap]);
 
   /** Shows new data, and queues anything Ezy has not celebrated yet on this phone. */
-  const receive = useCallback((next: Snapshot) => {
+  const receive = useCallback((loaded: Snapshot) => {
+    const next = currentSeason(loaded);
     setSnap(next);
     if (next.role !== 'child') return;
-    const key = `ezysquest:seen:${next.childId}`;
+    const key = `ezysquest:seen:${next.childId}${seasonKey()}`;
     let seen: Seen | null = null;
     try {
       const raw = storage.getItem(key);

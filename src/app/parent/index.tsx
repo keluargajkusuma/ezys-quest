@@ -4,8 +4,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
-import { BRACE_DAYS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
-import { dayKey, shiftDay, weekStart } from '@/lib/days';
+import { QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
+import { dayKey, dayName, shiftDay } from '@/lib/days';
+import { GAME_START, isTrial, TRIAL_END } from '@/lib/season';
 import { SUBJECTS, shortTopic, topicName } from '@/lib/questions';
 import { PRACTICE_BELOW, inLastDays, scoreOf, topicStats } from '@/lib/progress';
 import { Button, s } from '@/components/ui';
@@ -29,9 +30,9 @@ export default function ParentHome() {
   const avg = scoreOf(week);
   const quests = weeklyQuests(snap, QUEST_SUBJECTS);
   const today = dayKey(new Date());
-  const braceWeek = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((label, k) => {
-    const day = shiftDay(weekStart(today), k);
-    return { day, label, worn: snap.braceDays.includes(day), future: day > today };
+  const braceWeek = Array.from({ length: quests.brace.goal }, (_, k) => {
+    const day = shiftDay(quests.start, k);
+    return { day, label: 'SMTWTFS'[new Date(`${day}T12:00:00`).getDay()], worn: snap.braceDays.includes(day), future: day > today };
   });
   const fitWeek = snap.submissions.filter((x) => x.status === 'approved' && new Date(x.createdAt).getTime() >= since).length;
 
@@ -113,12 +114,14 @@ export default function ParentHome() {
         ))}
 
         <Text style={[s.h2, { color: C.pText }]}>This week</Text>
+        {isTrial() ? <Text style={[s.muted, { color: C.pMuted }]}>Trial until {dayName(TRIAL_END)}. From {dayName(GAME_START)} everything counts from zero.</Text> : null}
+        {quests.start === GAME_START ? <Text style={[s.muted, { color: C.pMuted }]}>The first quests run from {dayName(quests.start)} to {dayName(quests.end)}.</Text> : null}
         <View style={{ backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, borderRadius: 8, padding: 14, gap: 8 }}>
           {quests.subjects.map((x) => (
             <Text key={x.subject} style={[s.muted, { color: C.pMuted }]}>{x.subject}: {x.stages * 10} of 30 questions</Text>
           ))}
           <Text style={[s.muted, { color: C.pMuted }]}>Fitness: {quests.fitness.approved} of 5 sessions approved</Text>
-          <Text style={[s.bodyMd, { color: C.pText }]}>Myobrace: {quests.brace.days} of {BRACE_DAYS} days</Text>
+          <Text style={[s.bodyMd, { color: C.pText }]}>Myobrace: {quests.brace.days} of {quests.brace.goal} days</Text>
           <View style={{ flexDirection: 'row', gap: 6 }}>
             {braceWeek.map((d) => (
               <View key={d.day} style={{ flex: 1, alignItems: 'center', gap: 2 }}>

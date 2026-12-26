@@ -2,9 +2,13 @@ import bank from '@/data/questions.json';
 import type { Question } from './types';
 import type { TopicRef } from './rules';
 
-export const QUESTIONS: Question[] = (bank as { questions: Question[] }).questions.filter(
+/** The whole bank, for parents. Includes questions with status 'hidden', which Ezy does not get. */
+export const QUESTION_BANK: Question[] = (bank as { questions: Question[] }).questions.filter(
   (q) => q.status !== 'rejected',
 );
+
+/** What Ezy sees in topics, quizzes and daily quests. */
+export const QUESTIONS: Question[] = QUESTION_BANK.filter((q) => q.status !== 'hidden');
 
 export const SUBJECTS = ['Maths', 'Science', 'English', 'Arabic'] as const;
 

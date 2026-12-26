@@ -1,13 +1,21 @@
 import { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SUBJECTS, TOPICS, questionsFor, topicName } from '@/lib/questions';
+import { QUESTION_BANK, SUBJECTS, topicName } from '@/lib/questions';
 import { MixedText } from '@/components/MixedText';
 import { TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
 import type { Question } from '@/lib/types';
 
-const topicsOf = (subject: string) => TOPICS.filter((t) => t.subject === subject).map((t) => t.topic);
+const inTopic = (topic: string) => QUESTION_BANK.filter((q) => q.topic === topic);
+
+/** Topics of a subject. Those hidden from Ezy come last. */
+const topicsOf = (subject: string) => {
+  const topics = [...new Set(QUESTION_BANK.filter((q) => q.subject === subject).map((q) => q.topic))];
+  return topics.sort((a, b) => Number(isHidden(a)) - Number(isHidden(b)));
+};
+
+const isHidden = (topic: string) => inTopic(topic).every((q) => q.status === 'hidden');
 
 /** Read-only question bank for parents, with an answer key that can be switched off. */
 export default function QuestionBank() {
@@ -17,7 +25,7 @@ export default function QuestionBank() {
   const [choosing, setChoosing] = useState(true);
   const [showKey, setShowKey] = useState(true);
   const list = useRef<FlatList<Question>>(null);
-  const questions = useMemo(() => questionsFor(topic), [topic]);
+  const questions = useMemo(() => inTopic(topic), [topic]);
   const passage = questions[0]?.passage;
 
   const pickTopic = (t: string) => {
@@ -43,7 +51,7 @@ export default function QuestionBank() {
             </View>
             <View style={{ gap: 8 }}>
               {topicsOf(subject).filter((t) => choosing || t === topic).map((t) => (
-                <Chip key={t} label={topicName(t)} count={questionsFor(t).length} on={t === topic} onPress={() => { pickTopic(t); setChoosing(false); }} />
+                <Chip key={t} label={topicName(t)} count={inTopic(t).length} note={isHidden(t) ? 'Hidden from Ezy' : undefined} on={t === topic} onPress={() => { pickTopic(t); setChoosing(false); }} />
               ))}
               {choosing ? null : <Chip label="Change topic" on={false} onPress={() => setChoosing(true)} />}
             </View>
@@ -70,12 +78,15 @@ export default function QuestionBank() {
 
 const box = { backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, borderRadius: 8, padding: 14, gap: 10 };
 
-function Chip({ label, count, on, onPress }: { label: string; count?: number; on: boolean; onPress: () => void }) {
+function Chip({ label, count, note, on, onPress }: { label: string; count?: number; note?: string; on: boolean; onPress: () => void }) {
   const color = on ? '#FFFFFF' : C.pText;
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: on }} onPress={onPress}
       style={{ minHeight: 44, borderRadius: 6, borderWidth: 1, borderColor: on ? C.pText : C.pLine, backgroundColor: on ? C.pText : C.pCard, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <Text style={{ flexShrink: 1, flexGrow: count === undefined ? 0 : 1, fontFamily: F.bodyMd, fontSize: 14, color }}>{label}</Text>
+      <View style={{ flexShrink: 1, flexGrow: count === undefined ? 0 : 1 }}>
+        <Text style={{ fontFamily: F.bodyMd, fontSize: 14, color }}>{label}</Text>
+        {note ? <Text style={{ fontFamily: F.body, fontSize: 12, color: on ? '#FFFFFF' : C.pAccent }}>{note}</Text> : null}
+      </View>
       {count === undefined ? null : <Text style={{ fontFamily: F.body, fontSize: 13, color }}>{count}</Text>}
     </Pressable>
   );

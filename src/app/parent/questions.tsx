@@ -13,6 +13,8 @@ const topicsOf = (subject: string) => TOPICS.filter((t) => t.subject === subject
 export default function QuestionBank() {
   const [subject, setSubject] = useState<string>(SUBJECTS[0]);
   const [topic, setTopic] = useState(() => topicsOf(SUBJECTS[0])[0]);
+  // Maths has many topics, so the list folds away once one is picked.
+  const [choosing, setChoosing] = useState(true);
   const [showKey, setShowKey] = useState(true);
   const list = useRef<FlatList<Question>>(null);
   const questions = useMemo(() => questionsFor(topic), [topic]);
@@ -36,13 +38,14 @@ export default function QuestionBank() {
             <TopBar title="Question bank" sub="Only visible in parent mode" light />
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {SUBJECTS.map((x) => (
-                <Chip key={x} label={x} on={x === subject} onPress={() => { setSubject(x); pickTopic(topicsOf(x)[0]); }} />
+                <Chip key={x} label={x} on={x === subject} onPress={() => { setSubject(x); pickTopic(topicsOf(x)[0]); setChoosing(true); }} />
               ))}
             </View>
             <View style={{ gap: 8 }}>
-              {topicsOf(subject).map((t) => (
-                <Chip key={t} label={topicName(t)} count={questionsFor(t).length} on={t === topic} onPress={() => pickTopic(t)} />
+              {topicsOf(subject).filter((t) => choosing || t === topic).map((t) => (
+                <Chip key={t} label={topicName(t)} count={questionsFor(t).length} on={t === topic} onPress={() => { pickTopic(t); setChoosing(false); }} />
               ))}
+              {choosing ? null : <Chip label="Change topic" on={false} onPress={() => setChoosing(true)} />}
             </View>
             <View style={[box, { flexDirection: 'row', alignItems: 'center' }]}>
               <View style={{ flex: 1 }}>

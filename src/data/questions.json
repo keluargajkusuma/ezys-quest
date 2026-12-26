@@ -8327,6 +8327,3406 @@
       "explanation": "It is eight o'clock now and the lesson is at nine.",
       "status": "draft",
       "cefr": "A2"
+    },
+    {
+      "id": "MAT-121",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 1,
+      "question": "A rectangle is 9 cm long and 4 cm wide. What is its perimeter?",
+      "options": [
+        "13 cm",
+        "22 cm",
+        "36 cm",
+        "26 cm"
+      ],
+      "answerIndex": 3,
+      "explanation": "Perimeter = 2 × (9 + 4) = 26 cm. 36 is the area in cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-122",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 1,
+      "question": "What is the area of a triangle with base 10 cm and height 6 cm?",
+      "options": [
+        "60 cm^2",
+        "30 cm^2",
+        "16 cm^2",
+        "32 cm^2"
+      ],
+      "answerIndex": 1,
+      "explanation": "Area = 1/2 × base × height = 1/2 × 10 × 6 = 30 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-123",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "What is the area of a parallelogram with base 12 cm and perpendicular height 5 cm?",
+      "options": [
+        "17 cm^2",
+        "60 cm^2",
+        "34 cm^2",
+        "30 cm^2"
+      ],
+      "answerIndex": 1,
+      "explanation": "Area = base × perpendicular height = 12 × 5 = 60 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-124",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "A trapezium has parallel sides of 6 cm and 10 cm. Its height is 4 cm. What is its area?",
+      "options": [
+        "40 cm^2",
+        "64 cm^2",
+        "24 cm^2",
+        "32 cm^2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Area = 1/2 × (6 + 10) × 4 = 32 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-125",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 1,
+      "question": "A square has an area of 49 cm^2. What is its perimeter?",
+      "options": [
+        "28 cm",
+        "49 cm",
+        "14 cm",
+        "7 cm"
+      ],
+      "answerIndex": 0,
+      "explanation": "The side is the square root of 49 = 7 cm, and 4 × 7 = 28 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-126",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "A circle has a diameter of 10 cm. What is its circumference? Use pi = 3.14.",
+      "options": [
+        "31.4 cm",
+        "78.5 cm",
+        "15.7 cm",
+        "62.8 cm"
+      ],
+      "answerIndex": 0,
+      "explanation": "Circumference = pi × diameter = 3.14 × 10 = 31.4 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-127",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "A circle has a radius of 5 cm. What is its area? Use pi = 3.14.",
+      "options": [
+        "15.7 cm^2",
+        "314 cm^2",
+        "78.5 cm^2",
+        "31.4 cm^2"
+      ],
+      "answerIndex": 2,
+      "explanation": "Area = pi × radius^2 = 3.14 × 25 = 78.5 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-128",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 3,
+      "question": "A semicircle has a diameter of 20 cm. What is its area? Use pi = 3.14.",
+      "options": [
+        "31.4 cm^2",
+        "628 cm^2",
+        "157 cm^2",
+        "314 cm^2"
+      ],
+      "answerIndex": 2,
+      "explanation": "The radius is 10 cm. A full circle is 3.14 × 100 = 314, and half of that is 157 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-129",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "An L-shape is made by cutting a 3 cm by 2 cm rectangle from the corner of an 8 cm by 6 cm rectangle. What is its area?",
+      "options": [
+        "54 cm^2",
+        "48 cm^2",
+        "42 cm^2",
+        "36 cm^2"
+      ],
+      "answerIndex": 2,
+      "explanation": "8 × 6 = 48, and 48 - 6 = 42 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-130",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 3,
+      "question": "A rectangle has a perimeter of 30 cm. Its length is 9 cm. What is its area?",
+      "options": [
+        "189 cm^2",
+        "270 cm^2",
+        "54 cm^2",
+        "45 cm^2"
+      ],
+      "answerIndex": 2,
+      "explanation": "Length + width = 15, so the width is 6 cm. Area = 9 × 6 = 54 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-131",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 1,
+      "question": "How many faces does a cuboid have?",
+      "options": [
+        "12",
+        "6",
+        "8",
+        "4"
+      ],
+      "answerIndex": 1,
+      "explanation": "A cuboid has 6 faces, 8 vertices and 12 edges.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-132",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "A solid has 5 faces and 6 vertices. How many edges does it have? Use faces + vertices - edges = 2.",
+      "options": [
+        "9",
+        "11",
+        "8",
+        "13"
+      ],
+      "answerIndex": 0,
+      "explanation": "5 + 6 - edges = 2, so there are 9 edges. This is a triangular prism.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-133",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 1,
+      "question": "What is the volume of a cuboid measuring 5 cm by 4 cm by 3 cm?",
+      "options": [
+        "60 cm^3",
+        "12 cm^3",
+        "47 cm^3",
+        "94 cm^3"
+      ],
+      "answerIndex": 0,
+      "explanation": "Volume = 5 × 4 × 3 = 60 cm^3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-134",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "What is the surface area of a cube with sides of 3 cm?",
+      "options": [
+        "9 cm^2",
+        "27 cm^2",
+        "36 cm^2",
+        "54 cm^2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Each face is 3 × 3 = 9 cm^2, and there are 6 faces: 54 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-135",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 3,
+      "question": "What is the surface area of a cuboid measuring 5 cm by 4 cm by 2 cm?",
+      "options": [
+        "80 cm^2",
+        "76 cm^2",
+        "38 cm^2",
+        "40 cm^2"
+      ],
+      "answerIndex": 1,
+      "explanation": "2 × (5 × 4 + 5 × 2 + 4 × 2) = 2 × 38 = 76 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-136",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "A triangular prism has a cross-section of area 12 cm^2 and a length of 9 cm. What is its volume?",
+      "options": [
+        "36 cm^3",
+        "21 cm^3",
+        "54 cm^3",
+        "108 cm^3"
+      ],
+      "answerIndex": 3,
+      "explanation": "Volume of a prism = area of cross-section × length = 12 × 9 = 108 cm^3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-137",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 3,
+      "question": "A cylinder has a radius of 2 cm and a height of 10 cm. What is its volume? Use pi = 3.14.",
+      "options": [
+        "251.2 cm^3",
+        "31.4 cm^3",
+        "125.6 cm^3",
+        "62.8 cm^3"
+      ],
+      "answerIndex": 2,
+      "explanation": "Volume = pi × radius^2 × height = 3.14 × 4 × 10 = 125.6 cm^3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-138",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "A cube has a volume of 64 cm^3. How long is each side?",
+      "options": [
+        "4 cm",
+        "32 cm",
+        "16 cm",
+        "8 cm"
+      ],
+      "answerIndex": 0,
+      "explanation": "4 × 4 × 4 = 64, so each side is 4 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-139",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 2,
+      "question": "A fish tank is 50 cm long, 30 cm wide and 20 cm high. How many litres does it hold? (1 litre = 1 000 cm^3)",
+      "options": [
+        "100 litres",
+        "3 litres",
+        "300 litres",
+        "30 litres"
+      ],
+      "answerIndex": 3,
+      "explanation": "50 × 30 × 20 = 30 000 cm^3, and 30 000 ÷ 1 000 = 30 litres.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-140",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Perimeter, area and volume: 2D shapes and solids",
+      "difficulty": 3,
+      "question": "Each side of a square is doubled. What happens to its area?",
+      "options": [
+        "It becomes 8 times as big",
+        "It becomes 4 times as big",
+        "It doubles",
+        "It stays the same"
+      ],
+      "answerIndex": 1,
+      "explanation": "Area uses two lengths, so it is multiplied by 2 × 2 = 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-141",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 1,
+      "question": "A fair dice is rolled once. What is the probability of getting a 5?",
+      "options": [
+        "1/6",
+        "5/6",
+        "1/5",
+        "1/2"
+      ],
+      "answerIndex": 0,
+      "explanation": "One of the six equally likely outcomes is a 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-142",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 1,
+      "question": "A fair dice is rolled once. What is the probability of getting an even number?",
+      "options": [
+        "2/3",
+        "1/3",
+        "1/6",
+        "1/2"
+      ],
+      "answerIndex": 3,
+      "explanation": "The even numbers are 2, 4 and 6: 3 out of 6 = 1/2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-143",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 1,
+      "question": "A bag has 3 red, 5 blue and 2 green balls. One is taken at random. What is the probability that it is blue?",
+      "options": [
+        "1/3",
+        "5/5",
+        "1/2",
+        "1/5"
+      ],
+      "answerIndex": 2,
+      "explanation": "There are 10 balls and 5 are blue: 5/10 = 1/2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-144",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 1,
+      "question": "What is the probability of an event that is certain to happen?",
+      "options": [
+        "0",
+        "1",
+        "1/2",
+        "100"
+      ],
+      "answerIndex": 1,
+      "explanation": "Probabilities go from 0 (impossible) to 1 (certain).",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-145",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "The probability that it rains tomorrow is 0.35. What is the probability that it does not rain?",
+      "options": [
+        "0.35",
+        "0.65",
+        "0.75",
+        "1.35"
+      ],
+      "answerIndex": 1,
+      "explanation": "The two probabilities add up to 1: 1 - 0.35 = 0.65.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-146",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A spinner can land on red, blue or yellow. P(red) = 0.4 and P(blue) = 0.25. What is P(yellow)?",
+      "options": [
+        "0.35",
+        "0.65",
+        "0.15",
+        "0.45"
+      ],
+      "answerIndex": 0,
+      "explanation": "All the probabilities add up to 1: 1 - 0.4 - 0.25 = 0.35.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-147",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "Which two events are mutually exclusive when you roll one dice once?",
+      "options": [
+        "Getting an even number and getting a 4",
+        "Getting a 6 and getting more than 4",
+        "Getting a 2 and getting a 5",
+        "Getting a 3 and getting an odd number"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mutually exclusive events cannot happen at the same time. One roll cannot be both 2 and 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-148",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A fair dice is rolled once. What is the probability of getting a 1 or a 6?",
+      "options": [
+        "1/36",
+        "1/6",
+        "1/3",
+        "2/3"
+      ],
+      "answerIndex": 2,
+      "explanation": "The events are mutually exclusive, so add: 1/6 + 1/6 = 1/3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-149",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A coin is flipped twice. Which list shows the whole sample space?",
+      "options": [
+        "HH, TT",
+        "HH, HT, TT",
+        "H, T",
+        "HH, HT, TH, TT"
+      ],
+      "answerIndex": 3,
+      "explanation": "There are 2 × 2 = 4 outcomes. HT and TH are different.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-150",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A coin is flipped and a dice is rolled. How many outcomes are in the sample space?",
+      "options": [
+        "12",
+        "6",
+        "36",
+        "8"
+      ],
+      "answerIndex": 0,
+      "explanation": "2 outcomes for the coin × 6 for the dice = 12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-151",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A fair coin is flipped twice. What is the probability of getting two heads?",
+      "options": [
+        "1/3",
+        "1/4",
+        "1/2",
+        "3/4"
+      ],
+      "answerIndex": 1,
+      "explanation": "HH is one of four equally likely outcomes, or 1/2 × 1/2 = 1/4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-152",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A fair coin is flipped twice. What is the probability of getting exactly one head?",
+      "options": [
+        "1/3",
+        "1/4",
+        "3/4",
+        "1/2"
+      ],
+      "answerIndex": 3,
+      "explanation": "HT and TH are 2 of the 4 outcomes: 2/4 = 1/2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-153",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 3,
+      "question": "Two fair dice are rolled and the scores are added. How many of the 36 outcomes give a total of 7?",
+      "options": [
+        "1",
+        "7",
+        "5",
+        "6"
+      ],
+      "answerIndex": 3,
+      "explanation": "They are 1+6, 2+5, 3+4, 4+3, 5+2 and 6+1.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-154",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 3,
+      "question": "Two fair dice are rolled and the scores are added. What is the probability of a total of 12?",
+      "options": [
+        "1/36",
+        "1/12",
+        "2/36",
+        "1/6"
+      ],
+      "answerIndex": 0,
+      "explanation": "Only 6 + 6 gives 12, which is 1 outcome out of 36.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-155",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 3,
+      "question": "A coin is flipped and a dice is rolled. What is the probability of a head and a 6?",
+      "options": [
+        "1/12",
+        "2/3",
+        "1/6",
+        "1/8"
+      ],
+      "answerIndex": 0,
+      "explanation": "The events are independent, so multiply: 1/2 × 1/6 = 1/12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-156",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 3,
+      "question": "P(Ezy wins at chess) = 0.6 and P(Ezy wins at tennis) = 0.5. The events are independent. What is the probability of winning both?",
+      "options": [
+        "0.1",
+        "0.3",
+        "1.1",
+        "0.55"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiply independent probabilities: 0.6 × 0.5 = 0.3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-157",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "When are two events independent?",
+      "options": [
+        "When their probabilities add up to 1",
+        "When they have the same probability",
+        "When one does not affect the probability of the other",
+        "When they cannot happen together"
+      ],
+      "answerIndex": 2,
+      "explanation": "For example, a coin flip does not affect a dice roll.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-158",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A drawing pin is dropped 200 times and lands point up 120 times. What is the experimental probability of point up?",
+      "options": [
+        "1.2",
+        "0.4",
+        "0.6",
+        "0.12"
+      ],
+      "answerIndex": 2,
+      "explanation": "120 ÷ 200 = 0.6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-159",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 2,
+      "question": "A fair dice is rolled 300 times. About how many times would you expect a 4?",
+      "options": [
+        "100",
+        "60",
+        "75",
+        "50"
+      ],
+      "answerIndex": 3,
+      "explanation": "300 × 1/6 = 50.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-160",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Probability: single and combined events",
+      "difficulty": 3,
+      "question": "A bag has 4 red and 6 blue balls. A ball is taken, put back, and then another is taken. What is the probability that both are red?",
+      "options": [
+        "4/5",
+        "4/25",
+        "2/5",
+        "2/15"
+      ],
+      "answerIndex": 1,
+      "explanation": "Each time P(red) = 4/10 = 2/5. Then 2/5 × 2/5 = 4/25.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-161",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 1,
+      "question": "What is the next term in the sequence 3, 6, 12, 24, ...?",
+      "options": [
+        "48",
+        "30",
+        "27",
+        "36"
+      ],
+      "answerIndex": 0,
+      "explanation": "Each term is double the one before: 24 × 2 = 48.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-162",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "What are the next two terms in the sequence 1, 4, 9, 16, ...?",
+      "options": [
+        "25 and 49",
+        "20 and 24",
+        "23 and 30",
+        "25 and 36"
+      ],
+      "answerIndex": 3,
+      "explanation": "These are square numbers: 5^2 = 25 and 6^2 = 36.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-163",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "What is the next term in the sequence 1, 1, 2, 3, 5, 8, ...?",
+      "options": [
+        "16",
+        "11",
+        "13",
+        "12"
+      ],
+      "answerIndex": 2,
+      "explanation": "Each term is the sum of the two before it: 5 + 8 = 13.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-164",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "What is the 20th term of the sequence 7, 11, 15, 19, ...?",
+      "options": [
+        "79",
+        "87",
+        "80",
+        "83"
+      ],
+      "answerIndex": 3,
+      "explanation": "The nth term is 4n + 3, and 4 × 20 + 3 = 83.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-165",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 3,
+      "question": "What is the nth term of the sequence 2, 5, 10, 17, ...?",
+      "options": [
+        "3n - 1",
+        "n^2 - 1",
+        "n^2 + 1",
+        "2n + 1"
+      ],
+      "answerIndex": 2,
+      "explanation": "Each term is one more than a square number: 1 + 1, 4 + 1, 9 + 1, 16 + 1.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-166",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "Patterns are made from matchsticks. Pattern 1 uses 4, pattern 2 uses 7 and pattern 3 uses 10. How many does pattern 10 use?",
+      "options": [
+        "31",
+        "40",
+        "30",
+        "34"
+      ],
+      "answerIndex": 0,
+      "explanation": "The nth term is 3n + 1, and 3 × 10 + 1 = 31.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-167",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "What is a rational number?",
+      "options": [
+        "Any number with a decimal point",
+        "A number that can be written as a fraction of two integers",
+        "A number with a square root",
+        "A number that is always positive"
+      ],
+      "answerIndex": 1,
+      "explanation": "For example, 0.75 = 3/4 and 5 = 5/1 are rational.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-168",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "Which of these numbers is irrational?",
+      "options": [
+        "0.25",
+        "√7",
+        "√9",
+        "2/3"
+      ],
+      "answerIndex": 1,
+      "explanation": "√7 cannot be written as a fraction. √9 = 3, 0.25 = 1/4 and 2/3 are rational.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-169",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "Which of these numbers is rational?",
+      "options": [
+        "√16",
+        "pi",
+        "√5",
+        "√2"
+      ],
+      "answerIndex": 0,
+      "explanation": "√16 = 4, which is a whole number.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-170",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "0.333... is a recurring decimal. Is it rational?",
+      "options": [
+        "No, because it never ends",
+        "Yes, because every decimal is rational",
+        "No, because it is less than 1",
+        "Yes, because it equals 1/3"
+      ],
+      "answerIndex": 3,
+      "explanation": "Recurring decimals can always be written as fractions. Decimals that never end and never repeat are irrational.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-171",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "Which whole number is √30 closest to?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "answerIndex": 1,
+      "explanation": "5^2 = 25 and 6^2 = 36. 30 is a little closer to 25, and √30 is about 5.48.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-172",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 3,
+      "question": "Simplify √2 × √8.",
+      "options": [
+        "√10",
+        "16",
+        "2√8",
+        "4"
+      ],
+      "answerIndex": 3,
+      "explanation": "√2 × √8 = √16 = 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-173",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 3,
+      "question": "Simplify √12.",
+      "options": [
+        "4√3",
+        "2√3",
+        "6",
+        "3√2"
+      ],
+      "answerIndex": 1,
+      "explanation": "√12 = √4 × √3 = 2√3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-174",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 3,
+      "question": "Simplify √50.",
+      "options": [
+        "5√2",
+        "25√2",
+        "2√5",
+        "10√5"
+      ],
+      "answerIndex": 0,
+      "explanation": "√50 = √25 × √2 = 5√2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-175",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 3,
+      "question": "Simplify 3√5 + 2√5.",
+      "options": [
+        "6√5",
+        "25",
+        "5√5",
+        "5√10"
+      ],
+      "answerIndex": 2,
+      "explanation": "Add surds like like terms: 3 lots of √5 plus 2 lots of √5 is 5√5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-176",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 1,
+      "question": "A = {2, 4, 6, 8}. Which statement is true?",
+      "options": [
+        "A has 8 elements",
+        "A contains only odd numbers",
+        "6 is an element of A",
+        "5 is an element of A"
+      ],
+      "answerIndex": 2,
+      "explanation": "The elements of A are the numbers listed inside the brackets.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-177",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "A = {1, 2, 3, 4} and B = {3, 4, 5, 6}. What is A ∩ B (the intersection)?",
+      "options": [
+        "{1, 2}",
+        "{3, 4}",
+        "{5, 6}",
+        "{1, 2, 3, 4, 5, 6}"
+      ],
+      "answerIndex": 1,
+      "explanation": "The intersection holds the elements that are in both sets.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-178",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 2,
+      "question": "A = {1, 2, 3} and B = {3, 4, 5}. What is A ∪ B (the union)?",
+      "options": [
+        "{1, 2, 3, 3, 4, 5, 6}",
+        "{1, 2, 4, 5}",
+        "{3}",
+        "{1, 2, 3, 4, 5}"
+      ],
+      "answerIndex": 3,
+      "explanation": "The union holds everything that is in A, in B or in both. Write 3 only once.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-179",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 3,
+      "question": "The universal set is {1, 2, 3, 4, 5, 6, 7, 8} and A is the set of even numbers in it. What is A' (the complement of A)?",
+      "options": [
+        "{1, 3, 5, 7}",
+        "{}",
+        "{2, 4, 6, 8}",
+        "{1, 2, 3, 4}"
+      ],
+      "answerIndex": 0,
+      "explanation": "A' is everything in the universal set that is not in A.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-180",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Sequences, surds and sets: patterns, irrational numbers and Venn diagrams",
+      "difficulty": 3,
+      "question": "In a class of 30, 18 students like football, 15 like badminton and 8 like both. How many like neither?",
+      "options": [
+        "13",
+        "3",
+        "5",
+        "0"
+      ],
+      "answerIndex": 2,
+      "explanation": "18 + 15 - 8 = 25 like at least one, and 30 - 25 = 5 like neither.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-181",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 1,
+      "question": "What is the gradient of the line y = 3x + 2?",
+      "options": [
+        "3",
+        "3x",
+        "2",
+        "5"
+      ],
+      "answerIndex": 0,
+      "explanation": "In y = mx + c, the gradient is m, the number in front of x.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-182",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 1,
+      "question": "Where does the line y = 2x - 5 cross the y-axis?",
+      "options": [
+        "(0, 2)",
+        "(0, 5)",
+        "(0, -5)",
+        "(-5, 0)"
+      ],
+      "answerIndex": 2,
+      "explanation": "In y = mx + c, c is where the line crosses the y-axis. Here x = 0 gives y = -5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-183",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 1,
+      "question": "Which point lies on the line y = 2x + 1?",
+      "options": [
+        "(7, 3)",
+        "(3, 6)",
+        "(1, 2)",
+        "(3, 7)"
+      ],
+      "answerIndex": 3,
+      "explanation": "When x = 3, y = 2 × 3 + 1 = 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-184",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "What is the gradient of the line through (1, 2) and (3, 8)?",
+      "options": [
+        "6",
+        "3",
+        "1/3",
+        "2"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gradient = change in y ÷ change in x = (8 - 2) ÷ (3 - 1) = 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-185",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "What is the gradient of the line through (0, 6) and (3, 0)?",
+      "options": [
+        "2",
+        "3",
+        "-2",
+        "-1/2"
+      ],
+      "answerIndex": 2,
+      "explanation": "Change in y = -6 and change in x = 3, so the gradient is -6 ÷ 3 = -2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-186",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "Which line is parallel to y = 4x + 1?",
+      "options": [
+        "y = x + 4",
+        "y = 4x - 7",
+        "y = 1/4x + 1",
+        "y = -4x + 1"
+      ],
+      "answerIndex": 1,
+      "explanation": "Parallel lines have the same gradient, which is 4 here.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-187",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "What does the graph of x = 3 look like?",
+      "options": [
+        "A horizontal line through 3 on the y-axis",
+        "A vertical line through 3 on the x-axis",
+        "A sloping line with gradient 3",
+        "A curve"
+      ],
+      "answerIndex": 1,
+      "explanation": "Every point on the line has an x-coordinate of 3, whatever y is.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-188",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "A line has gradient 2 and passes through (0, 3). What is its equation?",
+      "options": [
+        "y = 2x + 3",
+        "y = 5x",
+        "y = 2x - 3",
+        "y = 3x + 2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Put m = 2 and c = 3 into y = mx + c.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-189",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 3,
+      "question": "A line has gradient 3 and passes through (2, 10). What is its equation?",
+      "options": [
+        "y = 2x + 6",
+        "y = 3x + 10",
+        "y = 3x + 2",
+        "y = 3x + 4"
+      ],
+      "answerIndex": 3,
+      "explanation": "10 = 3 × 2 + c, so c = 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-190",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "A line slopes downwards from left to right. What can you say about its gradient?",
+      "options": [
+        "It is more than 1",
+        "It is zero",
+        "It is negative",
+        "It is positive"
+      ],
+      "answerIndex": 2,
+      "explanation": "y gets smaller as x gets bigger, so the gradient is negative.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-191",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 3,
+      "question": "What is the gradient of the line 2y = 6x + 8?",
+      "options": [
+        "4",
+        "8",
+        "6",
+        "3"
+      ],
+      "answerIndex": 3,
+      "explanation": "Divide by 2 first: y = 3x + 4. The gradient is 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-192",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "What is the midpoint of (2, 3) and (8, 7)?",
+      "options": [
+        "(5, 5)",
+        "(10, 10)",
+        "(3, 2)",
+        "(6, 4)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Add the coordinates and halve: (2 + 8) ÷ 2 = 5 and (3 + 7) ÷ 2 = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-193",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "Expand and simplify (x + 2)(x + 3).",
+      "options": [
+        "x^2 + 5x + 6",
+        "2x + 5",
+        "x^2 + 6x + 5",
+        "x^2 + 6"
+      ],
+      "answerIndex": 0,
+      "explanation": "x^2 + 3x + 2x + 6 = x^2 + 5x + 6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-194",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "Which of these is a quadratic equation?",
+      "options": [
+        "y = 2x + 1",
+        "3x + 2 = 8",
+        "x^3 = 27",
+        "x^2 + 3x = 10"
+      ],
+      "answerIndex": 3,
+      "explanation": "In a quadratic equation the highest power of x is 2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-195",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "What are the solutions of x^2 = 36?",
+      "options": [
+        "x = 18",
+        "x = 6 and x = -6",
+        "x = 36 and x = -36",
+        "x = 6 only"
+      ],
+      "answerIndex": 1,
+      "explanation": "6^2 = 36 and (-6)^2 = 36, so there are two solutions.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-196",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "Solve (x - 3)(x + 5) = 0.",
+      "options": [
+        "x = 3 or x = 5",
+        "x = 15",
+        "x = -3 or x = 5",
+        "x = 3 or x = -5"
+      ],
+      "answerIndex": 3,
+      "explanation": "One bracket must be zero: x - 3 = 0 or x + 5 = 0.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-197",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 3,
+      "question": "Factorise x^2 + 7x + 12.",
+      "options": [
+        "(x + 3)(x + 4)",
+        "(x + 1)(x + 12)",
+        "(x + 2)(x + 6)",
+        "(x + 7)(x + 5)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Find two numbers that multiply to 12 and add to 7: 3 and 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-198",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 3,
+      "question": "Solve x^2 - 5x + 6 = 0.",
+      "options": [
+        "x = 5 or x = 6",
+        "x = 1 or x = 6",
+        "x = 2 or x = 3",
+        "x = -2 or x = -3"
+      ],
+      "answerIndex": 2,
+      "explanation": "It factorises to (x - 2)(x - 3) = 0.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-199",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 3,
+      "question": "Solve x^2 + 4x = 0.",
+      "options": [
+        "x = 0 or x = 4",
+        "x = 0 or x = -4",
+        "x = 4 only",
+        "x = 2 or x = -2"
+      ],
+      "answerIndex": 1,
+      "explanation": "Factorise: x(x + 4) = 0, so x = 0 or x = -4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-200",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Lines and quadratics: straight-line graphs and quadratic equations",
+      "difficulty": 2,
+      "question": "What shape is the graph of y = x^2?",
+      "options": [
+        "A straight line",
+        "A circle",
+        "A U-shaped curve",
+        "A vertical line"
+      ],
+      "answerIndex": 2,
+      "explanation": "The graph of a quadratic is a curve called a parabola. y = x^2 has its lowest point at (0, 0).",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-201",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 1,
+      "question": "What is the longest side of a right-angled triangle called?",
+      "options": [
+        "Radius",
+        "Hypotenuse",
+        "Base",
+        "Diagonal"
+      ],
+      "answerIndex": 1,
+      "explanation": "The hypotenuse is opposite the right angle and is always the longest side.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-202",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 1,
+      "question": "The two shorter sides of a right-angled triangle are 3 cm and 4 cm. How long is the hypotenuse?",
+      "options": [
+        "6 cm",
+        "25 cm",
+        "7 cm",
+        "5 cm"
+      ],
+      "answerIndex": 3,
+      "explanation": "3^2 + 4^2 = 9 + 16 = 25, and √25 = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-203",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "The two shorter sides of a right-angled triangle are 5 cm and 12 cm. How long is the hypotenuse?",
+      "options": [
+        "169 cm",
+        "17 cm",
+        "13 cm",
+        "11 cm"
+      ],
+      "answerIndex": 2,
+      "explanation": "25 + 144 = 169, and √169 = 13.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-204",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "The hypotenuse of a right-angled triangle is 10 cm and one side is 6 cm. How long is the third side?",
+      "options": [
+        "4 cm",
+        "8 cm",
+        "64 cm",
+        "16 cm"
+      ],
+      "answerIndex": 1,
+      "explanation": "10^2 - 6^2 = 100 - 36 = 64, and √64 = 8.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-205",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "Which equation is Pythagoras' theorem, when c is the hypotenuse?",
+      "options": [
+        "2a + 2b = c^2",
+        "a^2 + c^2 = b^2",
+        "a + b = c",
+        "a^2 + b^2 = c^2"
+      ],
+      "answerIndex": 3,
+      "explanation": "The squares of the two shorter sides add up to the square of the hypotenuse.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-206",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 3,
+      "question": "Which set of lengths makes a right-angled triangle?",
+      "options": [
+        "8, 15, 17",
+        "4, 5, 6",
+        "7, 8, 12",
+        "5, 6, 7"
+      ],
+      "answerIndex": 0,
+      "explanation": "64 + 225 = 289 = 17^2. The other sets do not fit Pythagoras' theorem.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-207",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "A ladder leans against a wall. Its foot is 1.5 m from the wall and it reaches 2 m up. How long is the ladder?",
+      "options": [
+        "0.5 m",
+        "3.5 m",
+        "2.5 m",
+        "6.25 m"
+      ],
+      "answerIndex": 2,
+      "explanation": "1.5^2 + 2^2 = 2.25 + 4 = 6.25, and √6.25 = 2.5 m.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-208",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 3,
+      "question": "A rectangle is 24 cm long and 7 cm wide. How long is its diagonal?",
+      "options": [
+        "25 cm",
+        "31 cm",
+        "17 cm",
+        "62 cm"
+      ],
+      "answerIndex": 0,
+      "explanation": "The diagonal is a hypotenuse: 576 + 49 = 625, and √625 = 25.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-209",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 3,
+      "question": "A ship sails 9 km east and then 12 km north. How far is it from its starting point in a straight line?",
+      "options": [
+        "21 km",
+        "10.5 km",
+        "15 km",
+        "3 km"
+      ],
+      "answerIndex": 2,
+      "explanation": "81 + 144 = 225, and √225 = 15 km.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-210",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 3,
+      "question": "What is the distance between the points (1, 2) and (4, 6)?",
+      "options": [
+        "1",
+        "25",
+        "5",
+        "7"
+      ],
+      "answerIndex": 2,
+      "explanation": "The differences are 3 and 4, so the distance is √(9 + 16) = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-211",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 1,
+      "question": "What does it mean if two shapes are congruent?",
+      "options": [
+        "They have the same shape but different sizes",
+        "They have the same area only",
+        "They are both triangles",
+        "They have exactly the same shape and size"
+      ],
+      "answerIndex": 3,
+      "explanation": "Congruent shapes fit exactly on top of each other, even if one is turned or flipped.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-212",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 1,
+      "question": "What does it mean if two shapes are similar?",
+      "options": [
+        "They have the same shape, but may be different sizes",
+        "They have the same perimeter",
+        "They have the same colour",
+        "They must be the same size"
+      ],
+      "answerIndex": 0,
+      "explanation": "Similar shapes have equal angles, and their sides are in the same ratio.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-213",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "Two similar triangles have matching sides of 4 cm and 12 cm. What is the scale factor from the small one to the large one?",
+      "options": [
+        "1/3",
+        "3",
+        "48",
+        "8"
+      ],
+      "answerIndex": 1,
+      "explanation": "12 ÷ 4 = 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-214",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "A triangle has sides 3, 5 and 6 cm. A similar triangle has a shortest side of 9 cm. How long is its longest side?",
+      "options": [
+        "18 cm",
+        "24 cm",
+        "12 cm",
+        "15 cm"
+      ],
+      "answerIndex": 0,
+      "explanation": "The scale factor is 9 ÷ 3 = 3, and 6 × 3 = 18 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-215",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "A photo 10 cm wide and 15 cm high is enlarged to 30 cm wide. How high is it now?",
+      "options": [
+        "20 cm",
+        "45 cm",
+        "35 cm",
+        "50 cm"
+      ],
+      "answerIndex": 1,
+      "explanation": "The scale factor is 30 ÷ 10 = 3, and 15 × 3 = 45 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-216",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "Two triangles both have angles of 50 degrees and 60 degrees. What can you say about them?",
+      "options": [
+        "They have the same area",
+        "They are congruent",
+        "They are right-angled",
+        "They are similar"
+      ],
+      "answerIndex": 3,
+      "explanation": "The third angle is 70 degrees in both, so all angles match. Their sizes may be different.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-217",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 3,
+      "question": "A 2 m pole has a shadow of 3 m. At the same time, a tree has a shadow of 12 m. How tall is the tree?",
+      "options": [
+        "8 m",
+        "18 m",
+        "6 m",
+        "11 m"
+      ],
+      "answerIndex": 0,
+      "explanation": "The triangles are similar: 12 ÷ 3 = 4, and 2 × 4 = 8 m.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-218",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "Which two shapes are always similar?",
+      "options": [
+        "Two rectangles",
+        "Two parallelograms",
+        "Two triangles",
+        "Two squares"
+      ],
+      "answerIndex": 3,
+      "explanation": "All squares have four right angles and four equal sides, so only their size can differ.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-219",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 2,
+      "question": "Which condition proves that two triangles are congruent?",
+      "options": [
+        "One side is equal",
+        "All three angles are equal (AAA)",
+        "All three sides are equal (SSS)",
+        "They have equal perimeters"
+      ],
+      "answerIndex": 2,
+      "explanation": "Equal angles alone only prove that triangles are similar.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-220",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Pythagoras and similar shapes: right-angled triangles, similarity and congruence",
+      "difficulty": 3,
+      "question": "A shape is enlarged by scale factor 3. How many times bigger is its area?",
+      "options": [
+        "27 times",
+        "9 times",
+        "3 times",
+        "6 times"
+      ],
+      "answerIndex": 1,
+      "explanation": "Area is multiplied by the scale factor squared: 3^2 = 9.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-221",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 1,
+      "question": "What is the mean of 4, 7, 9 and 12?",
+      "options": [
+        "9",
+        "7",
+        "32",
+        "8"
+      ],
+      "answerIndex": 3,
+      "explanation": "4 + 7 + 9 + 12 = 32, and 32 ÷ 4 = 8.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-222",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 1,
+      "question": "What is the mode of 3, 5, 5, 6, 8, 5, 9?",
+      "options": [
+        "3",
+        "6",
+        "5",
+        "9"
+      ],
+      "answerIndex": 2,
+      "explanation": "5 appears most often.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-223",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 1,
+      "question": "What is the median of 8, 3, 10, 5, 6?",
+      "options": [
+        "10",
+        "6",
+        "8",
+        "5"
+      ],
+      "answerIndex": 1,
+      "explanation": "In order: 3, 5, 6, 8, 10. The middle value is 6.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-224",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 1,
+      "question": "What is the range of 12, 7, 19, 4, 15?",
+      "options": [
+        "15",
+        "19",
+        "11",
+        "4"
+      ],
+      "answerIndex": 0,
+      "explanation": "Range = largest - smallest = 19 - 4 = 15.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-225",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "What is the median of 2, 5, 8, 11, 14, 20?",
+      "options": [
+        "8",
+        "9.5",
+        "11",
+        "10"
+      ],
+      "answerIndex": 1,
+      "explanation": "There are two middle values, 8 and 11. Halfway between them is 9.5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-226",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "The mean of five numbers is 12. What is their total?",
+      "options": [
+        "17",
+        "2.4",
+        "7",
+        "60"
+      ],
+      "answerIndex": 3,
+      "explanation": "Total = mean × how many numbers = 12 × 5 = 60.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-227",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 3,
+      "question": "Ezy's mean score in 4 quizzes is 7. What score in the fifth quiz makes the mean 8?",
+      "options": [
+        "12",
+        "8",
+        "9",
+        "10"
+      ],
+      "answerIndex": 0,
+      "explanation": "The total must be 5 × 8 = 40. It is now 4 × 7 = 28, so Ezy needs 12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-228",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "The numbers 6, 9, 10 and x have a mean of 8. What is x?",
+      "options": [
+        "8",
+        "7",
+        "25",
+        "32"
+      ],
+      "answerIndex": 1,
+      "explanation": "The total must be 32, and 32 - 25 = 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-229",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "Which average is best for the most popular shoe size in a shop?",
+      "options": [
+        "Mode",
+        "Median",
+        "Mean",
+        "Range"
+      ],
+      "answerIndex": 0,
+      "explanation": "The mode is the value that appears most often.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-230",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "Five salaries are 4, 4, 5, 5 and 50 million rupiah. Which average describes a typical salary best?",
+      "options": [
+        "Mean",
+        "Range",
+        "The largest value",
+        "Median"
+      ],
+      "answerIndex": 3,
+      "explanation": "The 50 million is an outlier. It pulls the mean up to 13.6 million, but the median stays at 5 million.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-231",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "Goals scored: 0 goals in 3 matches, 1 goal in 5 matches, 2 goals in 2 matches. What is the mean number of goals?",
+      "options": [
+        "1",
+        "3",
+        "0.9",
+        "1.5"
+      ],
+      "answerIndex": 2,
+      "explanation": "Total goals = 0 + 5 + 4 = 9 in 10 matches, so 9 ÷ 10 = 0.9.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-232",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "Marks and frequency: 5 marks (4 students), 6 marks (9 students), 7 marks (7 students). What is the modal mark?",
+      "options": [
+        "7",
+        "9",
+        "6",
+        "5"
+      ],
+      "answerIndex": 2,
+      "explanation": "The mode is the mark with the highest frequency: 6 marks, with 9 students.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-233",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 3,
+      "question": "Heights: 140 to 149 cm (6 students), 150 to 159 cm (11 students), 160 to 169 cm (8 students). What is the modal class?",
+      "options": [
+        "150 to 159 cm",
+        "140 to 149 cm",
+        "160 to 169 cm",
+        "11"
+      ],
+      "answerIndex": 0,
+      "explanation": "The modal class is the group with the highest frequency.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-234",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 3,
+      "question": "Ages 11 to 15 (4 people) and 16 to 20 (6 people). Use midpoints 13 and 18 to estimate the mean age.",
+      "options": [
+        "15.5",
+        "15",
+        "16",
+        "18"
+      ],
+      "answerIndex": 2,
+      "explanation": "13 × 4 + 18 × 6 = 160, and 160 ÷ 10 = 16.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-235",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "Class A has a range of 10 marks and class B has a range of 35 marks. What does this tell you?",
+      "options": [
+        "Class A has fewer students",
+        "Class A's marks are more consistent",
+        "Class B has a higher mean",
+        "Class A has higher marks"
+      ],
+      "answerIndex": 1,
+      "explanation": "A smaller range means the values are closer together. It says nothing about the mean.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-236",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 2,
+      "question": "What does the lower quartile show?",
+      "options": [
+        "Half of the median",
+        "The most common value",
+        "The value one quarter of the way through the ordered data",
+        "The smallest value"
+      ],
+      "answerIndex": 2,
+      "explanation": "About 25% of the data is below the lower quartile.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-237",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 3,
+      "question": "What is the lower quartile of 2, 4, 5, 7, 8, 10, 13?",
+      "options": [
+        "4",
+        "7",
+        "2",
+        "5"
+      ],
+      "answerIndex": 0,
+      "explanation": "The median is 7. The lower half is 2, 4, 5, and its middle value is 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-238",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 3,
+      "question": "What is the upper quartile of 2, 4, 5, 7, 8, 10, 13?",
+      "options": [
+        "7",
+        "8",
+        "13",
+        "10"
+      ],
+      "answerIndex": 3,
+      "explanation": "The median is 7. The upper half is 8, 10, 13, and its middle value is 10.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-239",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 3,
+      "question": "The lower quartile is 14 and the upper quartile is 23. What is the interquartile range?",
+      "options": [
+        "18.5",
+        "23",
+        "37",
+        "9"
+      ],
+      "answerIndex": 3,
+      "explanation": "Interquartile range = upper quartile - lower quartile = 23 - 14 = 9.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-240",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Averages and spread: mean, median, mode, range and quartiles",
+      "difficulty": 3,
+      "question": "Why is the interquartile range sometimes better than the range?",
+      "options": [
+        "It is always bigger",
+        "It is not affected by very high or very low values",
+        "It is the same as the mean",
+        "It uses only the largest value"
+      ],
+      "answerIndex": 1,
+      "explanation": "The interquartile range measures only the middle 50% of the data, so outliers do not change it.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-241",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 1,
+      "question": "A film starts at 18:45 and lasts 1 hour 50 minutes. When does it end?",
+      "options": [
+        "20:35",
+        "19:95",
+        "19:35",
+        "20:25"
+      ],
+      "answerIndex": 0,
+      "explanation": "18:45 + 1 hour = 19:45, and 50 minutes later is 20:35.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-242",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 1,
+      "question": "How many minutes are there in 2.5 hours?",
+      "options": [
+        "150",
+        "125",
+        "250",
+        "130"
+      ],
+      "answerIndex": 0,
+      "explanation": "2.5 × 60 = 150 minutes.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-243",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "What is 3.2 hours in hours and minutes?",
+      "options": [
+        "3 hours 32 minutes",
+        "3 hours 12 minutes",
+        "3 hours 2 minutes",
+        "3 hours 20 minutes"
+      ],
+      "answerIndex": 1,
+      "explanation": "0.2 of an hour = 0.2 × 60 = 12 minutes.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-244",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "A train leaves at 09:50 and arrives at 13:15. How long is the journey?",
+      "options": [
+        "4 hours 35 minutes",
+        "4 hours 25 minutes",
+        "3 hours 25 minutes",
+        "3 hours 65 minutes"
+      ],
+      "answerIndex": 2,
+      "explanation": "09:50 to 12:50 is 3 hours, and 25 more minutes makes 13:15.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-245",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "Tokyo is 2 hours ahead of Jakarta. It is 21:30 in Jakarta. What time is it in Tokyo?",
+      "options": [
+        "22:30",
+        "19:30",
+        "00:30",
+        "23:30"
+      ],
+      "answerIndex": 3,
+      "explanation": "Add 2 hours: 21:30 + 2:00 = 23:30.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-246",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "A flight leaves Jakarta at 23:20 and lasts 3 hours. Jayapura is 2 hours ahead of Jakarta. What is the local time when it lands in Jayapura?",
+      "options": [
+        "00:20",
+        "05:20",
+        "02:20",
+        "04:20"
+      ],
+      "answerIndex": 3,
+      "explanation": "23:20 + 3 hours = 02:20 Jakarta time. Add 2 hours: 04:20.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-247",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "A length is 8 cm to the nearest centimetre. What is its lower bound?",
+      "options": [
+        "7.9 cm",
+        "7.5 cm",
+        "7 cm",
+        "8.5 cm"
+      ],
+      "answerIndex": 1,
+      "explanation": "Half of 1 cm is 0.5 cm, and 8 - 0.5 = 7.5 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-248",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "A mass is 60 kg to the nearest 10 kg. What is its upper bound?",
+      "options": [
+        "70 kg",
+        "64 kg",
+        "65 kg",
+        "60.5 kg"
+      ],
+      "answerIndex": 2,
+      "explanation": "Half of 10 kg is 5 kg, and 60 + 5 = 65 kg.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-249",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 3,
+      "question": "A pencil is 14.3 cm long to 1 decimal place. Which statement is correct?",
+      "options": [
+        "14.2 ≤ length < 14.4",
+        "14.25 ≤ length < 14.35",
+        "13.8 ≤ length < 14.8",
+        "14.3 ≤ length < 14.4"
+      ],
+      "answerIndex": 1,
+      "explanation": "Half of 0.1 is 0.05, so go 0.05 below and 0.05 above 14.3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-250",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 3,
+      "question": "A rectangle is 6 cm by 4 cm, each to the nearest centimetre. What is the lower bound of its area?",
+      "options": [
+        "24 cm^2",
+        "29.25 cm^2",
+        "23.5 cm^2",
+        "19.25 cm^2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Use both lower bounds: 5.5 × 3.5 = 19.25 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-251",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 3,
+      "question": "A square has sides of 10 cm to the nearest centimetre. What is the upper bound of its perimeter?",
+      "options": [
+        "40.5 cm",
+        "38 cm",
+        "42 cm",
+        "44 cm"
+      ],
+      "answerIndex": 2,
+      "explanation": "The upper bound of a side is 10.5 cm, and 4 × 10.5 = 42 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-252",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 1,
+      "question": "How many metres are there in 3.6 km?",
+      "options": [
+        "360",
+        "3 600",
+        "36 000",
+        "36"
+      ],
+      "answerIndex": 1,
+      "explanation": "1 km = 1 000 m, so 3.6 × 1 000 = 3 600 m.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-253",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 3,
+      "question": "How many cm^2 are there in 1 m^2?",
+      "options": [
+        "10 000",
+        "100",
+        "1 000 000",
+        "1 000"
+      ],
+      "answerIndex": 0,
+      "explanation": "1 m = 100 cm, so 1 m^2 = 100 × 100 = 10 000 cm^2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-254",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "A conversion graph is a straight line through (0, 0) and (5, 8), with miles across and kilometres up. How many kilometres is 15 miles?",
+      "options": [
+        "18 km",
+        "9.4 km",
+        "40 km",
+        "24 km"
+      ],
+      "answerIndex": 3,
+      "explanation": "5 miles is 8 km, and 15 miles is 3 times as far: 24 km.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-255",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "A conversion graph passes through (0, 0) and (5, 8), with miles across and kilometres up. How many miles is 40 km?",
+      "options": [
+        "64 miles",
+        "5 miles",
+        "25 miles",
+        "37 miles"
+      ],
+      "answerIndex": 2,
+      "explanation": "8 km is 5 miles. 40 ÷ 8 = 5, and 5 × 5 = 25 miles.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-256",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 3,
+      "question": "Temperature in °F = 1.8 × temperature in °C + 32. What is 20°C in °F?",
+      "options": [
+        "68°F",
+        "36°F",
+        "52°F",
+        "93.6°F"
+      ],
+      "answerIndex": 0,
+      "explanation": "1.8 × 20 = 36, and 36 + 32 = 68.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-257",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "The exchange rate is 1 dollar = Rp16.000. How much is 25 dollars in rupiah?",
+      "options": [
+        "Rp400.000",
+        "Rp640.000",
+        "Rp40.000",
+        "Rp41.000"
+      ],
+      "answerIndex": 0,
+      "explanation": "25 × 16.000 = 400.000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-258",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 2,
+      "question": "The exchange rate is 1 dollar = Rp16.000. How many dollars do you get for Rp720.000?",
+      "options": [
+        "72 dollars",
+        "11.5 dollars",
+        "45 dollars",
+        "54 dollars"
+      ],
+      "answerIndex": 2,
+      "explanation": "720.000 ÷ 16.000 = 45.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-259",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 3,
+      "question": "1 euro = Rp18.000 and 1 dollar = Rp15.000. How many dollars is 50 euros worth?",
+      "options": [
+        "900 dollars",
+        "41.67 dollars",
+        "50 dollars",
+        "60 dollars"
+      ],
+      "answerIndex": 3,
+      "explanation": "50 × 18.000 = 900.000 rupiah, and 900.000 ÷ 15.000 = 60 dollars.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-260",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Measurement: time, bounds, conversion graphs and currency",
+      "difficulty": 3,
+      "question": "A game costs 20 dollars online or Rp310.000 in a shop. If 1 dollar = Rp16.000, which is cheaper?",
+      "options": [
+        "The shop, by Rp10.000",
+        "They cost the same",
+        "The shop, by Rp110.000",
+        "Online, by Rp10.000"
+      ],
+      "answerIndex": 0,
+      "explanation": "20 × 16.000 = 320.000, which is 10.000 more than the shop price.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-261",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "Solve x + y = 10 and x - y = 4.",
+      "options": [
+        "x = 6, y = 4",
+        "x = 3, y = 7",
+        "x = 7, y = 3",
+        "x = 14, y = -4"
+      ],
+      "answerIndex": 2,
+      "explanation": "Add the equations: 2x = 14, so x = 7. Then y = 10 - 7 = 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-262",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "Solve 2x + y = 11 and x + y = 7.",
+      "options": [
+        "x = 5, y = 1",
+        "x = 4, y = 3",
+        "x = 6, y = 1",
+        "x = 3, y = 4"
+      ],
+      "answerIndex": 1,
+      "explanation": "Subtract the equations: x = 4. Then y = 7 - 4 = 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-263",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "Solve y = 2x and x + y = 12.",
+      "options": [
+        "x = 8, y = 4",
+        "x = 3, y = 9",
+        "x = 6, y = 6",
+        "x = 4, y = 8"
+      ],
+      "answerIndex": 3,
+      "explanation": "Replace y with 2x: x + 2x = 12, so x = 4 and y = 8.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-264",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "Solve 3x + 2y = 16 and x + 2y = 8.",
+      "options": [
+        "x = 4, y = 4",
+        "x = 4, y = 2",
+        "x = 6, y = 1",
+        "x = 2, y = 5"
+      ],
+      "answerIndex": 1,
+      "explanation": "Subtract the equations: 2x = 8, so x = 4. Then 4 + 2y = 8 gives y = 2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-265",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "2 pens and 1 book cost Rp19.000. 1 pen and 1 book cost Rp14.000. How much is one pen?",
+      "options": [
+        "Rp5.000",
+        "Rp4.000",
+        "Rp9.000",
+        "Rp7.000"
+      ],
+      "answerIndex": 0,
+      "explanation": "Subtract: one extra pen costs 19.000 - 14.000 = 5.000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-266",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "Two lines on a graph cross at (2, 5). What does this point tell you?",
+      "options": [
+        "The equations have no solution",
+        "x = 5, y = 2 solves both equations",
+        "x = 2, y = 5 solves both equations",
+        "The lines are parallel"
+      ],
+      "answerIndex": 2,
+      "explanation": "The crossing point is on both lines, so its coordinates fit both equations.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-267",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "The equations y = 2x + 1 and y = 2x + 5 have no solution. Why?",
+      "options": [
+        "The lines are vertical",
+        "The lines are parallel",
+        "The lines cross twice",
+        "The lines are the same"
+      ],
+      "answerIndex": 1,
+      "explanation": "Both gradients are 2 but the intercepts differ, so the lines never meet.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-268",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 1,
+      "question": "Solve x + 4 > 9.",
+      "options": [
+        "x > 13",
+        "x < 5",
+        "x = 5",
+        "x > 5"
+      ],
+      "answerIndex": 3,
+      "explanation": "Subtract 4 from both sides: x > 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-269",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "Solve 3x - 2 ≤ 10.",
+      "options": [
+        "x ≤ 8/3",
+        "x ≥ 4",
+        "x ≤ 4",
+        "x ≤ 12"
+      ],
+      "answerIndex": 2,
+      "explanation": "Add 2: 3x ≤ 12. Divide by 3: x ≤ 4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-270",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "Solve -2x < 8.",
+      "options": [
+        "x < -4",
+        "x > -4",
+        "x < 4",
+        "x > 4"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dividing by a negative number reverses the sign: x > -4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-271",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "Which integers satisfy -2 < x ≤ 3?",
+      "options": [
+        "-1, 0, 1, 2, 3",
+        "-2, -1, 0, 1, 2, 3",
+        "-2, -1, 0, 1, 2",
+        "-1, 0, 1, 2"
+      ],
+      "answerIndex": 0,
+      "explanation": "-2 is not included because of <. 3 is included because of ≤.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-272",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "On a number line, what does an open circle at 5 mean?",
+      "options": [
+        "The answer is exactly 5",
+        "5 is the largest value allowed",
+        "5 is included",
+        "5 is not included"
+      ],
+      "answerIndex": 3,
+      "explanation": "An open circle is used for < and >. A filled circle is used for ≤ and ≥.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-273",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 2,
+      "question": "Which point is in the region x > 2?",
+      "options": [
+        "(0, 3)",
+        "(4, 1)",
+        "(1, 4)",
+        "(2, 5)"
+      ],
+      "answerIndex": 1,
+      "explanation": "The x-coordinate must be more than 2, and only 4 is.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-274",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "Which point is in the region where y < x + 1 and x < 3?",
+      "options": [
+        "(2, 4)",
+        "(2, 1)",
+        "(4, 1)",
+        "(1, 3)"
+      ],
+      "answerIndex": 1,
+      "explanation": "At (2, 1): 1 < 3 and 2 < 3 are both true.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-275",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "On a graph, why is the line y = 3 drawn dashed for the region y > 3?",
+      "options": [
+        "The region is below the line",
+        "The line is not straight",
+        "Points on the line are not included",
+        "Points on the line are included"
+      ],
+      "answerIndex": 2,
+      "explanation": "A dashed boundary is used for < and >. A solid one is used for ≤ and ≥.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-276",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "Complete the square: x^2 + 6x = (x + 3)^2 - ?",
+      "options": [
+        "3",
+        "36",
+        "9",
+        "6"
+      ],
+      "answerIndex": 2,
+      "explanation": "(x + 3)^2 = x^2 + 6x + 9, so subtract 9 to get back to x^2 + 6x.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-277",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "Write x^2 + 4x + 7 in the form (x + a)^2 + b.",
+      "options": [
+        "(x + 2)^2 + 3",
+        "(x + 4)^2 + 7",
+        "(x + 2)^2 + 11",
+        "(x + 2)^2 + 7"
+      ],
+      "answerIndex": 0,
+      "explanation": "Half of 4 is 2, and (x + 2)^2 = x^2 + 4x + 4. Add 3 more to reach 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-278",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "Solve (x + 1)^2 = 16.",
+      "options": [
+        "x = 15",
+        "x = 5 or x = -3",
+        "x = 3 only",
+        "x = 3 or x = -5"
+      ],
+      "answerIndex": 3,
+      "explanation": "x + 1 = 4 or x + 1 = -4, so x = 3 or x = -5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-279",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "The quadratic formula is x = (-b ± √(b^2 - 4ac)) ÷ 2a. For 2x^2 + 3x - 5 = 0, what are a, b and c?",
+      "options": [
+        "a = 2, b = 3, c = 5",
+        "a = -5, b = 3, c = 2",
+        "a = 3, b = 2, c = -5",
+        "a = 2, b = 3, c = -5"
+      ],
+      "answerIndex": 3,
+      "explanation": "Match the equation with ax^2 + bx + c = 0 and keep the signs.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-280",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Equations and inequalities: simultaneous, regions and the quadratic formula",
+      "difficulty": 3,
+      "question": "Use x = (-b ± √(b^2 - 4ac)) ÷ 2a to solve x^2 + 2x - 8 = 0.",
+      "options": [
+        "x = 2 or x = -4",
+        "x = 6 or x = -6",
+        "x = -2 or x = 4",
+        "x = 1 or x = -8"
+      ],
+      "answerIndex": 0,
+      "explanation": "b^2 - 4ac = 4 + 32 = 36, so x = (-2 ± 6) ÷ 2, which gives 2 or -4.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-281",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 1,
+      "question": "A map has a scale of 1 cm to 5 km. Two towns are 7 cm apart on the map. How far apart are they really?",
+      "options": [
+        "35 km",
+        "1.4 km",
+        "75 km",
+        "12 km"
+      ],
+      "answerIndex": 0,
+      "explanation": "7 × 5 = 35 km.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-282",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "A plan has a scale of 1 : 50. A wall is 8 cm long on the plan. How long is the real wall?",
+      "options": [
+        "58 cm",
+        "40 m",
+        "4 m",
+        "0.4 m"
+      ],
+      "answerIndex": 2,
+      "explanation": "8 × 50 = 400 cm = 4 m.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-283",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "A room is 6 m long. How long is it on a plan with a scale of 1 : 100?",
+      "options": [
+        "0.6 cm",
+        "600 cm",
+        "6 cm",
+        "60 cm"
+      ],
+      "answerIndex": 2,
+      "explanation": "6 m = 600 cm, and 600 ÷ 100 = 6 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-284",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "A map has a scale of 1 : 25 000. How far in real life is 4 cm on the map?",
+      "options": [
+        "10 km",
+        "100 m",
+        "6.25 km",
+        "1 km"
+      ],
+      "answerIndex": 3,
+      "explanation": "4 × 25 000 = 100 000 cm = 1 000 m = 1 km.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-285",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 1,
+      "question": "What is the bearing of east?",
+      "options": [
+        "090°",
+        "045°",
+        "270°",
+        "180°"
+      ],
+      "answerIndex": 0,
+      "explanation": "Bearings are measured clockwise from north, and use three figures: 090°.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-286",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 1,
+      "question": "What is the bearing of south-west?",
+      "options": [
+        "315°",
+        "225°",
+        "135°",
+        "045°"
+      ],
+      "answerIndex": 1,
+      "explanation": "South is 180° and west is 270°. South-west is halfway between them: 225°.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-287",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "Which rule is used for bearings?",
+      "options": [
+        "Measure anticlockwise from north",
+        "Measure clockwise from north",
+        "Measure clockwise from east",
+        "Measure from the nearest direction"
+      ],
+      "answerIndex": 1,
+      "explanation": "Start at north, turn clockwise, and write three figures.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-288",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "The bearing of B from A is 070°. What is the bearing of A from B?",
+      "options": [
+        "070°",
+        "290°",
+        "110°",
+        "250°"
+      ],
+      "answerIndex": 3,
+      "explanation": "The return bearing differs by 180°: 70 + 180 = 250°.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-289",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "The bearing of a ship from a lighthouse is 300°. What is the bearing of the lighthouse from the ship?",
+      "options": [
+        "300°",
+        "060°",
+        "240°",
+        "120°"
+      ],
+      "answerIndex": 3,
+      "explanation": "The return bearing differs by 180°: 300 - 180 = 120°.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-290",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "You face north and turn 135° clockwise. Which direction do you face?",
+      "options": [
+        "South",
+        "South-west",
+        "South-east",
+        "North-east"
+      ],
+      "answerIndex": 2,
+      "explanation": "90° is east, and 45° more is south-east.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-291",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "In a right-angled triangle, which ratio is sin of an angle?",
+      "options": [
+        "opposite ÷ hypotenuse",
+        "opposite ÷ adjacent",
+        "hypotenuse ÷ opposite",
+        "adjacent ÷ hypotenuse"
+      ],
+      "answerIndex": 0,
+      "explanation": "SOH: sine = opposite ÷ hypotenuse.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-292",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "In a right-angled triangle, which ratio is tan of an angle?",
+      "options": [
+        "opposite ÷ hypotenuse",
+        "opposite ÷ adjacent",
+        "adjacent ÷ hypotenuse",
+        "adjacent ÷ opposite"
+      ],
+      "answerIndex": 1,
+      "explanation": "TOA: tangent = opposite ÷ adjacent.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-293",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "A right-angled triangle has sides 3, 4 and 5. Angle A is opposite the side of length 3. What is cos A?",
+      "options": [
+        "5/4",
+        "4/5",
+        "3/4",
+        "3/5"
+      ],
+      "answerIndex": 1,
+      "explanation": "CAH: cosine = adjacent ÷ hypotenuse = 4/5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-294",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "A right-angled triangle has sides 5, 12 and 13. Angle B is opposite the side of length 5. What is tan B?",
+      "options": [
+        "12/13",
+        "12/5",
+        "5/13",
+        "5/12"
+      ],
+      "answerIndex": 3,
+      "explanation": "Tangent = opposite ÷ adjacent = 5/12.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-295",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 2,
+      "question": "You know the hypotenuse and an angle, and you want the side next to that angle. Which ratio do you use?",
+      "options": [
+        "sin",
+        "tan",
+        "cos",
+        "Pythagoras' theorem"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cosine links the adjacent side and the hypotenuse.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-296",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "sin 30° = 0.5. A right-angled triangle has a hypotenuse of 12 cm and an angle of 30°. How long is the side opposite that angle?",
+      "options": [
+        "6 cm",
+        "4 cm",
+        "24 cm",
+        "12.5 cm"
+      ],
+      "answerIndex": 0,
+      "explanation": "Opposite = hypotenuse × sin 30° = 12 × 0.5 = 6 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-297",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "tan 45° = 1. You stand 20 m from a tree, and the angle from the ground up to its top is 45°. How tall is the tree?",
+      "options": [
+        "10 m",
+        "45 m",
+        "40 m",
+        "20 m"
+      ],
+      "answerIndex": 3,
+      "explanation": "Height = distance × tan 45° = 20 × 1 = 20 m.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-298",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "cos 60° = 0.5. A 6 m ladder makes an angle of 60° with the ground. How far is its foot from the wall?",
+      "options": [
+        "3 m",
+        "5 m",
+        "10 m",
+        "12 m"
+      ],
+      "answerIndex": 0,
+      "explanation": "Adjacent = hypotenuse × cos 60° = 6 × 0.5 = 3 m.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-299",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "tan 35° is about 0.7. A ramp is 10 m long along the ground and rises at 35°. About how high does it reach?",
+      "options": [
+        "14 m",
+        "7 m",
+        "3.5 m",
+        "35 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "Height = 10 × tan 35° = 10 × 0.7 = 7 m.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-300",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scale and trigonometry: scale drawings, bearings, sine, cosine and tangent",
+      "difficulty": 3,
+      "question": "In a right-angled triangle, the side opposite angle A is 5 cm and the hypotenuse is 10 cm. sin 30° = 0.5. What is angle A?",
+      "options": [
+        "30°",
+        "45°",
+        "50°",
+        "60°"
+      ],
+      "answerIndex": 0,
+      "explanation": "sin A = 5 ÷ 10 = 0.5, so A = 30°.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-301",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 1,
+      "question": "What does a scatter diagram show?",
+      "options": [
+        "The mode of one set of data",
+        "How one value changes a pie chart",
+        "How two sets of data are related",
+        "The parts of a whole"
+      ],
+      "answerIndex": 2,
+      "explanation": "Each point shows two values for the same person or thing.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-302",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 1,
+      "question": "What is bivariate data?",
+      "options": [
+        "Data with only two items",
+        "Data collected twice",
+        "Data about two schools",
+        "Data with two values for each item"
+      ],
+      "answerIndex": 3,
+      "explanation": "For example, the height and the arm span of each student.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-303",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 1,
+      "question": "Which of these is an example of bivariate data?",
+      "options": [
+        "The ages of the teachers",
+        "The height and weight of each student",
+        "The favourite colour of each student",
+        "The number of students in a class"
+      ],
+      "answerIndex": 1,
+      "explanation": "There are two measurements for every student.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-304",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 1,
+      "question": "On a scatter diagram, the points go up from left to right. What type of correlation is this?",
+      "options": [
+        "Zero",
+        "None",
+        "Positive",
+        "Negative"
+      ],
+      "answerIndex": 2,
+      "explanation": "As one variable increases, the other increases too.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-305",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 1,
+      "question": "On a scatter diagram, the points go down from left to right. What type of correlation is this?",
+      "options": [
+        "Positive",
+        "Negative",
+        "None",
+        "Perfectly equal"
+      ],
+      "answerIndex": 1,
+      "explanation": "As one variable increases, the other decreases.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-306",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 1,
+      "question": "The points on a scatter diagram are spread everywhere with no pattern. What does this show?",
+      "options": [
+        "A line of best fit",
+        "No correlation",
+        "Strong negative correlation",
+        "Strong positive correlation"
+      ],
+      "answerIndex": 1,
+      "explanation": "No pattern means that the two variables do not seem to be related.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-307",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "Which pair would you expect to have a positive correlation?",
+      "options": [
+        "Speed and time for the same journey",
+        "Shoe size and maths score of adults",
+        "Hours of sunshine and ice cream sales",
+        "Age of a car and its price"
+      ],
+      "answerIndex": 2,
+      "explanation": "More sunshine usually goes with more ice cream sales.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-308",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "Which pair would you expect to have a negative correlation?",
+      "options": [
+        "Age of a car and its price",
+        "Temperature and cold drinks sold",
+        "Height and arm span",
+        "Time spent training and fitness"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cars usually lose value as they get older.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-309",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "Which pair would you expect to have no correlation?",
+      "options": [
+        "Outside temperature and hot drinks sold",
+        "Distance walked and steps taken",
+        "Study time and test score",
+        "House number and height of the owner"
+      ],
+      "answerIndex": 3,
+      "explanation": "A house number has nothing to do with how tall someone is.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-310",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "The points lie very close to a straight line going up. How would you describe the correlation?",
+      "options": [
+        "Strong positive",
+        "Weak positive",
+        "No correlation",
+        "Strong negative"
+      ],
+      "answerIndex": 0,
+      "explanation": "The closer the points are to a line, the stronger the correlation.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-311",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "What is a line of best fit?",
+      "options": [
+        "A line that joins every point",
+        "A line that always starts at zero",
+        "A straight line that follows the trend of the points",
+        "A line through the first and last points"
+      ],
+      "answerIndex": 2,
+      "explanation": "It passes close to the points, with about the same number on each side.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-312",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "Does a line of best fit have to pass through (0, 0)?",
+      "options": [
+        "Only when there are ten points",
+        "Yes, always",
+        "Only for negative correlation",
+        "No"
+      ],
+      "answerIndex": 3,
+      "explanation": "It follows the points, wherever they are.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-313",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "What is an outlier on a scatter diagram?",
+      "options": [
+        "A point on the line of best fit",
+        "The first point plotted",
+        "The highest point",
+        "A point far away from the pattern of the others"
+      ],
+      "answerIndex": 3,
+      "explanation": "An outlier may be a mistake or an unusual case.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-314",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "A line of best fit passes through (2, 50) and (6, 90), with study hours across and test score up. What score does it predict for 4 hours?",
+      "options": [
+        "80",
+        "60",
+        "70",
+        "65"
+      ],
+      "answerIndex": 2,
+      "explanation": "4 is halfway between 2 and 6, and 70 is halfway between 50 and 90.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-315",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 3,
+      "question": "A line of best fit is y = 5x + 20. x is hours of practice and y is the score. What score does it predict for 9 hours?",
+      "options": [
+        "65",
+        "34",
+        "225",
+        "45"
+      ],
+      "answerIndex": 0,
+      "explanation": "5 × 9 + 20 = 65.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-316",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 3,
+      "question": "The data goes from 1 to 8 hours of study. Why is it risky to predict the score for 20 hours?",
+      "options": [
+        "20 is an even number",
+        "Scores are always positive",
+        "It is outside the range of the data",
+        "The line of best fit is too short to draw"
+      ],
+      "answerIndex": 2,
+      "explanation": "The trend may not continue beyond the data. This is called extrapolation.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-317",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 3,
+      "question": "Ice cream sales and swimming accidents both rise in summer. What is the best conclusion?",
+      "options": [
+        "Accidents make people buy ice cream",
+        "Ice cream causes accidents",
+        "There is no correlation",
+        "They are correlated, but one may not cause the other"
+      ],
+      "answerIndex": 3,
+      "explanation": "Hot weather can explain both. Correlation does not prove cause.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-318",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "Five students' (hours, score) are (1, 40), (2, 50), (3, 55), (4, 70), (5, 75). What is the relationship?",
+      "options": [
+        "More hours go with higher scores",
+        "There is no relationship",
+        "All scores are the same",
+        "More hours go with lower scores"
+      ],
+      "answerIndex": 0,
+      "explanation": "Both values increase together, so the correlation is positive.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-319",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 2,
+      "question": "Data for a shop: (20°C, 90 hot drinks), (25°C, 60), (30°C, 35). What type of correlation is this?",
+      "options": [
+        "Positive",
+        "Negative",
+        "None",
+        "It is impossible to tell"
+      ],
+      "answerIndex": 1,
+      "explanation": "As the temperature rises, fewer hot drinks are sold.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT-320",
+      "subject": "Maths",
+      "stage": 8,
+      "topic": "Scatter diagrams: correlation and bivariate data",
+      "difficulty": 3,
+      "question": "The data is (1, 12), (2, 15), (3, 40), (4, 21), (5, 24). Which point looks like an outlier?",
+      "options": [
+        "(1, 12)",
+        "(3, 40)",
+        "(5, 24)",
+        "(4, 21)"
+      ],
+      "answerIndex": 1,
+      "explanation": "The other points go up by about 3 each time, so x = 3 should be near 18.",
+      "status": "draft"
     }
   ]
 }

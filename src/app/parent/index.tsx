@@ -4,9 +4,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
-import { SUBJECTS, shortTopic } from '@/lib/questions';
+import { SUBJECTS, shortTopic, topicName } from '@/lib/questions';
+import { PRACTICE_BELOW, inLastDays, scoreOf, topicStats } from '@/lib/progress';
 import { Button, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
+import { ScoreRow } from '@/components/ScoreRow';
 import { VideoProof } from '@/components/VideoProof';
 import { C, F } from '@/lib/theme';
 
@@ -22,13 +24,11 @@ export default function ParentHome() {
   useEffect(() => { store.cleanupVideos().catch(() => {}); }, [store]);
 
   const week = snap.attempts.filter((a) => new Date(a.createdAt).getTime() >= since);
-  const avg = week.length ? Math.round((week.reduce((t, a) => t + a.correct / a.total, 0) / week.length) * 100) : null;
+  const avg = scoreOf(week);
   const fitWeek = snap.submissions.filter((x) => x.status === 'approved' && new Date(x.createdAt).getTime() >= since).length;
 
-  const weakest = SUBJECTS.map((subj) => {
-    const xs = snap.attempts.filter((a) => a.subject === subj);
-    return { subj, n: xs.length, pct: xs.length ? Math.round((xs.reduce((t, a) => t + a.correct / a.total, 0) / xs.length) * 100) : null };
-  });
+  const month = inLastDays(snap.attempts, 30);
+  const practice = topicStats(month).filter((x) => x.score < PRACTICE_BELOW).slice(0, 3);
 
   const pending = [
     ...snap.submissions.filter((x) => x.status === 'pending').map((x) => {
@@ -66,10 +66,11 @@ export default function ParentHome() {
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={async () => { setPulling(true); await refresh(); setPulling(false); }} />}
       >
         <View style={[s.row, { justifyContent: 'space-between' }]}>
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={[s.h1, { color: C.pText }]}>Parent mode</Text>
             <Text style={[s.muted, { color: C.pMuted }]}>
               {snap.childName}: Level {stats.level} · {stats.xp.toLocaleString('en-US')} XP · {stats.coins.toLocaleString('en-US')} coins
+              {stats.streak ? ` · ${stats.streak}-day streak` : ''}
             </Text>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Sign out" onPress={signOut} style={{ padding: 10 }}>
@@ -78,14 +79,10 @@ export default function ParentHome() {
         </View>
 
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          <Stat value={String(week.length)} label="quizzes this week" />
-          <Stat value={avg === null ? '-' : `${avg}%`} label="average score" />
-          <Stat value={String(fitWeek)} label="fitness approved" />
+          <Stat value={String(week.length)} label="quizzes, last 7 days" />
+          <Stat value={avg === null ? '-' : `${avg}%`} label="average, last 7 days" />
+          <Stat value={String(fitWeek)} label="fitness, last 7 days" />
         </View>
-        <Text style={[s.muted, { color: C.pMuted }]}>
-          {weakest.map((w) => `${w.subj} ${w.pct === null ? 'no data' : `${w.pct}%`}`).join(' · ')}
-          {stats.streak ? ` · ${stats.streak}-day streak` : ''}
-        </Text>
 
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Text style={[s.h2, { color: C.pText }]}>Waiting for approval</Text>
@@ -107,6 +104,21 @@ export default function ParentHome() {
           </View>
         ))}
 
+        <Text style={[s.h2, { color: C.pText }]}>{snap.childName}{"'s results"}</Text>
+        <View style={{ backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, borderRadius: 8, padding: 14, gap: 12 }}>
+          <Text style={[s.muted, { color: C.pMuted }]}>Average score by subject, last 30 days</Text>
+          {SUBJECTS.map((x) => <ScoreRow key={x} label={x} score={scoreOf(month.filter((a) => a.subject === x))} />)}
+          {practice.length ? (
+            <View style={{ gap: 4 }}>
+              <Text style={[s.bodyMd, { color: C.pText }]}>Needs practice</Text>
+              {practice.map((x) => (
+                <Text key={x.topic} style={[s.muted, { color: C.pMuted }]}>{x.subject} · {topicName(x.topic)}: {x.score}%</Text>
+              ))}
+            </View>
+          ) : null}
+          <Button title="See all results" kind="light" onPress={() => router.push('/parent/stats')} />
+        </View>
+
         <Text style={[s.h2, { color: C.pText }]}>Recent activity</Text>
         {[...snap.attempts].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5).map((a) => (
           <Text key={a.id} style={[s.muted, { color: C.pMuted }]}>
@@ -116,6 +128,7 @@ export default function ParentHome() {
         {snap.attempts.length === 0 ? <Text style={[s.muted, { color: C.pMuted }]}>No quizzes yet.</Text> : null}
 
         <Button title="Manage challenges and rewards" kind="dark" onPress={() => router.push('/parent/manage')} />
+        <Button title="Question bank and answer key" kind="light" onPress={() => router.push('/parent/questions')} />
         {demo ? (
           <Text style={[s.muted, { color: C.pMuted }]}>Demo mode: data stays on this phone. Sign out and sign in as Ezy to try the child side.</Text>
         ) : null}

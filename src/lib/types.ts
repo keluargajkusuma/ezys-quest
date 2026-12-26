@@ -84,6 +84,8 @@ export interface Question {
   answerIndex: number;
   explanation: string;
   passage?: string;
+  /** Language level on the CEFR scale, used for Arabic. */
+  cefr?: string;
   status: string;
 }
 

@@ -42,7 +42,7 @@ export default function Learn() {
         </View>
       ))}
       <Text style={{ fontFamily: F.body, fontSize: 12, color: C.muted }}>
-        Original questions that follow the Cambridge Lower Secondary Stage 8 framework. They are not official Cambridge questions.
+        Original questions that follow the Cambridge Lower Secondary Stage 8 framework. Some Maths and Science questions are from Stage 9 or IGCSE. They are not official Cambridge questions.
       </Text>
     </Screen>
   );

@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildQuiz, dueIds, updateReview } from './review.ts';
-import { coinQuizzesLeft, computeStats, dailyQuests, quizReward, streak, bonusDays, owns, skillState } from './rules.ts';
+import { computeStats, legacyBonusDays, quizReward, streak, owns, skillState } from './rules.ts';
+import { paidSessionIds, questQuestions, stageReward, weeklyQuests, QUEST_SUBJECTS } from './weekly.ts';
 import type { Snapshot } from './types.ts';
 import { DEFAULT_CHARACTER } from './items.ts';
-import { battleForWeek, battleStats } from './boss.ts';
+import { allBattles, battleOn, battleStats } from './boss.ts';
 import { reminderPlan } from './reminderPlan.ts';
 import { badges } from './badges.ts';
 import { newCelebrations } from './celebrations.ts';
@@ -12,11 +13,15 @@ import { inLastDays, scoreOf, topicStats, weeklyStats } from './progress.ts';
 
 const base = (): Snapshot => ({
   role: 'child', userName: 'Ezy', childId: 'k', childName: 'Ezy',
-  attempts: [], submissions: [], redemptions: [], purchases: [], character: DEFAULT_CHARACTER, profileReady: true,
+  attempts: [], submissions: [], redemptions: [], purchases: [], braceDays: [], character: DEFAULT_CHARACTER, profileReady: true,
   challenges: [{ id: 'c1', title: 'Push-up', kind: 'reps', target: 20, xp: 40, coins: 15, active: true }],
   rewards: [{ id: 'r1', category: 'x', name: 'Game', price: 150, active: true }],
 });
 const at = (d: string, h = 10) => new Date(`${d}T${String(h).padStart(2, '0')}:00:00`).toISOString();
+
+const wq = (id: string, subject: string, stage: number, correct: number, coins: number, xp: number, created: string) => ({
+  id, childId: 'k', subject, topic: `Weekly quest · Stage ${stage}`, correct, total: 10, xp, coins, questWeek: '2026-12-28', stage, createdAt: created,
+});
 
 test('quiz reward gives bonus at 80% and above', () => {
   assert.deepEqual(quizReward(8, 10), { xp: 100, coins: 8 });
@@ -43,7 +48,7 @@ test('daily bonus needs 2 quizzes and an approved challenge on the same day', ()
   s.attempts.push(q('a', '2026-12-10'), q('b', '2026-12-10'), q('c', '2026-12-11'));
   s.submissions.push({ id: 's', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-10', 18) });
   s.submissions.push({ id: 't', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-11', 18) });
-  assert.deepEqual(bonusDays(s), ['2026-12-10']);
+  assert.deepEqual(legacyBonusDays(s), ['2026-12-10']);
 });
 
 test('streak survives until the end of today', () => {
@@ -53,23 +58,6 @@ test('streak survives until the end of today', () => {
   }
   assert.equal(streak(s, new Date('2026-12-15T08:00:00')), 3);
   assert.equal(streak(s, new Date('2026-12-16T08:00:00')), 0);
-});
-
-test('daily quests pick two different subjects and stay stable after finishing one', () => {
-  const s = base();
-  const topics = [
-    { subject: 'Maths', topic: 'M1' }, { subject: 'Maths', topic: 'M2' },
-    { subject: 'Science', topic: 'S1' }, { subject: 'English', topic: 'E1' },
-  ];
-  const now = new Date('2026-12-15T09:00:00');
-  const before = dailyQuests(s, topics, now);
-  assert.equal(before.quizzes.length, 2);
-  assert.notEqual(before.quizzes[0].subject, before.quizzes[1].subject);
-  s.attempts.push({ id: 'z', childId: 'k', subject: before.quizzes[0].subject, topic: before.quizzes[0].topic, correct: 1, total: 1, xp: 0, coins: 0, createdAt: now.toISOString() });
-  const after = dailyQuests(s, topics, now);
-  assert.deepEqual(after.quizzes.map((q) => q.topic), before.quizzes.map((q) => q.topic));
-  assert.equal(after.doneCount, 1);
-  assert.equal(after.total, 3);
 });
 
 test('purchases cost coins, and a skill boosts activity only from the day it was unlocked', () => {
@@ -140,7 +128,7 @@ test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a
   const now = new Date('2026-12-18T20:00:00');
   s.attempts.push({ id: 'q1', childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14') });
   s.submissions.push({ id: 'f1', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-14', 11) });
-  let b = battleForWeek(s, '2026-12-14', now);
+  let b = battleOn(s, '2026-12-14', now);
   assert.equal(b.boss.name, 'Glitch Golem');
   // 10 correct x (3 + ATK 1) = 40, challenge 20 + 3 = 23; Monday missed one quiz (11 back, DEF 1);
   // Tue, Wed, Thu fully skipped: 3 x 33 = 99, so the hero falls.
@@ -157,7 +145,7 @@ test('weekly boss: quizzes and challenges hit it, skipped quests hit back, and a
   for (let i = 0; i < 9; i++) {
     t.attempts.push({ id: `a${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 10, total: 10, xp: 120, coins: 10, createdAt: at('2026-12-14', 8 + i) });
   }
-  b = battleForWeek(t, '2026-12-14', new Date('2026-12-14T20:00:00'));
+  b = battleOn(t, '2026-12-14', new Date('2026-12-14T20:00:00'));
   assert.equal(b.boss.hp, 1100);
   assert.equal(b.status, 'won');
   const st = computeStats(t, new Date('2026-12-14T20:00:00'));
@@ -185,7 +173,7 @@ test('skill tree boosts: subject XP, coins from everything, ATK, extra hero HP a
   // Hero Spark +1% and Word Wizard +4%: 100 -> 105.
   assert.equal(computeStats(w, now).xp, 105);
   // Power Strike adds 1 ATK, Phoenix Heart adds 10 hero HP.
-  const b = battleForWeek(s, day, now);
+  const b = battleOn(s, day, now);
   assert.equal(b.heroMax, 110);
   assert.equal(b.log[0].dmg, 10 * (3 + 1 + 1));
   assert.equal(battleStats(s.purchases).atk, 1);
@@ -197,7 +185,7 @@ test('boss grows with gear: more HP for ATK, harder hit-back for DEF, but gear s
   // Monday played fully, Tuesday fully skipped. DEF 6 at week start: boss power 3, so 12 + 3 - 6 = 9 per skipped quest.
   for (const h of [8, 9]) s.attempts.push({ id: `q${h}`, childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-14', h) });
   s.submissions.push({ id: 'f', challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-14', 10) });
-  const b = battleForWeek(s, '2026-12-14', new Date('2026-12-16T09:00:00'));
+  const b = battleOn(s, '2026-12-14', new Date('2026-12-16T09:00:00'));
   assert.equal(b.boss.power, 3);
   const skipped = b.log.filter((e) => e.who === 'boss');
   assert.equal(skipped.length, 1);
@@ -206,20 +194,21 @@ test('boss grows with gear: more HP for ATK, harder hit-back for DEF, but gear s
   assert.ok(skipped[0].dmg < 33);
 });
 
-test('reminders: today at 16:00 and 19:30 while quests are left, then the next three afternoons', () => {
+test('reminders: 16:00 while weekly quests are left, a Sunday evening boss call, then the next afternoons', () => {
   const s = base();
-  const topics = [{ subject: 'Maths', topic: 'M1' }, { subject: 'Science', topic: 'S1' }];
-  let plan = reminderPlan(s, topics, new Date('2026-12-22T10:00:00'));
-  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[22, 16], [22, 19], [23, 16], [24, 16], [25, 16]]);
-  assert.match(plan[0].title, /quests left today/);
-  // After 16:00 only the evening call is left for today.
-  plan = reminderPlan(s, topics, new Date('2026-12-22T17:00:00'));
-  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[22, 19], [23, 16], [24, 16], [25, 16]]);
-  // With today's quests done, nothing more today.
-  for (const t of topics) s.attempts.push({ id: t.topic, childId: 'k', subject: t.subject, topic: t.topic, correct: 8, total: 10, xp: 80, coins: 8, createdAt: '2026-12-22T09:00:00' });
-  s.submissions.push({ id: 'x', challengeId: 'c1', childId: 'k', value: 20, status: 'pending', createdAt: '2026-12-22T09:30:00' });
-  plan = reminderPlan(s, topics, new Date('2026-12-22T10:00:00'));
-  assert.deepEqual(plan.map((p) => p.when.getDate()), [23, 24, 25]);
+  // Thursday 31 December.
+  let plan = reminderPlan(s, new Date('2026-12-31T10:00:00'));
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[31, 16], [1, 16], [2, 16], [3, 16]]);
+  assert.match(plan[0].title, /6 weekly quests left/);
+  // Sunday adds the 19:30 last call.
+  plan = reminderPlan(s, new Date('2027-01-03T17:00:00'));
+  assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[3, 19], [4, 16], [5, 16], [6, 16]]);
+  // With the week done on Sunday morning, nothing until Monday.
+  for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push(wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2026-12-29', 8 + st)));
+  for (let i = 0; i < 5; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-30', 8 + i) });
+  s.braceDays = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
+  plan = reminderPlan(s, new Date('2027-01-03T10:00:00'));
+  assert.deepEqual(plan.map((p) => p.when.getDate()), [4, 5, 6]);
 });
 
 test('badges: progress counts up and earned badges show as earned', () => {
@@ -236,7 +225,7 @@ test('badges: progress counts up and earned badges show as earned', () => {
   assert.equal(b.get('perfect')!.earned, true);
   assert.equal(b.get('polyglot')!.earned, true);
   assert.equal(b.get('sharp')!.have, 18);
-  assert.equal(b.get('quests')!.have, 1);
+  assert.equal(b.get('quests')!.have, 0);
   assert.equal(b.get('armed')!.have, 1);
   assert.equal(b.get('armed')!.earned, false);
 });
@@ -257,17 +246,6 @@ test('celebrations: nothing on a new phone, then each new level, badge and chest
   assert.equal(kinds[kinds.length - 1], 'level');
   // Seen once, never again.
   assert.deepEqual(newCelebrations(s, r.seen, now).show, []);
-});
-
-test('coins: the first four quizzes of a day pay coins, later ones only XP', () => {
-  const s = base();
-  const now = new Date('2026-12-23T18:00:00');
-  assert.equal(coinQuizzesLeft(s, now), 4);
-  for (let i = 0; i < 3; i++) s.attempts.push({ id: `c${i}`, childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-23', 8 + i) });
-  s.attempts.push({ id: 'old', childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-22') });
-  assert.equal(coinQuizzesLeft(s, now), 1);
-  s.attempts.push({ id: 'c4', childId: 'k', subject: 'Maths', topic: 't', correct: 5, total: 10, xp: 50, coins: 5, createdAt: at('2026-12-23', 12) });
-  assert.equal(coinQuizzesLeft(s, now), 0);
 });
 
 test('review: a wrong answer comes back tomorrow, first in the quiz, until answered right', () => {
@@ -303,4 +281,71 @@ test('parent stats: scores by period, topic and week', () => {
     { start: '2026-12-14', quizzes: 2, score: 47 },
     { start: '2026-12-21', quizzes: 1, score: 90 },
   ]);
+});
+
+
+test('retries halve the reward: 4, 2, 1, then 1 coin; XP 10, 5, 2, 1', () => {
+  assert.deepEqual(stageReward([1, 1, 1], 0, true), { xp: 30, coins: 12, firstTry: 3 });
+  assert.deepEqual(stageReward([2, 3, 4, 9], 0, true), { xp: 5 + 2 + 1 + 1, coins: 2 + 1 + 1 + 1, firstTry: 0 });
+  // Second Chance: the first second try pays full and counts as a first try.
+  assert.deepEqual(stageReward([2, 2], 1, true), { xp: 10 + 5, coins: 4 + 2, firstTry: 0 });
+  // Practice pays XP only.
+  assert.deepEqual(stageReward([1, 2], 0, false), { xp: 15, coins: 0, firstTry: 1 });
+});
+
+test('weekly quest: 30 fixed questions per subject, different from last week when the pool allows', () => {
+  const mk = (id: string) => ({ id, subject: 'Maths', stage: 8, topic: 'T', difficulty: 1, question: id, options: ['a', 'b', 'c', 'd'], answerIndex: 0, explanation: '' });
+  const pool = Array.from({ length: 100 }, (_, k) => mk(`Q${k}`));
+  const a = questQuestions(pool, 'Maths', '2026-12-28', 'k');
+  assert.equal(a.length, 30);
+  assert.equal(new Set(a.map((q) => q.id)).size, 30);
+  assert.deepEqual(questQuestions(pool, 'Maths', '2026-12-28', 'k').map((q) => q.id), a.map((q) => q.id));
+  const b = questQuestions(pool, 'Maths', '2027-01-04', 'k');
+  assert.equal(b.filter((q) => a.some((x) => x.id === q.id)).length, 0);
+});
+
+test('weekly quests: 4 subjects of 3 stages, 5 fitness sessions and the Myobrace, then a perfect-week bonus', () => {
+  const s = base();
+  const now = new Date('2027-01-02T20:00:00');
+  let w = weeklyQuests(s, QUEST_SUBJECTS, now);
+  assert.equal(w.week, '2026-12-28');
+  assert.equal(w.total, 6);
+  assert.equal(w.doneCount, 0);
+  assert.equal(w.daysLeft, 2);
+  for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push(wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2026-12-29', 8 + st)));
+  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2026-12-30', 8 + i) });
+  w = weeklyQuests(s, QUEST_SUBJECTS, now);
+  // Six days of Myobrace are not enough.
+  s.braceDays = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'];
+  w = weeklyQuests(s, QUEST_SUBJECTS, now);
+  assert.equal(w.complete, false);
+  assert.equal(w.brace.days, 6);
+  assert.equal(w.brace.today, true);
+  s.braceDays.push('2027-01-03');
+  w = weeklyQuests(s, QUEST_SUBJECTS, now);
+  assert.equal(w.complete, true);
+  // Only the first 5 approved sessions of a week pay coins.
+  assert.deepEqual([...paidSessionIds(s)].sort(), ['f0', 'f1', 'f2', 'f3', 'f4']);
+  // The most a week pays without the boss and skills: 480 + 400 + 60 + 100 = 1,040.
+  const st = computeStats(s, now);
+  const chests = allBattles(s, now).filter((b) => b.status === 'won').reduce((n, b) => n + b.boss.coins, 0);
+  assert.equal(st.coins - chests, 480 + 400 + 60 + 100);
+});
+
+test('monthly boss: one boss from 28 December to the end of January, hitting back each Sunday', () => {
+  const s = base();
+  const now = new Date('2027-01-12T09:00:00');
+  const b = battleOn(s, '2027-01-12', now);
+  assert.equal(b.kind, 'month');
+  assert.equal(b.week, '2026-12-28');
+  assert.equal(b.end, '2027-01-31');
+  // Weeks ending 3 and 10 January were fully skipped: 6 unfinished quests each, 6 x 15 = 90 per week (DEF 1).
+  const back = b.log.filter((e) => e.who === 'boss');
+  assert.deepEqual(back.map((e) => e.dmg), [90, 90]);
+  assert.equal(b.status, 'lost');
+  const next = battleOn(s, '2027-02-02', new Date('2027-02-02T09:00:00'));
+  assert.equal(next.week, '2027-02-01');
+  assert.equal(next.end, '2027-02-28');
+  // The boss before the switch stays weekly.
+  assert.equal(battleOn(s, '2026-12-22', new Date('2026-12-22T09:00:00')).kind, 'week');
 });

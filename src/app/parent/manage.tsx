@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FITNESS_COINS } from '@/lib/weekly';
 import { Pressable, Switch, Text, TextInput, View } from 'react-native';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
@@ -21,7 +22,6 @@ export default function Manage() {
   const [kind, setKind] = useState<ChallengeKind>('reps');
   const [target, setTarget] = useState('');
   const [xp, setXp] = useState('40');
-  const [coins, setCoins] = useState('15');
   // New reward form
   const [rName, setRName] = useState('');
   const [rCat, setRCat] = useState('');
@@ -38,7 +38,7 @@ export default function Manage() {
   };
 
   const num = (v: string) => Number(v.replace(',', '.'));
-  const challengeOk = title.trim() && num(target) > 0 && num(xp) >= 0 && num(coins) >= 0;
+  const challengeOk = title.trim() && num(target) > 0 && num(xp) >= 0;
   const rewardOk = rName.trim() && num(rPrice) > 0;
 
   return (
@@ -48,7 +48,7 @@ export default function Manage() {
 
       <Text style={[s.h2, { color: C.pText }]}>Fitness challenges</Text>
       {snap.challenges.map((c) => (
-        <Row key={c.id} title={c.title} sub={`${formatValue(c.kind, c.target)} · +${c.xp} XP · +${c.coins} coins`}
+        <Row key={c.id} title={c.title} sub={`${formatValue(c.kind, c.target)} · +${c.xp} XP`}
           on={c.active} onToggle={(v) => run(() => act((st) => st.setChallengeActive(c.id, v)))}
           extra={{
             title: 'Video proof required', label: `Require a video for ${c.title}`, on: !!c.videoRequired,
@@ -69,10 +69,10 @@ export default function Manage() {
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Field label={`Target (${KINDS.find((k) => k.kind === kind)!.unit})`} value={target} onChange={setTarget} numeric />
           <Field label="XP" value={xp} onChange={setXp} numeric />
-          <Field label="Coins" value={coins} onChange={setCoins} numeric />
+          <Text style={[s.muted, { color: C.pMuted }]}>Coins are the same for every challenge: the first 5 approved sessions each week earn 80 coins.</Text>
         </View>
         <Button title="Add challenge" kind="dark" disabled={!challengeOk}
-          onPress={() => run(() => act((st) => st.addChallenge({ title: title.trim(), kind, target: num(target), xp: num(xp), coins: num(coins) })),
+          onPress={() => run(() => act((st) => st.addChallenge({ title: title.trim(), kind, target: num(target), xp: num(xp), coins: FITNESS_COINS })),
             () => { setTitle(''); setTarget(''); })} />
       </View>
 

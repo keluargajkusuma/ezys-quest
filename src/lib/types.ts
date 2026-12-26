@@ -37,6 +37,10 @@ export interface QuizAttempt {
   xp: number;
   coins: number;
   createdAt: string;
+  /** Monday of the week, for a weekly quest stage. Empty for practice quizzes. */
+  questWeek?: string | null;
+  /** Weekly quest stage, 1 to 4. */
+  stage?: number | null;
 }
 
 export interface Reward {
@@ -68,6 +72,8 @@ export interface Snapshot {
   rewards: Reward[];
   redemptions: Redemption[];
   purchases: Purchase[];
+  /** Days (YYYY-MM-DD) Ezy ticked as wearing the Myobrace. */
+  braceDays: string[];
   character: Character;
   /** False when the database has not been updated for the profile yet. */
   profileReady: boolean;

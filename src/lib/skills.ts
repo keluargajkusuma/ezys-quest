@@ -8,15 +8,11 @@ import { dayKey, daysBetween, shiftDay } from './days.ts';
 
 type History = Pick<Snapshot, 'attempts' | 'submissions' | 'purchases'>;
 
-/**
- * A day earns the daily bonus when the child finished at least 2 quizzes
- * and had at least 1 fitness challenge approved that day.
- */
+/** Days with at least one quiz and one approved fitness challenge. They train the Spirit skills. */
 export function bonusDays(s: Pick<Snapshot, 'attempts' | 'submissions'>): string[] {
-  const quizzes = new Map<string, number>();
-  for (const a of s.attempts) quizzes.set(dayKey(a.createdAt), (quizzes.get(dayKey(a.createdAt)) ?? 0) + 1);
+  const quizzes = new Set(s.attempts.map((a) => dayKey(a.createdAt)));
   const fit = new Set(s.submissions.filter((x) => x.status === 'approved').map((x) => dayKey(x.createdAt)));
-  return [...fit].filter((d) => (quizzes.get(d) ?? 0) >= 2).sort();
+  return [...fit].filter((d) => quizzes.has(d)).sort();
 }
 
 /** Training points earned on each day, for one kind of training. */

@@ -25,3 +25,14 @@ export function weekStart(day: string): string {
   const dow = (new Date(y, m - 1, d).getDay() + 6) % 7; // Monday = 0
   return shiftDay(day, -dow);
 }
+
+/** First day of the month that holds this day. */
+export function monthStart(day: string): string {
+  return `${day.slice(0, 7)}-01`;
+}
+
+/** First day of the next month. */
+export function nextMonth(day: string): string {
+  const [y, m] = day.split('-').map(Number);
+  return dayKey(new Date(y, m, 1));
+}

@@ -1,6 +1,6 @@
 import { allBattles } from './boss.ts';
 import { GEAR_ITEMS } from './items.ts';
-import { dayKey } from './days.ts';
+import { perfectWeeks, QUEST_SUBJECTS } from './weekly.ts';
 import type { Snapshot } from './types.ts';
 
 export interface Badge {
@@ -23,7 +23,7 @@ interface Counts {
   languages: number;
   subjectsCleared: number;
   fitness: number;
-  fullDays: number;
+  perfectWeeks: number;
   bossWins: number;
   topGear: number;
 }
@@ -36,27 +36,15 @@ const DEFS: Def[] = [
   { id: 'polyglot', name: 'Polyglot', how: 'Score 80% in an English and an Arabic quiz', color: '#3DDC97', goal: 2, count: (c) => c.languages },
   { id: 'allround', name: 'All-Rounder', how: 'Clear a topic in all four subjects', color: '#FFB020', goal: 4, count: (c) => c.subjectsCleared },
   { id: 'iron', name: 'Iron Will', how: 'Get 10 fitness challenges approved', color: '#FF8A4C', goal: 10, count: (c) => c.fitness },
-  { id: 'quests', name: 'Quest Master', how: 'Finish all daily quests on 7 days', color: '#FF8A4C', goal: 7, count: (c) => c.fullDays },
-  { id: 'slayer', name: 'Boss Slayer', how: 'Defeat a weekly boss', color: '#FF5A5F', goal: 1, count: (c) => c.bossWins },
-  { id: 'legend', name: 'Legend', how: 'Defeat four weekly bosses', color: '#FF5A5F', goal: 4, count: (c) => c.bossWins },
+  { id: 'quests', name: 'Quest Master', how: 'Finish every weekly quest in 4 weeks', color: '#FF8A4C', goal: 4, count: (c) => c.perfectWeeks },
+  { id: 'slayer', name: 'Boss Slayer', how: 'Defeat a boss', color: '#FF5A5F', goal: 1, count: (c) => c.bossWins },
+  { id: 'legend', name: 'Legend', how: 'Defeat four bosses', color: '#FF5A5F', goal: 4, count: (c) => c.bossWins },
   { id: 'armed', name: 'Fully Armed', how: 'Own Steel Plate and a Thunder Spear', color: '#9AA6B5', goal: 2, count: (c) => c.topGear },
 ];
 
 /** Every badge with Ezy's progress. Earned badges stay earned: all counts only grow. */
 export function badges(s: Snapshot, now = new Date()): Badge[] {
   const cleared = (subject: string) => s.attempts.some((a) => a.subject === subject && a.correct / a.total >= 0.8);
-  const days = new Map<string, { q: number; f: boolean }>();
-  for (const a of s.attempts) {
-    const d = days.get(dayKey(a.createdAt)) ?? { q: 0, f: false };
-    d.q++;
-    days.set(dayKey(a.createdAt), d);
-  }
-  for (const x of s.submissions) {
-    if (x.status !== 'approved') continue;
-    const d = days.get(dayKey(x.createdAt)) ?? { q: 0, f: false };
-    d.f = true;
-    days.set(dayKey(x.createdAt), d);
-  }
   const owns = (id: string) => s.purchases.some((p) => p.itemId === id);
   const steelOrBetter = (kind: 'armor' | 'weapon') => {
     const tiers = GEAR_ITEMS.filter((g) => g.kind === kind);
@@ -69,7 +57,7 @@ export function badges(s: Snapshot, now = new Date()): Badge[] {
     languages: ['English', 'Arabic'].filter(cleared).length,
     subjectsCleared: ['Maths', 'Science', 'English', 'Arabic'].filter(cleared).length,
     fitness: s.submissions.filter((x) => x.status === 'approved').length,
-    fullDays: [...days.values()].filter((d) => d.q >= 2 && d.f).length,
+    perfectWeeks: perfectWeeks(s, QUEST_SUBJECTS, now).length,
     bossWins: allBattles(s, now).filter((b) => b.status === 'won').length,
     topGear: (steelOrBetter('armor') ? 1 : 0) + (steelOrBetter('weapon') ? 1 : 0),
   };

@@ -1,7 +1,6 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
-import { TOPICS } from './questions';
 import { reminderPlan } from './reminderPlan';
 import type { Snapshot } from './types';
 
@@ -25,7 +24,7 @@ export async function scheduleReminders(s: Snapshot, now = new Date()): Promise<
     if (status !== 'granted') return;
 
     await Notifications.cancelAllScheduledNotificationsAsync();
-    const plan = reminderPlan(s, TOPICS, now);
+    const plan = reminderPlan(s, now);
     for (const p of plan) {
       await Notifications.scheduleNotificationAsync({
         content: { title: p.title, body: p.body },

@@ -220,7 +220,9 @@ function HallOfFame({ snap }: { snap: Snapshot }) {
               <Label color={C.amber}>DEFEATED</Label>
               <Text style={{ fontFamily: F.bodyMd, fontSize: 13, color: C.text, textAlign: 'center' }}>{b.boss.name}</Text>
               <Text style={{ fontFamily: F.body, fontSize: 11, color: C.muted }}>
-                Week of {new Date(b.week + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                {b.kind === 'month'
+                  ? new Date(b.end + 'T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+                  : `Week of ${new Date(b.week + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`}
               </Text>
             </View>
           ))}

@@ -23,7 +23,7 @@ const toSubmission = (r: any): Submission => ({
 });
 const toAttempt = (r: any): QuizAttempt => ({
   id: r.id, childId: r.child_id, subject: r.subject, topic: r.topic, correct: r.correct, total: r.total,
-  xp: r.xp, coins: r.coins, createdAt: r.created_at,
+  xp: r.xp, coins: r.coins, createdAt: r.created_at, questWeek: r.quest_week ?? null, stage: r.stage ?? null,
 });
 const toReward = (r: any): Reward => ({ id: r.id, category: r.category, name: r.name, price: r.price, active: r.active });
 const toPurchase = (r: any): Purchase => ({ id: r.id, itemId: r.item_id, price: r.price, createdAt: r.created_at });
@@ -78,7 +78,8 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
       };
     },
     async recordQuiz(a) {
-      ok(await sb.from('quiz_attempts').insert({ family_id: family, child_id: auth.user!.id, ...a }));
+      const { questWeek, stage, ...rest } = a;
+      ok(await sb.from('quiz_attempts').insert({ family_id: family, child_id: auth.user!.id, ...rest, quest_week: questWeek ?? null, stage: stage ?? null }));
     },
     async submitChallenge(challengeId, value, video) {
       const row: Record<string, unknown> = { family_id: family, child_id: auth.user!.id, challenge_id: challengeId, value };

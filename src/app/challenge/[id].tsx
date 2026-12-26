@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useSignedIn } from '@/lib/AppContext';
 import { dayKey, fitnessBoost, formatValue, skillLevels } from '@/lib/rules';
+import { FITNESS_COINS, FITNESS_SESSIONS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
 import { Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
@@ -36,7 +37,10 @@ export default function ChallengeScreen() {
   const today = dayKey(new Date());
   const boost = fitnessBoost(skillLevels(snap), today);
   const xp = c.xp + Math.round(c.xp * boost.xp);
-  const coins = c.coins + Math.ceil(c.coins * boost.coins);
+  // Coins: the first FITNESS_SESSIONS approved sessions of the week pay FITNESS_COINS each (sessions waiting count as taken).
+  const week = weeklyQuests(snap, QUEST_SUBJECTS).fitness;
+  const paysCoins = week.approved + week.pending < FITNESS_SESSIONS;
+  const coins = paysCoins ? FITNESS_COINS + Math.ceil(FITNESS_COINS * boost.coins) : 0;
   const pendingToday = snap.submissions.find(
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
   );
@@ -113,6 +117,9 @@ export default function ChallengeScreen() {
           </View>
           <Muted style={{ textAlign: 'right' }}>+{xp} XP{'\n'}+{coins} coins</Muted>
         </View>
+        {!paysCoins ? (
+          <Muted>You already have {FITNESS_SESSIONS} sessions this week, so this one gives XP only. Coins start again on Monday.</Muted>
+        ) : null}
         {boost.xp > 0 || boost.coins > 0 ? (
           <Label color={C.amber}>SKILL BONUS: +{Math.round(boost.xp * 100)}% XP, +{Math.round(boost.coins * 100)}% COINS</Label>
         ) : null}

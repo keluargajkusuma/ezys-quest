@@ -3,9 +3,9 @@ import { useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { dailyQuests, dayKey, XP_PER_LEVEL } from '@/lib/rules';
-import { loadReview } from '@/lib/reviewStore';
-import { TOPICS, shortTopic, SUBJECTS } from '@/lib/questions';
+import { XP_PER_LEVEL } from '@/lib/rules';
+import { TOPICS, SUBJECTS } from '@/lib/questions';
+import { FITNESS_COINS, FITNESS_SESSIONS, QUEST_QUESTIONS, STAGE_SIZE, STAGES, WEEK_BONUS_COINS, weeklyQuests } from '@/lib/weekly';
 import { Bar, Card, H2, Muted, Pill, Screen, s } from '@/components/ui';
 import { Icon, type IconName } from '@/components/Icon';
 import { Hero } from '@/components/Hero';
@@ -17,8 +17,7 @@ import { C, F } from '@/lib/theme';
 export default function Home() {
   const { snap, stats, refresh, signOut } = useSignedIn();
   useFocusEffect(useCallback(() => { refresh(); }, [refresh]));
-  const review = loadReview(snap.childId);
-  const q = dailyQuests(snap, TOPICS, new Date(), review.filter((r) => r.due <= dayKey(new Date())).map((r) => r.topic));
+  const q = weeklyQuests(snap, SUBJECTS);
   const left = q.total - q.doneCount;
   const battles = allBattles(snap);
   const boss = battles[battles.length - 1];
@@ -56,8 +55,8 @@ export default function Home() {
         <Bar ratio={stats.xpInLevel / XP_PER_LEVEL} height={12} />
         <Muted>
           {left > 0
-            ? `${left} quest${left > 1 ? 's' : ''} left today. Finish 2 quizzes and get 1 fitness challenge approved for a 50 XP bonus.`
-            : 'All of today\'s quests are done. Nice work!'}
+            ? `${left} weekly quest${left > 1 ? 's' : ''} left, ${q.daysLeft} day${q.daysLeft === 1 ? '' : 's'} to go. Finish them all for +${WEEK_BONUS_COINS} coins.`
+            : `Perfect week! +${WEEK_BONUS_COINS} coins bonus earned.`}
         </Muted>
       </Card>
 
@@ -67,7 +66,7 @@ export default function Home() {
             <BossArt boss={boss.boss} size={64} defeated={boss.status === 'won'} />
           </Float>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={{ fontFamily: F.bodyBold, fontSize: 11, letterSpacing: 1, color: boss.boss.color }}>WEEKLY BOSS</Text>
+            <Text style={{ fontFamily: F.bodyBold, fontSize: 11, letterSpacing: 1, color: boss.boss.color }}>{boss.kind === 'month' ? 'MONTHLY BOSS' : 'WEEKLY BOSS'}</Text>
             <Text style={[s.bodyMd, { fontFamily: F.head }]}>{boss.boss.name}</Text>
             {boss.status === 'fighting' ? (
               <>
@@ -76,7 +75,7 @@ export default function Home() {
               </>
             ) : (
               <Muted style={{ color: boss.status === 'won' ? C.amber : C.danger }}>
-                {boss.status === 'won' ? 'Defeated! Chest opened.' : 'You were knocked out. New boss on Monday.'}
+                {boss.status === 'won' ? 'Defeated! Chest opened.' : 'You were knocked out. A new boss comes next month.'}
               </Muted>
             )}
           </View>
@@ -85,31 +84,31 @@ export default function Home() {
       </Pressable>
 
       <View style={[s.row, { justifyContent: 'space-between' }]}>
-        <H2>Today&apos;s quests</H2>
+        <H2>This week&apos;s quests</H2>
         <Muted>{q.doneCount} of {q.total} done</Muted>
       </View>
-      {q.quizzes.map((t) => (
+      {q.subjects.map((t) => (
         <QuestRow
-          key={t.topic}
+          key={t.subject}
           icon="book"
           subject={t.subject}
           color={C.cyan}
-          title={`${t.subject}: ${shortTopic(t.topic)}`}
-          sub="10-question quiz · up to +120 XP"
+          title={`${t.subject} quest`}
+          sub={`${t.stages * STAGE_SIZE} of ${QUEST_QUESTIONS} questions · next: stage ${Math.min(t.stages + 1, STAGES)} of ${STAGES}`}
+          ratio={t.stages / STAGES}
           done={t.done}
-          href={{ pathname: '/quiz/[topic]', params: { topic: t.topic } }}
+          href={{ pathname: '/quiz/[topic]', params: { topic: `quest:${t.subject}` } }}
         />
       ))}
-      {q.challenge ? (
-        <QuestRow
-          icon="dumbbell"
-          color={C.fire}
-          title={q.challenge.title}
-          sub={`+${q.challenge.xp} XP · +${q.challenge.coins} coins once approved`}
-          done={q.challenge.done}
-          href={{ pathname: '/challenge/[id]', params: { id: q.challenge.id } }}
-        />
-      ) : null}
+      <QuestRow
+        icon="dumbbell"
+        color={C.fire}
+        title="Fitness quest"
+        sub={`${q.fitness.approved} of ${FITNESS_SESSIONS} sessions approved${q.fitness.pending ? ` · ${q.fitness.pending} waiting` : ''} · +${FITNESS_COINS} coins each`}
+        ratio={q.fitness.approved / FITNESS_SESSIONS}
+        done={q.fitness.done}
+        href="/fitness"
+      />
 
       <H2>Subjects</H2>
       <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -135,7 +134,7 @@ export default function Home() {
   );
 }
 
-function QuestRow({ icon, subject, color, title, sub, done, href }: { icon: IconName; subject?: string; color: string; title: string; sub: string; done: boolean; href: Href }) {
+function QuestRow({ icon, subject, color, title, sub, done, href, ratio }: { icon: IconName; subject?: string; color: string; title: string; sub: string; done: boolean; href: Href; ratio?: number }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -151,7 +150,8 @@ function QuestRow({ icon, subject, color, title, sub, done, href }: { icon: Icon
       )}
       <View style={{ flex: 1 }}>
         <Text style={[s.bodyMd, done && { color: C.muted, textDecorationLine: 'line-through' }]}>{title}</Text>
-        <Muted style={done ? { color: C.cyan } : undefined}>{done ? 'Done today' : sub}</Muted>
+        <Muted style={done ? { color: C.cyan } : undefined}>{done ? 'Done this week' : sub}</Muted>
+        {!done && ratio !== undefined ? <View style={{ marginTop: 6 }}><Bar ratio={ratio} height={6} color={color} /></View> : null}
       </View>
       <Icon name="chevron" size={18} color={C.muted} />
     </Pressable>

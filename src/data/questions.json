@@ -11727,6 +11727,3015 @@
       "answerIndex": 1,
       "explanation": "The other points go up by about 3 each time, so x = 3 should be near 18.",
       "status": "draft"
+    },
+    {
+      "id": "SCI-121",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 1,
+      "question": "What is the chemical symbol for magnesium?",
+      "options": [
+        "Mn",
+        "M",
+        "Ma",
+        "Mg"
+      ],
+      "answerIndex": 3,
+      "explanation": "Mg is magnesium. Mn is manganese.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-122",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 1,
+      "question": "What is the chemical symbol for iron?",
+      "options": [
+        "Ir",
+        "Fe",
+        "In",
+        "I"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fe comes from the Latin name ferrum.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-123",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 1,
+      "question": "Which name matches the formula CO2?",
+      "options": [
+        "Copper oxide",
+        "Carbon monoxide",
+        "Carbon dioxide",
+        "Calcium oxide"
+      ],
+      "answerIndex": 2,
+      "explanation": "Di- means two: one carbon atom and two oxygen atoms.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-124",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 1,
+      "question": "Which name matches the formula CO?",
+      "options": [
+        "Cobalt",
+        "Calcium oxide",
+        "Carbon monoxide",
+        "Carbon dioxide"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mono- means one: one carbon atom and one oxygen atom.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-125",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "Which elements are in H2SO4 (sulfuric acid)?",
+      "options": [
+        "Hydrogen, silver and oxygen",
+        "Hydrogen, sulfur and oxygen",
+        "Hydrogen, sodium and oxygen",
+        "Helium, sulfur and oxygen"
+      ],
+      "answerIndex": 1,
+      "explanation": "H is hydrogen, S is sulfur and O is oxygen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-126",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "How many atoms are there altogether in one molecule of H2SO4?",
+      "options": [
+        "7",
+        "6",
+        "3",
+        "8"
+      ],
+      "answerIndex": 0,
+      "explanation": "2 hydrogen + 1 sulfur + 4 oxygen = 7 atoms.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-127",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "What is the formula of a molecule with one nitrogen atom and three hydrogen atoms?",
+      "options": [
+        "NH3",
+        "N3H",
+        "NH",
+        "3NH"
+      ],
+      "answerIndex": 0,
+      "explanation": "The small number after a symbol shows how many atoms of that element there are. NH3 is ammonia.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-128",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "What does the small 2 in O2 tell you?",
+      "options": [
+        "The gas has a mass of 2 g",
+        "There are two separate molecules",
+        "Oxygen has two electrons",
+        "Two oxygen atoms are joined in one molecule"
+      ],
+      "answerIndex": 3,
+      "explanation": "A small number belongs to the symbol in front of it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-129",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "What is the chemical name of MgCl2?",
+      "options": [
+        "Manganese chloride",
+        "Magnesium chlorine",
+        "Magnesium dichlorate",
+        "Magnesium chloride"
+      ],
+      "answerIndex": 3,
+      "explanation": "The metal keeps its name, and chlorine changes to chloride.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-130",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "A compound contains only copper and oxygen. What is its name?",
+      "options": [
+        "Copper oxate",
+        "Copper oxygen",
+        "Copper oxide",
+        "Oxygen copperide"
+      ],
+      "answerIndex": 2,
+      "explanation": "With two elements, the second one ends in -ide.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-131",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 1,
+      "question": "Complete the word equation: hydrogen + oxygen -> ...",
+      "options": [
+        "water",
+        "salt",
+        "hydrogen peroxide gas",
+        "carbon dioxide"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hydrogen burns in oxygen to make water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-132",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "Complete the word equation: iron + sulfur -> ...",
+      "options": [
+        "sulfur ironide",
+        "iron sulfate",
+        "iron oxide",
+        "iron sulfide"
+      ],
+      "answerIndex": 3,
+      "explanation": "Two elements join, so the name ends in -ide. Sulfate would also contain oxygen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-133",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "In 'zinc + sulfuric acid -> zinc sulfate + hydrogen', what are the products?",
+      "options": [
+        "Zinc and hydrogen",
+        "Zinc and sulfuric acid",
+        "Zinc sulfate and hydrogen",
+        "Sulfuric acid only"
+      ],
+      "answerIndex": 2,
+      "explanation": "Products are written after the arrow.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-134",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 2,
+      "question": "What does the arrow in a word equation mean?",
+      "options": [
+        "Is heavier than",
+        "Changes into",
+        "Is mixed with",
+        "Is equal to"
+      ],
+      "answerIndex": 1,
+      "explanation": "The reactants before the arrow change into the products after it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-135",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Formulae and equations: chemical names, symbols and word equations",
+      "difficulty": 3,
+      "question": "In C + O2 -> CO2, which statement is true?",
+      "options": [
+        "Carbon dioxide is a reactant",
+        "One carbon atom joins with one oxygen molecule",
+        "Two carbon atoms join with one oxygen atom",
+        "Oxygen is made in the reaction"
+      ],
+      "answerIndex": 1,
+      "explanation": "C is one carbon atom and O2 is one oxygen molecule. Together they make one CO2 molecule.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-136",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 1,
+      "question": "Which of these is a physical change?",
+      "options": [
+        "Ice melting",
+        "Milk turning sour",
+        "Wood burning",
+        "Iron rusting"
+      ],
+      "answerIndex": 0,
+      "explanation": "Melting makes no new substance. The water can be frozen again.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-137",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 1,
+      "question": "Which of these is a chemical change?",
+      "options": [
+        "Breaking glass",
+        "Boiling water",
+        "Baking a cake",
+        "Dissolving sugar"
+      ],
+      "answerIndex": 2,
+      "explanation": "Baking makes new substances that you cannot turn back into the ingredients.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-138",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 2,
+      "question": "What always happens in a chemical change?",
+      "options": [
+        "The substance changes shape",
+        "A new substance is made",
+        "The mass becomes zero",
+        "The substance melts"
+      ],
+      "answerIndex": 1,
+      "explanation": "New substances with new properties are formed.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-139",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 2,
+      "question": "Why is dissolving salt in water a physical change?",
+      "options": [
+        "The salt can be recovered by evaporating the water",
+        "The water changes into an acid",
+        "A new gas is made",
+        "The salt is destroyed"
+      ],
+      "answerIndex": 0,
+      "explanation": "No new substance is made. The salt is still there.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-140",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 2,
+      "question": "Which observation does NOT prove that a chemical reaction has happened?",
+      "options": [
+        "The colour changes and a new substance forms",
+        "A precipitate forms",
+        "A new gas bubbles off",
+        "The substance changes from solid to liquid"
+      ],
+      "answerIndex": 3,
+      "explanation": "A change of state is a physical change.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-141",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 1,
+      "question": "A reaction starts at 20°C and rises to 45°C. What type of reaction is it?",
+      "options": [
+        "Neutral",
+        "Exothermic",
+        "Endothermic",
+        "Physical"
+      ],
+      "answerIndex": 1,
+      "explanation": "The temperature went up because the reaction gave out heat.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-142",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 1,
+      "question": "A reaction starts at 22°C and falls to 15°C. What type of reaction is it?",
+      "options": [
+        "Endothermic",
+        "Exothermic",
+        "Magnetic",
+        "Combustion"
+      ],
+      "answerIndex": 0,
+      "explanation": "The temperature went down because the reaction took in heat.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-143",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 2,
+      "question": "Which of these is an exothermic reaction?",
+      "options": [
+        "Cooking an egg",
+        "A cooling sports pack working",
+        "Photosynthesis",
+        "Burning methane"
+      ],
+      "answerIndex": 3,
+      "explanation": "Burning a fuel gives out heat to the surroundings.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-144",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 2,
+      "question": "A sports injury pack becomes cold when its chemicals mix. What is happening?",
+      "options": [
+        "Cold is made by the chemicals",
+        "Heat is given out to the surroundings",
+        "Heat is taken in from the surroundings",
+        "The chemicals freeze"
+      ],
+      "answerIndex": 2,
+      "explanation": "It is an endothermic process: it takes in heat, so your skin feels cold.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-145",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 2,
+      "question": "A hand warmer heats up when iron inside it reacts with oxygen. What type of reaction is this?",
+      "options": [
+        "Reversible",
+        "Physical",
+        "Exothermic",
+        "Endothermic"
+      ],
+      "answerIndex": 2,
+      "explanation": "It gives out heat, which warms your hands.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-146",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 2,
+      "question": "Which piece of equipment do you need to find out if a reaction is exothermic?",
+      "options": [
+        "Microscope",
+        "Thermometer",
+        "Ruler",
+        "Magnet"
+      ],
+      "answerIndex": 1,
+      "explanation": "You compare the temperature before and after the reaction.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-147",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 3,
+      "question": "Why is a reaction often done in a polystyrene cup when you measure its temperature change?",
+      "options": [
+        "It makes the reaction faster",
+        "It reduces heat loss to the surroundings",
+        "It cools the mixture",
+        "It reacts with the acid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Polystyrene is a good insulator, so the measurement is more accurate.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-148",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 3,
+      "question": "Reaction P warms from 21°C to 38°C. Reaction Q warms from 19°C to 41°C. Which gives the bigger temperature rise?",
+      "options": [
+        "P, with a rise of 38°C",
+        "P, with a rise of 17°C",
+        "They are the same",
+        "Q, with a rise of 22°C"
+      ],
+      "answerIndex": 3,
+      "explanation": "P: 38 - 21 = 17°C. Q: 41 - 19 = 22°C.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-149",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy changes: physical changes, chemical changes and heat",
+      "difficulty": 3,
+      "question": "What happens to energy in a chemical reaction?",
+      "options": [
+        "It is transferred, but not created or destroyed",
+        "It is destroyed",
+        "It turns into atoms",
+        "It is created from nothing"
+      ],
+      "answerIndex": 0,
+      "explanation": "Energy is conserved. It moves between the chemicals and the surroundings.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-150",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 1,
+      "question": "What does the rate of a reaction tell you?",
+      "options": [
+        "How hot it gets",
+        "What colour it is",
+        "How fast it happens",
+        "How much it costs"
+      ],
+      "answerIndex": 2,
+      "explanation": "A fast reaction uses up its reactants in a short time.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-151",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 1,
+      "question": "Which of these reactions is the slowest?",
+      "options": [
+        "Wood burning",
+        "Fireworks exploding",
+        "Acid fizzing with a carbonate",
+        "Iron rusting"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rusting can take weeks or years.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-152",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 1,
+      "question": "Which will dissolve and react fastest in water?",
+      "options": [
+        "A crushed fizzy tablet",
+        "Half a fizzy tablet",
+        "A whole fizzy tablet",
+        "Two whole tablets stuck together"
+      ],
+      "answerIndex": 0,
+      "explanation": "Crushing gives a larger surface area for the water to reach.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-153",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "What must particles do before they can react?",
+      "options": [
+        "Collide with each other",
+        "Lose all their energy",
+        "Stop moving",
+        "Become larger"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reactions happen when reactant particles hit each other.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-154",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "Why does a more concentrated acid react faster?",
+      "options": [
+        "There are fewer water molecules to collide with the glass",
+        "There are more acid particles in the same volume, so collisions are more frequent",
+        "The acid particles are bigger",
+        "The acid is always hotter"
+      ],
+      "answerIndex": 1,
+      "explanation": "More particles in the same space means more collisions each second.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-155",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "Why does heating make a reaction faster?",
+      "options": [
+        "Particles stop vibrating",
+        "There are more particles",
+        "Particles become heavier",
+        "Particles move faster and collide more often"
+      ],
+      "answerIndex": 3,
+      "explanation": "Faster particles collide more often and with more energy.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-156",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "Why is food kept in a fridge?",
+      "options": [
+        "Cold air has no oxygen",
+        "The fridge kills all bacteria",
+        "Food cannot react with anything in the dark",
+        "Low temperatures slow the reactions that spoil food"
+      ],
+      "answerIndex": 3,
+      "explanation": "Reactions happen more slowly when it is colder.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-157",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "Marble chips react with acid. Which change slows the reaction down?",
+      "options": [
+        "Using more dilute acid",
+        "Heating the acid",
+        "Using smaller chips",
+        "Using more concentrated acid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dilute acid has fewer acid particles in each cm^3, so there are fewer collisions.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-158",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "You want to test how temperature affects a reaction. What should you change?",
+      "options": [
+        "Everything",
+        "Only the temperature",
+        "The concentration only",
+        "The temperature and the concentration"
+      ],
+      "answerIndex": 1,
+      "explanation": "In a fair test you change one variable and keep the others the same.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-159",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "A reaction gives off a gas. How can you measure its rate?",
+      "options": [
+        "Count the number of flasks",
+        "Measure the height of the flask",
+        "Measure the volume of gas made every 10 seconds",
+        "Weigh the thermometer"
+      ],
+      "answerIndex": 2,
+      "explanation": "The more gas made in each time interval, the faster the reaction.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-160",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 2,
+      "question": "A reaction makes 60 cm^3 of gas in 20 seconds. What is the average rate?",
+      "options": [
+        "80 cm^3 per second",
+        "40 cm^3 per second",
+        "3 cm^3 per second",
+        "0.33 cm^3 per second"
+      ],
+      "answerIndex": 2,
+      "explanation": "60 ÷ 20 = 3 cm^3 per second.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-161",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 3,
+      "question": "A graph of gas volume against time becomes flat. What does this mean?",
+      "options": [
+        "The gas is disappearing",
+        "The temperature is rising",
+        "The reaction is getting faster",
+        "The reaction has stopped"
+      ],
+      "answerIndex": 3,
+      "explanation": "No more gas is made because one of the reactants has been used up.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-162",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 3,
+      "question": "On a graph of gas volume against time, line A is steeper than line B at the start. What does this show?",
+      "options": [
+        "Reaction A makes no gas",
+        "Both reactions have the same rate",
+        "Reaction B is faster at the start",
+        "Reaction A is faster at the start"
+      ],
+      "answerIndex": 3,
+      "explanation": "A steeper line means more gas is made each second.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-163",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 3,
+      "question": "A 1 cm cube is cut into smaller cubes. What happens to its total surface area?",
+      "options": [
+        "It becomes zero",
+        "It increases",
+        "It decreases",
+        "It stays the same"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cutting makes new faces, so more particles are at the surface.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-164",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Rates of reaction: speed, surface area, concentration and temperature",
+      "difficulty": 3,
+      "question": "Why can flour dust in the air of a mill explode?",
+      "options": [
+        "Dust makes the air colder",
+        "Flour contains gunpowder",
+        "The tiny particles have a very large surface area",
+        "Flour is a metal"
+      ],
+      "answerIndex": 2,
+      "explanation": "A large surface area lets the dust react with oxygen extremely quickly.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-165",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 1,
+      "question": "What is another word for burning?",
+      "options": [
+        "Condensation",
+        "Filtration",
+        "Combustion",
+        "Evaporation"
+      ],
+      "answerIndex": 2,
+      "explanation": "Combustion is a fast reaction with oxygen that gives out heat and light.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-166",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 1,
+      "question": "Which gas in the air is needed for burning?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon",
+        "Nitrogen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Without oxygen a fire goes out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-167",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 1,
+      "question": "Which three things does a fire need?",
+      "options": [
+        "Fuel, water and light",
+        "Fuel, heat and oxygen",
+        "Heat, nitrogen and wood",
+        "Oxygen, sand and fuel"
+      ],
+      "answerIndex": 1,
+      "explanation": "This is called the fire triangle. Remove one and the fire goes out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-168",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "Why does a fire blanket put out a small fire?",
+      "options": [
+        "It stops oxygen from reaching the fire",
+        "It gives the fire nitrogen",
+        "It adds more fuel",
+        "It makes the fire hotter"
+      ],
+      "answerIndex": 0,
+      "explanation": "Without oxygen, combustion stops.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-169",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "Magnesium burns with a bright white flame. What is the product?",
+      "options": [
+        "Magnesium water",
+        "Magnesium chloride",
+        "Magnesium carbonate",
+        "Magnesium oxide"
+      ],
+      "answerIndex": 3,
+      "explanation": "magnesium + oxygen -> magnesium oxide.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-170",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "Methane burns in plenty of oxygen. What are the products?",
+      "options": [
+        "Oxygen and water",
+        "Carbon dioxide and water",
+        "Carbon and hydrogen",
+        "Carbon dioxide and hydrogen"
+      ],
+      "answerIndex": 1,
+      "explanation": "methane + oxygen -> carbon dioxide + water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-171",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "Why is burning fuel in a closed room dangerous?",
+      "options": [
+        "It makes too much oxygen",
+        "It turns the air into water",
+        "Too little oxygen can produce poisonous carbon monoxide",
+        "It makes the room too bright"
+      ],
+      "answerIndex": 2,
+      "explanation": "Carbon monoxide has no colour or smell, and stops blood from carrying oxygen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-172",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "Which method helps stop an iron gate from rusting?",
+      "options": [
+        "Painting it",
+        "Leaving it in the rain",
+        "Washing it with salt water",
+        "Scratching its surface"
+      ],
+      "answerIndex": 0,
+      "explanation": "Paint keeps air and water away from the iron.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-173",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "Which list goes from most reactive to least reactive?",
+      "options": [
+        "Iron, potassium, gold, magnesium",
+        "Magnesium, gold, potassium, iron",
+        "Gold, iron, magnesium, potassium",
+        "Potassium, magnesium, iron, gold"
+      ],
+      "answerIndex": 3,
+      "explanation": "Potassium reacts violently with water. Gold does not react even after many years.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-174",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "Why is gold used in jewellery?",
+      "options": [
+        "It is unreactive, so it stays shiny",
+        "It dissolves in water",
+        "It is the hardest metal",
+        "It burns easily"
+      ],
+      "answerIndex": 0,
+      "explanation": "Gold does not react with air or water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-175",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 2,
+      "question": "What does 'inert' mean?",
+      "options": [
+        "Soluble",
+        "Explosive",
+        "Unreactive",
+        "Very hot"
+      ],
+      "answerIndex": 2,
+      "explanation": "Inert substances, such as helium, do not easily take part in reactions.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-176",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 3,
+      "question": "Zinc is put in copper sulfate solution. What happens?",
+      "options": [
+        "Nothing, because zinc is less reactive",
+        "Zinc takes the place of copper, and copper metal forms",
+        "Oxygen gas is made",
+        "The zinc turns into gold"
+      ],
+      "answerIndex": 1,
+      "explanation": "Zinc is more reactive than copper, so it displaces it: zinc + copper sulfate -> zinc sulfate + copper.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-177",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 3,
+      "question": "Copper is put in magnesium sulfate solution. What happens?",
+      "options": [
+        "No reaction, because copper is less reactive than magnesium",
+        "Hydrogen gas is made",
+        "The solution explodes",
+        "Copper displaces the magnesium"
+      ],
+      "answerIndex": 0,
+      "explanation": "A metal can only displace a less reactive metal.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-178",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Combustion and reactivity: burning, rusting and metals",
+      "difficulty": 3,
+      "question": "Magnesium is burned in an open dish and the solid gets heavier. Why?",
+      "options": [
+        "Smoke has made it lighter",
+        "Oxygen from the air has joined with it",
+        "Magnesium atoms have grown",
+        "Heat has mass"
+      ],
+      "answerIndex": 1,
+      "explanation": "The magnesium oxide contains the magnesium plus oxygen from the air.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-179",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 1,
+      "question": "Which of these contains an acid?",
+      "options": [
+        "Baking soda",
+        "Toothpaste",
+        "Soap",
+        "Lemon juice"
+      ],
+      "answerIndex": 3,
+      "explanation": "Lemon juice contains citric acid. The others are alkaline.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-180",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 1,
+      "question": "Which pH value shows a strong acid?",
+      "options": [
+        "8",
+        "7",
+        "13",
+        "1"
+      ],
+      "answerIndex": 3,
+      "explanation": "The lower the pH below 7, the more acidic the solution.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-181",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 1,
+      "question": "What colour does blue litmus turn in an acid?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Green",
+        "Blue"
+      ],
+      "answerIndex": 1,
+      "explanation": "Acids turn blue litmus red. Alkalis turn red litmus blue.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-182",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 1,
+      "question": "What is an indicator?",
+      "options": [
+        "A type of strong acid",
+        "A tool for measuring temperature",
+        "A substance that changes colour in acids and alkalis",
+        "A gas made by acids"
+      ],
+      "answerIndex": 2,
+      "explanation": "Litmus and universal indicator are examples.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-183",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "What is an alkali?",
+      "options": [
+        "A base that dissolves in water",
+        "A salt that is not soluble",
+        "A metal that floats",
+        "An acid that is very strong"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sodium hydroxide is a common alkali.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-184",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "Which acid is found in your stomach?",
+      "options": [
+        "Citric acid",
+        "Ethanoic acid",
+        "Hydrochloric acid",
+        "Sulfuric acid"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hydrochloric acid helps to digest food and kills many microorganisms.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-185",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "Why can an antacid tablet help with indigestion?",
+      "options": [
+        "It cools the stomach",
+        "It stops the stomach from moving",
+        "It makes the stomach more acidic",
+        "It neutralises some of the stomach acid"
+      ],
+      "answerIndex": 3,
+      "explanation": "Antacids contain a base, which reacts with extra acid.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-186",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "Acid is added slowly to an alkali. What happens to the pH?",
+      "options": [
+        "It goes up",
+        "It stays at 14",
+        "It becomes negative at once",
+        "It goes down"
+      ],
+      "answerIndex": 3,
+      "explanation": "The alkali is neutralised, so the pH falls towards 7 and then below it if you add more acid.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-187",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "What do you see when an acid reacts with magnesium?",
+      "options": [
+        "A blue flame",
+        "Bubbles of gas",
+        "Nothing at all",
+        "The acid freezes"
+      ],
+      "answerIndex": 1,
+      "explanation": "The bubbles are hydrogen: metal + acid -> salt + hydrogen.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-188",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "Complete: acid + carbonate -> salt + water + ...",
+      "options": [
+        "chlorine",
+        "carbon dioxide",
+        "hydrogen",
+        "oxygen"
+      ],
+      "answerIndex": 1,
+      "explanation": "The carbon dioxide makes the mixture fizz.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-189",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "What should you do first if acid splashes on your skin?",
+      "options": [
+        "Wash it with plenty of water",
+        "Cover it with a plaster",
+        "Wait for it to dry",
+        "Add a strong alkali"
+      ],
+      "answerIndex": 0,
+      "explanation": "Water dilutes the acid and carries it away. Then tell your teacher.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-190",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "A farmer's soil is too acidic. What could be added to it?",
+      "options": [
+        "Lime (calcium hydroxide)",
+        "Lemon juice",
+        "Vinegar",
+        "Hydrochloric acid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Lime is a base, so it neutralises some of the acid in the soil.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-191",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 2,
+      "question": "A bottle of acid is labelled 'corrosive'. What does this mean?",
+      "options": [
+        "It is safe to drink",
+        "It catches fire easily",
+        "It can destroy skin and other materials",
+        "It is radioactive"
+      ],
+      "answerIndex": 2,
+      "explanation": "Wear gloves and eye protection when you use corrosive substances.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-192",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 3,
+      "question": "Solution X has a pH of 3 and solution Y has a pH of 6. Which statement is true?",
+      "options": [
+        "Y is neutral",
+        "Both are alkaline",
+        "X is more acidic than Y",
+        "Y is more acidic than X"
+      ],
+      "answerIndex": 2,
+      "explanation": "Both are acids because they are below 7. The lower number is more acidic.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-193",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Acids and bases: pH, indicators and reactions",
+      "difficulty": 3,
+      "question": "Rain near a factory has a pH of 4. Which is the most likely cause?",
+      "options": [
+        "Salt from the sea",
+        "Gases such as sulfur dioxide dissolving in the rain",
+        "Oxygen in the air",
+        "Dust from a road"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sulfur dioxide makes an acid when it dissolves in water. This is acid rain.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-194",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 1,
+      "question": "Which salt do we put on food?",
+      "options": [
+        "Copper sulfate",
+        "Potassium nitrate",
+        "Calcium carbonate",
+        "Sodium chloride"
+      ],
+      "answerIndex": 3,
+      "explanation": "Table salt is sodium chloride.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-195",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "Which acid makes chloride salts?",
+      "options": [
+        "Hydrochloric acid",
+        "Citric acid",
+        "Sulfuric acid",
+        "Nitric acid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hydrochloric acid gives chlorides, sulfuric acid sulfates and nitric acid nitrates.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-196",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "Which acid makes sulfate salts?",
+      "options": [
+        "Hydrochloric acid",
+        "Ethanoic acid",
+        "Nitric acid",
+        "Sulfuric acid"
+      ],
+      "answerIndex": 3,
+      "explanation": "For example, zinc and sulfuric acid make zinc sulfate.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-197",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "Which salt is made from magnesium and hydrochloric acid?",
+      "options": [
+        "Magnesium sulfate",
+        "Magnesium oxide",
+        "Magnesium chloride",
+        "Magnesium nitrate"
+      ],
+      "answerIndex": 2,
+      "explanation": "The metal gives the first name, and hydrochloric acid gives chloride.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-198",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "Which salt is made from copper carbonate and sulfuric acid?",
+      "options": [
+        "Copper chloride",
+        "Copper sulfide",
+        "Copper sulfate",
+        "Copper nitrate"
+      ],
+      "answerIndex": 2,
+      "explanation": "Copper comes from the carbonate and sulfate comes from the acid.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-199",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "Copper carbonate is added to acid until some is left over. Why?",
+      "options": [
+        "To make sure all the acid has reacted",
+        "To make the crystals red",
+        "To stop the reaction early",
+        "To make the solution hotter"
+      ],
+      "answerIndex": 0,
+      "explanation": "If solid is left over, no acid remains. The extra solid is then filtered off.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-200",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "How do you remove unreacted solid from a salt solution?",
+      "options": [
+        "Use a magnet every time",
+        "Filter it",
+        "Freeze it",
+        "Add more acid"
+      ],
+      "answerIndex": 1,
+      "explanation": "The solid stays in the filter paper and the salt solution passes through.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-201",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "How do you get salt crystals from a salt solution?",
+      "options": [
+        "Filter it twice",
+        "Add more water",
+        "Stir it with a magnet",
+        "Evaporate some of the water and leave it to cool"
+      ],
+      "answerIndex": 3,
+      "explanation": "As the water leaves and the solution cools, crystals form.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-202",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 3,
+      "question": "What is the correct order for making copper sulfate crystals?",
+      "options": [
+        "Filter, react, crystallise, evaporate",
+        "React, filter, evaporate, crystallise",
+        "Crystallise, filter, react, evaporate",
+        "Evaporate, react, filter, crystallise"
+      ],
+      "answerIndex": 1,
+      "explanation": "First make the salt, then remove leftover solid, then remove water so that crystals form.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-203",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 3,
+      "question": "How do you usually get larger crystals?",
+      "options": [
+        "Boil it dry quickly",
+        "Add cold water",
+        "Let the solution cool slowly",
+        "Shake it all the time"
+      ],
+      "answerIndex": 2,
+      "explanation": "Slow cooling gives particles time to join the crystal in a regular pattern.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-204",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "What usually happens to the amount of salt that can dissolve when water gets hotter?",
+      "options": [
+        "It increases",
+        "Salt cannot dissolve in hot water",
+        "It decreases to zero",
+        "It halves every time"
+      ],
+      "answerIndex": 0,
+      "explanation": "Most salts are more soluble in hot water than in cold water.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-205",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "Why is potassium not used with acid to make a salt in school?",
+      "options": [
+        "Potassium is a gas",
+        "The salt would be a metal",
+        "The reaction is dangerously violent",
+        "Potassium does not react with acid"
+      ],
+      "answerIndex": 2,
+      "explanation": "Potassium is too reactive, so a safer method is used.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-206",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Making salts: names, reactions and crystals",
+      "difficulty": 2,
+      "question": "Why are some salts, such as ammonium nitrate, useful to farmers?",
+      "options": [
+        "They kill all insects",
+        "They make soil dry",
+        "They cool the crops",
+        "They are fertilisers that help plants grow"
+      ],
+      "answerIndex": 3,
+      "explanation": "They give plants nitrogen, which they need to make proteins.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-207",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 1,
+      "question": "What are the horizontal rows of the Periodic Table called?",
+      "options": [
+        "Columns",
+        "Periods",
+        "Groups",
+        "Families"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rows are periods and columns are groups.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-208",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 1,
+      "question": "In what order are the elements arranged in the Periodic Table?",
+      "options": [
+        "By number of protons (atomic number)",
+        "By colour",
+        "Alphabetically",
+        "By date of discovery"
+      ],
+      "answerIndex": 0,
+      "explanation": "Each element has one more proton than the one before it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-209",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 1,
+      "question": "On which side of the Periodic Table are most non-metals found?",
+      "options": [
+        "The left side",
+        "They are spread evenly",
+        "The bottom row only",
+        "The right side"
+      ],
+      "answerIndex": 3,
+      "explanation": "Metals are on the left and in the centre. Non-metals are on the right.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-210",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 1,
+      "question": "Which group contains lithium, sodium and potassium?",
+      "options": [
+        "Group 2",
+        "Group 7",
+        "Group 1",
+        "Group 8"
+      ],
+      "answerIndex": 2,
+      "explanation": "They are called the alkali metals.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-211",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "What happens to reactivity as you go down Group 1?",
+      "options": [
+        "It becomes zero",
+        "It decreases",
+        "It increases",
+        "It stays the same"
+      ],
+      "answerIndex": 2,
+      "explanation": "Potassium reacts more violently with water than sodium, and sodium more than lithium.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-212",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "What happens to the melting point as you go down Group 1?",
+      "options": [
+        "It decreases",
+        "It stays the same",
+        "It doubles each time",
+        "It increases"
+      ],
+      "answerIndex": 0,
+      "explanation": "Lithium melts at 181°C, sodium at 98°C and potassium at 63°C.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-213",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 3,
+      "question": "Lithium fizzes gently in water and potassium catches fire. What would you expect from sodium?",
+      "options": [
+        "It reacts faster than lithium but less violently than potassium",
+        "It reacts more slowly than lithium",
+        "It does not react",
+        "It reacts more violently than potassium"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sodium is between them in Group 1.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-214",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "Why do elements in the same group react in similar ways?",
+      "options": [
+        "They have the same number of neutrons",
+        "They were found in the same place",
+        "They have the same mass",
+        "They have the same number of electrons in their outer shell"
+      ],
+      "answerIndex": 3,
+      "explanation": "Outer electrons take part in reactions.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-215",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "A sodium atom has 11 electrons. How are they arranged?",
+      "options": [
+        "8, 2, 1",
+        "2, 8, 1",
+        "2, 9",
+        "1, 8, 2"
+      ],
+      "answerIndex": 1,
+      "explanation": "The first shell holds 2 and the second holds 8, so 1 is left for the third.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-216",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "An atom has 6 protons, 6 neutrons and 6 electrons. Which element is it?",
+      "options": [
+        "Magnesium",
+        "Carbon",
+        "Oxygen",
+        "Nitrogen"
+      ],
+      "answerIndex": 1,
+      "explanation": "The number of protons decides the element. Element 6 is carbon.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-217",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 1,
+      "question": "Which element is a good conductor of electricity?",
+      "options": [
+        "Sulfur",
+        "Silver",
+        "Phosphorus",
+        "Oxygen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Silver is a metal, and metals conduct electricity well.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-218",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "Why do metals conduct electricity?",
+      "options": [
+        "Their atoms are very light",
+        "They have electrons that are free to move",
+        "They are always magnetic",
+        "They contain water"
+      ],
+      "answerIndex": 1,
+      "explanation": "A current in a metal is a flow of electrons.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-219",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "Which non-metal conducts electricity?",
+      "options": [
+        "Carbon in the form of graphite",
+        "Helium",
+        "Sulfur",
+        "Chlorine"
+      ],
+      "answerIndex": 0,
+      "explanation": "Graphite is unusual. It has some electrons that can move, so it is used for electrodes.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-220",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "How can you test whether a solid conducts electricity?",
+      "options": [
+        "Heat it with a flame",
+        "Weigh it",
+        "Put it in water",
+        "Put it in a circuit with a cell and a lamp"
+      ],
+      "answerIndex": 3,
+      "explanation": "If the lamp lights, the solid lets current flow.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-221",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "The Periodic Table: groups, metals and electrical conductivity",
+      "difficulty": 2,
+      "question": "A solid is dull, breaks when hit and does not conduct electricity. What is it most likely to be?",
+      "options": [
+        "A metal",
+        "A wire",
+        "A non-metal",
+        "An alloy"
+      ],
+      "answerIndex": 2,
+      "explanation": "Metals are usually shiny, bend without breaking and conduct electricity.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-222",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 2,
+      "question": "What is the relative molecular mass of H2O? (H = 1, O = 16)",
+      "options": [
+        "33",
+        "17",
+        "18",
+        "10"
+      ],
+      "answerIndex": 2,
+      "explanation": "2 × 1 + 16 = 18.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-223",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 2,
+      "question": "What is the relative molecular mass of CO2? (C = 12, O = 16)",
+      "options": [
+        "44",
+        "38",
+        "192",
+        "28"
+      ],
+      "answerIndex": 0,
+      "explanation": "12 + 2 × 16 = 44.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-224",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 2,
+      "question": "What is the relative formula mass of NaOH? (Na = 23, O = 16, H = 1)",
+      "options": [
+        "24",
+        "39",
+        "368",
+        "40"
+      ],
+      "answerIndex": 3,
+      "explanation": "23 + 16 + 1 = 40.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-225",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 3,
+      "question": "What is the relative formula mass of CaCO3? (Ca = 40, C = 12, O = 16)",
+      "options": [
+        "124",
+        "68",
+        "100",
+        "84"
+      ],
+      "answerIndex": 2,
+      "explanation": "40 + 12 + 3 × 16 = 100.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-226",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 3,
+      "question": "What is the relative formula mass of Mg(OH)2? (Mg = 24, O = 16, H = 1)",
+      "options": [
+        "58",
+        "74",
+        "41",
+        "42"
+      ],
+      "answerIndex": 0,
+      "explanation": "24 + 2 × (16 + 1) = 58.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-227",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 2,
+      "question": "Balance: 2H2 + O2 -> ? H2O",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "answerIndex": 0,
+      "explanation": "There are 4 hydrogen and 2 oxygen atoms on the left, so 2H2O is needed.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-228",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 2,
+      "question": "Balance: ? Mg + O2 -> 2MgO",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "answerIndex": 3,
+      "explanation": "There are 2 magnesium atoms on the right, so 2 are needed on the left.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-229",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 3,
+      "question": "Balance: N2 + ? H2 -> 2NH3",
+      "options": [
+        "6",
+        "2",
+        "1",
+        "3"
+      ],
+      "answerIndex": 3,
+      "explanation": "2NH3 contains 6 hydrogen atoms, which is 3H2.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-230",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 3,
+      "question": "Balance: CH4 + ? O2 -> CO2 + 2H2O",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "explanation": "There are 2 + 2 = 4 oxygen atoms on the right, which is 2O2.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-231",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE relative mass and balancing: Ar, Mr and symbol equations",
+      "difficulty": 2,
+      "question": "Which state symbol means 'dissolved in water'?",
+      "options": [
+        "(g)",
+        "(l)",
+        "(aq)",
+        "(s)"
+      ],
+      "answerIndex": 2,
+      "explanation": "(aq) is aqueous, (l) liquid, (s) solid and (g) gas.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-232",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 2,
+      "question": "What is the Avogadro constant?",
+      "options": [
+        "6.02 × 10^3 particles per mole",
+        "6.02 × 10^23 particles per mole",
+        "1 000 particles per mole",
+        "24 particles per mole"
+      ],
+      "answerIndex": 1,
+      "explanation": "One mole of any substance contains 6.02 × 10^23 particles.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-233",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 2,
+      "question": "Which formula gives the number of moles?",
+      "options": [
+        "mass × molar mass",
+        "mass + molar mass",
+        "mass ÷ molar mass",
+        "molar mass ÷ mass"
+      ],
+      "answerIndex": 2,
+      "explanation": "For example, 36 g of water ÷ 18 g/mol = 2 mol.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-234",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 2,
+      "question": "How many moles are in 36 g of water? (Mr = 18)",
+      "options": [
+        "2",
+        "648",
+        "18",
+        "0.5"
+      ],
+      "answerIndex": 0,
+      "explanation": "36 ÷ 18 = 2 mol.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-235",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 2,
+      "question": "What is the mass of 0.5 mol of CO2? (Mr = 44)",
+      "options": [
+        "44.5 g",
+        "44 g",
+        "88 g",
+        "22 g"
+      ],
+      "answerIndex": 3,
+      "explanation": "0.5 × 44 = 22 g.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-236",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 2,
+      "question": "What is the mass of 3 mol of carbon? (Ar = 12)",
+      "options": [
+        "12 g",
+        "36 g",
+        "15 g",
+        "4 g"
+      ],
+      "answerIndex": 1,
+      "explanation": "3 × 12 = 36 g.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-237",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "How many molecules are in 2 mol of oxygen gas?",
+      "options": [
+        "1.204 × 10^24",
+        "3.01 × 10^23",
+        "2.00 × 10^23",
+        "6.02 × 10^23"
+      ],
+      "answerIndex": 0,
+      "explanation": "2 × 6.02 × 10^23 = 12.04 × 10^23 = 1.204 × 10^24.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-238",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "In 2Mg + O2 -> 2MgO, how many moles of MgO are made from 4 mol of Mg?",
+      "options": [
+        "2",
+        "1",
+        "8",
+        "4"
+      ],
+      "answerIndex": 3,
+      "explanation": "2 Mg make 2 MgO, a 1 : 1 ratio, so 4 mol make 4 mol.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-239",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "In N2 + 3H2 -> 2NH3, how many moles of H2 react with 2 mol of N2?",
+      "options": [
+        "3",
+        "6",
+        "2",
+        "4"
+      ],
+      "answerIndex": 1,
+      "explanation": "The ratio N2 : H2 is 1 : 3, so 2 × 3 = 6 mol.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-240",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "In CaCO3 -> CaO + CO2, what mass of CaO is made from 50 g of CaCO3? (Mr: CaCO3 = 100, CaO = 56)",
+      "options": [
+        "25 g",
+        "56 g",
+        "28 g",
+        "50 g"
+      ],
+      "answerIndex": 2,
+      "explanation": "50 ÷ 100 = 0.5 mol, and 0.5 × 56 = 28 g.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-241",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 2,
+      "question": "How many dm^3 is 250 cm^3?",
+      "options": [
+        "0.25",
+        "250 000",
+        "2.5",
+        "25"
+      ],
+      "answerIndex": 0,
+      "explanation": "1 dm^3 = 1 000 cm^3, so 250 ÷ 1 000 = 0.25.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-242",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 2,
+      "question": "2 mol of salt is dissolved to make 4 dm^3 of solution. What is the concentration?",
+      "options": [
+        "8 mol/dm^3",
+        "2 mol/dm^3",
+        "0.5 mol/dm^3",
+        "6 mol/dm^3"
+      ],
+      "answerIndex": 2,
+      "explanation": "Concentration = moles ÷ volume = 2 ÷ 4 = 0.5 mol/dm^3.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-243",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "How many moles are in 200 cm^3 of a 0.5 mol/dm^3 solution?",
+      "options": [
+        "0.1",
+        "2.5",
+        "0.4",
+        "100"
+      ],
+      "answerIndex": 0,
+      "explanation": "200 cm^3 = 0.2 dm^3, and 0.5 × 0.2 = 0.1 mol.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-244",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "At room temperature and pressure, 1 mol of gas fills 24 dm^3. What volume does 0.25 mol fill?",
+      "options": [
+        "96 dm^3",
+        "6 dm^3",
+        "12 dm^3",
+        "24.25 dm^3"
+      ],
+      "answerIndex": 1,
+      "explanation": "0.25 × 24 = 6 dm^3.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-245",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "A reaction should make 20 g of product but makes 15 g. What is the percentage yield?",
+      "options": [
+        "25%",
+        "5%",
+        "133%",
+        "75%"
+      ],
+      "answerIndex": 3,
+      "explanation": "15 ÷ 20 × 100 = 75%.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-246",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE moles: the Avogadro constant, reacting masses and solutions",
+      "difficulty": 3,
+      "question": "A compound contains 12 g of carbon and 4 g of hydrogen. What is its empirical formula? (C = 12, H = 1)",
+      "options": [
+        "C3H",
+        "CH4",
+        "CH3",
+        "C12H4"
+      ],
+      "answerIndex": 1,
+      "explanation": "12 ÷ 12 = 1 mol of C and 4 ÷ 1 = 4 mol of H, a 1 : 4 ratio.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-247",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 2,
+      "question": "What is electrolysis?",
+      "options": [
+        "Burning a fuel in oxygen",
+        "Mixing two metals",
+        "Making electricity from sunlight",
+        "Breaking down a compound using electricity"
+      ],
+      "answerIndex": 3,
+      "explanation": "The compound must be molten or dissolved in water so that its ions can move.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-248",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 2,
+      "question": "What is an electrolyte?",
+      "options": [
+        "The metal rod in the circuit",
+        "The gas made in electrolysis",
+        "A molten or dissolved ionic compound that conducts electricity",
+        "A type of battery"
+      ],
+      "answerIndex": 2,
+      "explanation": "The ions in the electrolyte carry the charge.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-249",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 2,
+      "question": "What is the negative electrode called?",
+      "options": [
+        "Neutron",
+        "Electrolyte",
+        "Cathode",
+        "Anode"
+      ],
+      "answerIndex": 2,
+      "explanation": "The cathode is negative and the anode is positive.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-250",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 2,
+      "question": "To which electrode do positive ions move?",
+      "options": [
+        "The cathode (negative)",
+        "Neither electrode",
+        "Both electrodes equally",
+        "The anode (positive)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Opposite charges attract.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-251",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 2,
+      "question": "Why does solid sodium chloride not conduct electricity?",
+      "options": [
+        "It is a metal",
+        "It has too many electrons",
+        "It has no ions",
+        "Its ions cannot move"
+      ],
+      "answerIndex": 3,
+      "explanation": "When it is melted or dissolved, the ions are free to move and it conducts.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-252",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 3,
+      "question": "Molten lead(II) bromide is electrolysed. What forms at the cathode?",
+      "options": [
+        "Hydrogen",
+        "Oxygen",
+        "Lead",
+        "Bromine"
+      ],
+      "answerIndex": 2,
+      "explanation": "Positive lead ions move to the negative cathode and become lead metal.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-253",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 3,
+      "question": "Molten lead(II) bromide is electrolysed. What forms at the anode?",
+      "options": [
+        "Hydrogen",
+        "Chlorine",
+        "Lead",
+        "Bromine"
+      ],
+      "answerIndex": 3,
+      "explanation": "Negative bromide ions move to the positive anode and become bromine.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-254",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 3,
+      "question": "Concentrated aqueous sodium chloride is electrolysed. What forms at the cathode?",
+      "options": [
+        "Sodium",
+        "Hydrogen",
+        "Chlorine",
+        "Oxygen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sodium is more reactive than hydrogen, so hydrogen forms instead. Chlorine forms at the anode.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-255",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 2,
+      "question": "Dilute sulfuric acid is electrolysed. Which two gases are made?",
+      "options": [
+        "Hydrogen and oxygen",
+        "Oxygen and nitrogen",
+        "Hydrogen and sulfur dioxide",
+        "Chlorine and hydrogen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hydrogen forms at the cathode and oxygen forms at the anode.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-256",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 2,
+      "question": "In a hydrogen fuel cell, what is the only chemical product?",
+      "options": [
+        "Carbon dioxide",
+        "Water",
+        "Methane",
+        "Carbon monoxide"
+      ],
+      "answerIndex": 1,
+      "explanation": "hydrogen + oxygen -> water. The cell produces electricity at the same time.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-257",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 3,
+      "question": "What is a disadvantage of hydrogen as a fuel?",
+      "options": [
+        "It makes a lot of soot",
+        "It cannot react with oxygen",
+        "It produces carbon dioxide when it burns",
+        "It is difficult to store safely"
+      ],
+      "answerIndex": 3,
+      "explanation": "Hydrogen is a flammable gas and must be stored under pressure or at very low temperature.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-258",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electrochemistry: electrolysis and hydrogen fuel",
+      "difficulty": 3,
+      "question": "A steel spoon is electroplated with silver. Where should the spoon be connected?",
+      "options": [
+        "To the cathode (negative)",
+        "To both electrodes",
+        "To the anode (positive)",
+        "It should not be in the circuit"
+      ],
+      "answerIndex": 0,
+      "explanation": "Positive silver ions move to the cathode and form a layer on the spoon.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-259",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "What is activation energy?",
+      "options": [
+        "The energy needed to melt a solid",
+        "The minimum energy particles need to react when they collide",
+        "The energy stored in a battery",
+        "The total energy given out by a reaction"
+      ],
+      "answerIndex": 1,
+      "explanation": "Collisions with less energy than this do not lead to a reaction.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-260",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 2,
+      "question": "What does a catalyst do?",
+      "options": [
+        "Becomes part of the product",
+        "Speeds up a reaction without being used up",
+        "Raises the temperature",
+        "Slows down every reaction"
+      ],
+      "answerIndex": 1,
+      "explanation": "A catalyst lowers the activation energy and is unchanged at the end.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-261",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "What happens to bonds in a chemical reaction?",
+      "options": [
+        "Breaking bonds gives out energy, making bonds takes in energy",
+        "Both take in energy",
+        "Both give out energy",
+        "Breaking bonds takes in energy, making bonds gives out energy"
+      ],
+      "answerIndex": 3,
+      "explanation": "The difference between the two decides whether a reaction is exothermic or endothermic.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-262",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "Breaking bonds takes in 900 kJ and making bonds gives out 1 100 kJ. What is the overall change?",
+      "options": [
+        "200 kJ given out, exothermic",
+        "200 kJ taken in, endothermic",
+        "2 000 kJ given out, exothermic",
+        "2 000 kJ taken in, endothermic"
+      ],
+      "answerIndex": 0,
+      "explanation": "More energy is given out than taken in: 1 100 - 900 = 200 kJ.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-263",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 2,
+      "question": "What does the symbol ⇌ in an equation mean?",
+      "options": [
+        "The masses are not equal",
+        "The reaction is explosive",
+        "The reaction is reversible",
+        "The reaction is finished"
+      ],
+      "answerIndex": 2,
+      "explanation": "The products can react to form the reactants again.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-264",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 2,
+      "question": "Blue hydrated copper(II) sulfate is heated. What happens?",
+      "options": [
+        "It gains water and turns blue",
+        "It turns into hydrogen",
+        "It loses water and turns white",
+        "It melts into copper"
+      ],
+      "answerIndex": 2,
+      "explanation": "Adding water turns it blue again, so the change is reversible.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-265",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "What is true at equilibrium in a closed container?",
+      "options": [
+        "The forward and reverse reactions happen at the same rate",
+        "The container is empty",
+        "Both reactions have stopped",
+        "All the reactants have been used up"
+      ],
+      "answerIndex": 0,
+      "explanation": "Both reactions continue, so the concentrations stay constant.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-266",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 2,
+      "question": "What does the Haber process make?",
+      "options": [
+        "Nitric acid",
+        "Sulfuric acid",
+        "Chlorine",
+        "Ammonia"
+      ],
+      "answerIndex": 3,
+      "explanation": "nitrogen + hydrogen ⇌ ammonia.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-267",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "Where does the nitrogen for the Haber process come from?",
+      "options": [
+        "Sea water",
+        "Limestone",
+        "The air",
+        "Natural gas"
+      ],
+      "answerIndex": 2,
+      "explanation": "About 78% of air is nitrogen. The hydrogen usually comes from natural gas.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-268",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "Which catalyst is used in the Haber process?",
+      "options": [
+        "Vanadium(V) oxide",
+        "Iron",
+        "Gold",
+        "Copper"
+      ],
+      "answerIndex": 1,
+      "explanation": "The process uses an iron catalyst, about 450°C and 200 atmospheres.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-269",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 2,
+      "question": "What does the Contact process make?",
+      "options": [
+        "Ammonia",
+        "Sulfuric acid",
+        "Sodium hydroxide",
+        "Hydrochloric acid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sulfur dioxide is changed to sulfur trioxide, which is used to make sulfuric acid.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-270",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "Which catalyst is used in the Contact process?",
+      "options": [
+        "Zinc",
+        "Iron",
+        "Nickel",
+        "Vanadium(V) oxide"
+      ],
+      "answerIndex": 3,
+      "explanation": "It speeds up: sulfur dioxide + oxygen ⇌ sulfur trioxide.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-271",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 2,
+      "question": "Which three elements do NPK fertilisers supply?",
+      "options": [
+        "Nitrogen, phosphorus and potassium",
+        "Neon, potassium and carbon",
+        "Nitrogen, platinum and krypton",
+        "Sodium, phosphorus and calcium"
+      ],
+      "answerIndex": 0,
+      "explanation": "N, P and K are the chemical symbols of the three elements.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-272",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energetics and equilibrium: bond energy, Haber and Contact processes",
+      "difficulty": 3,
+      "question": "N2 + 3H2 ⇌ 2NH3. What does increasing the pressure do to the amount of ammonia at equilibrium?",
+      "options": [
+        "It decreases",
+        "It stays the same",
+        "It increases",
+        "It becomes zero"
+      ],
+      "answerIndex": 2,
+      "explanation": "There are 4 gas molecules on the left and 2 on the right. Higher pressure favours the side with fewer.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-273",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 2,
+      "question": "In terms of oxygen, what is oxidation?",
+      "options": [
+        "Gaining hydrogen gas only",
+        "Gaining oxygen",
+        "Losing oxygen",
+        "Dissolving in water"
+      ],
+      "answerIndex": 1,
+      "explanation": "For example, magnesium is oxidised when it becomes magnesium oxide.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-274",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 2,
+      "question": "In terms of oxygen, what is reduction?",
+      "options": [
+        "Gaining oxygen",
+        "Losing oxygen",
+        "Burning in air",
+        "Becoming smaller"
+      ],
+      "answerIndex": 1,
+      "explanation": "For example, copper oxide is reduced when it becomes copper.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-275",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 2,
+      "question": "What is a redox reaction?",
+      "options": [
+        "A reaction with only oxidation",
+        "A reaction that turns red",
+        "A reaction with no energy change",
+        "A reaction with both oxidation and reduction"
+      ],
+      "answerIndex": 3,
+      "explanation": "When one substance is oxidised, another is reduced at the same time.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-276",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 3,
+      "question": "In terms of electrons, what is oxidation?",
+      "options": [
+        "Gain of neutrons",
+        "Gain of electrons",
+        "Loss of electrons",
+        "Loss of protons"
+      ],
+      "answerIndex": 2,
+      "explanation": "Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-277",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 3,
+      "question": "CuO + H2 -> Cu + H2O. Which substance is reduced?",
+      "options": [
+        "H2",
+        "Cu",
+        "CuO",
+        "H2O"
+      ],
+      "answerIndex": 2,
+      "explanation": "Copper oxide loses its oxygen, so it is reduced.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-278",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 3,
+      "question": "CuO + H2 -> Cu + H2O. Which substance is the reducing agent?",
+      "options": [
+        "Cu",
+        "H2O",
+        "CuO",
+        "H2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Hydrogen takes the oxygen from copper oxide, so it reduces it.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-279",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 3,
+      "question": "Mg -> Mg2+ + 2e-. What has happened to the magnesium?",
+      "options": [
+        "It has been oxidised",
+        "It has been reduced",
+        "It has become a gas",
+        "It has gained electrons"
+      ],
+      "answerIndex": 0,
+      "explanation": "It lost two electrons, and loss of electrons is oxidation.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-280",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 2,
+      "question": "What does (II) mean in the name iron(II) oxide?",
+      "options": [
+        "The oxidation number of iron is +2",
+        "There are two iron atoms",
+        "There are two oxygen atoms",
+        "It is the second type of oxygen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Roman numerals show the oxidation number of the metal.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-281",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE redox: oxidation, reduction and electrons",
+      "difficulty": 3,
+      "question": "What is the oxidation number of an uncombined element, such as O2 or Fe?",
+      "options": [
+        "-2",
+        "+1",
+        "+2",
+        "0"
+      ],
+      "answerIndex": 3,
+      "explanation": "Elements that are not combined with others have an oxidation number of 0.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-282",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 3,
+      "question": "In terms of protons, what is an acid?",
+      "options": [
+        "A neutron donor",
+        "A proton donor",
+        "A proton acceptor",
+        "An electron acceptor only"
+      ],
+      "answerIndex": 1,
+      "explanation": "Acids give away H+ ions (protons), and bases accept them.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-283",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 2,
+      "question": "Which ion do all acids produce in water?",
+      "options": [
+        "Na+",
+        "OH-",
+        "Cl-",
+        "H+"
+      ],
+      "answerIndex": 3,
+      "explanation": "Alkalis produce OH- ions.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-284",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 3,
+      "question": "What is the ionic equation for neutralisation?",
+      "options": [
+        "H2 + O2 -> H2O",
+        "Na+ + Cl- -> NaCl",
+        "H+ + OH- -> H2O",
+        "H+ + Cl- -> HCl"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hydrogen ions from the acid join with hydroxide ions from the alkali to make water.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-285",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 3,
+      "question": "What is the difference between a strong acid and a weak acid?",
+      "options": [
+        "A strong acid is completely split into ions in water, a weak acid only partly",
+        "A strong acid has more water",
+        "A weak acid is always dilute",
+        "A weak acid has no hydrogen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hydrochloric acid is strong and ethanoic acid is weak.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-286",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 2,
+      "question": "Which type of oxide is sulfur dioxide?",
+      "options": [
+        "Neutral",
+        "Acidic",
+        "Basic",
+        "Metallic"
+      ],
+      "answerIndex": 1,
+      "explanation": "Many non-metal oxides are acidic. Metal oxides are usually basic.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-287",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 3,
+      "question": "What does 'amphoteric' mean?",
+      "options": [
+        "It reacts with both acids and bases",
+        "It reacts with neither acids nor bases",
+        "It is always a liquid",
+        "It is a very strong acid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Aluminium oxide and zinc oxide are amphoteric.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-288",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 3,
+      "question": "How is an insoluble salt such as barium sulfate made?",
+      "options": [
+        "Evaporate sea water",
+        "Heat a metal in air",
+        "Mix two soluble salt solutions, then filter",
+        "Mix two solids and grind them"
+      ],
+      "answerIndex": 2,
+      "explanation": "The insoluble salt forms as a precipitate, which is filtered, washed and dried.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-289",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE acids and salts: protons, oxides and precipitation",
+      "difficulty": 3,
+      "question": "Which of these salts is insoluble in water?",
+      "options": [
+        "Ammonium sulfate",
+        "Potassium nitrate",
+        "Sodium chloride",
+        "Silver chloride"
+      ],
+      "answerIndex": 3,
+      "explanation": "Most chlorides are soluble, but silver and lead(II) chlorides are not. All sodium, potassium, ammonium and nitrate salts are soluble.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-290",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 2,
+      "question": "What are the elements in Group VII called?",
+      "options": [
+        "Noble gases",
+        "Transition elements",
+        "Halogens",
+        "Alkali metals"
+      ],
+      "answerIndex": 2,
+      "explanation": "Chlorine, bromine and iodine are halogens.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-291",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 3,
+      "question": "What happens to reactivity as you go down Group VII?",
+      "options": [
+        "It doubles",
+        "It decreases",
+        "It increases",
+        "It stays the same"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chlorine is more reactive than bromine, and bromine more than iodine.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-292",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 2,
+      "question": "What is the appearance of bromine at room temperature?",
+      "options": [
+        "A grey-black solid",
+        "A colourless gas",
+        "A pale green gas",
+        "A red-brown liquid"
+      ],
+      "answerIndex": 3,
+      "explanation": "Chlorine is a pale yellow-green gas and iodine is a grey-black solid.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-293",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 3,
+      "question": "Chlorine is bubbled into potassium bromide solution. What happens?",
+      "options": [
+        "Bromine is displaced and the solution turns orange",
+        "Nothing happens",
+        "Potassium metal forms",
+        "Iodine is made"
+      ],
+      "answerIndex": 0,
+      "explanation": "Chlorine is more reactive than bromine, so it takes its place.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-294",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 2,
+      "question": "Why are the noble gases unreactive?",
+      "options": [
+        "They are all liquids",
+        "They have a full outer shell of electrons",
+        "They have no electrons",
+        "They are very heavy"
+      ],
+      "answerIndex": 1,
+      "explanation": "A full outer shell is stable, so the atoms do not need to gain, lose or share electrons.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-295",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 2,
+      "question": "How do the elements change across a period from left to right?",
+      "options": [
+        "From metals to non-metals",
+        "They do not change",
+        "From gases to metals",
+        "From non-metals to metals"
+      ],
+      "answerIndex": 0,
+      "explanation": "For example, sodium is a metal and chlorine, in the same period, is a non-metal.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-296",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 3,
+      "question": "Which is typical of transition elements?",
+      "options": [
+        "They are all gases",
+        "They never act as catalysts",
+        "They form coloured compounds",
+        "They have very low densities"
+      ],
+      "answerIndex": 2,
+      "explanation": "They also have high melting points and high densities, and many are catalysts.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-297",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE Periodic Table: halogens, noble gases and trends across a period",
+      "difficulty": 3,
+      "question": "An element is in Group II. What charge does its ion have?",
+      "options": [
+        "2-",
+        "6-",
+        "1+",
+        "2+"
+      ],
+      "answerIndex": 3,
+      "explanation": "Its atoms lose two outer electrons to form a 2+ ion.",
+      "status": "hidden"
     }
   ]
 }

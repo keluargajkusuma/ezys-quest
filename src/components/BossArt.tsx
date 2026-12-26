@@ -1,4 +1,4 @@
-// The four weekly bosses: painted art over a glow in the boss's own colour.
+// The four bosses: painted art over a glow in the boss's own colour.
 import { useId } from 'react';
 import { Image, View } from 'react-native';
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg';

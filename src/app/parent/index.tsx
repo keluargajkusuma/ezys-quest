@@ -5,7 +5,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
 import { QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
-import { dayKey, dayName, shiftDay } from '@/lib/days';
+import { dayName } from '@/lib/days';
 import { GAME_START, isTrial, TRIAL_END } from '@/lib/season';
 import { SUBJECTS, shortTopic, topicName } from '@/lib/questions';
 import { PRACTICE_BELOW, inLastDays, scoreOf, topicStats } from '@/lib/progress';
@@ -29,11 +29,6 @@ export default function ParentHome() {
   const week = snap.attempts.filter((a) => new Date(a.createdAt).getTime() >= since);
   const avg = scoreOf(week);
   const quests = weeklyQuests(snap, QUEST_SUBJECTS);
-  const today = dayKey(new Date());
-  const braceWeek = Array.from({ length: quests.brace.goal }, (_, k) => {
-    const day = shiftDay(quests.start, k);
-    return { day, label: 'SMTWTFS'[new Date(`${day}T12:00:00`).getDay()], worn: snap.braceDays.includes(day), future: day > today };
-  });
   const fitWeek = snap.submissions.filter((x) => x.status === 'approved' && new Date(x.createdAt).getTime() >= since).length;
 
   const month = inLastDays(snap.attempts, 30);
@@ -121,15 +116,9 @@ export default function ParentHome() {
             <Text key={x.subject} style={[s.muted, { color: C.pMuted }]}>{x.subject}: {x.stages * 10} of 30 questions</Text>
           ))}
           <Text style={[s.muted, { color: C.pMuted }]}>Fitness: {quests.fitness.approved} of 5 sessions approved</Text>
-          <Text style={[s.bodyMd, { color: C.pText }]}>Myobrace: {quests.brace.days} of {quests.brace.goal} days</Text>
-          <View style={{ flexDirection: 'row', gap: 6 }}>
-            {braceWeek.map((d) => (
-              <View key={d.day} style={{ flex: 1, alignItems: 'center', gap: 2 }}>
-                <Text style={[s.muted, { color: C.pMuted, fontSize: 12 }]}>{d.label}</Text>
-                <Text style={{ color: d.worn ? C.cyan : C.pMuted, fontSize: 16 }}>{d.worn ? '✓' : d.future ? '·' : '✕'}</Text>
-              </View>
-            ))}
-          </View>
+          <Text style={[s.muted, { color: quests.brace.done ? C.pText : C.pMuted }]}>
+            Myobrace, worn all week: {quests.brace.done ? '✓ ticked' : `not ticked yet${quests.brace.open ? '' : `, opens ${dayName(quests.brace.opens)}`}`}
+          </Text>
         </View>
 
         <Text style={[s.h2, { color: C.pText }]}>{snap.childName}{"'s results"}</Text>

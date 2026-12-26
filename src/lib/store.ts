@@ -50,7 +50,7 @@ export interface Store {
   /** Buys a skill or piece of equipment with coins. */
   buyItem(itemId: string): Promise<void>;
   saveCharacter(c: Character): Promise<void>;
-  /** Child only: ticks today as a day the Myobrace was worn. */
+  /** Child only: gives this week's Myobrace tick, dated today. */
   logBrace(): Promise<void>;
   signOut(): Promise<void>;
 }

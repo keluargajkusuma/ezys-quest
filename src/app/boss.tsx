@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
-import { allBattles, battleStats, challengeDamage, missDamage, weekMissDamage } from '@/lib/boss';
+import { allBattles, battleStats, challengeDamage, weekMissDamage } from '@/lib/boss';
 import { skillLevels } from '@/lib/rules';
 import { storage } from '@/lib/storage';
 import { Card, H2, Label, Muted, Screen, TopBar, s } from '@/components/ui';
@@ -14,7 +14,9 @@ import { C, F } from '@/lib/theme';
 
 const SEEN_KEY = 'ezysquest:boss-seen';
 
-const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+// Takes a day key or a full timestamp.
+const shortDate = (at: string) =>
+  new Date(at.length === 10 ? `${at}T12:00:00` : at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 export default function BossScreen() {
   const { snap, refresh } = useSignedIn();
@@ -22,11 +24,7 @@ export default function BossScreen() {
   const b = battles[battles.length - 1];
   const last = battles.length > 1 ? battles[battles.length - 2] : null;
   const { atk, def } = battleStats(snap.purchases, undefined, skillLevels(snap));
-  const monthly = b.kind === 'month';
-  const next = monthly ? 'next month' : 'on Monday';
-  const period = monthly
-    ? `${new Date(b.week + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} to ${new Date(b.end + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`
-    : `Week of ${shortDate(b.week + 'T12:00:00')}`;
+  const period = `${shortDate(b.week)} to ${shortDate(b.end)}`;
 
   useFocusEffect(useCallback(() => {
     refresh();
@@ -48,7 +46,7 @@ export default function BossScreen() {
 
   return (
     <Screen>
-      <TopBar title={monthly ? 'Monthly boss' : 'Weekly boss'} sub={`${period} · ${b.daysLeft} day${b.daysLeft === 1 ? '' : 's'} left`} />
+      <TopBar title="Monthly boss" sub={`${period} · ${b.daysLeft} day${b.daysLeft === 1 ? '' : 's'} left`} />
 
       <Card style={{ alignItems: 'center', borderWidth: 1, borderColor: b.boss.color + '66', gap: 8 }}>
         <Label color={b.boss.color}>BOSS</Label>
@@ -87,29 +85,23 @@ export default function BossScreen() {
       {b.status === 'won' ? (
         <Card style={{ backgroundColor: C.amberDim, borderWidth: 1, borderColor: C.amber }}>
           <Text style={[s.bodyMd, { color: C.amber, fontFamily: F.head, fontSize: 18 }]}>VICTORY!</Text>
-          <Text style={s.body}>Treasure chest: +{b.boss.coins} coins and +{b.boss.xp} XP. A new boss arrives {next}.</Text>
+          <Text style={s.body}>Treasure chest: +{b.boss.coins} coins and +{b.boss.xp} XP. A new boss arrives next month.</Text>
         </Card>
       ) : b.status === 'lost' ? (
         <Card style={{ backgroundColor: C.dangerDim, borderWidth: 1, borderColor: C.danger }}>
           <Text style={[s.bodyMd, { color: C.danger, fontFamily: F.head, fontSize: 18 }]}>DEFEATED</Text>
-          <Text style={s.body}>Rest up and train. A new boss arrives {next}. Better gear and fewer unfinished quests will help.</Text>
+          <Text style={s.body}>Rest up and train. A new boss arrives next month. Better gear and fewer unfinished quests will help.</Text>
         </Card>
       ) : (
         <Card dim>
           <H2>How to fight</H2>
           <Muted>Every answer right on the first try hits for {3 + atk}. Every approved fitness challenge hits for {challengeDamage(atk)}.</Muted>
-          {monthly ? (
-            <Muted>
-              At the end of each week the boss hits back for {weekMissDamage(def, b.boss.power)} for every weekly quest left unfinished
-              (4 subject quests, the fitness quest and the Myobrace). A stronger weapon raises ATK, stronger armor raises DEF.
-              Each new boss grows to match your gear, and so does its treasure chest.
-            </Muted>
-          ) : (
-            <Muted>
-              At the end of each day the boss hits back for {missDamage(def, b.boss.power)} for every daily quest you skipped.
-            </Muted>
-          )}
-          <Muted>Win before {monthly ? 'the month' : 'Sunday'} ends to open a chest: +{b.boss.coins} coins and +{b.boss.xp} XP.</Muted>
+          <Muted>
+            At the end of each week the boss hits back for {weekMissDamage(def, b.boss.power)} for every weekly quest left unfinished
+            (4 subject quests, the fitness quest and the Myobrace). A stronger weapon raises ATK, stronger armor raises DEF.
+            Each new boss grows to match your gear, and so does its treasure chest.
+          </Muted>
+          <Muted>Win before the month ends to open a chest: +{b.boss.coins} coins and +{b.boss.xp} XP.</Muted>
         </Card>
       )}
 

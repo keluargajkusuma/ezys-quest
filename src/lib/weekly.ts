@@ -5,7 +5,7 @@ import { dayKey, daysBetween, shiftDay, weekStart } from './days.ts';
 import { GAME_START, TRIAL_END } from './season.ts';
 
 /** The weekly system starts with this Monday. Days before it keep the old daily rules. */
-export const WEEKLY_START = '2026-12-28';
+export const WEEKLY_START = '2026-12-21';
 
 /** Every subject has a weekly quest. Same order as SUBJECTS in questions.ts. */
 export const QUEST_SUBJECTS = ['Maths', 'Science', 'English', 'Arabic'] as const;
@@ -16,7 +16,10 @@ export const QUEST_QUESTIONS = STAGE_SIZE * STAGES;
 export const FITNESS_SESSIONS = 5;
 export const FITNESS_COINS = 80;
 export const WEEK_BONUS_COINS = 100;
-/** Special quest: wear the Myobrace every day of the quest. Ezy ticks each day on that day itself. */
+/**
+ * Special quest: wear the Myobrace every day of the week. Ezy only has the phone at the weekend, so one tick
+ * covers the whole week. It opens for the last two days of the quest, Saturday and Sunday.
+ */
 export const BRACE_COINS = 60;
 export const BRACE_XP = 70;
 export const WEEK_BONUS_XP = 200;
@@ -120,8 +123,8 @@ export interface WeeklyQuests {
   subjects: SubjectQuest[];
   /** Fitness sessions this week: approved ones, and ones still waiting for a parent. */
   fitness: { approved: number; pending: number; done: boolean };
-  /** Days of this quest Ezy wore the Myobrace, out of all its days, and whether today is ticked. */
-  brace: { days: number; goal: number; today: boolean; done: boolean };
+  /** The one Myobrace tick of this quest: the first day it can be given, whether it can be now, and whether it is. */
+  brace: { opens: string; open: boolean; done: boolean };
   doneCount: number;
   total: number;
   /** Every quest finished: the week bonus is earned. */
@@ -147,8 +150,8 @@ export function weeklyQuests(s: History, subjects: readonly string[], now = new 
   const pending = mine.filter((x) => x.status === 'pending').length;
   const fitness = { approved, pending, done: approved >= FITNESS_SESSIONS };
   const today = dayKey(now);
-  const worn = new Set((s.braceDays ?? []).filter((d) => questWeek(d) === week));
-  const brace = { days: worn.size, goal: span.days, today: worn.has(today), done: worn.size >= span.days };
+  const opens = shiftDay(span.end, -1);
+  const brace = { opens, open: today >= opens && today <= span.end, done: (s.braceDays ?? []).some((d) => d >= opens && d <= span.end) };
   const items = [...subs.map((x) => x.done), fitness.done, brace.done];
   const doneCount = items.filter(Boolean).length;
   const daysLeft = Math.max(0, daysBetween(today, span.end) + 1);
@@ -163,7 +166,7 @@ export function weeksSinceStart(now = new Date()): string[] {
   return out;
 }
 
-/** Weeks where the Myobrace was worn every day, so its coins were earned. */
+/** Weeks with the Myobrace ticked, so its coins were earned. */
 export function braceWeeks(s: History, now = new Date()): string[] {
   return weeksSinceStart(now).filter((w) => weeklyQuests(s, [], now, w).brace.done);
 }

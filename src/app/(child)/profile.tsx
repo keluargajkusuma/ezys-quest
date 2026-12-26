@@ -20,8 +20,8 @@ import { GearIcon, Hero } from '@/components/Hero';
 import { C, F } from '@/lib/theme';
 
 const SECTIONS: { kind: ItemKind; title: string; note: string }[] = [
-  { kind: 'armor', title: 'Armor', note: 'DEF cuts the damage the weekly boss does when you skip quests. Your best armor always counts in battle; equip any one you like for your look.' },
-  { kind: 'weapon', title: 'Weapon', note: 'ATK adds damage to every correct answer and approved challenge against the weekly boss. Your best weapon always counts in battle.' },
+  { kind: 'armor', title: 'Armor', note: 'DEF cuts the damage the monthly boss does when you skip quests. Your best armor always counts in battle; equip any one you like for your look.' },
+  { kind: 'weapon', title: 'Weapon', note: 'ATK adds damage to every correct answer and approved challenge against the monthly boss. Your best weapon always counts in battle.' },
 ];
 
 export default function Profile() {
@@ -210,7 +210,7 @@ function HallOfFame({ snap }: { snap: Snapshot }) {
       </View>
       {won.length === 0 ? (
         <Card dim>
-          <Muted>Bosses you defeat will be shown here. Beat this week&apos;s boss to start your collection.</Muted>
+          <Muted>Bosses you defeat will be shown here. Beat this month&apos;s boss to start your collection.</Muted>
         </Card>
       ) : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
@@ -220,9 +220,7 @@ function HallOfFame({ snap }: { snap: Snapshot }) {
               <Label color={C.amber}>DEFEATED</Label>
               <Text style={{ fontFamily: F.bodyMd, fontSize: 13, color: C.text, textAlign: 'center' }}>{b.boss.name}</Text>
               <Text style={{ fontFamily: F.body, fontSize: 11, color: C.muted }}>
-                {b.kind === 'month'
-                  ? new Date(b.end + 'T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
-                  : `Week of ${new Date(b.week + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`}
+                {new Date(b.end + 'T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
               </Text>
             </View>
           ))}

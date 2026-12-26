@@ -37,8 +37,7 @@ function seed(): Data {
     ...history(challenges[0].id),
     redemptions: [],
     purchases: [],
-    // Worn on the last three days, so the preview shows the quest under way.
-    braceDays: [1, 2, 3].map((k) => dayKey(new Date(Date.now() - k * 86_400_000))),
+    braceDays: [],
     character: DEFAULT_CHARACTER,
     challenges,
     rewards: DEFAULT_REWARDS.map((r) => ({ ...r, id: uid(), active: true })),

@@ -72,6 +72,8 @@ export interface Snapshot {
   rewards: Reward[];
   redemptions: Redemption[];
   purchases: Purchase[];
+  /** Days (YYYY-MM-DD) Ezy ticked as wearing the Myobrace. */
+  braceDays: string[];
   character: Character;
   /** False when the database has not been updated for the profile yet. */
   profileReady: boolean;

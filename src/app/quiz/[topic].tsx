@@ -71,7 +71,7 @@ export default function Quiz() {
       <Screen>
         <TopBar title={`${run.subject} quest`} sub="This week" />
         <Card>
-          <Text style={[s.bodyMd, { fontFamily: F.head }]}>All 4 stages done this week</Text>
+          <Text style={[s.bodyMd, { fontFamily: F.head }]}>All {STAGES} stages done this week</Text>
           <Muted>
             Great work. A new {run.subject} quest with 40 new questions starts on Monday. You can still practise any topic in Quests for XP.
           </Muted>

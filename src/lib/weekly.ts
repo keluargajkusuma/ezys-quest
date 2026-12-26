@@ -1,4 +1,4 @@
-// Weekly quests: every week, 40 questions in each subject (4 stages of 10) and 5 approved
+// Weekly quests: every week, 30 questions in each subject (3 stages of 10) and 5 approved
 // fitness sessions. Pure functions, unit tested with Node.
 import type { Question, Snapshot } from './types.ts';
 import { dayKey, shiftDay, weekStart } from './days.ts';
@@ -10,11 +10,15 @@ export const WEEKLY_START = '2026-12-28';
 export const QUEST_SUBJECTS = ['Maths', 'Science', 'English', 'Arabic'] as const;
 
 export const STAGE_SIZE = 10;
-export const STAGES = 4;
+export const STAGES = 3;
 export const QUEST_QUESTIONS = STAGE_SIZE * STAGES;
 export const FITNESS_SESSIONS = 5;
 export const FITNESS_COINS = 80;
 export const WEEK_BONUS_COINS = 100;
+/** Special quest: wear the Myobrace every day of the week. Ezy ticks each day on that day itself. */
+export const BRACE_DAYS = 7;
+export const BRACE_COINS = 60;
+export const BRACE_XP = 70;
 export const WEEK_BONUS_XP = 200;
 
 /**
@@ -68,7 +72,7 @@ function seededShuffle<T>(xs: T[], rand: () => number): T[] {
 }
 
 /**
- * The 40 questions of one subject's quest for a week. Last week's questions are left out
+ * The 30 questions of one subject's quest for a week. Last week's questions are left out
  * when the subject has enough others, so the same question does not come back two weeks running.
  */
 export function questQuestions(pool: Question[], subject: string, week: string, childId: string): Question[] {
@@ -89,7 +93,7 @@ export const stageQuestions = (quest: Question[], stage: number) => quest.slice(
 
 export interface SubjectQuest {
   subject: string;
-  /** Stages finished this week, 0 to 4. */
+  /** Stages finished this week, 0 to 3. */
   stages: number;
   done: boolean;
 }
@@ -99,6 +103,8 @@ export interface WeeklyQuests {
   subjects: SubjectQuest[];
   /** Fitness sessions this week: approved ones, and ones still waiting for a parent. */
   fitness: { approved: number; pending: number; done: boolean };
+  /** Days this week Ezy wore the Myobrace, and whether today is ticked. */
+  brace: { days: number; today: boolean; done: boolean };
   doneCount: number;
   total: number;
   /** Every quest finished: the week bonus is earned. */
@@ -106,7 +112,7 @@ export interface WeeklyQuests {
   daysLeft: number;
 }
 
-type History = Pick<Snapshot, 'attempts' | 'submissions'>;
+type History = Pick<Snapshot, 'attempts' | 'submissions'> & { braceDays?: string[] };
 
 export function weeklyQuests(s: History, subjects: readonly string[], now = new Date(), day = dayKey(now)): WeeklyQuests {
   const week = weekStart(day);
@@ -119,12 +125,14 @@ export function weeklyQuests(s: History, subjects: readonly string[], now = new 
   const approved = Math.min(FITNESS_SESSIONS, mine.filter((x) => x.status === 'approved').length);
   const pending = mine.filter((x) => x.status === 'pending').length;
   const fitness = { approved, pending, done: approved >= FITNESS_SESSIONS };
-  const items = [...subs.map((x) => x.done), fitness.done];
-  const doneCount = items.filter(Boolean).length;
   const today = dayKey(now);
+  const worn = new Set((s.braceDays ?? []).filter((d) => weekStart(d) === week));
+  const brace = { days: worn.size, today: worn.has(today), done: worn.size >= BRACE_DAYS };
+  const items = [...subs.map((x) => x.done), fitness.done, brace.done];
+  const doneCount = items.filter(Boolean).length;
   const end = shiftDay(week, 6);
   const daysLeft = today > end ? 0 : Math.round((new Date(end).getTime() - new Date(today).getTime()) / 86_400_000) + 1;
-  return { week, subjects: subs, fitness, doneCount, total: items.length, complete: doneCount === items.length, daysLeft };
+  return { week, subjects: subs, fitness, brace, doneCount, total: items.length, complete: doneCount === items.length, daysLeft };
 }
 
 /** Mondays of every week since the weekly system started, up to the week of `now`. */
@@ -133,6 +141,11 @@ export function weeksSinceStart(now = new Date()): string[] {
   const last = weekStart(dayKey(now));
   for (let w = WEEKLY_START; w <= last; w = shiftDay(w, 7)) out.push(w);
   return out;
+}
+
+/** Weeks where the Myobrace was worn every day, so its coins were earned. */
+export function braceWeeks(s: History, now = new Date()): string[] {
+  return weeksSinceStart(now).filter((w) => weeklyQuests(s, [], now, w).brace.done);
 }
 
 /** Weeks where every quest was finished, so the week bonus was earned. */

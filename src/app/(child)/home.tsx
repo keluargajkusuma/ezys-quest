@@ -1,12 +1,13 @@
 import { SubjectIcon } from '@/components/SubjectIcon';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { XP_PER_LEVEL } from '@/lib/rules';
 import { TOPICS, SUBJECTS } from '@/lib/questions';
-import { FITNESS_COINS, FITNESS_SESSIONS, QUEST_QUESTIONS, STAGE_SIZE, STAGES, WEEK_BONUS_COINS, weeklyQuests } from '@/lib/weekly';
-import { Bar, Card, H2, Muted, Pill, Screen, s } from '@/components/ui';
+import { BRACE_COINS, BRACE_DAYS, FITNESS_COINS, FITNESS_SESSIONS, QUEST_QUESTIONS, STAGE_SIZE, STAGES, WEEK_BONUS_COINS, weeklyQuests } from '@/lib/weekly';
+import { Bar, Button, Card, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
+import { feel } from '@/lib/feedback';
 import { Icon, type IconName } from '@/components/Icon';
 import { Hero } from '@/components/Hero';
 import { BossArt } from '@/components/BossArt';
@@ -15,7 +16,21 @@ import { allBattles } from '@/lib/boss';
 import { C, F } from '@/lib/theme';
 
 export default function Home() {
-  const { snap, stats, refresh, signOut } = useSignedIn();
+  const { snap, stats, refresh, signOut, act } = useSignedIn();
+  const [braceBusy, setBraceBusy] = useState(false);
+  const [braceError, setBraceError] = useState<string | null>(null);
+  const wearBrace = async () => {
+    setBraceBusy(true);
+    setBraceError(null);
+    try {
+      await act((st) => st.logBrace());
+      feel.correct();
+    } catch (e) {
+      setBraceError(e instanceof Error ? e.message : 'Could not save. Try again.');
+    } finally {
+      setBraceBusy(false);
+    }
+  };
   useFocusEffect(useCallback(() => { refresh(); }, [refresh]));
   const q = weeklyQuests(snap, SUBJECTS);
   const left = q.total - q.doneCount;
@@ -109,6 +124,30 @@ export default function Home() {
         done={q.fitness.done}
         href="/fitness"
       />
+      <Card style={{ gap: 8, borderWidth: 1, borderColor: q.brace.done ? C.cyan : C.amber + '66' }}>
+        <View style={[s.row, { justifyContent: 'space-between' }]}>
+          <Label color={C.amber}>SPECIAL QUEST</Label>
+          <Muted>{q.brace.days} of {BRACE_DAYS} days</Muted>
+        </View>
+        <Text style={s.bodyMd}>Wear my Myobrace</Text>
+        <Muted>
+          Wear your Myobrace every day, no skipping. Tick it each day you wear it; a missed day can&apos;t be ticked later.
+          All {BRACE_DAYS} days this week earn +{BRACE_COINS} coins.
+        </Muted>
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          {Array.from({ length: BRACE_DAYS }, (_, k) => (
+            <View key={k} style={{ flex: 1, height: 8, borderRadius: 2, backgroundColor: k < q.brace.days ? C.amber : C.line }} />
+          ))}
+        </View>
+        {q.brace.done ? (
+          <Muted style={{ color: C.cyan }}>Worn every day this week. Great job!</Muted>
+        ) : q.brace.today ? (
+          <Muted style={{ color: C.cyan }}>Ticked for today. See you tomorrow!</Muted>
+        ) : (
+          <Button title="I wore my Myobrace today" onPress={wearBrace} busy={braceBusy} />
+        )}
+        {braceError ? <Muted style={{ color: C.danger }}>{braceError}</Muted> : null}
+      </Card>
 
       <H2>Subjects</H2>
       <View style={{ flexDirection: 'row', gap: 10 }}>

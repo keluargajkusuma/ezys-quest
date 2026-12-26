@@ -12,7 +12,7 @@ export default function Learn() {
   return (
     <Screen>
       <Text style={s.h1}>Practice</Text>
-      <Muted>Practise any topic as often as you like for XP. Coins come from your weekly quests on Home: 40 questions per subject, 4 coins for a right first try, then 2, then 1. Score 80% or more on the first try to clear a topic.</Muted>
+      <Muted>Practise any topic as often as you like for XP. Coins come from your weekly quests on Home: 30 questions per subject, 4 coins for a right first try, then 2, then 1. Score 80% or more on the first try to clear a topic.</Muted>
       {SUBJECTS.map((subj) => (
         <View key={subj} style={{ gap: 10 }}>
           <View style={[s.row, { gap: 10 }]}>

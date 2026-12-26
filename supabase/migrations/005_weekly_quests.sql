@@ -1,5 +1,6 @@
 -- Ezy's Quest: weekly quests and a monthly boss.
--- Each week Ezy has 40 questions per subject (4 stages of 10) and 5 fitness sessions.
+-- Each week Ezy has 30 questions per subject (3 stages of 10), 5 fitness sessions and a special quest:
+-- wear the Myobrace every day (60 coins for all 7 days).
 -- A question can be tried until it is right: 4 coins on the first try, then 2, 1, 1 (XP 10, 5, 2, 1).
 -- Practice quizzes outside the weekly quest give XP only. Gear and skill prices double.
 -- The weekly rules start on Monday 28 December 2026. Run once in the Supabase SQL editor before merging the app update.
@@ -27,7 +28,7 @@ alter table public.quiz_attempts
   ),
   add constraint quiz_attempts_stage check (
     (stage is null and quest_week is null)
-    or (stage between 1 and 4 and quest_week is not null and extract(isodow from quest_week) = 1
+    or (stage between 1 and 3 and quest_week is not null and extract(isodow from quest_week) = 1
         and subject in ('Maths', 'Science', 'English', 'Arabic'))
   );
 
@@ -39,6 +40,26 @@ create unique index if not exists quiz_attempts_one_stage
 alter table public.quiz_attempts add constraint quiz_attempts_practice_xp_only check (
   stage is not null or created_at < '2026-12-28' or coins = 0
 ) not valid;
+
+-- Myobrace: Ezy ticks each day it is worn, on that day only (Jakarta time). Parents can remove a wrong tick.
+create table if not exists public.brace_days (
+  id uuid primary key default gen_random_uuid(),
+  family_id uuid not null references public.families (id) on delete cascade,
+  child_id uuid not null references public.profiles (id) on delete cascade,
+  day date not null,
+  created_at timestamptz not null default now(),
+  unique (child_id, day)
+);
+alter table public.brace_days enable row level security;
+drop policy if exists "family read" on public.brace_days;
+create policy "family read" on public.brace_days for select using (family_id = public.my_family());
+drop policy if exists "child ticks today" on public.brace_days;
+create policy "child ticks today" on public.brace_days for insert
+  with check (family_id = public.my_family() and child_id = auth.uid() and public.is_child()
+              and day = (now() at time zone 'Asia/Jakarta')::date);
+drop policy if exists "parent removes" on public.brace_days;
+create policy "parent removes" on public.brace_days for delete
+  using (family_id = public.my_family() and public.is_parent());
 
 -- Every approved fitness session (the first 5 a week) pays 80 coins, so challenges show the same number.
 update public.challenges set coins = 80;

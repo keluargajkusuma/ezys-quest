@@ -4,6 +4,7 @@ import { DEFAULT_CHALLENGES, DEFAULT_REWARDS, VIDEO_KEEP_DAYS, type Store } from
 import { DEFAULT_CHARACTER, GEAR_ITEMS, itemById, skillById, skillItemId } from './items';
 import { TOPICS } from './questions';
 import { quizReward } from './rules';
+import { dayKey } from './days';
 
 const KEY = 'ezysquest:demo:v2';
 const CHILD_ID = 'demo-child';
@@ -35,6 +36,8 @@ function seed(): Data {
     ...history(challenges[0].id),
     redemptions: [],
     purchases: [],
+    // Worn on the last three days, so the preview shows the quest under way.
+    braceDays: [1, 2, 3].map((k) => dayKey(new Date(Date.now() - k * 86_400_000))),
     character: DEFAULT_CHARACTER,
     challenges,
     rewards: DEFAULT_REWARDS.map((r) => ({ ...r, id: uid(), active: true })),
@@ -51,6 +54,7 @@ function read(): Data {
   const d = JSON.parse(raw) as Data;
   // Data saved before the profile existed.
   d.purchases ??= [];
+  d.braceDays ??= [];
   d.character ??= DEFAULT_CHARACTER;
   return d;
 }
@@ -155,6 +159,12 @@ export function createLocalStore(role: Role): Store {
     },
     async saveCharacter(c) {
       write((d) => { d.character = c; });
+    },
+    async logBrace() {
+      write((d) => {
+        const today = dayKey(new Date());
+        if (!d.braceDays.includes(today)) d.braceDays.push(today);
+      });
     },
     async signOut() {},
   };

@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Challenge, Character, Purchase, QuizAttempt, Redemption, Reward, Role, Submission } from './types';
 import { DEFAULT_CHARACTER } from './items';
+import { dayKey } from './days';
 import { VIDEO_KEEP_DAYS, type Store } from './store';
 
 function check<T>(res: { data: T; error: { message: string } | null }): NonNullable<T> {
@@ -52,7 +53,7 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
   return {
     mode: 'supabase',
     async load() {
-      const [attempts, challenges, submissions, rewards, redemptions, purchases, characters] = await Promise.all([
+      const [attempts, challenges, submissions, rewards, redemptions, purchases, characters, brace] = await Promise.all([
         sb.from('quiz_attempts').select('*').order('created_at'),
         sb.from('challenges').select('*').order('created_at'),
         sb.from('challenge_submissions').select('*').order('created_at'),
@@ -60,6 +61,7 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
         sb.from('redemptions').select('*').order('created_at'),
         sb.from('purchases').select('*').order('created_at'),
         sb.from('characters').select('*').eq('child_id', child.id).maybeSingle(),
+        sb.from('brace_days').select('day').order('day'),
       ]);
       const profileReady = !missingTable(purchases.error) && !missingTable(characters.error);
       return {
@@ -73,6 +75,8 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
         rewards: check(rewards).map(toReward),
         redemptions: check(redemptions).map(toRedemption),
         purchases: profileReady ? (check(purchases) as any[]).map(toPurchase) : [],
+        // Empty until migration 005 has run.
+        braceDays: missingTable(brace.error) ? [] : (check(brace) as any[]).map((r) => r.day as string),
         character: profileReady && characters.data ? toCharacter(characters.data) : DEFAULT_CHARACTER,
         profileReady,
       };
@@ -143,6 +147,9 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
     async buyItem(itemId) {
       // The price is copied from game_items by a database trigger.
       ok(await sb.from('purchases').insert({ family_id: family, child_id: auth.user!.id, item_id: itemId }));
+    },
+    async logBrace() {
+      ok(await sb.from('brace_days').insert({ family_id: family, child_id: auth.user!.id, day: dayKey(new Date()) }));
     },
     async saveCharacter(c) {
       ok(await sb.from('characters').upsert({ child_id: auth.user!.id, family_id: family, data: c, updated_at: new Date().toISOString() }));

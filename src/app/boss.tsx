@@ -101,7 +101,7 @@ export default function BossScreen() {
           {monthly ? (
             <Muted>
               At the end of each week the boss hits back for {weekMissDamage(def, b.boss.power)} for every weekly quest left unfinished
-              (4 subject quests and the fitness quest). A stronger weapon raises ATK, stronger armor raises DEF.
+              (4 subject quests, the fitness quest and the Myobrace). A stronger weapon raises ATK, stronger armor raises DEF.
               Each new boss grows to match your gear, and so does its treasure chest.
             </Muted>
           ) : (

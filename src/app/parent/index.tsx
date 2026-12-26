@@ -4,6 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
+import { BRACE_DAYS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
+import { dayKey, shiftDay, weekStart } from '@/lib/days';
 import { SUBJECTS, shortTopic, topicName } from '@/lib/questions';
 import { PRACTICE_BELOW, inLastDays, scoreOf, topicStats } from '@/lib/progress';
 import { Button, s } from '@/components/ui';
@@ -25,6 +27,12 @@ export default function ParentHome() {
 
   const week = snap.attempts.filter((a) => new Date(a.createdAt).getTime() >= since);
   const avg = scoreOf(week);
+  const quests = weeklyQuests(snap, QUEST_SUBJECTS);
+  const today = dayKey(new Date());
+  const braceWeek = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((label, k) => {
+    const day = shiftDay(weekStart(today), k);
+    return { day, label, worn: snap.braceDays.includes(day), future: day > today };
+  });
   const fitWeek = snap.submissions.filter((x) => x.status === 'approved' && new Date(x.createdAt).getTime() >= since).length;
 
   const month = inLastDays(snap.attempts, 30);
@@ -103,6 +111,23 @@ export default function ParentHome() {
             </View>
           </View>
         ))}
+
+        <Text style={[s.h2, { color: C.pText }]}>This week</Text>
+        <View style={{ backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, borderRadius: 8, padding: 14, gap: 8 }}>
+          {quests.subjects.map((x) => (
+            <Text key={x.subject} style={[s.muted, { color: C.pMuted }]}>{x.subject}: {x.stages * 10} of 30 questions</Text>
+          ))}
+          <Text style={[s.muted, { color: C.pMuted }]}>Fitness: {quests.fitness.approved} of 5 sessions approved</Text>
+          <Text style={[s.bodyMd, { color: C.pText }]}>Myobrace: {quests.brace.days} of {BRACE_DAYS} days</Text>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
+            {braceWeek.map((d) => (
+              <View key={d.day} style={{ flex: 1, alignItems: 'center', gap: 2 }}>
+                <Text style={[s.muted, { color: C.pMuted, fontSize: 12 }]}>{d.label}</Text>
+                <Text style={{ color: d.worn ? C.cyan : C.pMuted, fontSize: 16 }}>{d.worn ? '✓' : d.future ? '·' : '✕'}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
 
         <Text style={[s.h2, { color: C.pText }]}>{snap.childName}{"'s results"}</Text>
         <View style={{ backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, borderRadius: 8, padding: 14, gap: 12 }}>

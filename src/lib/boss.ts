@@ -33,13 +33,13 @@ export const challengeDamage = (atk: number) => 20 + 3 * atk;
 /** Old weekly boss: hit for each daily quest left undone (2 quizzes and 1 challenge a day). */
 export const missDamage = (def: number, power = 0) => Math.max(3, 12 + power - def);
 /** Monthly boss: hit at the end of each week for every weekly quest left unfinished (4 subjects and fitness). */
-// A whole week of a quest left undone; a fully skipped week (5 quests) costs most, but not all, of the hero's HP.
-export const weekMissDamage = (def: number, power = 0) => Math.round(1.5 * missDamage(def, power));
+// A whole week of a quest left undone; a fully skipped week (6 quests) costs most, but not all, of the hero's HP.
+export const weekMissDamage = (def: number, power = 0) => Math.round(1.4 * missDamage(def, power));
 /**
- * A monthly boss has twice the HP and 4 times the chest of a weekly one. With starter gear a perfect week
- * hits for about 755 (160 first-try answers x 4, 5 sessions x 23), so about three good weeks out of four win it.
+ * A monthly boss has 1.5 times the HP and 4 times the chest of a weekly one. With starter gear a perfect week
+ * hits for about 595 (120 first-try answers x 4, 5 sessions x 23), so about three good weeks out of four win it.
  */
-export const MONTHLY_HP_SCALE = 2;
+export const MONTHLY_HP_SCALE = 1.5;
 export const MONTHLY_CHEST_SCALE = 4;
 
 /**

@@ -14736,6 +14736,4103 @@
       "answerIndex": 3,
       "explanation": "Its atoms lose two outer electrons to form a 2+ ion.",
       "status": "hidden"
+    },
+    {
+      "id": "SCI-298",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 1,
+      "question": "What does gravity do?",
+      "options": [
+        "Pushes objects apart",
+        "Pulls objects towards each other",
+        "Stops objects from having mass",
+        "Works only on Earth"
+      ],
+      "answerIndex": 1,
+      "explanation": "Every object with mass attracts other objects. We notice it most with very large objects such as planets.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-299",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "Why is gravity weaker on the Moon than on Earth?",
+      "options": [
+        "The Moon has no light",
+        "The Moon has less mass",
+        "The Moon has no mass",
+        "The Moon is colder"
+      ],
+      "answerIndex": 1,
+      "explanation": "The strength of gravity depends on the mass of the object. The Moon has much less mass than Earth.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-300",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "A hammer and a feather are dropped in a vacuum. What happens?",
+      "options": [
+        "The feather lands first",
+        "They both float",
+        "The hammer lands first",
+        "They land at the same time"
+      ],
+      "answerIndex": 3,
+      "explanation": "With no air there is no air resistance, so they fall in the same way.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-301",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "A spacecraft moves through empty space with its engine off. What happens to its speed?",
+      "options": [
+        "It stays the same",
+        "It keeps increasing",
+        "It slowly decreases",
+        "It drops to zero at once"
+      ],
+      "answerIndex": 0,
+      "explanation": "There is no air resistance in a vacuum, so nothing slows it down.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-302",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "A cyclist's forward force is bigger than the friction and air resistance. What happens?",
+      "options": [
+        "The cyclist stops",
+        "The speed stays the same",
+        "The cyclist speeds up",
+        "The cyclist slows down"
+      ],
+      "answerIndex": 2,
+      "explanation": "The forces are unbalanced, so the motion changes in the direction of the bigger force.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-303",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "A book rests on a table. Which two forces are balanced?",
+      "options": [
+        "Its weight and the upward push of the table",
+        "Air resistance and upthrust",
+        "Its mass and its weight",
+        "Its weight and friction"
+      ],
+      "answerIndex": 0,
+      "explanation": "The table pushes up with the same size force as the weight pulling down.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-304",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 3,
+      "question": "A skydiver falls at a steady speed. What can you say about the forces?",
+      "options": [
+        "There is no gravity",
+        "Weight is bigger than air resistance",
+        "Air resistance is equal to weight",
+        "There is no air resistance"
+      ],
+      "answerIndex": 2,
+      "explanation": "A steady speed in a straight line means that the forces are balanced.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-305",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 1,
+      "question": "What is a moment?",
+      "options": [
+        "The weight of an object",
+        "A type of friction",
+        "A very short force",
+        "The turning effect of a force"
+      ],
+      "answerIndex": 3,
+      "explanation": "Pushing a door makes it turn around its hinges. That turning effect is a moment.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-306",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "Which equation gives the moment of a force?",
+      "options": [
+        "mass × speed",
+        "force ÷ distance from the pivot",
+        "force × distance from the pivot",
+        "force + distance"
+      ],
+      "answerIndex": 2,
+      "explanation": "The distance is measured at right angles to the force.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-307",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "A force of 10 N acts 2 m from a pivot. What is the moment?",
+      "options": [
+        "5 Nm",
+        "12 Nm",
+        "20 Nm",
+        "8 Nm"
+      ],
+      "answerIndex": 2,
+      "explanation": "Moment = 10 × 2 = 20 Nm.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-308",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "Why is a door handle placed far from the hinges?",
+      "options": [
+        "It increases friction",
+        "A larger distance needs a smaller force",
+        "It looks better",
+        "It makes the door lighter"
+      ],
+      "answerIndex": 1,
+      "explanation": "The moment is force × distance, so a larger distance gives the same turning effect with less force.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-309",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 2,
+      "question": "Which spanner makes it easiest to loosen a tight nut?",
+      "options": [
+        "The coldest one",
+        "The longest one",
+        "The lightest one",
+        "The shortest one"
+      ],
+      "answerIndex": 1,
+      "explanation": "A longer handle gives a larger moment for the same force.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-310",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 3,
+      "question": "A 300 N child sits 2 m from the pivot of a seesaw. How far from the pivot must a 400 N child sit to balance it?",
+      "options": [
+        "1.5 m",
+        "2 m",
+        "2.7 m",
+        "3 m"
+      ],
+      "answerIndex": 0,
+      "explanation": "300 × 2 = 600 Nm, and 600 ÷ 400 = 1.5 m.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-311",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Forces and turning effects: gravity, balanced forces and moments",
+      "difficulty": 3,
+      "question": "A seesaw has a moment of 50 Nm clockwise and 80 Nm anticlockwise. What happens?",
+      "options": [
+        "It breaks",
+        "It is balanced",
+        "It turns clockwise",
+        "It turns anticlockwise"
+      ],
+      "answerIndex": 3,
+      "explanation": "The anticlockwise moment is bigger, so the seesaw turns that way.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-312",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 1,
+      "question": "In which state are the particles in fixed positions?",
+      "options": [
+        "Gas",
+        "Liquid",
+        "None of them",
+        "Solid"
+      ],
+      "answerIndex": 3,
+      "explanation": "Particles in a solid vibrate, but they stay in place.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-313",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 1,
+      "question": "Which statement describes the particles in a gas?",
+      "options": [
+        "Far apart and moving quickly in all directions",
+        "Close together and vibrating",
+        "Touching and sliding past each other",
+        "Not moving at all"
+      ],
+      "answerIndex": 0,
+      "explanation": "That is why a gas spreads out to fill its container.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-314",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "Why can a gas be squashed easily?",
+      "options": [
+        "Its particles are very large",
+        "Its particles are soft",
+        "There is a lot of empty space between its particles",
+        "Its particles disappear"
+      ],
+      "answerIndex": 2,
+      "explanation": "Squashing a gas pushes its particles closer together.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-315",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "Why does a liquid take the shape of its container?",
+      "options": [
+        "Its particles are far apart",
+        "Its particles can slide past each other",
+        "Its particles melt",
+        "Its particles are fixed in place"
+      ],
+      "answerIndex": 1,
+      "explanation": "The particles stay close together but can move around.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-316",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 1,
+      "question": "What is diffusion?",
+      "options": [
+        "Particles joining to make a compound",
+        "Particles sinking to the bottom",
+        "A solid becoming a liquid",
+        "Particles spreading from high to low concentration"
+      ],
+      "answerIndex": 3,
+      "explanation": "The random movement of particles makes them spread out and mix.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-317",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "You smell food cooking in the next room. Which process carries the smell to you?",
+      "options": [
+        "Diffusion",
+        "Reflection",
+        "Conduction",
+        "Dissolving"
+      ],
+      "answerIndex": 0,
+      "explanation": "Particles from the food mix with the air and spread out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-318",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 3,
+      "question": "Why does ink spread faster in hot water than in cold water?",
+      "options": [
+        "The particles move faster",
+        "Cold water has no particles",
+        "Hot water has fewer particles",
+        "Ink is heavier when it is hot"
+      ],
+      "answerIndex": 0,
+      "explanation": "At higher temperatures particles have more energy, so diffusion is faster.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-319",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "Which equation gives pressure?",
+      "options": [
+        "force × area",
+        "area ÷ force",
+        "force ÷ area",
+        "mass ÷ volume"
+      ],
+      "answerIndex": 2,
+      "explanation": "Pressure tells you how much force acts on each unit of area.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-320",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "Why does a sharp knife cut better than a blunt one?",
+      "options": [
+        "A sharp knife is heavier",
+        "A smaller area gives a larger pressure",
+        "A sharp knife has less mass",
+        "A larger area gives a larger pressure"
+      ],
+      "answerIndex": 1,
+      "explanation": "The same force on a smaller area makes a higher pressure.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-321",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "A force of 200 N acts on an area of 4 m^2. What is the pressure?",
+      "options": [
+        "204 N/m^2",
+        "0.02 N/m^2",
+        "800 N/m^2",
+        "50 N/m^2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Pressure = 200 ÷ 4 = 50 N/m^2.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-322",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 3,
+      "question": "A box weighs 120 N and its base is 0.5 m^2. What pressure does it put on the floor?",
+      "options": [
+        "60 N/m^2",
+        "240 N/m^2",
+        "120.5 N/m^2",
+        "24 N/m^2"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pressure = 120 ÷ 0.5 = 240 N/m^2.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-323",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "What causes the pressure of a gas on its container?",
+      "options": [
+        "The colour of the gas",
+        "Gas particles sticking to the walls",
+        "Gas particles hitting the walls",
+        "The weight of the lid only"
+      ],
+      "answerIndex": 2,
+      "explanation": "Each collision pushes on the wall. Many collisions make a steady pressure.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-324",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 2,
+      "question": "What happens to water pressure as you dive deeper?",
+      "options": [
+        "It decreases",
+        "It stays the same",
+        "It becomes zero",
+        "It increases"
+      ],
+      "answerIndex": 3,
+      "explanation": "There is more water above you pushing down.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-325",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Pressure and particles: solids, liquids, gases and diffusion",
+      "difficulty": 3,
+      "question": "Why does a bicycle tyre feel harder when you pump in more air?",
+      "options": [
+        "The particles become larger",
+        "The rubber becomes thinner",
+        "The air turns into a liquid",
+        "More particles hit the walls each second"
+      ],
+      "answerIndex": 3,
+      "explanation": "More particles in the tyre means more collisions, so the pressure is higher.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-326",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 1,
+      "question": "What type of energy store does a moving car have?",
+      "options": [
+        "Kinetic",
+        "Chemical only",
+        "Nuclear",
+        "Elastic"
+      ],
+      "answerIndex": 0,
+      "explanation": "Anything that moves has energy in its kinetic store.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-327",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 1,
+      "question": "What type of energy store does a stretched rubber band have?",
+      "options": [
+        "Sound",
+        "Elastic",
+        "Nuclear",
+        "Gravitational"
+      ],
+      "answerIndex": 1,
+      "explanation": "The energy is released when the band springs back.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-328",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 1,
+      "question": "In which store is the energy of food?",
+      "options": [
+        "Chemical",
+        "Kinetic",
+        "Magnetic",
+        "Elastic"
+      ],
+      "answerIndex": 0,
+      "explanation": "Your body transfers this energy during respiration.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-329",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "A book is lifted onto a high shelf. Which energy store increases?",
+      "options": [
+        "Chemical",
+        "Nuclear",
+        "Gravitational potential",
+        "Elastic"
+      ],
+      "answerIndex": 2,
+      "explanation": "The higher an object is, the more energy is in its gravitational store.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-330",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "What useful energy transfer takes place in a lamp?",
+      "options": [
+        "Electrical to light",
+        "Chemical to sound",
+        "Light to electrical",
+        "Kinetic to electrical"
+      ],
+      "answerIndex": 0,
+      "explanation": "A lamp also transfers some energy to the surroundings by heating.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-331",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "A ball falls from a roof. How is the energy transferred as it falls?",
+      "options": [
+        "From kinetic to gravitational potential",
+        "From chemical to elastic",
+        "From sound to light",
+        "From gravitational potential to kinetic"
+      ],
+      "answerIndex": 3,
+      "explanation": "The ball loses height and gains speed.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-332",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "What does conservation of energy mean?",
+      "options": [
+        "Energy is always used up",
+        "Energy is made in power stations",
+        "Energy can only be heat",
+        "Energy cannot be created or destroyed"
+      ],
+      "answerIndex": 3,
+      "explanation": "Energy is only transferred from one store or place to another.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-333",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "A motor takes in 100 J and transfers 70 J usefully. How much energy is wasted?",
+      "options": [
+        "70 J",
+        "30 J",
+        "7 000 J",
+        "170 J"
+      ],
+      "answerIndex": 1,
+      "explanation": "Energy is conserved: 100 - 70 = 30 J is wasted, mostly by heating the surroundings.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-334",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "What usually happens to wasted energy?",
+      "options": [
+        "It turns into matter",
+        "It disappears",
+        "It spreads out into the surroundings and becomes less useful",
+        "It returns to the battery"
+      ],
+      "answerIndex": 2,
+      "explanation": "This spreading out is called dissipation.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-335",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 1,
+      "question": "Which of these is a renewable energy resource?",
+      "options": [
+        "Oil",
+        "Wind",
+        "Coal",
+        "Natural gas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wind will not run out. The others are fossil fuels.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-336",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 1,
+      "question": "Which of these is a fossil fuel?",
+      "options": [
+        "Sunlight",
+        "Wood",
+        "Coal",
+        "Wind"
+      ],
+      "answerIndex": 2,
+      "explanation": "Coal, oil and natural gas formed from living things over millions of years.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-337",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "Why are fossil fuels called non-renewable?",
+      "options": [
+        "They are used much faster than they form",
+        "They can be used only at night",
+        "They are found only in the sea",
+        "They cannot be burned"
+      ],
+      "answerIndex": 0,
+      "explanation": "They take millions of years to form.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-338",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "What is one disadvantage of solar power?",
+      "options": [
+        "It releases a lot of carbon dioxide while it runs",
+        "It will run out in ten years",
+        "It needs coal",
+        "It does not work at night"
+      ],
+      "answerIndex": 3,
+      "explanation": "Solar panels need light, so energy must be stored or come from another source at night.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-339",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 2,
+      "question": "Indonesia has many volcanoes. Which energy resource does this help with?",
+      "options": [
+        "Geothermal",
+        "Tidal",
+        "Nuclear",
+        "Coal"
+      ],
+      "answerIndex": 0,
+      "explanation": "Geothermal power stations use heat from hot rocks underground.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-340",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Energy: stores, transfers and resources",
+      "difficulty": 3,
+      "question": "How does energy from the Sun lead to energy in coal?",
+      "options": [
+        "Sunlight melts rocks into coal",
+        "Ancient plants stored it by photosynthesis and became coal",
+        "Coal absorbs sunlight in power stations",
+        "The Sun drops coal onto Earth"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dead plants were buried and changed into coal over millions of years.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-341",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 1,
+      "question": "In which direction does thermal energy move?",
+      "options": [
+        "From colder to hotter",
+        "From hotter to colder",
+        "Only through metals",
+        "Always upwards"
+      ],
+      "answerIndex": 1,
+      "explanation": "It keeps moving until both places are at the same temperature.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-342",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "What is the difference between heat and temperature?",
+      "options": [
+        "Heat is energy that is transferred; temperature is how hot something is",
+        "Heat is measured in °C; temperature is measured in joules",
+        "They are the same thing",
+        "Temperature is found only in solids"
+      ],
+      "answerIndex": 0,
+      "explanation": "Heat is measured in joules (J) and temperature in degrees Celsius (°C).",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-343",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 3,
+      "question": "Which has more thermal energy: a cup of water at 60°C or a swimming pool at 30°C?",
+      "options": [
+        "Neither has any",
+        "The cup, because it is hotter",
+        "The pool, because it has far more particles",
+        "They have the same"
+      ],
+      "answerIndex": 2,
+      "explanation": "Thermal energy depends on the amount of matter as well as on the temperature.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-344",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 1,
+      "question": "How does thermal energy move through a metal spoon?",
+      "options": [
+        "Convection",
+        "Evaporation",
+        "Conduction",
+        "Reflection"
+      ],
+      "answerIndex": 2,
+      "explanation": "Particles pass on the energy to their neighbours as they vibrate.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-345",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 1,
+      "question": "Which material is the best thermal conductor?",
+      "options": [
+        "Wood",
+        "Plastic",
+        "Air",
+        "Copper"
+      ],
+      "answerIndex": 3,
+      "explanation": "Metals conduct well. Wood, plastic and air are insulators.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-346",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "Why is a pan handle often made of plastic?",
+      "options": [
+        "Plastic reflects light",
+        "Plastic is a poor conductor",
+        "Plastic is a good conductor",
+        "Plastic never melts"
+      ],
+      "answerIndex": 1,
+      "explanation": "The handle stays cool enough to hold.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-347",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "What happens in convection?",
+      "options": [
+        "Energy moves only through solids",
+        "Warmer liquid sinks",
+        "Warmer, less dense liquid or gas rises",
+        "Particles stay in fixed positions"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cooler, denser fluid sinks to take its place. This makes a convection current.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-348",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "Why is an air conditioner usually placed high on a wall?",
+      "options": [
+        "It is closer to the Sun",
+        "Cool air rises",
+        "Cool air sinks and spreads through the room",
+        "Hot air sinks"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cool air is denser than warm air, so it sinks.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-349",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "How does thermal energy from the Sun reach Earth?",
+      "options": [
+        "Radiation",
+        "Convection",
+        "Evaporation",
+        "Conduction"
+      ],
+      "answerIndex": 0,
+      "explanation": "Space is almost a vacuum. Radiation is the only one that does not need particles.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-350",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "Which surface absorbs thermal radiation best?",
+      "options": [
+        "Shiny silver",
+        "A mirror",
+        "Shiny white",
+        "Dull black"
+      ],
+      "answerIndex": 3,
+      "explanation": "Dull, dark surfaces are good absorbers and emitters. Shiny surfaces reflect radiation.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-351",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "Why do you feel cold when you get out of a swimming pool?",
+      "options": [
+        "The air is always colder than water",
+        "Water adds cold to your skin",
+        "Your body stops making heat",
+        "Water evaporating from your skin takes energy away"
+      ],
+      "answerIndex": 3,
+      "explanation": "The fastest particles escape, so the water that is left cools down.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-352",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 3,
+      "question": "Which conditions make wet clothes dry fastest?",
+      "options": [
+        "Hot, still and humid air",
+        "Hot, windy and dry air",
+        "Cold, rainy weather",
+        "Cold, still air"
+      ],
+      "answerIndex": 1,
+      "explanation": "Heat gives particles more energy, and wind carries the water vapour away.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-353",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 2,
+      "question": "How does a vacuum flask reduce conduction and convection?",
+      "options": [
+        "There is a vacuum between its walls",
+        "It is painted black",
+        "It is filled with warm air",
+        "It has a metal lid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Conduction and convection need particles, and a vacuum has none.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-354",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Heat and temperature: conduction, convection, radiation and evaporation",
+      "difficulty": 3,
+      "question": "Why does a woollen jumper keep you warm?",
+      "options": [
+        "It traps air, which is a poor conductor",
+        "Wool conducts heat to your skin",
+        "It stops you from sweating",
+        "Wool makes heat"
+      ],
+      "answerIndex": 0,
+      "explanation": "Trapped air slows the loss of thermal energy from your body.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-355",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 1,
+      "question": "What makes a sound?",
+      "options": [
+        "Light",
+        "Magnetism",
+        "Gravity",
+        "Vibrations"
+      ],
+      "answerIndex": 3,
+      "explanation": "A guitar string, a drum and your vocal cords all vibrate to make sound.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-356",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 1,
+      "question": "Why can sound not travel through space?",
+      "options": [
+        "It is too dark",
+        "There is too much gravity",
+        "It is too cold",
+        "There are no particles to vibrate"
+      ],
+      "answerIndex": 3,
+      "explanation": "Sound needs a material to travel through. Space is almost a vacuum.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-357",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 2,
+      "question": "How does sound travel through air?",
+      "options": [
+        "Air particles travel from the speaker to your ear",
+        "Air particles vibrate and pass on the vibration",
+        "The air stays completely still",
+        "Light carries the sound"
+      ],
+      "answerIndex": 1,
+      "explanation": "The particles move back and forth, but the wave carries the energy forwards.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-358",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 1,
+      "question": "What is an echo?",
+      "options": [
+        "A sound made by light",
+        "A reflected sound",
+        "A very high sound",
+        "A sound with no energy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sound bounces off hard surfaces such as walls and cliffs.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-359",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 2,
+      "question": "Which room has the most echo?",
+      "options": [
+        "A small room full of clothes",
+        "A room full of cushions",
+        "An empty hall with hard walls",
+        "A bedroom with curtains and carpet"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hard surfaces reflect sound. Soft materials absorb it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-360",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 2,
+      "question": "What does the amplitude of a sound wave tell you?",
+      "options": [
+        "How loud the sound is",
+        "How fast the sound travels",
+        "How high the pitch is",
+        "How long the sound lasts"
+      ],
+      "answerIndex": 0,
+      "explanation": "A larger amplitude means a louder sound.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-361",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 2,
+      "question": "What does the frequency of a sound wave tell you?",
+      "options": [
+        "The colour",
+        "The direction",
+        "The pitch",
+        "The loudness"
+      ],
+      "answerIndex": 2,
+      "explanation": "A higher frequency gives a higher pitch.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-362",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 1,
+      "question": "What is the unit of frequency?",
+      "options": [
+        "Joule (J)",
+        "Hertz (Hz)",
+        "Newton (N)",
+        "Metre (m)"
+      ],
+      "answerIndex": 1,
+      "explanation": "1 Hz means one vibration each second.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-363",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 2,
+      "question": "A drum is hit harder. How does its waveform change?",
+      "options": [
+        "The amplitude increases",
+        "The frequency doubles",
+        "The wave becomes flat",
+        "The waves get closer together"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hitting harder gives more energy, so the sound is louder.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-364",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 3,
+      "question": "On a screen, wave A has more waves in the same time than wave B. The heights are equal. How do they sound?",
+      "options": [
+        "A is louder",
+        "B has a higher pitch",
+        "A has a higher pitch",
+        "They sound the same"
+      ],
+      "answerIndex": 2,
+      "explanation": "More waves in the same time means a higher frequency. Equal heights mean equal loudness.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-365",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 3,
+      "question": "A guitar string vibrates 880 times in 2 seconds. What is its frequency?",
+      "options": [
+        "1 760 Hz",
+        "882 Hz",
+        "440 Hz",
+        "880 Hz"
+      ],
+      "answerIndex": 2,
+      "explanation": "880 ÷ 2 = 440 vibrations each second.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-366",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 3,
+      "question": "Sound travels at 340 m/s. You hear thunder 3 seconds after the lightning. How far away is the storm?",
+      "options": [
+        "1 020 m",
+        "343 m",
+        "113 m",
+        "340 m"
+      ],
+      "answerIndex": 0,
+      "explanation": "Distance = speed × time = 340 × 3 = 1 020 m.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-367",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 3,
+      "question": "You shout at a cliff and hear the echo after 2 seconds. Sound travels at 340 m/s. How far away is the cliff?",
+      "options": [
+        "1 360 m",
+        "340 m",
+        "170 m",
+        "680 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "The sound goes there and back: 340 × 2 = 680 m, and half of that is 340 m.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-368",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Sound: vibrations, pitch, loudness and echoes",
+      "difficulty": 3,
+      "question": "Two identical sound waves meet exactly in step. What happens?",
+      "options": [
+        "They cancel and there is silence",
+        "They stop moving",
+        "They turn into light",
+        "They reinforce and the sound is louder"
+      ],
+      "answerIndex": 3,
+      "explanation": "When waves are in step they add together. When they are exactly out of step they cancel.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-369",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 1,
+      "question": "What is the law of reflection?",
+      "options": [
+        "Light bends towards the mirror",
+        "Reflected light is always brighter",
+        "Angle of incidence is always 90 degrees",
+        "Angle of incidence = angle of reflection"
+      ],
+      "answerIndex": 3,
+      "explanation": "Both angles are measured from the normal.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-370",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 1,
+      "question": "What is the 'normal' in a ray diagram?",
+      "options": [
+        "A line at 90 degrees to the surface",
+        "The brightest ray",
+        "The surface of the mirror",
+        "The ray that is reflected"
+      ],
+      "answerIndex": 0,
+      "explanation": "Angles of incidence and reflection are measured from this line.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-371",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "A ray makes an angle of 30 degrees with the surface of a mirror. What is the angle of incidence?",
+      "options": [
+        "30 degrees",
+        "150 degrees",
+        "60 degrees",
+        "90 degrees"
+      ],
+      "answerIndex": 2,
+      "explanation": "The angle is measured from the normal: 90 - 30 = 60 degrees.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-372",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "Why can you see your face in a mirror but not in a sheet of paper?",
+      "options": [
+        "Paper is transparent",
+        "Paper does not reflect any light",
+        "A mirror makes its own light",
+        "A mirror is smooth and reflects rays in a regular way"
+      ],
+      "answerIndex": 3,
+      "explanation": "Paper is rough at a tiny scale, so it scatters light in all directions.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-373",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "Why does light bend when it passes from air into glass at an angle?",
+      "options": [
+        "Its speed changes",
+        "Its colour changes",
+        "It turns into sound",
+        "It gains mass"
+      ],
+      "answerIndex": 0,
+      "explanation": "Light travels more slowly in glass than in air.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-374",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "A ray goes from glass into air at an angle. Which way does it bend?",
+      "options": [
+        "Back along its path",
+        "Away from the normal",
+        "It does not bend",
+        "Towards the normal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Light speeds up as it leaves the glass, so it bends away from the normal.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-375",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "Why does a swimming pool look shallower than it is?",
+      "options": [
+        "The floor moves up",
+        "Light bends as it leaves the water",
+        "Water makes light brighter",
+        "Water reflects all light"
+      ],
+      "answerIndex": 1,
+      "explanation": "Light bends away from the normal at the surface, so the floor seems to be higher.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-376",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 1,
+      "question": "Which list gives the colours of the spectrum in order?",
+      "options": [
+        "Red, green, yellow, blue, orange, violet, indigo",
+        "Violet, red, orange, blue, green, yellow, indigo",
+        "Red, orange, yellow, green, blue, indigo, violet",
+        "Blue, green, red, yellow, orange, indigo, violet"
+      ],
+      "answerIndex": 2,
+      "explanation": "This is the order you see in a rainbow.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-377",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "What does a green filter do to white light?",
+      "options": [
+        "Adds green to the light",
+        "Reflects only green light",
+        "Turns all the colours into green",
+        "Lets green light through and absorbs the other colours"
+      ],
+      "answerIndex": 3,
+      "explanation": "Filters take colours away. They do not add any.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-378",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "Red light and green light overlap on a white screen. What colour do you see?",
+      "options": [
+        "Blue",
+        "White",
+        "Yellow",
+        "Brown"
+      ],
+      "answerIndex": 2,
+      "explanation": "Red and green light mix to make yellow. Adding blue as well would make white.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-379",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 2,
+      "question": "Why does a black T-shirt look black?",
+      "options": [
+        "It makes black light",
+        "It lets light pass through",
+        "It reflects all colours of light",
+        "It absorbs almost all colours of light"
+      ],
+      "answerIndex": 3,
+      "explanation": "Very little light is reflected into your eyes.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-380",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Light and colour: mirrors, bending light and filters",
+      "difficulty": 3,
+      "question": "White light shines on a red filter and then a blue filter. What comes out?",
+      "options": [
+        "Almost no light",
+        "Purple light",
+        "White light",
+        "Red light"
+      ],
+      "answerIndex": 0,
+      "explanation": "The red filter lets only red through, and the blue filter absorbs red.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-381",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 1,
+      "question": "What happens when two north poles are brought together?",
+      "options": [
+        "Nothing",
+        "They repel",
+        "They attract",
+        "They lose their magnetism"
+      ],
+      "answerIndex": 1,
+      "explanation": "Like poles repel and unlike poles attract.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-382",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 1,
+      "question": "Which of these metals is magnetic?",
+      "options": [
+        "Copper",
+        "Gold",
+        "Iron",
+        "Aluminium"
+      ],
+      "answerIndex": 2,
+      "explanation": "Iron, steel, nickel and cobalt are magnetic.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-383",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 1,
+      "question": "What is a magnetic field?",
+      "options": [
+        "The metal inside a magnet",
+        "A place where magnets are made",
+        "The paint on a magnet",
+        "The area around a magnet where its force acts"
+      ],
+      "answerIndex": 3,
+      "explanation": "A magnetic material in the field feels a force.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-384",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "In which direction do magnetic field lines point outside a magnet?",
+      "options": [
+        "From south to north",
+        "From north to south",
+        "In circles around each pole",
+        "From east to west"
+      ],
+      "answerIndex": 1,
+      "explanation": "The arrows show the direction a north pole would be pushed.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-385",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "Where is the field of a bar magnet strongest?",
+      "options": [
+        "At its poles",
+        "It is the same everywhere",
+        "Far away from it",
+        "At its middle"
+      ],
+      "answerIndex": 0,
+      "explanation": "The field lines are closest together at the poles.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-386",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "How can you see the shape of a magnetic field?",
+      "options": [
+        "Put the magnet in water",
+        "Sprinkle iron filings around the magnet",
+        "Shine a torch at the magnet",
+        "Heat the magnet"
+      ],
+      "answerIndex": 1,
+      "explanation": "The filings line up along the field lines. A small compass also works.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-387",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "Why does a compass point north?",
+      "options": [
+        "North is always uphill",
+        "The North Pole is cold",
+        "The Sun pulls the needle",
+        "Earth has a magnetic field"
+      ],
+      "answerIndex": 3,
+      "explanation": "Earth's core makes the planet act like a giant magnet.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-388",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "How can you prove that a metal bar is a magnet, not just magnetic material?",
+      "options": [
+        "Show that it attracts another magnet",
+        "Show that it is heavy",
+        "Show that it is shiny",
+        "Show that it repels another magnet"
+      ],
+      "answerIndex": 3,
+      "explanation": "Unmagnetised iron is attracted to a magnet, but only another magnet can be repelled.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-389",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 1,
+      "question": "What is an electromagnet?",
+      "options": [
+        "A coil of wire that is magnetic when a current flows",
+        "A magnet that never loses its strength",
+        "A magnet made of plastic",
+        "A battery with two poles"
+      ],
+      "answerIndex": 0,
+      "explanation": "The magnetism can be switched on and off.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-390",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "Which change makes an electromagnet stronger?",
+      "options": [
+        "A wooden core",
+        "A smaller current",
+        "More turns on the coil",
+        "Fewer turns on the coil"
+      ],
+      "answerIndex": 2,
+      "explanation": "More turns, a larger current or an iron core all make it stronger.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-391",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "Which core makes the strongest electromagnet?",
+      "options": [
+        "Plastic",
+        "Air",
+        "Iron",
+        "Wood"
+      ],
+      "answerIndex": 2,
+      "explanation": "Iron is easily magnetised, so it makes the field much stronger.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-392",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 2,
+      "question": "Why does a scrapyard crane use an electromagnet?",
+      "options": [
+        "It works without electricity",
+        "It can be switched off to drop the metal",
+        "It can lift plastic",
+        "It never gets warm"
+      ],
+      "answerIndex": 1,
+      "explanation": "A permanent magnet could not let go of the metal.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-393",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 3,
+      "question": "In a test of coil turns and electromagnet strength, what must stay the same?",
+      "options": [
+        "The current and the core",
+        "The number of paper clips lifted",
+        "Nothing",
+        "The number of turns"
+      ],
+      "answerIndex": 0,
+      "explanation": "Change only the number of turns. Otherwise you cannot tell what caused the difference.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-394",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Magnets and electromagnets: poles, fields and coils",
+      "difficulty": 3,
+      "question": "An electromagnet with 20 turns lifts 6 paper clips. About how many should it lift with 40 turns and the same current?",
+      "options": [
+        "6",
+        "12",
+        "26",
+        "3"
+      ],
+      "answerIndex": 1,
+      "explanation": "Doubling the turns roughly doubles the strength, so about 12.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-395",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 1,
+      "question": "What is an electric current in a wire?",
+      "options": [
+        "A flow of atoms",
+        "A flow of protons",
+        "A flow of light",
+        "A flow of electrons"
+      ],
+      "answerIndex": 3,
+      "explanation": "Electrons are pushed around the circuit by the cell.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-396",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 1,
+      "question": "What does an ammeter measure?",
+      "options": [
+        "Resistance",
+        "Energy",
+        "Current",
+        "Voltage"
+      ],
+      "answerIndex": 2,
+      "explanation": "Current is measured in amperes (A).",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-397",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 1,
+      "question": "What is the unit of voltage?",
+      "options": [
+        "Ampere (A)",
+        "Ohm (Ω)",
+        "Watt (W)",
+        "Volt (V)"
+      ],
+      "answerIndex": 3,
+      "explanation": "Voltage is measured with a voltmeter.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-398",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "The current in a series circuit is 0.4 A next to the cell. What is it after the lamp?",
+      "options": [
+        "0.4 A",
+        "0 A",
+        "0.2 A",
+        "0.8 A"
+      ],
+      "answerIndex": 0,
+      "explanation": "The current is the same everywhere in a series circuit. It is not used up.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-399",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "Another lamp is added in series. What happens to the current?",
+      "options": [
+        "It stays the same",
+        "It increases",
+        "It decreases",
+        "It doubles"
+      ],
+      "answerIndex": 2,
+      "explanation": "More lamps in series means more resistance.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-400",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "Another cell is added in series, the same way round. What happens to the lamp?",
+      "options": [
+        "It gets brighter",
+        "It goes out",
+        "It stays the same",
+        "It gets dimmer"
+      ],
+      "answerIndex": 0,
+      "explanation": "A higher voltage pushes a larger current through the lamp.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-401",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "One lamp in a series circuit breaks. What happens to the others?",
+      "options": [
+        "They get brighter",
+        "They all go out",
+        "Only one more goes out",
+        "Nothing changes"
+      ],
+      "answerIndex": 1,
+      "explanation": "A series circuit has only one path, and it is now broken.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-402",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "Why are the lamps in a house connected in parallel?",
+      "options": [
+        "It uses fewer wires",
+        "Each lamp can be switched on and off separately",
+        "The lamps share one switch",
+        "It makes the current zero"
+      ],
+      "answerIndex": 1,
+      "explanation": "Each lamp has its own path to the supply and gets the full voltage.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-403",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "The main current in a parallel circuit is 3 A. One branch has 1 A. How much flows in the other branch?",
+      "options": [
+        "1 A",
+        "4 A",
+        "3 A",
+        "2 A"
+      ],
+      "answerIndex": 3,
+      "explanation": "The current splits between the branches: 3 - 1 = 2 A.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-404",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "How should a voltmeter be connected to measure the voltage of a lamp?",
+      "options": [
+        "To one end of the lamp only",
+        "In series with the lamp",
+        "In parallel with the lamp",
+        "Instead of the lamp"
+      ],
+      "answerIndex": 2,
+      "explanation": "A voltmeter compares two points in the circuit. An ammeter goes in series.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-405",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "Which equation gives resistance?",
+      "options": [
+        "voltage ÷ current",
+        "current ÷ voltage",
+        "voltage + current",
+        "voltage × current"
+      ],
+      "answerIndex": 0,
+      "explanation": "Resistance is measured in ohms (Ω).",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-406",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "A lamp has a voltage of 12 V and a current of 2 A. What is its resistance?",
+      "options": [
+        "14 Ω",
+        "6 Ω",
+        "24 Ω",
+        "10 Ω"
+      ],
+      "answerIndex": 1,
+      "explanation": "Resistance = 12 ÷ 2 = 6 Ω.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-407",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 3,
+      "question": "A 5 Ω resistor has a current of 0.6 A. What is the voltage across it?",
+      "options": [
+        "3 V",
+        "5.6 V",
+        "0.12 V",
+        "8.3 V"
+      ],
+      "answerIndex": 0,
+      "explanation": "Voltage = current × resistance = 0.6 × 5 = 3 V.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-408",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 3,
+      "question": "The resistance in a circuit is doubled and the voltage stays the same. What happens to the current?",
+      "options": [
+        "It doubles",
+        "It becomes zero",
+        "It stays the same",
+        "It halves"
+      ],
+      "answerIndex": 3,
+      "explanation": "Current = voltage ÷ resistance, so twice the resistance gives half the current.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-409",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Electric circuits: current, voltage and resistance",
+      "difficulty": 2,
+      "question": "Two 1.5 V cells are connected in series, the same way round. What is the total voltage?",
+      "options": [
+        "0 V",
+        "1.5 V",
+        "3 V",
+        "2.25 V"
+      ],
+      "answerIndex": 2,
+      "explanation": "Voltages of cells in series add up: 1.5 + 1.5 = 3 V.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-410",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 1,
+      "question": "What is at the centre of an atom?",
+      "options": [
+        "The nucleus",
+        "An electron",
+        "Empty space only",
+        "A molecule"
+      ],
+      "answerIndex": 0,
+      "explanation": "The nucleus is tiny but holds almost all the mass of the atom.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-411",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 1,
+      "question": "Which particle has a positive charge?",
+      "options": [
+        "Electron",
+        "Proton",
+        "Molecule",
+        "Neutron"
+      ],
+      "answerIndex": 1,
+      "explanation": "Electrons are negative and neutrons have no charge.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-412",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 1,
+      "question": "Which particle has no charge?",
+      "options": [
+        "Electron",
+        "Proton",
+        "Ion",
+        "Neutron"
+      ],
+      "answerIndex": 3,
+      "explanation": "Neutrons are neutral. They are in the nucleus with the protons.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-413",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 2,
+      "question": "Where are electrons found?",
+      "options": [
+        "Only outside the atom",
+        "Between the protons",
+        "In shells around the nucleus",
+        "Inside the nucleus"
+      ],
+      "answerIndex": 2,
+      "explanation": "Electrons move around the nucleus and are much lighter than protons.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-414",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 2,
+      "question": "What holds the electrons in an atom?",
+      "options": [
+        "Attraction between negative electrons and the positive nucleus",
+        "Glue between the particles",
+        "Gravity from Earth",
+        "Attraction between electrons"
+      ],
+      "answerIndex": 0,
+      "explanation": "Opposite charges attract.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-415",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 2,
+      "question": "Why does a neutral atom have no overall charge?",
+      "options": [
+        "It has no protons",
+        "It has equal numbers of protons and electrons",
+        "Its electrons have no charge",
+        "It has equal numbers of protons and neutrons"
+      ],
+      "answerIndex": 1,
+      "explanation": "The positive and negative charges cancel out.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-416",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 2,
+      "question": "What did Rutherford's gold foil experiment show?",
+      "options": [
+        "Atoms contain no charge",
+        "Gold has no electrons",
+        "Atoms are solid balls",
+        "Most of an atom is empty space with a tiny nucleus"
+      ],
+      "answerIndex": 3,
+      "explanation": "Most particles went straight through the foil, but a few bounced back.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-417",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 2,
+      "question": "An atom has 8 protons and 8 neutrons. How many particles are in its nucleus?",
+      "options": [
+        "8",
+        "0",
+        "16",
+        "24"
+      ],
+      "answerIndex": 2,
+      "explanation": "Protons and neutrons are both in the nucleus: 8 + 8 = 16.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-418",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 3,
+      "question": "A neutral atom has 17 electrons and 18 neutrons. How many protons does it have?",
+      "options": [
+        "17",
+        "18",
+        "35",
+        "1"
+      ],
+      "answerIndex": 0,
+      "explanation": "A neutral atom has the same number of protons as electrons.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-419",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Inside the atom: protons, neutrons, electrons and the nucleus",
+      "difficulty": 2,
+      "question": "Which part of the atom takes up most of its space?",
+      "options": [
+        "The neutrons",
+        "The protons",
+        "The region where the electrons move",
+        "The nucleus"
+      ],
+      "answerIndex": 2,
+      "explanation": "If an atom were as big as a stadium, the nucleus would be like a small ball in the middle.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-420",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 1,
+      "question": "What causes day and night?",
+      "options": [
+        "The Moon blocking the Sun",
+        "Earth spinning on its axis",
+        "Earth moving around the Sun",
+        "The Sun moving around Earth"
+      ],
+      "answerIndex": 1,
+      "explanation": "Earth turns once in about 24 hours.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-421",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 1,
+      "question": "How long does Earth take to orbit the Sun?",
+      "options": [
+        "About 24 hours",
+        "About 10 years",
+        "About 28 days",
+        "About 365 days"
+      ],
+      "answerIndex": 3,
+      "explanation": "One orbit is one year.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-422",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 1,
+      "question": "What is at the centre of our Solar System?",
+      "options": [
+        "The Moon",
+        "Jupiter",
+        "Earth",
+        "The Sun"
+      ],
+      "answerIndex": 3,
+      "explanation": "The Sun is a star. The planets orbit around it.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-423",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "What keeps the planets in orbit around the Sun?",
+      "options": [
+        "Magnetism between the planets",
+        "The Sun's gravity",
+        "The Sun's light",
+        "Air resistance"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Sun has a very large mass, so its gravity is strong.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-424",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 1,
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Mars",
+        "Neptune",
+        "Mercury",
+        "Venus"
+      ],
+      "answerIndex": 2,
+      "explanation": "The order is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-425",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "Why do we see phases of the Moon?",
+      "options": [
+        "We see different amounts of its sunlit side",
+        "The Moon changes shape",
+        "Clouds cover part of it",
+        "Earth's shadow covers it every night"
+      ],
+      "answerIndex": 0,
+      "explanation": "Half of the Moon is always lit by the Sun. Our view changes as it orbits Earth.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-426",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "What happens in a solar eclipse?",
+      "options": [
+        "The Moon passes between the Sun and Earth",
+        "The Moon falls into Earth's orbit",
+        "The Sun stops shining",
+        "Earth passes between the Sun and the Moon"
+      ],
+      "answerIndex": 0,
+      "explanation": "The Moon's shadow falls on part of Earth.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-427",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "What happens in a lunar eclipse?",
+      "options": [
+        "The Moon's shadow falls on Earth",
+        "The Sun moves behind the Moon",
+        "The Moon moves behind Mars",
+        "Earth's shadow falls on the Moon"
+      ],
+      "answerIndex": 3,
+      "explanation": "Earth is between the Sun and the Moon.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-428",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "What mainly causes tides in the sea?",
+      "options": [
+        "Wind from the land",
+        "Fish moving together",
+        "The gravity of the Moon and the Sun",
+        "Earth's magnetic field"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Moon has the larger effect because it is much closer to Earth.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-429",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "How did the planets form?",
+      "options": [
+        "They were thrown out by Earth",
+        "Gravity pulled dust and gas together",
+        "Light from the Sun became solid",
+        "They broke off from the Moon"
+      ],
+      "answerIndex": 1,
+      "explanation": "This happened around the young Sun about 4.6 billion years ago.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-430",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "What is an asteroid?",
+      "options": [
+        "A ball of burning gas",
+        "A very distant star",
+        "A moon with an atmosphere",
+        "A rocky object smaller than a planet"
+      ],
+      "answerIndex": 3,
+      "explanation": "Asteroids are pieces left over from when the planets formed.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-431",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 1,
+      "question": "What is a galaxy?",
+      "options": [
+        "A huge group of stars, gas and dust",
+        "A large planet",
+        "One star with planets",
+        "A cloud in Earth's sky"
+      ],
+      "answerIndex": 0,
+      "explanation": "Galaxies contain billions of stars held together by gravity.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-432",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 1,
+      "question": "What is the name of our galaxy?",
+      "options": [
+        "The Solar System",
+        "The Milky Way",
+        "Andromeda",
+        "Orion"
+      ],
+      "answerIndex": 1,
+      "explanation": "Our Sun is one of its billions of stars.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-433",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 2,
+      "question": "What is a nebula?",
+      "options": [
+        "A very old moon",
+        "A crater on Mars",
+        "A cloud of dust and gas in space where stars can form",
+        "A small planet"
+      ],
+      "answerIndex": 2,
+      "explanation": "Gravity pulls the dust and gas together until a star forms.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-434",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 3,
+      "question": "Which list goes from smallest to largest?",
+      "options": [
+        "Sun, Earth, Milky Way, Solar System",
+        "Solar System, Earth, Sun, Milky Way",
+        "Earth, Sun, Solar System, Milky Way",
+        "Milky Way, Solar System, Sun, Earth"
+      ],
+      "answerIndex": 2,
+      "explanation": "Planets are smaller than stars, and a galaxy contains billions of stars.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-435",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "Earth and space: the Solar System, the Moon and galaxies",
+      "difficulty": 3,
+      "question": "What is the main theory of how the Moon formed?",
+      "options": [
+        "The Moon was built from comets last century",
+        "Earth's oceans froze",
+        "The Sun threw out a piece of rock",
+        "A large object hit the young Earth, and the pieces came together"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rocks from the Moon are similar to rocks from Earth, which supports this theory.",
+      "status": "draft"
+    },
+    {
+      "id": "SCI-436",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 2,
+      "question": "Which equation gives acceleration?",
+      "options": [
+        "change in velocity ÷ time",
+        "force × mass",
+        "distance ÷ time",
+        "velocity × time"
+      ],
+      "answerIndex": 0,
+      "explanation": "Acceleration is measured in m/s^2.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-437",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 2,
+      "question": "A car speeds up from 10 m/s to 30 m/s in 5 s. What is its acceleration?",
+      "options": [
+        "8 m/s^2",
+        "4 m/s^2",
+        "100 m/s^2",
+        "6 m/s^2"
+      ],
+      "answerIndex": 1,
+      "explanation": "(30 - 10) ÷ 5 = 4 m/s^2.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-438",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 2,
+      "question": "What force gives a 1 200 kg car an acceleration of 2 m/s^2?",
+      "options": [
+        "2 400 N",
+        "240 N",
+        "600 N",
+        "1 202 N"
+      ],
+      "answerIndex": 0,
+      "explanation": "F = ma = 1 200 × 2 = 2 400 N.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-439",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 3,
+      "question": "A force of 60 N acts on a 15 kg box with no friction. What is its acceleration?",
+      "options": [
+        "45 m/s^2",
+        "900 m/s^2",
+        "4 m/s^2",
+        "0.25 m/s^2"
+      ],
+      "answerIndex": 2,
+      "explanation": "a = F ÷ m = 60 ÷ 15 = 4 m/s^2.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-440",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 2,
+      "question": "Which equation gives momentum?",
+      "options": [
+        "mass ÷ velocity",
+        "mass × velocity",
+        "mass × acceleration",
+        "force × distance"
+      ],
+      "answerIndex": 1,
+      "explanation": "Momentum is measured in kg m/s.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-441",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 2,
+      "question": "What is the momentum of a 60 kg runner moving at 5 m/s?",
+      "options": [
+        "65 kg m/s",
+        "1 500 kg m/s",
+        "12 kg m/s",
+        "300 kg m/s"
+      ],
+      "answerIndex": 3,
+      "explanation": "p = mv = 60 × 5 = 300 kg m/s.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-442",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 3,
+      "question": "A 2 kg trolley moving at 6 m/s hits a still 4 kg trolley and they stick together. What is their speed?",
+      "options": [
+        "6 m/s",
+        "2 m/s",
+        "1 m/s",
+        "3 m/s"
+      ],
+      "answerIndex": 1,
+      "explanation": "Momentum before = 12 kg m/s. Total mass is 6 kg, so 12 ÷ 6 = 2 m/s.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-443",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 3,
+      "question": "What does the area under a speed-time graph show?",
+      "options": [
+        "Acceleration",
+        "Force",
+        "Distance travelled",
+        "Momentum"
+      ],
+      "answerIndex": 2,
+      "explanation": "The gradient of the graph shows the acceleration.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-444",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE motion and momentum: acceleration, F = ma and collisions",
+      "difficulty": 3,
+      "question": "Why do airbags reduce injury in a crash?",
+      "options": [
+        "They increase the stopping time, so the force is smaller",
+        "They reduce the mass of the driver",
+        "They stop momentum from changing",
+        "They increase the speed"
+      ],
+      "answerIndex": 0,
+      "explanation": "Force = change in momentum ÷ time. A longer time gives a smaller force.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-445",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 2,
+      "question": "A spring stretches 4 cm with a force of 8 N. What is its spring constant?",
+      "options": [
+        "0.5 N/cm",
+        "2 N/cm",
+        "32 N/cm",
+        "12 N/cm"
+      ],
+      "answerIndex": 1,
+      "explanation": "k = F ÷ extension = 8 ÷ 4 = 2 N/cm.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-446",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 2,
+      "question": "A spring has a constant of 5 N/cm. How far does it stretch with 20 N?",
+      "options": [
+        "100 cm",
+        "15 cm",
+        "0.25 cm",
+        "4 cm"
+      ],
+      "answerIndex": 3,
+      "explanation": "Extension = F ÷ k = 20 ÷ 5 = 4 cm.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-447",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 2,
+      "question": "A spring is 10 cm long. With a load it is 16 cm long. What is the extension?",
+      "options": [
+        "1.6 cm",
+        "16 cm",
+        "6 cm",
+        "26 cm"
+      ],
+      "answerIndex": 2,
+      "explanation": "Extension = stretched length - original length = 16 - 10 = 6 cm.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-448",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 3,
+      "question": "What happens beyond the limit of proportionality of a spring?",
+      "options": [
+        "The load becomes zero",
+        "The spring constant becomes exactly zero",
+        "The spring becomes shorter",
+        "The extension is no longer proportional to the load"
+      ],
+      "answerIndex": 3,
+      "explanation": "The load-extension graph stops being a straight line.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-449",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 2,
+      "question": "What is the centre of gravity of an object?",
+      "options": [
+        "The point where all its weight seems to act",
+        "Its highest point",
+        "Its heaviest corner",
+        "The point where it touches the ground"
+      ],
+      "answerIndex": 0,
+      "explanation": "You can find it for a flat card by hanging it from different points.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-450",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 2,
+      "question": "Which design makes a bus most stable?",
+      "options": [
+        "A low centre of gravity and a narrow base",
+        "A high centre of gravity and a wide base",
+        "A low centre of gravity and a wide base",
+        "A high centre of gravity and a narrow base"
+      ],
+      "answerIndex": 2,
+      "explanation": "It has to tilt a long way before it falls over.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-451",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 3,
+      "question": "When does a tilted object fall over?",
+      "options": [
+        "When the line of its weight falls outside its base",
+        "When its weight is balanced",
+        "When its mass becomes zero",
+        "When its base is wide"
+      ],
+      "answerIndex": 0,
+      "explanation": "The weight then has a moment that turns the object over.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-452",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE springs, balance and liquid pressure: Hooke's law, stability and depth",
+      "difficulty": 3,
+      "question": "What is the extra pressure at a depth of 5 m in water? (density 1 000 kg/m^3, g = 10 N/kg)",
+      "options": [
+        "500 Pa",
+        "50 000 Pa",
+        "200 Pa",
+        "5 000 Pa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pressure = density × g × depth = 1 000 × 10 × 5 = 50 000 Pa.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-453",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 2,
+      "question": "Which equation gives work done?",
+      "options": [
+        "mass × speed",
+        "power ÷ time",
+        "force ÷ distance moved",
+        "force × distance moved"
+      ],
+      "answerIndex": 3,
+      "explanation": "The distance must be in the direction of the force. Work is measured in joules.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-454",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 2,
+      "question": "You push a box with 50 N for 6 m. How much work do you do?",
+      "options": [
+        "8.3 J",
+        "56 J",
+        "300 J",
+        "3 000 J"
+      ],
+      "answerIndex": 2,
+      "explanation": "W = Fd = 50 × 6 = 300 J.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-455",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 2,
+      "question": "Which equation gives power?",
+      "options": [
+        "mass × height",
+        "work done ÷ time",
+        "work done × time",
+        "force ÷ time"
+      ],
+      "answerIndex": 1,
+      "explanation": "Power is measured in watts. 1 W = 1 J/s.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-456",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 2,
+      "question": "A motor does 6 000 J of work in 20 s. What is its power?",
+      "options": [
+        "300 W",
+        "120 000 W",
+        "5 980 W",
+        "30 W"
+      ],
+      "answerIndex": 0,
+      "explanation": "P = 6 000 ÷ 20 = 300 W.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-457",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 3,
+      "question": "What is the kinetic energy of a 4 kg ball moving at 5 m/s?",
+      "options": [
+        "10 J",
+        "20 J",
+        "100 J",
+        "50 J"
+      ],
+      "answerIndex": 3,
+      "explanation": "Ek = 1/2 × m × v^2 = 1/2 × 4 × 25 = 50 J.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-458",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 3,
+      "question": "A 3 kg bag is lifted 2 m. How much gravitational potential energy does it gain? (g = 10 N/kg)",
+      "options": [
+        "6 J",
+        "30 J",
+        "15 J",
+        "60 J"
+      ],
+      "answerIndex": 3,
+      "explanation": "Ep = mgh = 3 × 10 × 2 = 60 J.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-459",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 3,
+      "question": "A machine takes in 500 J and gives 350 J of useful energy. What is its efficiency?",
+      "options": [
+        "150%",
+        "70%",
+        "143%",
+        "30%"
+      ],
+      "answerIndex": 1,
+      "explanation": "350 ÷ 500 × 100 = 70%.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-460",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 3,
+      "question": "The speed of a car doubles. What happens to its kinetic energy?",
+      "options": [
+        "It halves",
+        "It doubles",
+        "It stays the same",
+        "It becomes 4 times as large"
+      ],
+      "answerIndex": 3,
+      "explanation": "Kinetic energy depends on speed squared: 2^2 = 4.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-461",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE energy, work and power: kinetic energy, potential energy and efficiency",
+      "difficulty": 3,
+      "question": "Where does the Sun get its energy from?",
+      "options": [
+        "Nuclear fission of uranium",
+        "Friction with space",
+        "Nuclear fusion of hydrogen",
+        "Burning coal"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hydrogen nuclei join to make helium and release energy.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-462",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 2,
+      "question": "What is absolute zero in degrees Celsius?",
+      "options": [
+        "-273°C",
+        "-32°C",
+        "-100°C",
+        "0°C"
+      ],
+      "answerIndex": 0,
+      "explanation": "At absolute zero the particles have the least possible energy. It is 0 K.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-463",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 2,
+      "question": "What is 27°C in kelvin?",
+      "options": [
+        "300 K",
+        "27 K",
+        "327 K",
+        "246 K"
+      ],
+      "answerIndex": 0,
+      "explanation": "K = °C + 273 = 27 + 273 = 300 K.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-464",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 2,
+      "question": "A gas is heated in a sealed, rigid container. What happens to its pressure?",
+      "options": [
+        "It decreases",
+        "It becomes zero",
+        "It increases",
+        "It stays the same"
+      ],
+      "answerIndex": 2,
+      "explanation": "The particles move faster, so they hit the walls harder and more often.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-465",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 3,
+      "question": "A gas has a volume of 6 dm^3 at 100 kPa. It is squashed to 2 dm^3 at the same temperature. What is the new pressure?",
+      "options": [
+        "200 kPa",
+        "300 kPa",
+        "600 kPa",
+        "33 kPa"
+      ],
+      "answerIndex": 1,
+      "explanation": "pV is constant: 100 × 6 = 600, and 600 ÷ 2 = 300 kPa.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-466",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 2,
+      "question": "Why do railway tracks have small gaps?",
+      "options": [
+        "To leave room for expansion on hot days",
+        "To let rain drain away",
+        "To make trains quieter",
+        "To save metal"
+      ],
+      "answerIndex": 0,
+      "explanation": "Metals expand when they are heated. Without gaps the rails could bend.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-467",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 2,
+      "question": "Which expands most for the same temperature rise?",
+      "options": [
+        "They all expand equally",
+        "A solid",
+        "A liquid",
+        "A gas"
+      ],
+      "answerIndex": 3,
+      "explanation": "Gas particles are held together least strongly.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-468",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 3,
+      "question": "What is specific heat capacity?",
+      "options": [
+        "The highest temperature a substance can reach",
+        "The energy stored in 1 J of heat",
+        "The energy needed to melt 1 kg",
+        "The energy needed to raise 1 kg of a substance by 1°C"
+      ],
+      "answerIndex": 3,
+      "explanation": "Water has a high value, so it warms up and cools down slowly.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-469",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 3,
+      "question": "How much energy raises 2 kg of water by 10°C? (c = 4 200 J/(kg °C))",
+      "options": [
+        "8 400 J",
+        "84 000 J",
+        "840 J",
+        "42 000 J"
+      ],
+      "answerIndex": 1,
+      "explanation": "E = mcΔT = 2 × 4 200 × 10 = 84 000 J.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-470",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 2,
+      "question": "What happens to the temperature of ice while it is melting?",
+      "options": [
+        "It rises to 100°C",
+        "It stays the same",
+        "It rises quickly",
+        "It falls"
+      ],
+      "answerIndex": 1,
+      "explanation": "The energy is used to separate the particles, not to raise the temperature.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-471",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE gases and thermal properties: kelvin, gas law, expansion and heat capacity",
+      "difficulty": 3,
+      "question": "What is one difference between boiling and evaporation?",
+      "options": [
+        "Boiling happens only at the surface",
+        "Evaporation happens only at 100°C",
+        "Boiling happens at a fixed temperature throughout the liquid",
+        "Evaporation needs a flame"
+      ],
+      "answerIndex": 2,
+      "explanation": "Evaporation happens at any temperature, but only at the surface.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-472",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 2,
+      "question": "What is the wavelength of a wave?",
+      "options": [
+        "The number of waves each second",
+        "The speed of the wave",
+        "The distance from one crest to the next",
+        "The height of a crest"
+      ],
+      "answerIndex": 2,
+      "explanation": "It is measured in metres.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-473",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 2,
+      "question": "Which equation gives the speed of a wave?",
+      "options": [
+        "frequency × wavelength",
+        "frequency ÷ wavelength",
+        "wavelength ÷ frequency",
+        "amplitude × frequency"
+      ],
+      "answerIndex": 0,
+      "explanation": "In symbols: v = fλ.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-474",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 2,
+      "question": "A wave has a frequency of 5 Hz and a wavelength of 3 m. What is its speed?",
+      "options": [
+        "1.7 m/s",
+        "0.6 m/s",
+        "15 m/s",
+        "8 m/s"
+      ],
+      "answerIndex": 2,
+      "explanation": "v = 5 × 3 = 15 m/s.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-475",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 3,
+      "question": "Sound travels at 340 m/s. What is the wavelength of a 170 Hz sound?",
+      "options": [
+        "0.5 m",
+        "57 800 m",
+        "2 m",
+        "510 m"
+      ],
+      "answerIndex": 2,
+      "explanation": "Wavelength = speed ÷ frequency = 340 ÷ 170 = 2 m.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-476",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 2,
+      "question": "Which of these is a longitudinal wave?",
+      "options": [
+        "Sound",
+        "A water ripple",
+        "Light",
+        "Radio waves"
+      ],
+      "answerIndex": 0,
+      "explanation": "In a longitudinal wave, the particles vibrate along the direction of travel.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-477",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 3,
+      "question": "What is diffraction?",
+      "options": [
+        "Waves changing colour",
+        "Waves stopping at a surface",
+        "Waves bouncing off a wall",
+        "Waves spreading out as they pass through a gap"
+      ],
+      "answerIndex": 3,
+      "explanation": "It is greatest when the gap is about the same size as the wavelength.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-478",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 3,
+      "question": "What is the critical angle?",
+      "options": [
+        "The angle where light stops",
+        "The angle of incidence that gives an angle of refraction of 90 degrees",
+        "The largest angle of reflection",
+        "The angle between two mirrors"
+      ],
+      "answerIndex": 1,
+      "explanation": "Beyond the critical angle, all the light is reflected inside the material.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-479",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 3,
+      "question": "When does total internal reflection happen?",
+      "options": [
+        "In a denser material, when the angle is larger than the critical angle",
+        "When light hits glass along the normal",
+        "Only in a vacuum",
+        "Whenever light enters glass"
+      ],
+      "answerIndex": 0,
+      "explanation": "For example, light inside a glass fibre hits the wall at a large angle.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-480",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 2,
+      "question": "Which device uses total internal reflection?",
+      "options": [
+        "A red filter",
+        "An optical fibre",
+        "A loudspeaker",
+        "A plane mirror"
+      ],
+      "answerIndex": 1,
+      "explanation": "Light reflects again and again along the fibre with very little loss.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-481",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 2,
+      "question": "What does a converging lens do to parallel rays?",
+      "options": [
+        "Reflects them back",
+        "Absorbs them",
+        "Spreads them apart",
+        "Brings them together at the principal focus"
+      ],
+      "answerIndex": 3,
+      "explanation": "The distance from the lens to the focus is the focal length.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-482",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE waves and light: wave speed, critical angle and lenses",
+      "difficulty": 3,
+      "question": "Which lens corrects short sight?",
+      "options": [
+        "A converging lens",
+        "A prism",
+        "A plane mirror",
+        "A diverging lens"
+      ],
+      "answerIndex": 3,
+      "explanation": "It spreads the rays a little so that they focus on the retina, not in front of it.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-483",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "Which electromagnetic wave has the longest wavelength?",
+      "options": [
+        "Radio waves",
+        "Visible light",
+        "Gamma rays",
+        "X-rays"
+      ],
+      "answerIndex": 0,
+      "explanation": "The order is radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-484",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "Which electromagnetic wave has the highest frequency?",
+      "options": [
+        "Microwaves",
+        "Gamma rays",
+        "Radio waves",
+        "Infrared"
+      ],
+      "answerIndex": 1,
+      "explanation": "The shortest wavelength has the highest frequency.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-485",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "What do all electromagnetic waves have in common?",
+      "options": [
+        "They have the same wavelength",
+        "They all need air to travel",
+        "They travel at the same speed in a vacuum",
+        "They are all visible"
+      ],
+      "answerIndex": 2,
+      "explanation": "The speed is 3 × 10^8 m/s.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-486",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "Which waves carry signals to and from satellites?",
+      "options": [
+        "Gamma rays",
+        "Sound waves",
+        "Microwaves",
+        "Ultraviolet"
+      ],
+      "answerIndex": 2,
+      "explanation": "Microwaves can pass through the atmosphere.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-487",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "Which wave does a TV remote control usually use?",
+      "options": [
+        "Infrared",
+        "X-rays",
+        "Gamma rays",
+        "Ultraviolet"
+      ],
+      "answerIndex": 0,
+      "explanation": "Infrared is also given out by all warm objects.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-488",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "What damage can too much ultraviolet light cause?",
+      "options": [
+        "Food poisoning",
+        "Broken bones",
+        "Hearing loss",
+        "Sunburn and skin cancer"
+      ],
+      "answerIndex": 3,
+      "explanation": "Sun cream and clothes reduce the risk.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-489",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 2,
+      "question": "Why are X-rays used to look at bones?",
+      "options": [
+        "They are louder than ultrasound",
+        "They pass through soft tissue but are absorbed by bone",
+        "They make bones glow",
+        "They are reflected by skin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bones appear white on the image.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-490",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 3,
+      "question": "A radio wave travels at 3 × 10^8 m/s and has a wavelength of 3 m. What is its frequency?",
+      "options": [
+        "1 × 10^7 Hz",
+        "1 × 10^8 Hz",
+        "9 × 10^8 Hz",
+        "3 × 10^8 Hz"
+      ],
+      "answerIndex": 1,
+      "explanation": "f = v ÷ λ = 3 × 10^8 ÷ 3 = 1 × 10^8 Hz.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-491",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetic waves: the spectrum, uses and hazards",
+      "difficulty": 3,
+      "question": "What is an advantage of digital signals over analogue signals?",
+      "options": [
+        "They travel faster than light",
+        "They can have any value",
+        "Noise can be removed more easily",
+        "They need no energy"
+      ],
+      "answerIndex": 2,
+      "explanation": "A digital signal has only two values, so it can be made clean again.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-492",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 2,
+      "question": "How does a plastic rod become negatively charged when it is rubbed?",
+      "options": [
+        "It loses neutrons",
+        "It loses protons",
+        "It gains electrons",
+        "It gains protons"
+      ],
+      "answerIndex": 2,
+      "explanation": "Only electrons move. The cloth loses them and becomes positive.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-493",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 1,
+      "question": "What happens between two objects with the same type of charge?",
+      "options": [
+        "They repel",
+        "They become magnets",
+        "They attract",
+        "Nothing"
+      ],
+      "answerIndex": 0,
+      "explanation": "Like charges repel and opposite charges attract.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-494",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 2,
+      "question": "Why can a spark jump when a fuel tanker is being filled?",
+      "options": [
+        "The fuel conducts light",
+        "Charge builds up and then discharges",
+        "The metal melts",
+        "The fuel is magnetic"
+      ],
+      "answerIndex": 1,
+      "explanation": "The tanker is connected to the ground first, so that charge can flow away safely.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-495",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 3,
+      "question": "What is an electric field?",
+      "options": [
+        "A field with power lines",
+        "A material that conducts",
+        "A region where only magnets work",
+        "A region where a charge feels a force"
+      ],
+      "answerIndex": 3,
+      "explanation": "Field lines show the direction of the force on a positive charge.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-496",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 3,
+      "question": "A charge of 30 C passes a point in 10 s. What is the current?",
+      "options": [
+        "20 A",
+        "0.33 A",
+        "300 A",
+        "3 A"
+      ],
+      "answerIndex": 3,
+      "explanation": "I = Q ÷ t = 30 ÷ 10 = 3 A.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-497",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 2,
+      "question": "Which equation gives electrical power?",
+      "options": [
+        "current × voltage",
+        "current + voltage",
+        "current ÷ voltage",
+        "voltage ÷ resistance"
+      ],
+      "answerIndex": 0,
+      "explanation": "In symbols: P = IV.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-498",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 2,
+      "question": "A kettle uses 10 A at 220 V. What is its power?",
+      "options": [
+        "22 W",
+        "230 W",
+        "2 200 W",
+        "210 W"
+      ],
+      "answerIndex": 2,
+      "explanation": "P = IV = 10 × 220 = 2 200 W.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-499",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 3,
+      "question": "A 60 W lamp is on for 5 minutes. How much energy does it transfer?",
+      "options": [
+        "300 J",
+        "3 600 J",
+        "12 J",
+        "18 000 J"
+      ],
+      "answerIndex": 3,
+      "explanation": "E = Pt = 60 × 300 s = 18 000 J.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-500",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE static and electrical energy: charge, fields, power and cost",
+      "difficulty": 3,
+      "question": "A 2 kW air conditioner runs for 6 hours. Electricity costs Rp1.500 per kWh. What is the cost?",
+      "options": [
+        "Rp18.000",
+        "Rp9.000",
+        "Rp12.000",
+        "Rp4.500"
+      ],
+      "answerIndex": 0,
+      "explanation": "2 × 6 = 12 kWh, and 12 × 1.500 = 18.000.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-501",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 2,
+      "question": "A 4 Ω and a 6 Ω resistor are in series. What is the total resistance?",
+      "options": [
+        "10 Ω",
+        "2 Ω",
+        "2.4 Ω",
+        "24 Ω"
+      ],
+      "answerIndex": 0,
+      "explanation": "In series, resistances add up: 4 + 6 = 10 Ω.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-502",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 3,
+      "question": "Two 6 Ω resistors are in parallel. What is the total resistance?",
+      "options": [
+        "6 Ω",
+        "3 Ω",
+        "12 Ω",
+        "36 Ω"
+      ],
+      "answerIndex": 1,
+      "explanation": "1/R = 1/6 + 1/6 = 2/6, so R = 3 Ω.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-503",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 3,
+      "question": "A 3 Ω and a 6 Ω resistor are in parallel. What is the total resistance?",
+      "options": [
+        "18 Ω",
+        "4.5 Ω",
+        "9 Ω",
+        "2 Ω"
+      ],
+      "answerIndex": 3,
+      "explanation": "1/R = 1/3 + 1/6 = 1/2, so R = 2 Ω.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-504",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 2,
+      "question": "What does a fuse do?",
+      "options": [
+        "Increases the voltage",
+        "Melts and breaks the circuit if the current is too large",
+        "Makes lamps brighter",
+        "Stores electrical energy"
+      ],
+      "answerIndex": 1,
+      "explanation": "This protects the wires from overheating.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-505",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 3,
+      "question": "An appliance uses 4 A. Which fuse is best: 1 A, 3 A, 5 A or 13 A?",
+      "options": [
+        "3 A",
+        "1 A",
+        "5 A",
+        "13 A"
+      ],
+      "answerIndex": 2,
+      "explanation": "The fuse should be just above the normal current.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-506",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 2,
+      "question": "Why is the metal case of an appliance connected to earth?",
+      "options": [
+        "It saves electricity",
+        "It makes the appliance work faster",
+        "A fault current flows to the ground and not through a person",
+        "It keeps the case cool"
+      ],
+      "answerIndex": 2,
+      "explanation": "The large current also melts the fuse.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-507",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 2,
+      "question": "Why is it dangerous to touch a switch with wet hands?",
+      "options": [
+        "Water makes the switch heavier",
+        "Water increases the voltage of the supply",
+        "Water turns off the fuse",
+        "Water lowers the resistance, so a larger current can flow through you"
+      ],
+      "answerIndex": 3,
+      "explanation": "A larger current through the body can kill.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-508",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 3,
+      "question": "What happens to the resistance of an LDR when it gets brighter?",
+      "options": [
+        "It becomes infinite",
+        "It decreases",
+        "It stays the same",
+        "It increases"
+      ],
+      "answerIndex": 1,
+      "explanation": "LDR means light-dependent resistor. It is used in automatic street lights.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-509",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE circuits and safety: combining resistors, fuses and sensors",
+      "difficulty": 3,
+      "question": "What does a diode do?",
+      "options": [
+        "Increases resistance when it is hot",
+        "Stores charge",
+        "Measures current",
+        "Lets current flow in one direction only"
+      ],
+      "answerIndex": 3,
+      "explanation": "Diodes can change a.c. to d.c.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-510",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 2,
+      "question": "What shape is the magnetic field around a straight wire with a current?",
+      "options": [
+        "Straight lines along the wire",
+        "Circles around the wire",
+        "There is no field",
+        "A square"
+      ],
+      "answerIndex": 1,
+      "explanation": "The field is stronger closer to the wire.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-511",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 2,
+      "question": "A wire with a current is placed between the poles of a magnet. What happens?",
+      "options": [
+        "It becomes a battery",
+        "Nothing",
+        "It feels a force",
+        "It loses its resistance"
+      ],
+      "answerIndex": 2,
+      "explanation": "This is called the motor effect.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-512",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 2,
+      "question": "How can you reverse the force on a current-carrying wire in a magnetic field?",
+      "options": [
+        "Reverse the current",
+        "Make the current larger",
+        "Use a stronger magnet",
+        "Use a longer wire"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reversing the field also reverses the force. Reversing both leaves it unchanged.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-513",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 3,
+      "question": "What does the split-ring commutator in a d.c. motor do?",
+      "options": [
+        "Reverses the current every half turn",
+        "Increases the voltage",
+        "Stops the motor from getting hot",
+        "Measures the speed"
+      ],
+      "answerIndex": 0,
+      "explanation": "This keeps the coil turning in the same direction.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-514",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 3,
+      "question": "A beam of electrons passes through a magnetic field at right angles. What happens?",
+      "options": [
+        "Nothing",
+        "The beam stops",
+        "The beam speeds up in a straight line",
+        "The beam bends"
+      ],
+      "answerIndex": 3,
+      "explanation": "Moving charges are a current, so they feel a force.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-515",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 2,
+      "question": "A magnet is pushed into a coil of wire. What happens?",
+      "options": [
+        "The coil melts",
+        "A voltage is induced in the coil",
+        "The magnet loses its poles",
+        "The coil becomes a resistor"
+      ],
+      "answerIndex": 1,
+      "explanation": "This is electromagnetic induction. Generators use it.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-516",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 2,
+      "question": "Which change gives a larger induced voltage?",
+      "options": [
+        "Holding the magnet still",
+        "Using a weaker magnet",
+        "Moving the magnet faster",
+        "Using fewer turns on the coil"
+      ],
+      "answerIndex": 2,
+      "explanation": "A stronger magnet and more turns also increase it.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-517",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 3,
+      "question": "A transformer has 100 turns on the primary coil and 500 on the secondary. The input is 20 V. What is the output?",
+      "options": [
+        "400 V",
+        "100 V",
+        "20 V",
+        "4 V"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vs = Vp × Ns ÷ Np = 20 × 500 ÷ 100 = 100 V.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-518",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 3,
+      "question": "Why is electricity sent through power lines at a very high voltage?",
+      "options": [
+        "The current is smaller, so less energy is lost as heat",
+        "The wires become shorter",
+        "It travels faster than light",
+        "High voltage is safer to touch"
+      ],
+      "answerIndex": 0,
+      "explanation": "A smaller current heats the wires less.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-519",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE electromagnetism: motors, generators and transformers",
+      "difficulty": 3,
+      "question": "Why does a transformer not work with direct current?",
+      "options": [
+        "Direct current is too slow",
+        "Direct current has no voltage",
+        "It needs a changing magnetic field",
+        "The iron core would melt"
+      ],
+      "answerIndex": 2,
+      "explanation": "Only a changing field induces a voltage in the secondary coil.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-520",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "What are isotopes?",
+      "options": [
+        "Atoms of the same element with different numbers of neutrons",
+        "Molecules of the same compound",
+        "Atoms with different numbers of protons",
+        "Atoms with no electrons"
+      ],
+      "answerIndex": 0,
+      "explanation": "For example, carbon-12 has 6 neutrons and carbon-14 has 8.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-521",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "How many neutrons are in uranium-238? (atomic number 92)",
+      "options": [
+        "92",
+        "330",
+        "238",
+        "146"
+      ],
+      "answerIndex": 3,
+      "explanation": "238 - 92 = 146.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-522",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "Which radiation is stopped by a sheet of paper?",
+      "options": [
+        "X-rays",
+        "Alpha",
+        "Beta",
+        "Gamma"
+      ],
+      "answerIndex": 1,
+      "explanation": "Beta is stopped by a few mm of aluminium. Gamma is reduced by thick lead or concrete.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-523",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "What is an alpha particle?",
+      "options": [
+        "A fast electron",
+        "A single neutron",
+        "An electromagnetic wave",
+        "A helium nucleus: 2 protons and 2 neutrons"
+      ],
+      "answerIndex": 3,
+      "explanation": "A beta particle is a fast electron, and gamma is an electromagnetic wave.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-524",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "Which radiation is the most ionising?",
+      "options": [
+        "Gamma",
+        "Beta",
+        "Alpha",
+        "Infrared"
+      ],
+      "answerIndex": 2,
+      "explanation": "Alpha particles are large and have a 2+ charge, so they ionise many atoms along a short path.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-525",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "Which of these is a natural source of background radiation?",
+      "options": [
+        "Loudspeakers",
+        "Sound from the sea",
+        "Bar magnets",
+        "Radon gas from rocks"
+      ],
+      "answerIndex": 3,
+      "explanation": "Cosmic rays and some foods are other natural sources.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-526",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "What does it mean that radioactive decay is random?",
+      "options": [
+        "You cannot predict when one nucleus will decay",
+        "Every nucleus decays at the same moment",
+        "It happens only at night",
+        "It can be stopped by cooling"
+      ],
+      "answerIndex": 0,
+      "explanation": "Temperature and pressure do not change the decay.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-527",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 2,
+      "question": "What is half-life?",
+      "options": [
+        "The time for all nuclei to decay",
+        "Half the time an object exists",
+        "The time for half of the radioactive nuclei to decay",
+        "The time a detector works"
+      ],
+      "answerIndex": 2,
+      "explanation": "After each half-life, half of the remaining nuclei are left.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-528",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 3,
+      "question": "A source has an activity of 800 counts/s and a half-life of 2 days. What is its activity after 6 days?",
+      "options": [
+        "100 counts/s",
+        "133 counts/s",
+        "400 counts/s",
+        "200 counts/s"
+      ],
+      "answerIndex": 0,
+      "explanation": "6 days is 3 half-lives: 800 -> 400 -> 200 -> 100.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-529",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 3,
+      "question": "A nucleus gives out an alpha particle. What happens to its proton number?",
+      "options": [
+        "It goes down by 4",
+        "It goes down by 2",
+        "It stays the same",
+        "It goes up by 1"
+      ],
+      "answerIndex": 1,
+      "explanation": "An alpha particle takes away 2 protons and 2 neutrons, so the mass number falls by 4.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-530",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE radioactivity: isotopes, alpha, beta, gamma and half-life",
+      "difficulty": 3,
+      "question": "Which source is best for a tracer inside the body?",
+      "options": [
+        "A gamma source with a short half-life",
+        "An alpha source with a long half-life",
+        "A gamma source with a very long half-life",
+        "An alpha source with a short half-life"
+      ],
+      "answerIndex": 0,
+      "explanation": "Gamma can leave the body and be detected. A short half-life means it soon stops being harmful.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-531",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 2,
+      "question": "What is a light-year?",
+      "options": [
+        "The brightness of the Sun",
+        "The age of a star",
+        "The time light takes to reach Earth",
+        "The distance light travels in one year"
+      ],
+      "answerIndex": 3,
+      "explanation": "It is a unit of distance, about 9.5 × 10^15 m.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-532",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 2,
+      "question": "Which two elements make up most of the Sun?",
+      "options": [
+        "Nitrogen and oxygen",
+        "Hydrogen and helium",
+        "Iron and nickel",
+        "Oxygen and carbon"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fusion in the core changes hydrogen into helium.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-533",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 3,
+      "question": "About how long does light from the Sun take to reach Earth? (distance 1.5 × 10^11 m, speed 3 × 10^8 m/s)",
+      "options": [
+        "50 s",
+        "5 000 s",
+        "1 s",
+        "500 s"
+      ],
+      "answerIndex": 3,
+      "explanation": "Time = 1.5 × 10^11 ÷ 3 × 10^8 = 500 s, about 8 minutes.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-534",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 3,
+      "question": "What will the Sun become after its red giant stage?",
+      "options": [
+        "A black hole",
+        "A new planet",
+        "A white dwarf",
+        "A neutron star"
+      ],
+      "answerIndex": 2,
+      "explanation": "Only stars much more massive than the Sun end as neutron stars or black holes.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-535",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 3,
+      "question": "What can be left after a supernova?",
+      "options": [
+        "A new Sun with planets",
+        "A neutron star or a black hole",
+        "A red dwarf planet",
+        "A comet"
+      ],
+      "answerIndex": 1,
+      "explanation": "A supernova is the explosion of a very massive star.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-536",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 3,
+      "question": "What is redshift?",
+      "options": [
+        "Light from distant galaxies has a longer wavelength",
+        "Light from the Sun at sunset",
+        "Mars moves closer to Earth",
+        "Stars become red when they are cold"
+      ],
+      "answerIndex": 0,
+      "explanation": "It shows that the galaxies are moving away from us.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-537",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 2,
+      "question": "What does the Big Bang theory say?",
+      "options": [
+        "The Sun exploded and made Earth",
+        "The Universe has always been the same size",
+        "The Universe began from a very small, hot, dense state and has been expanding",
+        "All stars formed on the same day"
+      ],
+      "answerIndex": 2,
+      "explanation": "Redshift is evidence that the Universe is expanding.",
+      "status": "hidden"
+    },
+    {
+      "id": "SCI-538",
+      "subject": "Science",
+      "stage": 8,
+      "topic": "IGCSE stars and universe: light-years, star life cycles and the Big Bang",
+      "difficulty": 3,
+      "question": "Which planets are mostly made of gas or ice?",
+      "options": [
+        "Only Mercury and Venus",
+        "Jupiter, Saturn, Uranus and Neptune",
+        "Only Earth and Mars",
+        "Mercury, Venus, Earth and Mars"
+      ],
+      "answerIndex": 1,
+      "explanation": "The four planets nearest the Sun are small and rocky.",
+      "status": "hidden"
     }
   ]
 }

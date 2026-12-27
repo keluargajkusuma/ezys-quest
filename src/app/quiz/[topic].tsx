@@ -7,6 +7,7 @@ import { useSignedIn } from '@/lib/AppContext';
 import { QUESTIONS, questionsFor, shortTopic } from '@/lib/questions';
 import { dayKey, quizBoost, shuffle, skillLevels, skillState } from '@/lib/rules';
 import { buildQuiz, dueIds, updateReview } from '@/lib/review';
+import { canSkip, nextQuestion, skipQuestion, solvedTries, solveQuestion, startRun } from '@/lib/quizRun';
 import { loadReview, saveReview } from '@/lib/reviewStore';
 import { dayName, shiftDay } from '@/lib/days';
 import { COIN_STEPS, QUEST_QUESTIONS, questQuestions, questSpan, questWeek, STAGES, stageQuestions, stageReward, stepFor, weeklyQuests, XP_STEPS, QUEST_SUBJECTS } from '@/lib/weekly';
@@ -45,10 +46,15 @@ export default function Quiz() {
     };
   });
   const { questions } = run;
-  const [i, setI] = useState(0);
-  const [wrong, setWrong] = useState<number[]>([]);
-  const [solved, setSolved] = useState(false);
-  const [tries, setTries] = useState<number[]>([]);
+  const [order, setOrder] = useState(() => startRun(questions.length));
+  // Kept per question, so skipping does not undo wrong answers or give Eagle Eye back.
+  const [wrongBy, setWrongBy] = useState<Record<number, number[]>>({});
+  const [hiddenBy, setHiddenBy] = useState<Record<number, number[]>>({});
+  const i = order.queue[0] ?? 0;
+  const wrong = wrongBy[i] ?? [];
+  const hidden = hiddenBy[i] ?? [];
+  const solved = order.tries[i] != null;
+  const tries = useMemo(() => solvedTries(order), [order]);
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
   const [showPassage, setShowPassage] = useState(true);
@@ -63,7 +69,6 @@ export default function Quiz() {
   const eagleRemoves = lv.eagle ? EAGLE_REMOVES[lv.eagle - 1] : 0;
   const freeRetries = run.quest && lv.second ? SECOND_RETRIES[lv.second - 1] : 0;
   const [eagleUsed, setEagleUsed] = useState(0);
-  const [hidden, setHidden] = useState<number[]>([]);
   const reward = useMemo(() => stageReward(tries, freeRetries, run.quest), [tries, freeRetries, run.quest]);
 
   if (run.quest && run.stage > STAGES) {
@@ -91,6 +96,7 @@ export default function Quiz() {
   }
 
   const q = questions[i];
+  const back = order.skipped.includes(i);
   const total = questions.length;
   const subject = q.subject;
   const attempt = wrong.length + 1;
@@ -104,11 +110,10 @@ export default function Quiz() {
     if (solved || hidden.includes(idx) || wrong.includes(idx)) return;
     if (idx === q.answerIndex) {
       feel.correct();
-      setSolved(true);
-      setTries((t) => [...t, attempt]);
+      setOrder((o) => solveQuestion(o, attempt));
     } else {
       feel.wrong();
-      setWrong((w) => [...w, idx]);
+      setWrongBy((w) => ({ ...w, [i]: [...wrong, idx] }));
     }
   };
 
@@ -147,11 +152,8 @@ export default function Quiz() {
   };
 
   const next = () => {
-    if (i + 1 < total) {
-      setI(i + 1);
-      setWrong([]);
-      setSolved(false);
-      setHidden([]);
+    if (order.queue.length > 1) {
+      setOrder(nextQuestion);
     } else {
       finish(tries);
     }
@@ -159,7 +161,7 @@ export default function Quiz() {
 
   const applyFifty = () => {
     const out = shuffle(q.options.map((_, k) => k).filter((k) => k !== q.answerIndex && !wrong.includes(k)));
-    setHidden(out.slice(0, eagleRemoves));
+    setHiddenBy((h) => ({ ...h, [i]: out.slice(0, eagleRemoves) }));
     setEagleUsed((n) => n + 1);
   };
 
@@ -232,6 +234,7 @@ export default function Quiz() {
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Muted>
             Question {i + 1} of {total}
+            {back ? ` · skipped earlier, ${order.queue.length} left` : ''}
           </Muted>
           <Muted>{run.quest ? `+${reward.coins} coin${reward.coins === 1 ? '' : 's'} so far` : `+${reward.xp} XP so far`}</Muted>
         </View>
@@ -243,7 +246,7 @@ export default function Quiz() {
                 flex: 1,
                 height: 8,
                 borderRadius: 2,
-                backgroundColor: k < i ? C.cyan : k === i ? C.amber : C.line,
+                backgroundColor: k === i ? C.amber : order.tries[k] != null ? C.cyan : order.skipped.includes(k) ? C.fire : C.line,
               }}
             />
           ))}
@@ -395,7 +398,13 @@ export default function Quiz() {
       ) : null}
       {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>Could not save: {error}</Text> : null}
 
-      <Button title={i + 1 < total ? 'Next' : 'Finish'} onPress={next} disabled={!solved} busy={saving} />
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        {!solved && canSkip(order) ? (
+          <Button title="Skip for now" kind="ghost" onPress={() => setOrder(skipQuestion)} style={{ flex: 1 }} />
+        ) : null}
+        <Button title={order.queue.length > 1 ? 'Next' : 'Finish'} onPress={next} disabled={!solved} busy={saving} style={{ flex: 1 }} />
+      </View>
+      {!solved && canSkip(order) ? <Muted style={{ textAlign: 'center' }}>Skipped questions come back at the end.</Muted> : null}
     </Screen>
   );
 }

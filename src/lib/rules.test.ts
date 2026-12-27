@@ -11,6 +11,7 @@ import { allBattles, battleOn, battleStats } from './boss.ts';
 import { reminderPlan } from './reminderPlan.ts';
 import { badges } from './badges.ts';
 import { newCelebrations } from './celebrations.ts';
+import { canSkip, nextQuestion, skipQuestion, solvedTries, solveQuestion, startRun } from './quizRun.ts';
 import { inLastDays, scoreOf, topicStats, weeklyStats } from './progress.ts';
 
 const base = (): Snapshot => ({
@@ -418,4 +419,26 @@ test('reminders: the boss call waits for the Sunday the first quest ends', () =>
   const hours = (d: string) => reminderPlan(s, new Date(d)).map((p) => [p.when.getDate(), p.when.getHours()]);
   assert.deepEqual(hours('2027-01-03T17:00:00')[0], [9, 16]);
   assert.deepEqual(hours('2027-01-10T17:00:00')[0], [10, 19]);
+});
+
+test('skipping: only skipped questions come back at the end, and every question must be solved', () => {
+  let r = startRun(4);
+  const solve = (tries: number) => { r = nextQuestion(solveQuestion(r, tries)); };
+  solve(1); // question 0
+  r = skipQuestion(r); // skip 1
+  solve(2); // question 2
+  r = skipQuestion(r); // skip 3
+  assert.deepEqual(r.queue, [1, 3]);
+  assert.deepEqual(r.skipped, [1, 3]);
+  // A skipped question can be skipped again while another one is open.
+  r = skipQuestion(r);
+  assert.deepEqual(r.queue, [3, 1]);
+  assert.deepEqual(r.skipped, [1, 3]);
+  solve(1);
+  assert.equal(canSkip(r), false);
+  assert.equal(skipQuestion(r), r);
+  assert.deepEqual(solvedTries(r), [1, 2, 1]);
+  solve(3);
+  assert.deepEqual(r.queue, []);
+  assert.deepEqual(r.tries, [1, 3, 2, 1]);
 });

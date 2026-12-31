@@ -11,7 +11,7 @@ import { allBattles, battleOn, battleStats } from './boss.ts';
 import { reminderPlan } from './reminderPlan.ts';
 import { badges } from './badges.ts';
 import { newCelebrations } from './celebrations.ts';
-import { canSkip, nextQuestion, skipQuestion, solvedTries, solveQuestion, startRun } from './quizRun.ts';
+import { canSkip, nextQuestion, parseRun, runStarted, skipQuestion, solvedTries, solveQuestion, startRun } from './quizRun.ts';
 import { inLastDays, scoreOf, topicStats, weeklyStats } from './progress.ts';
 
 const base = (): Snapshot => ({
@@ -441,4 +441,23 @@ test('skipping: only skipped questions come back at the end, and every question 
   solve(3);
   assert.deepEqual(r.queue, []);
   assert.deepEqual(r.tries, [1, 3, 2, 1]);
+});
+
+test('autosave: a run comes back with its wrong answers, but only for the same week and stage', () => {
+  const q = { id: 'a', options: ['1', '2', '3', '4'], answerIndex: 2 } as never;
+  const fresh = { week: '2027-01-04', stage: 1, questions: [q, q], order: startRun(2), wrongBy: {}, hiddenBy: {}, eagleUsed: 0 };
+  assert.equal(runStarted(fresh), false);
+  assert.equal(runStarted({ ...fresh, wrongBy: { 0: [1] } }), true);
+  assert.equal(runStarted({ ...fresh, eagleUsed: 1 }), true);
+  assert.equal(runStarted({ ...fresh, order: skipQuestion(fresh.order) }), true);
+  const run = { ...fresh, order: nextQuestion(solveQuestion(fresh.order, 3)), wrongBy: { 0: [0, 1], 1: [3] }, hiddenBy: { 1: [0] }, eagleUsed: 1 };
+  const raw = JSON.stringify(run);
+  const back = parseRun(raw, '2027-01-04', 1);
+  assert.deepEqual(back?.wrongBy[1], [3]);
+  assert.deepEqual(back, JSON.parse(raw));
+  assert.equal(parseRun(raw, '2027-01-04', 2), null);
+  assert.equal(parseRun(raw, '2027-01-11', 1), null);
+  assert.equal(parseRun(raw, null, null), null);
+  assert.equal(parseRun(null, null, null), null);
+  assert.equal(parseRun('{broken', null, null), null);
 });

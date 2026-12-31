@@ -14,6 +14,7 @@ import { BossArt } from '@/components/BossArt';
 import { Float } from '@/components/motion';
 import { allBattles } from '@/lib/boss';
 import { dayName } from '@/lib/days';
+import { loadRun } from '@/lib/quizStore';
 import { GAME_START, isTrial, TRIAL_END } from '@/lib/season';
 import { C, F } from '@/lib/theme';
 
@@ -112,19 +113,25 @@ export default function Home() {
         <Muted>{q.doneCount} of {q.total} done</Muted>
       </View>
       {q.start === GAME_START ? <Muted>Your first quests run from {dayName(q.start)} to {dayName(q.end)}.</Muted> : null}
-      {q.subjects.map((t) => (
+      {q.subjects.map((t) => {
+        const open = t.done ? null : loadRun(snap.childId, `quest:${t.subject}`, q.week, t.stages + 1);
+        const answered = open?.order.tries.filter((n) => n !== null).length ?? 0;
+        return (
         <QuestRow
           key={t.subject}
           icon="book"
           subject={t.subject}
           color={C.cyan}
           title={`${t.subject} quest`}
-          sub={`${t.stages * STAGE_SIZE} of ${QUEST_QUESTIONS} questions · next: stage ${Math.min(t.stages + 1, STAGES)} of ${STAGES}`}
+          sub={open
+            ? `Stage ${t.stages + 1} of ${STAGES} in progress · ${answered} of ${open.questions.length} answered`
+            : `${t.stages * STAGE_SIZE} of ${QUEST_QUESTIONS} questions · next: stage ${Math.min(t.stages + 1, STAGES)} of ${STAGES}`}
           ratio={t.stages / STAGES}
           done={t.done}
           href={{ pathname: '/quiz/[topic]', params: { topic: `quest:${t.subject}` } }}
         />
-      ))}
+        );
+      })}
       <QuestRow
         icon="dumbbell"
         color={C.fire}

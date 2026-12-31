@@ -83,7 +83,7 @@ export default function Manage() {
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Field label={`Target (${unitOf(kind)})`} value={target} onChange={setTarget} numeric />
           <Field label="XP" value={xp} onChange={setXp} numeric />
-          <Text style={[s.muted, { color: C.pMuted }]}>Coins are the same for every challenge: the first 5 approved sessions each week earn 80 coins.</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>Coins are the same for every challenge: the first 5 approved sessions each week earn up to 80 coins, by the share of the target reached.</Text>
         </View>
         <Button title="Add challenge" kind="dark" disabled={!challengeOk}
           onPress={() => run(() => act((st) => st.addChallenge({ title: title.trim(), kind, target: readTarget(kind, target), xp: Math.round(num(xp)), coins: FITNESS_COINS })),

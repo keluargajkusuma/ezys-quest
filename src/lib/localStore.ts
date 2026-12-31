@@ -87,7 +87,7 @@ export function createLocalStore(role: Role): Store {
         const c = d.challenges.find((x) => x.id === challengeId);
         if (c?.videoRequired && !video) throw new Error('This challenge needs a video');
         // Demo mode keeps the video on this device only.
-        d.submissions.push({ id: uid(), challengeId, childId: CHILD_ID, value, status: 'pending', createdAt: now(), videoPath: video?.uri ?? null });
+        d.submissions.push({ id: uid(), challengeId, childId: CHILD_ID, value, target: c?.target ?? null, status: 'pending', createdAt: now(), videoPath: video?.uri ?? null });
       });
     },
     async videoUrl(path) {

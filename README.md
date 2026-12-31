@@ -21,6 +21,7 @@ Ada di `src/lib/rules.ts` (dengan tes di `src/lib/rules.test.ts`):
 - Level mulai dari 0 dan naik setiap 500 XP. Gelar: Pemula (0 sampai 4), Penjelajah (5 sampai 9), Ksatria (10 sampai 14), Legenda (15+).
 - Soal kuis bisa di-skip. Soal yang di-skip muncul lagi di akhir, dan stage baru selesai setelah semuanya terjawab.
 - Kuis tersimpan otomatis di HP setelah setiap jawaban. Keluar lalu masuk lagi melanjutkan soal, jawaban salah, dan koin yang sama. Koin masuk saldo saat stage selesai.
+- Koin fitness mengikuti persentase target yang tercapai (maksimal 80 per sesi). XP tetap penuh.
 - Streak menghitung akhir pekan berturut-turut, bukan hari. Skill mulai berkurang setelah 8 hari tanpa latihan. Pengingat hanya muncul hari Sabtu dan Minggu.
 - Penukaran hadiah menahan koin sampai disetujui; jika ditolak, koin kembali.
 

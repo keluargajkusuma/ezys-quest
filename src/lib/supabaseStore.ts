@@ -19,7 +19,7 @@ const toChallenge = (r: any): Challenge => ({
   videoRequired: !!r.video_required,
 });
 const toSubmission = (r: any): Submission => ({
-  id: r.id, challengeId: r.challenge_id, childId: r.child_id, value: Number(r.value), status: r.status,
+  id: r.id, challengeId: r.challenge_id, childId: r.child_id, value: Number(r.value), target: r.target == null ? null : Number(r.target), status: r.status,
   createdAt: r.created_at, reviewedAt: r.reviewed_at, videoPath: r.video_path ?? null,
 });
 const toAttempt = (r: any): QuizAttempt => ({

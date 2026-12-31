@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildQuiz, dueIds, updateReview } from './review.ts';
 import { computeStats, legacyBonusDays, quizReward, streak, owns, skillState } from './rules.ts';
-import { paidSessionIds, questQuestions, questSpan, questWeek, stageReward, weeklyQuests, QUEST_SUBJECTS } from './weekly.ts';
+import { fitnessCoins, paidSessionIds, questQuestions, questSpan, questWeek, stageReward, weeklyQuests, QUEST_SUBJECTS } from './weekly.ts';
 import { currentSeason } from './season.ts';
 import { dayKey } from './days.ts';
 import type { Snapshot } from './types.ts';
@@ -460,4 +460,17 @@ test('autosave: a run comes back with its wrong answers, but only for the same w
   assert.equal(parseRun(raw, null, null), null);
   assert.equal(parseRun(null, null, null), null);
   assert.equal(parseRun('{broken', null, null), null);
+});
+
+test('fitness coins follow the share of the target reached; XP stays full and later targets change nothing', () => {
+  assert.deepEqual([25, 50, 80, 0].map((v) => fitnessCoins(v, 50)), [40, 80, 80, 0]);
+  assert.equal(fitnessCoins(1.3, 5), 21);
+  assert.equal(fitnessCoins(5, null), 80); // sent before targets were kept
+  const s = base();
+  const now = new Date('2027-01-02T20:00:00');
+  s.submissions.push({ id: 'half', challengeId: 'c1', childId: 'k', value: 25, target: 50, status: 'approved', createdAt: at('2027-01-02') });
+  s.submissions.push({ id: 'full', challengeId: 'c1', childId: 'k', value: 60, target: 50, status: 'approved', createdAt: at('2027-01-02', 11) });
+  assert.deepEqual([computeStats(s, now).coins, computeStats(s, now).xp], [120, 80]);
+  s.challenges[0].target = 100;
+  assert.equal(computeStats(s, now).coins, 120);
 });

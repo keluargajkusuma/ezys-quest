@@ -30,7 +30,7 @@ export default function Fitness() {
         </View>
         <Bar ratio={week.approved / FITNESS_SESSIONS} height={8} color={C.fire} />
         <Muted>
-          The first {FITNESS_SESSIONS} approved sessions each week earn +{FITNESS_COINS} coins. Any challenge counts. More sessions still give XP.
+          The first {FITNESS_SESSIONS} approved sessions each week earn up to +{FITNESS_COINS} coins each: reach the target for all of them, half the target pays half. Any challenge counts. More sessions still give XP.
           {week.pending ? ` ${week.pending} waiting for approval.` : ''}
         </Muted>
       </Card>

@@ -136,7 +136,7 @@ export default function Home() {
         icon="dumbbell"
         color={C.fire}
         title="Fitness quest"
-        sub={`${q.fitness.approved} of ${FITNESS_SESSIONS} sessions approved${q.fitness.pending ? ` · ${q.fitness.pending} waiting` : ''} · +${FITNESS_COINS} coins each`}
+        sub={`${q.fitness.approved} of ${FITNESS_SESSIONS} sessions approved${q.fitness.pending ? ` · ${q.fitness.pending} waiting` : ''} · up to +${FITNESS_COINS} coins each`}
         ratio={q.fitness.approved / FITNESS_SESSIONS}
         done={q.fitness.done}
         href="/fitness"

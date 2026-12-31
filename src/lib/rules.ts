@@ -4,7 +4,7 @@ import { GUARD_WINDOW_WEEKENDS, STARTER_IDS } from './items.ts';
 import { dayKey, shiftDay, weekStart } from './days.ts';
 import { allBattles } from './boss.ts';
 import { boostOn, skillLevels, skillState, type SkillLevels } from './skills.ts';
-import { BRACE_COINS, BRACE_XP, braceWeeks, FITNESS_COINS, paidSessionIds, perfectWeeks, QUEST_SUBJECTS, WEEK_BONUS_COINS, WEEK_BONUS_XP, WEEKLY_START } from './weekly.ts';
+import { BRACE_COINS, BRACE_XP, braceWeeks, fitnessCoins, paidSessionIds, perfectWeeks, QUEST_SUBJECTS, WEEK_BONUS_COINS, WEEK_BONUS_XP, WEEKLY_START } from './weekly.ts';
 
 export { dayKey } from './days.ts';
 export { boostOn, skillLevels, skillState, type SkillLevels, type SkillState } from './skills.ts';
@@ -100,7 +100,7 @@ export interface Stats {
 
 /**
  * XP and coins from the full history. Coins per week, without the boss and skills, add up to at most 1,040:
- * 480 from quest questions (4 subjects x 30 x 4), 400 from 5 fitness sessions (x 80), 60 for wearing the
+ * 480 from quest questions (4 subjects x 30 x 4), 400 from 5 fitness sessions (x 80, less when the target is not reached), 60 for wearing the
  * Myobrace all week and 100 for a perfect week.
  * Coin skills add their percentage on top.
  */
@@ -121,7 +121,7 @@ export function computeStats(s: Snapshot, now = new Date()): Stats {
     if (sub.status === 'approved' && c) {
       const b = fitnessBoost(lv, dayKey(sub.createdAt));
       xp += c.xp + Math.round(c.xp * b.xp);
-      const base = dayKey(sub.createdAt) < WEEKLY_START ? c.coins : paid.has(sub.id) ? FITNESS_COINS : 0;
+      const base = dayKey(sub.createdAt) < WEEKLY_START ? c.coins : paid.has(sub.id) ? fitnessCoins(sub.value, sub.target) : 0;
       coins += base + Math.ceil(base * b.coins);
     }
   }

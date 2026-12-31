@@ -37,11 +37,12 @@ export default function ParentHome() {
   const pending = [
     ...snap.submissions.filter((x) => x.status === 'pending').map((x) => {
       const c = snap.challenges.find((y) => y.id === x.challengeId);
+      const target = x.target ?? c?.target;
       return {
         kind: 'submission' as const, id: x.id, createdAt: x.createdAt, label: x.videoPath ? 'FITNESS CHALLENGE · VIDEO' : 'FITNESS CHALLENGE',
         video: x.videoPath ?? null,
         title: `${c?.title ?? 'Challenge'}: ${c ? formatValue(c.kind, x.value) : x.value}`,
-        detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c ? ` · target ${formatValue(c.kind, c.target)} · +${c.xp} XP` : ''}`,
+        detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c && target ? ` · ${Math.floor((x.value / target) * 100)}% of target ${formatValue(c.kind, target)} · +${c.xp} XP` : ''}`,
       };
     }),
     ...snap.redemptions.filter((x) => x.status === 'pending').map((x) => {

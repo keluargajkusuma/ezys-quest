@@ -5,7 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useSignedIn } from '@/lib/AppContext';
 import { dayName, shiftDay } from '@/lib/days';
 import { dayKey, fitnessBoost, formatValue, skillLevels } from '@/lib/rules';
-import { FITNESS_COINS, FITNESS_SESSIONS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
+import { FITNESS_COINS, fitnessCoins, FITNESS_SESSIONS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
 import { Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
@@ -38,11 +38,13 @@ export default function ChallengeScreen() {
   const today = dayKey(new Date());
   const boost = fitnessBoost(skillLevels(snap), today);
   const xp = c.xp + Math.round(c.xp * boost.xp);
-  // Coins: the first FITNESS_SESSIONS approved sessions of the week pay FITNESS_COINS each (sessions waiting count as taken).
+  // Coins: the first FITNESS_SESSIONS approved sessions of the week pay up to FITNESS_COINS each (sessions waiting count as taken),
+  // by the share of the target reached. Before Ezy starts, the card shows the most a session can pay.
   const quests = weeklyQuests(snap, QUEST_SUBJECTS);
   const week = quests.fitness;
   const paysCoins = week.approved + week.pending < FITNESS_SESSIONS;
-  const coins = paysCoins ? FITNESS_COINS + Math.ceil(FITNESS_COINS * boost.coins) : 0;
+  const base = !paysCoins ? 0 : value > 0 ? fitnessCoins(value, c.target) : FITNESS_COINS;
+  const coins = base + Math.ceil(base * boost.coins);
   const pendingToday = snap.submissions.find(
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
   );
@@ -174,6 +176,9 @@ export default function ChallengeScreen() {
                 </View>
               )}
             </View>
+            {paysCoins && value > 0 && value < c.target ? (
+              <Muted>{Math.floor((value / c.target) * 100)}% of the target: +{coins} coins. Reach it for the full reward.</Muted>
+            ) : null}
             {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>{error}</Text> : null}
             <Button
               title={busy && video ? 'Uploading video…' : 'Send for approval'}

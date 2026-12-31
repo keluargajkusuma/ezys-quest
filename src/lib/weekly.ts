@@ -176,6 +176,11 @@ export function perfectWeeks(s: History, subjects: readonly string[], now = new 
   return weeksSinceStart(now).filter((w) => weeklyQuests(s, subjects, now, w).complete);
 }
 
+/** Coins of one paid session: the share of the target Ezy reached, up to FITNESS_COINS. No known target pays in full. */
+export function fitnessCoins(value: number, target?: number | null): number {
+  return target ? Math.round(FITNESS_COINS * Math.min(1, Math.max(0, value / target))) : FITNESS_COINS;
+}
+
 /** Approved fitness sessions that pay coins: the first 5 of each week (from the weekly start). */
 export function paidSessionIds(s: Pick<Snapshot, 'submissions'>): Set<string> {
   const byWeek = new Map<string, string[]>();

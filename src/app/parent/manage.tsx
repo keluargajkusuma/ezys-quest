@@ -5,7 +5,8 @@ import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
 import { Button, Screen, TopBar, s } from '@/components/ui';
 import { C, F } from '@/lib/theme';
-import type { ChallengeKind } from '@/lib/types';
+import type { ChallengeEdit } from '@/lib/store';
+import type { Challenge, ChallengeKind } from '@/lib/types';
 
 const KINDS: { kind: ChallengeKind; label: string; unit: string }[] = [
   { kind: 'reps', label: 'Reps', unit: 'reps' },
@@ -13,9 +14,19 @@ const KINDS: { kind: ChallengeKind; label: string; unit: string }[] = [
   { kind: 'distance', label: 'Distance', unit: 'km' },
 ];
 
+/** The database refuses more. */
+const MAX_XP = 500;
+
+const unitOf = (kind: ChallengeKind) => KINDS.find((k) => k.kind === kind)!.unit;
+const num = (v: string) => Number(v.replace(',', '.'));
+
+/** Reads a target as typed: whole reps and seconds, kilometres to one decimal like Ezy's counter. */
+const readTarget = (kind: ChallengeKind, v: string) => (kind === 'distance' ? Math.round(num(v) * 10) / 10 : Math.round(num(v)));
+
 export default function Manage() {
   const { snap, act } = useSignedIn();
   const [err, setErr] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
 
   // New challenge form
   const [title, setTitle] = useState('');
@@ -37,8 +48,7 @@ export default function Manage() {
     }
   };
 
-  const num = (v: string) => Number(v.replace(',', '.'));
-  const challengeOk = title.trim() && num(target) > 0 && num(xp) >= 0;
+  const challengeOk = title.trim() && readTarget(kind, target) > 0 && num(xp) >= 0 && num(xp) <= MAX_XP;
   const rewardOk = rName.trim() && num(rPrice) > 0;
 
   return (
@@ -47,9 +57,13 @@ export default function Manage() {
       {err ? <Text style={{ color: '#B3261E', fontFamily: F.body }}>{err}</Text> : null}
 
       <Text style={[s.h2, { color: C.pText }]}>Fitness challenges</Text>
-      {snap.challenges.map((c) => (
+      {snap.challenges.map((c) => editing === c.id ? (
+        <EditChallenge key={c.id} c={c} onCancel={() => setEditing(null)}
+          onSave={(v) => run(() => act((st) => st.updateChallenge(c.id, v)), () => setEditing(null))} />
+      ) : (
         <Row key={c.id} title={c.title} sub={`${formatValue(c.kind, c.target)} · +${c.xp} XP`}
           on={c.active} onToggle={(v) => run(() => act((st) => st.setChallengeActive(c.id, v)))}
+          onEdit={() => { setErr(null); setEditing(c.id); }}
           extra={{
             title: 'Video proof required', label: `Require a video for ${c.title}`, on: !!c.videoRequired,
             onToggle: (v) => run(() => act((st) => st.setChallengeVideo(c.id, v))),
@@ -67,12 +81,12 @@ export default function Manage() {
           ))}
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Field label={`Target (${KINDS.find((k) => k.kind === kind)!.unit})`} value={target} onChange={setTarget} numeric />
+          <Field label={`Target (${unitOf(kind)})`} value={target} onChange={setTarget} numeric />
           <Field label="XP" value={xp} onChange={setXp} numeric />
           <Text style={[s.muted, { color: C.pMuted }]}>Coins are the same for every challenge: the first 5 approved sessions each week earn 80 coins.</Text>
         </View>
         <Button title="Add challenge" kind="dark" disabled={!challengeOk}
-          onPress={() => run(() => act((st) => st.addChallenge({ title: title.trim(), kind, target: num(target), xp: num(xp), coins: FITNESS_COINS })),
+          onPress={() => run(() => act((st) => st.addChallenge({ title: title.trim(), kind, target: readTarget(kind, target), xp: Math.round(num(xp)), coins: FITNESS_COINS })),
             () => { setTitle(''); setTarget(''); })} />
       </View>
 
@@ -101,7 +115,34 @@ const box = { backgroundColor: C.pCard, borderWidth: 1, borderColor: C.pLine, bo
 
 type Toggle = { title: string; label: string; on: boolean; onToggle: (v: boolean) => void };
 
-function Row({ title, sub, on, onToggle, extra }: { title: string; sub: string; on: boolean; onToggle: (v: boolean) => void; extra?: Toggle }) {
+function EditChallenge({ c, onSave, onCancel }: { c: Challenge; onSave: (v: ChallengeEdit) => Promise<void>; onCancel: () => void }) {
+  const [title, setTitle] = useState(c.title);
+  const [target, setTarget] = useState(String(c.target));
+  const [xp, setXp] = useState(String(c.xp));
+  const [busy, setBusy] = useState(false);
+  const ok = title.trim() && readTarget(c.kind, target) > 0 && xp.trim() && num(xp) >= 0 && num(xp) <= MAX_XP;
+  const save = async () => {
+    setBusy(true);
+    await onSave({ title: title.trim(), target: readTarget(c.kind, target), xp: Math.round(num(xp)) });
+    setBusy(false);
+  };
+  return (
+    <View style={[box, { borderColor: C.pText }]}>
+      <Field label="Challenge name" value={title} onChange={setTitle} />
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Field label={`New target (${unitOf(c.kind)})`} value={target} onChange={setTarget} numeric />
+        <Field label="XP per session" value={xp} onChange={setXp} numeric />
+      </View>
+      <Text style={[s.muted, { color: C.pMuted }]}>A new XP value also counts for sessions Ezy already did, so the level can change.</Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Button title="Cancel" kind="light" onPress={onCancel} style={{ flex: 1 }} />
+        <Button title="Save" kind="dark" onPress={save} disabled={!ok} busy={busy} style={{ flex: 1 }} />
+      </View>
+    </View>
+  );
+}
+
+function Row({ title, sub, on, onToggle, onEdit, extra }: { title: string; sub: string; on: boolean; onToggle: (v: boolean) => void; onEdit?: () => void; extra?: Toggle }) {
   return (
     <View style={box}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -109,6 +150,11 @@ function Row({ title, sub, on, onToggle, extra }: { title: string; sub: string; 
           <Text style={[s.bodyMd, { color: on ? C.pText : C.pMuted }]}>{title}</Text>
           <Text style={[s.muted, { color: C.pMuted }]}>{sub}</Text>
         </View>
+        {onEdit ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${title}`} onPress={onEdit} style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center' }}>
+            <Text style={{ fontFamily: F.bodyMd, color: C.pText, textDecorationLine: 'underline' }}>Edit</Text>
+          </Pressable>
+        ) : null}
         <Switch accessibilityLabel={`Turn on ${title}`} value={on} onValueChange={onToggle} trackColor={{ true: C.pOk, false: '#C9C2B3' }} />
       </View>
       {extra ? (

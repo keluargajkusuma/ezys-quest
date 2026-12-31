@@ -132,6 +132,10 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
     async addChallenge(c) {
       ok(await sb.from('challenges').insert({ family_id: family, ...c }));
     },
+    async updateChallenge(id, { title, target, xp }) {
+      // Row level security turns a refused update into zero rows, so ask for the row back.
+      check(await sb.from('challenges').update({ title, target, xp }).eq('id', id).select('id').single());
+    },
     async setChallengeActive(id, active) {
       ok(await sb.from('challenges').update({ active }).eq('id', id));
     },

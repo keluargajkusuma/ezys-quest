@@ -124,6 +124,9 @@ export function createLocalStore(role: Role): Store {
     async addChallenge(c) {
       write((d) => d.challenges.push({ ...c, id: uid(), active: true }));
     },
+    async updateChallenge(id, { title, target, xp }) {
+      write((d) => d.challenges.forEach((c) => c.id === id && Object.assign(c, { title, target, xp })));
+    },
     async setChallengeActive(id, active) {
       write((d) => d.challenges.forEach((c) => c.id === id && (c.active = active)));
     },

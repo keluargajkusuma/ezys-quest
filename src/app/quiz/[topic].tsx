@@ -1,14 +1,15 @@
 import { feel } from '@/lib/feedback';
 import { MixedText } from '@/components/MixedText';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { QUESTIONS, questionsFor, shortTopic } from '@/lib/questions';
 import { dayKey, quizBoost, shuffle, skillLevels, skillState } from '@/lib/rules';
 import { buildQuiz, dueIds, updateReview } from '@/lib/review';
-import { canSkip, nextQuestion, skipQuestion, solvedTries, solveQuestion, startRun } from '@/lib/quizRun';
+import { canSkip, nextQuestion, runStarted, skipQuestion, solvedTries, solveQuestion, startRun } from '@/lib/quizRun';
 import { loadReview, saveReview } from '@/lib/reviewStore';
+import { clearRun, loadRun, saveRun } from '@/lib/quizStore';
 import { dayName, shiftDay } from '@/lib/days';
 import { COIN_STEPS, QUEST_QUESTIONS, questQuestions, questSpan, questWeek, STAGES, stageQuestions, stageReward, stepFor, weeklyQuests, XP_STEPS, QUEST_SUBJECTS } from '@/lib/weekly';
 import { EAGLE_REMOVES, EAGLE_USES, SECOND_RETRIES } from '@/lib/items';
@@ -19,7 +20,7 @@ import { C, F } from '@/lib/theme';
 export default function Quiz() {
   const { topic: param } = useLocalSearchParams<{ topic: string }>();
   const { snap, act } = useSignedIn();
-  // Everything about this run is fixed when the quiz opens.
+  // Everything about this run is fixed when the quiz opens. An unfinished run carries on where Ezy left it.
   const [run] = useState(() => {
     const raw = param ?? '';
     if (raw.startsWith('quest:')) {
@@ -27,29 +28,33 @@ export default function Quiz() {
       const week = questWeek(dayKey(new Date()));
       const done = weeklyQuests(snap, QUEST_SUBJECTS).subjects.find((x) => x.subject === subject)?.stages ?? 0;
       const stage = done + 1;
+      const saved = loadRun(snap.childId, raw, week, stage);
       const pool = stage <= STAGES ? stageQuestions(questQuestions(QUESTIONS, subject, week, snap.childId), stage) : [];
       return {
         quest: true as const,
         subject,
         week,
         stage,
-        questions: buildQuiz(pool, [], Math.random, pool.length),
+        saved,
+        questions: saved?.questions ?? buildQuiz(pool, [], Math.random, pool.length),
       };
     }
-    const questions = buildQuiz(questionsFor(raw), dueIds(loadReview(snap.childId), raw));
+    const saved = loadRun(snap.childId, raw);
+    const questions = saved?.questions ?? buildQuiz(questionsFor(raw), dueIds(loadReview(snap.childId), raw));
     return {
       quest: false as const,
       subject: questions[0]?.subject ?? '',
       week: null,
       stage: null,
+      saved,
       questions,
     };
   });
-  const { questions } = run;
-  const [order, setOrder] = useState(() => startRun(questions.length));
+  const { questions, saved } = run;
+  const [order, setOrder] = useState(() => saved?.order ?? startRun(questions.length));
   // Kept per question, so skipping does not undo wrong answers or give Eagle Eye back.
-  const [wrongBy, setWrongBy] = useState<Record<number, number[]>>({});
-  const [hiddenBy, setHiddenBy] = useState<Record<number, number[]>>({});
+  const [wrongBy, setWrongBy] = useState<Record<number, number[]>>(saved?.wrongBy ?? {});
+  const [hiddenBy, setHiddenBy] = useState<Record<number, number[]>>(saved?.hiddenBy ?? {});
   const i = order.queue[0] ?? 0;
   const wrong = wrongBy[i] ?? [];
   const hidden = hiddenBy[i] ?? [];
@@ -68,8 +73,14 @@ export default function Quiz() {
   const eagleUses = lv.eagle ? EAGLE_USES[lv.eagle - 1] : 0;
   const eagleRemoves = lv.eagle ? EAGLE_REMOVES[lv.eagle - 1] : 0;
   const freeRetries = run.quest && lv.second ? SECOND_RETRIES[lv.second - 1] : 0;
-  const [eagleUsed, setEagleUsed] = useState(0);
+  const [eagleUsed, setEagleUsed] = useState(saved?.eagleUsed ?? 0);
   const reward = useMemo(() => stageReward(tries, freeRetries, run.quest), [tries, freeRetries, run.quest]);
+
+  // Autosave after every answer, skip and Eagle Eye, so going back or closing the app keeps wrong answers too.
+  useEffect(() => {
+    const now = { week: run.week, stage: run.stage, questions, order, wrongBy, hiddenBy, eagleUsed };
+    if (runStarted(now)) saveRun(snap.childId, param ?? '', now);
+  }, [run, questions, order, wrongBy, hiddenBy, eagleUsed, snap.childId, param]);
 
   if (run.quest && run.stage > STAGES) {
     return (
@@ -131,8 +142,8 @@ export default function Quiz() {
           ),
         );
       }
-      await act((st) =>
-        st.recordQuiz({
+      await act(async (st) => {
+        await st.recordQuiz({
           subject,
           topic: run.quest ? `Weekly quest · Stage ${run.stage}` : param!,
           correct: r.firstTry,
@@ -141,8 +152,9 @@ export default function Quiz() {
           coins: r.coins,
           questWeek: run.week,
           stage: run.stage,
-        }),
-      );
+        });
+        clearRun(snap.childId, param ?? '');
+      });
       setDone(true);
     } catch (e) {
       setError((e as Error).message);
@@ -251,6 +263,7 @@ export default function Quiz() {
             />
           ))}
         </View>
+        {saved ? <Muted>Saved progress: your answers and {run.quest ? 'coins' : 'XP'} carry on from last time.</Muted> : null}
       </View>
 
       {q.passage ? (

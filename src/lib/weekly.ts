@@ -1,5 +1,5 @@
 // Weekly quests: every week, 30 questions in each subject (3 stages of 10) and the
-// weekly targets of 5 fitness challenges. Pure functions, unit tested with Node.
+// fitness challenges, each with a weekly target. Pure functions, unit tested with Node.
 import type { Question, Snapshot } from './types.ts';
 import { dayKey, daysBetween, shiftDay, weekStart } from './days.ts';
 import { GAME_START, TRIAL_END } from './season.ts';
@@ -13,9 +13,10 @@ export const QUEST_SUBJECTS = ['Maths', 'Science', 'English', 'Arabic'] as const
 export const STAGE_SIZE = 10;
 export const STAGES = 3;
 export const QUEST_QUESTIONS = STAGE_SIZE * STAGES;
-/** The fitness quest: reach the weekly target of this many challenges. Everything Ezy does in a week adds up. */
-export const FITNESS_GOAL = 5;
-/** Coins for one weekly target. Part of the target pays that part. */
+/**
+ * Coins for one weekly fitness target. Everything Ezy does in a week adds up, and part of a target pays that part.
+ * Every challenge pays, and one target reached finishes the fitness quest.
+ */
 export const FITNESS_COINS = 80;
 export const WEEK_BONUS_COINS = 100;
 /**
@@ -142,18 +143,17 @@ type History = Pick<Snapshot, 'attempts'> & Fitness & { braceDays?: string[] };
 export interface FitnessWeek {
   /** Approved so far this week, by challenge: the amount, and the share of the weekly target (1 = reached). */
   byChallenge: Map<string, { total: number; share: number }>;
-  /** Weekly targets reached, up to FITNESS_GOAL. */
+  /** Weekly targets reached. */
   reached: number;
-  /** How far the whole fitness quest is, 0 to 1. */
+  /** How many weekly targets there are. */
+  total: number;
+  /** How far all the weekly targets are together, 0 to 1. */
   ratio: number;
   /** Sessions waiting for a parent. */
   pending: number;
+  /** At least one weekly target reached. */
   done: boolean;
 }
-
-/** The FITNESS_GOAL best challenges of a week count, each up to its full target. */
-const bestShares = (shares: Iterable<number>) =>
-  [...shares].sort((a, b) => b - a).slice(0, FITNESS_GOAL).reduce((n, x) => n + x, 0);
 
 /**
  * Adds up a week's approved sessions per challenge, oldest first, and calls `each` after every one. A session
@@ -162,22 +162,20 @@ const bestShares = (shares: Iterable<number>) =>
 function addUp(s: Fitness, week: string, each?: (id: string, coins: number) => void): FitnessWeek['byChallenge'] {
   const target = new Map((s.challenges ?? []).map((c) => [c.id, c.target]));
   const by: FitnessWeek['byChallenge'] = new Map();
-  let paid = 0;
   const mine = s.submissions.filter((x) => x.status === 'approved' && questWeek(dayKey(x.createdAt)) === week);
   for (const x of mine.sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
     const goal = x.target ?? target.get(x.challengeId);
     const was = by.get(x.challengeId) ?? { total: 0, share: 0 };
     const share = was.share + (goal ? x.value / goal : 1);
     // The small margin keeps sums such as 0.7 + 0.2 + 0.1 from stopping just short of 1.
-    by.set(x.challengeId, { total: Math.round((was.total + x.value) * 100) / 100, share: share > 1 - 1e-9 ? 1 : share });
-    const now = Math.round(FITNESS_COINS * bestShares([...by.values()].map((v) => v.share)));
-    each?.(x.id, now - paid);
-    paid = now;
+    const now = { total: Math.round((was.total + x.value) * 100) / 100, share: share > 1 - 1e-9 ? 1 : share };
+    by.set(x.challengeId, now);
+    each?.(x.id, Math.round(FITNESS_COINS * now.share) - Math.round(FITNESS_COINS * was.share));
   }
   return by;
 }
 
-/** Coins each approved session added, by session id (from the weekly start). A week adds up to at most 5 x 80. */
+/** Coins each approved session added, by session id (from the weekly start). One challenge adds up to at most 80 a week. */
 export function fitnessCoins(s: Fitness): Map<string, number> {
   const out = new Map<string, number>();
   const weeks = new Set(s.submissions.map((x) => dayKey(x.createdAt)).filter((d) => d >= WEEKLY_START).map(questWeek));
@@ -201,9 +199,11 @@ export function weeklyQuests(s: History, subjects: readonly string[], now = new 
   });
   const byChallenge = addUp(s, week);
   const shares = [...byChallenge.values()].map((x) => x.share);
-  const reached = Math.min(FITNESS_GOAL, shares.filter((x) => x === 1).length);
+  const reached = shares.filter((x) => x === 1).length;
+  // A challenge hidden during the week still counts if Ezy did it.
+  const total = (s.challenges ?? []).filter((c) => c.active || byChallenge.has(c.id)).length;
   const pending = s.submissions.filter((x) => x.status === 'pending' && questWeek(dayKey(x.createdAt)) === week).length;
-  const fitness = { byChallenge, reached, ratio: bestShares(shares) / FITNESS_GOAL, pending, done: reached >= FITNESS_GOAL };
+  const fitness = { byChallenge, reached, total, ratio: total ? shares.reduce((n, x) => n + x, 0) / total : 0, pending, done: reached > 0 };
   const today = dayKey(now);
   const opens = shiftDay(span.end, -1);
   const brace = { opens, open: today >= opens && today <= span.end, done: (s.braceDays ?? []).some((d) => d >= opens && d <= span.end) };

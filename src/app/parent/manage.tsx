@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FITNESS_COINS, FITNESS_GOAL } from '@/lib/weekly';
+import { FITNESS_COINS } from '@/lib/weekly';
 import { Pressable, Switch, Text, TextInput, View } from 'react-native';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
@@ -83,7 +83,7 @@ export default function Manage() {
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Field label={`Weekly target (${unitOf(kind)})`} value={target} onChange={setTarget} numeric />
           <Field label="XP" value={xp} onChange={setXp} numeric />
-          <Text style={[s.muted, { color: C.pMuted }]}>Everything Ezy does in a week adds up. A full weekly target pays {FITNESS_COINS} coins, part of it pays that part, for up to {FITNESS_GOAL} challenges a week. Keep at least {FITNESS_GOAL} challenges on, or the fitness quest cannot be finished.</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>Everything Ezy does in a week adds up. A full weekly target pays {FITNESS_COINS} coins, and part of it pays that part. Every challenge counts, and one full target finishes the fitness quest.</Text>
         </View>
         <Button title="Add challenge" kind="dark" disabled={!challengeOk}
           onPress={() => run(() => act((st) => st.addChallenge({ title: title.trim(), kind, target: readTarget(kind, target), xp: Math.round(num(xp)), coins: FITNESS_COINS })),

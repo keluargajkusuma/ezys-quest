@@ -99,8 +99,9 @@ export interface Stats {
 }
 
 /**
- * XP and coins from the full history. Coins per week, without the boss and skills, add up to at most 1,040:
- * 480 from quest questions (4 subjects x 30 x 4), 400 from 5 weekly fitness targets (x 80, less when a target is not reached), 60 for wearing the
+ * XP and coins from the full history. Coins per week, without the boss and skills, add up to at most 1,120
+ * with 6 fitness challenges:
+ * 480 from quest questions (4 subjects x 30 x 4), 480 from 6 weekly fitness targets (x 80, less when a target is not reached), 60 for wearing the
  * Myobrace all week and 100 for a perfect week.
  * Coin skills add their percentage on top.
  */

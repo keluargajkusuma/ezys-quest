@@ -5,7 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useSignedIn } from '@/lib/AppContext';
 import { dayName, shiftDay } from '@/lib/days';
 import { dayKey, fitnessBoost, formatValue, skillLevels } from '@/lib/rules';
-import { coinsForSession, FITNESS_GOAL, QUEST_SUBJECTS, questWeek, weeklyQuests } from '@/lib/weekly';
+import { coinsForSession, QUEST_SUBJECTS, questWeek, weeklyQuests } from '@/lib/weekly';
 import { Bar, Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
@@ -132,9 +132,9 @@ export default function ChallengeScreen() {
           <Bar ratio={(before + value) / c.target} height={8} color={k.color} />
           {waiting ? <Muted>{formatValue(c.kind, waiting)} waiting for approval.</Muted> : null}
         </View>
-        {base === 0 ? (
+        {left === 0 ? (
           <Muted>
-            {left === 0 ? 'You reached this weekly target' : `Your best ${FITNESS_GOAL} challenges are already full`}, so this session gives XP only. Coins start again on {dayName(shiftDay(quests.end, 1))}.
+            You reached this weekly target, so this session gives XP only. Coins start again on {dayName(shiftDay(quests.end, 1))}.
           </Muted>
         ) : null}
         {boost.xp > 0 || boost.coins > 0 ? (

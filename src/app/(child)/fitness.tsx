@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { dayKey, formatValue } from '@/lib/rules';
-import { FITNESS_COINS, FITNESS_GOAL, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
+import { FITNESS_COINS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
 import { Bar, Card, H2, Label, Muted, Screen, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { C } from '@/lib/theme';
@@ -26,11 +26,11 @@ export default function Fitness() {
       <Card style={{ gap: 8 }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Text style={s.bodyMd}>Fitness quest this week</Text>
-          <Muted>{week.reached} of {FITNESS_GOAL} targets</Muted>
+          <Muted>{week.reached} of {week.total} targets</Muted>
         </View>
         <Bar ratio={week.ratio} height={8} color={C.fire} />
         <Muted>
-          Everything you do in a week adds up. A full weekly target pays +{FITNESS_COINS} coins, half of it pays half. Your best {FITNESS_GOAL} challenges count, and every approved session gives XP.
+          Everything you do in a week adds up. A full weekly target pays +{FITNESS_COINS} coins, half of it pays half. Every challenge counts, and every approved session gives XP. One full target finishes this quest.
           {week.pending ? ` ${week.pending} waiting for approval.` : ''}
         </Muted>
       </Card>

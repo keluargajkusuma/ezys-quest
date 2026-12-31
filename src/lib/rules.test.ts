@@ -162,9 +162,9 @@ test('monthly boss: right answers and challenges hit it, unfinished weekly quest
   assert.equal(b.boss.name, 'Glitch Golem');
   assert.equal(b.boss.hp, 910);
   assert.deepEqual(b.scaledTo, { atk: 1, def: 1 });
-  // 10 correct x (3 + ATK 1) = 40, challenge 20 + 3 = 23; six quests unfinished on 10 January: 6 x 15 = 90 back.
+  // 10 correct x (3 + ATK 1) = 40, challenge 20 + 3 = 23, which also finishes the fitness quest; five others unfinished on 10 January: 5 x 15 = 75 back.
   assert.equal(b.bossHp, 910 - 40 - 23);
-  assert.equal(b.heroHp, 10);
+  assert.equal(b.heroHp, 25);
   assert.equal(b.status, 'fighting');
 
   // With a Dragon Blade (ATK 10) from the start the boss doubles to 1,650 HP and each perfect quiz hits for 130.
@@ -335,7 +335,7 @@ test('weekly quest: 30 fixed questions per subject, different from last week whe
   assert.equal(b.filter((q) => a.some((x) => x.id === q.id)).length, 0);
 });
 
-test('weekly quests: 4 subjects of 3 stages, 5 fitness targets and the Myobrace, then a perfect-week bonus', () => {
+test('weekly quests: 4 subjects of 3 stages, a fitness target and the Myobrace, then a perfect-week bonus', () => {
   const s = base();
   const now = new Date('2027-01-16T20:00:00');
   let w = weeklyQuests(s, QUEST_SUBJECTS, now);
@@ -356,12 +356,15 @@ test('weekly quests: 4 subjects of 3 stages, 5 fitness targets and the Myobrace,
   s.braceDays.push('2027-01-16');
   w = weeklyQuests(s, QUEST_SUBJECTS, now);
   assert.equal(w.complete, true);
-  // Only 5 weekly targets pay coins.
-  assert.deepEqual([...fitnessCoins(s).values()], [80, 80, 80, 80, 80, 0]);
-  // The most a week pays without the boss and skills: 480 + 400 + 60 + 100 = 1,040.
+  // Every weekly target pays coins, and one of them is enough for the fitness quest.
+  assert.deepEqual([...fitnessCoins(s).values()], [80, 80, 80, 80, 80, 80]);
+  assert.deepEqual([w.fitness.reached, w.fitness.total, w.fitness.ratio], [6, 6, 1]);
+  assert.equal(weeklyQuests({ ...s, submissions: s.submissions.slice(0, 1) }, QUEST_SUBJECTS, now).complete, true);
+  assert.equal(weeklyQuests({ ...s, submissions: [] }, QUEST_SUBJECTS, now).complete, false);
+  // The most a week pays without the boss and skills: 480 + 480 + 60 + 100 = 1,120, with 6 challenges.
   const st = computeStats(s, now);
   const chests = allBattles(s, now).filter((b) => b.status === 'won').reduce((n, b) => n + b.boss.coins, 0);
-  assert.equal(st.coins - chests, 480 + 400 + 60 + 100);
+  assert.equal(st.coins - chests, 480 + 480 + 60 + 100);
 });
 
 test('monthly boss: the real game starts with the first boss, one per calendar month, hitting back when a quest ends', () => {
@@ -419,7 +422,7 @@ test('the real game: on 1 January everything from the trial stops counting, and 
   const end = new Date('2027-01-10T20:00:00');
   const real = currentSeason(s, end);
   assert.equal(weeklyQuests(real, QUEST_SUBJECTS, end).complete, true);
-  assert.equal(computeStats(real, end).coins, 480 + 400 + 60 + 100);
+  assert.equal(computeStats(real, end).coins, 480 + 480 + 60 + 100);
 });
 
 test('reminders: the boss call waits for the Sunday the first quest ends', () => {
@@ -470,7 +473,7 @@ test('autosave: a run comes back with its wrong answers, but only for the same w
   assert.equal(parseRun('{broken', null, null), null);
 });
 
-test('fitness targets add up over the week: part of a target pays that part, 5 targets at most, XP stays full', () => {
+test('fitness targets add up over the week: part of a target pays that part, XP stays full', () => {
   const s = base();
   s.challenges[0].target = 50;
   const add = (id: string, value: number, day: string, extra = {}) =>
@@ -494,7 +497,7 @@ test('fitness targets add up over the week: part of a target pays that part, 5 t
   // A new week starts from zero, and one challenge done over and over is still one target.
   add('d', 500, '2027-01-18');
   const next = weeklyQuests(s, QUEST_SUBJECTS, new Date('2027-01-18T20:00:00')).fitness;
-  assert.deepEqual([next.reached, next.done, fitnessCoins(s).get('d')], [1, false, 80]);
+  assert.deepEqual([next.reached, next.done, fitnessCoins(s).get('d')], [1, true, 80]);
   // Without a kept target, the challenge's current one is used.
   const old = base();
   old.submissions.push({ id: 'o', challengeId: 'c1', childId: 'k', value: 5, status: 'approved', createdAt: at('2027-01-12') });

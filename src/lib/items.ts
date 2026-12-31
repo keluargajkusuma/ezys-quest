@@ -71,7 +71,7 @@ const BOOST_TEXT: Record<BoostKind, (v: number) => string> = {
   xpHighScore: (v) => `+${pct(v)} XP from quizzes with 80% or more.`,
   xpFitness: (v) => `+${pct(v)} XP from approved fitness challenges.`,
   coinsQuiz: (v) => `+${pct(v)} coins from weekly quest questions.`,
-  coinsFitness: (v) => `+${pct(v)} coins from paid fitness sessions.`,
+  coinsFitness: (v) => `+${pct(v)} coins from weekly fitness targets.`,
   coinsAll: (v) => `+${pct(v)} coins from quests and fitness.`,
   coinsPerfectWeek: (v) => `+${v} coins for every week you finish all weekly quests.`,
   atk: (v) => `+${v} ATK against the monthly boss.`,

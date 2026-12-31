@@ -37,11 +37,12 @@ export default function ParentHome() {
   const pending = [
     ...snap.submissions.filter((x) => x.status === 'pending').map((x) => {
       const c = snap.challenges.find((y) => y.id === x.challengeId);
+      const target = x.target ?? c?.target;
       return {
         kind: 'submission' as const, id: x.id, createdAt: x.createdAt, label: x.videoPath ? 'FITNESS CHALLENGE · VIDEO' : 'FITNESS CHALLENGE',
         video: x.videoPath ?? null,
         title: `${c?.title ?? 'Challenge'}: ${c ? formatValue(c.kind, x.value) : x.value}`,
-        detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c ? ` · target ${formatValue(c.kind, c.target)} · +${c.xp} XP` : ''}`,
+        detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c && target ? ` · ${formatValue(c.kind, quests.fitness.byChallenge.get(c.id)?.total ?? 0)} approved so far of ${formatValue(c.kind, target)} this week · +${c.xp} XP` : ''}`,
       };
     }),
     ...snap.redemptions.filter((x) => x.status === 'pending').map((x) => {
@@ -115,7 +116,7 @@ export default function ParentHome() {
           {quests.subjects.map((x) => (
             <Text key={x.subject} style={[s.muted, { color: C.pMuted }]}>{x.subject}: {x.stages * 10} of 30 questions</Text>
           ))}
-          <Text style={[s.muted, { color: C.pMuted }]}>Fitness: {quests.fitness.approved} of 5 sessions approved</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>Fitness: {quests.fitness.reached} of {quests.fitness.total} weekly targets reached</Text>
           <Text style={[s.muted, { color: quests.brace.done ? C.pText : C.pMuted }]}>
             Myobrace, worn all week: {quests.brace.done ? '✓ ticked' : `not ticked yet${quests.brace.open ? '' : `, opens ${dayName(quests.brace.opens)}`}`}
           </Text>

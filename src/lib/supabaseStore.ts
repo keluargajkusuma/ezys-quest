@@ -19,7 +19,7 @@ const toChallenge = (r: any): Challenge => ({
   videoRequired: !!r.video_required,
 });
 const toSubmission = (r: any): Submission => ({
-  id: r.id, challengeId: r.challenge_id, childId: r.child_id, value: Number(r.value), status: r.status,
+  id: r.id, challengeId: r.challenge_id, childId: r.child_id, value: Number(r.value), target: r.target == null ? null : Number(r.target), status: r.status,
   createdAt: r.created_at, reviewedAt: r.reviewed_at, videoPath: r.video_path ?? null,
 });
 const toAttempt = (r: any): QuizAttempt => ({
@@ -131,6 +131,10 @@ export async function createSupabaseStore(sb: SupabaseClient): Promise<Store> {
     },
     async addChallenge(c) {
       ok(await sb.from('challenges').insert({ family_id: family, ...c }));
+    },
+    async updateChallenge(id, { title, target, xp }) {
+      // Row level security turns a refused update into zero rows, so ask for the row back.
+      check(await sb.from('challenges').update({ title, target, xp }).eq('id', id).select('id').single());
     },
     async setChallengeActive(id, active) {
       ok(await sb.from('challenges').update({ active }).eq('id', id));

@@ -87,7 +87,7 @@ export function createLocalStore(role: Role): Store {
         const c = d.challenges.find((x) => x.id === challengeId);
         if (c?.videoRequired && !video) throw new Error('This challenge needs a video');
         // Demo mode keeps the video on this device only.
-        d.submissions.push({ id: uid(), challengeId, childId: CHILD_ID, value, status: 'pending', createdAt: now(), videoPath: video?.uri ?? null });
+        d.submissions.push({ id: uid(), challengeId, childId: CHILD_ID, value, target: c?.target ?? null, status: 'pending', createdAt: now(), videoPath: video?.uri ?? null });
       });
     },
     async videoUrl(path) {
@@ -123,6 +123,9 @@ export function createLocalStore(role: Role): Store {
     },
     async addChallenge(c) {
       write((d) => d.challenges.push({ ...c, id: uid(), active: true }));
+    },
+    async updateChallenge(id, { title, target, xp }) {
+      write((d) => d.challenges.forEach((c) => c.id === id && Object.assign(c, { title, target, xp })));
     },
     async setChallengeActive(id, active) {
       write((d) => d.challenges.forEach((c) => c.id === id && (c.active = active)));

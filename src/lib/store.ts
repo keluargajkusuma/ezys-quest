@@ -8,6 +8,9 @@ export interface NewChallenge {
   coins: number;
 }
 
+/** What a parent can change on a challenge. The kind stays, because old results are in its unit. */
+export type ChallengeEdit = Pick<NewChallenge, 'title' | 'target' | 'xp'>;
+
 export interface NewReward {
   category: string;
   name: string;
@@ -43,6 +46,7 @@ export interface Store {
   redeem(rewardId: string): Promise<void>;
   review(kind: 'submission' | 'redemption', id: string, approve: boolean): Promise<void>;
   addChallenge(c: NewChallenge): Promise<void>;
+  updateChallenge(id: string, c: ChallengeEdit): Promise<void>;
   setChallengeActive(id: string, active: boolean): Promise<void>;
   setChallengeVideo(id: string, required: boolean): Promise<void>;
   addReward(r: NewReward): Promise<void>;

@@ -5,7 +5,7 @@ import { router, useFocusEffect, type Href } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { XP_PER_LEVEL } from '@/lib/rules';
 import { TOPICS, SUBJECTS } from '@/lib/questions';
-import { BRACE_COINS, FITNESS_COINS, FITNESS_SESSIONS, QUEST_QUESTIONS, STAGE_SIZE, STAGES, WEEK_BONUS_COINS, weeklyQuests } from '@/lib/weekly';
+import { BRACE_COINS, FITNESS_COINS, QUEST_QUESTIONS, STAGE_SIZE, STAGES, WEEK_BONUS_COINS, weeklyQuests } from '@/lib/weekly';
 import { Bar, Button, Card, H2, Label, Muted, Pill, Screen, s } from '@/components/ui';
 import { feel } from '@/lib/feedback';
 import { Icon, type IconName } from '@/components/Icon';
@@ -136,8 +136,8 @@ export default function Home() {
         icon="dumbbell"
         color={C.fire}
         title="Fitness quest"
-        sub={`${q.fitness.approved} of ${FITNESS_SESSIONS} sessions approved${q.fitness.pending ? ` · ${q.fitness.pending} waiting` : ''} · +${FITNESS_COINS} coins each`}
-        ratio={q.fitness.approved / FITNESS_SESSIONS}
+        sub={`${q.fitness.reached} of ${q.fitness.total} weekly targets reached${q.fitness.pending ? ` · ${q.fitness.pending} waiting` : ''} · up to +${FITNESS_COINS} coins each`}
+        ratio={q.fitness.ratio}
         done={q.fitness.done}
         href="/fitness"
       />

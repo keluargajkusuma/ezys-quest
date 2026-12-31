@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FITNESS_COINS } from '@/lib/weekly';
+import { FITNESS_COINS, FITNESS_GOAL } from '@/lib/weekly';
 import { Pressable, Switch, Text, TextInput, View } from 'react-native';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
@@ -61,7 +61,7 @@ export default function Manage() {
         <EditChallenge key={c.id} c={c} onCancel={() => setEditing(null)}
           onSave={(v) => run(() => act((st) => st.updateChallenge(c.id, v)), () => setEditing(null))} />
       ) : (
-        <Row key={c.id} title={c.title} sub={`${formatValue(c.kind, c.target)} · +${c.xp} XP`}
+        <Row key={c.id} title={c.title} sub={`${formatValue(c.kind, c.target)} a week · +${c.xp} XP a session`}
           on={c.active} onToggle={(v) => run(() => act((st) => st.setChallengeActive(c.id, v)))}
           onEdit={() => { setErr(null); setEditing(c.id); }}
           extra={{
@@ -81,9 +81,9 @@ export default function Manage() {
           ))}
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Field label={`Target (${unitOf(kind)})`} value={target} onChange={setTarget} numeric />
+          <Field label={`Weekly target (${unitOf(kind)})`} value={target} onChange={setTarget} numeric />
           <Field label="XP" value={xp} onChange={setXp} numeric />
-          <Text style={[s.muted, { color: C.pMuted }]}>Coins are the same for every challenge: the first 5 approved sessions each week earn up to 80 coins, by the share of the target reached.</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>Everything Ezy does in a week adds up. A full weekly target pays {FITNESS_COINS} coins, part of it pays that part, for up to {FITNESS_GOAL} challenges a week. Keep at least {FITNESS_GOAL} challenges on, or the fitness quest cannot be finished.</Text>
         </View>
         <Button title="Add challenge" kind="dark" disabled={!challengeOk}
           onPress={() => run(() => act((st) => st.addChallenge({ title: title.trim(), kind, target: readTarget(kind, target), xp: Math.round(num(xp)), coins: FITNESS_COINS })),
@@ -130,10 +130,10 @@ function EditChallenge({ c, onSave, onCancel }: { c: Challenge; onSave: (v: Chal
     <View style={[box, { borderColor: C.pText }]}>
       <Field label="Challenge name" value={title} onChange={setTitle} />
       <View style={{ flexDirection: 'row', gap: 8 }}>
-        <Field label={`New target (${unitOf(c.kind)})`} value={target} onChange={setTarget} numeric />
+        <Field label={`New weekly target (${unitOf(c.kind)})`} value={target} onChange={setTarget} numeric />
         <Field label="XP per session" value={xp} onChange={setXp} numeric />
       </View>
-      <Text style={[s.muted, { color: C.pMuted }]}>A new XP value also counts for sessions Ezy already did, so the level can change.</Text>
+      <Text style={[s.muted, { color: C.pMuted }]}>A new XP value also counts for sessions Ezy already did, so the level can change. A new target counts from Ezy&apos;s next session.</Text>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <Button title="Cancel" kind="light" onPress={onCancel} style={{ flex: 1 }} />
         <Button title="Save" kind="dark" onPress={save} disabled={!ok} busy={busy} style={{ flex: 1 }} />

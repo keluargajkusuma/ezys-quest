@@ -5,8 +5,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { useSignedIn } from '@/lib/AppContext';
 import { dayName, shiftDay } from '@/lib/days';
 import { dayKey, fitnessBoost, formatValue, skillLevels } from '@/lib/rules';
-import { FITNESS_COINS, fitnessCoins, FITNESS_SESSIONS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
-import { Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
+import { coinsForSession, FITNESS_GOAL, QUEST_SUBJECTS, questWeek, weeklyQuests } from '@/lib/weekly';
+import { Bar, Button, Card, Label, Muted, Screen, TopBar, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
 import { C, F } from '@/lib/theme';
@@ -38,12 +38,15 @@ export default function ChallengeScreen() {
   const today = dayKey(new Date());
   const boost = fitnessBoost(skillLevels(snap), today);
   const xp = c.xp + Math.round(c.xp * boost.xp);
-  // Coins: the first FITNESS_SESSIONS approved sessions of the week pay up to FITNESS_COINS each (sessions waiting count as taken),
-  // by the share of the target reached. Before Ezy starts, the card shows the most a session can pay.
   const quests = weeklyQuests(snap, QUEST_SUBJECTS);
-  const week = quests.fitness;
-  const paysCoins = week.approved + week.pending < FITNESS_SESSIONS;
-  const base = !paysCoins ? 0 : value > 0 ? fitnessCoins(value, c.target) : FITNESS_COINS;
+  const approved = quests.fitness.byChallenge.get(c.id)?.total ?? 0;
+  const waiting = snap.submissions
+    .filter((x) => x.challengeId === c.id && x.status === 'pending' && questWeek(dayKey(x.createdAt)) === quests.week)
+    .reduce((n, x) => n + x.value, 0);
+  const before = approved + waiting;
+  const left = Math.max(0, c.target - before);
+  // Before Ezy starts, the card shows what reaching the weekly target would pay.
+  const base = coinsForSession(snap, c.id, value || left);
   const coins = base + Math.ceil(base * boost.coins);
   const pendingToday = snap.submissions.find(
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
@@ -108,7 +111,7 @@ export default function ChallengeScreen() {
   const display = c.kind === 'timed'
     ? `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`
     : c.kind === 'distance' ? value.toFixed(1) : String(value);
-  const unit = c.kind === 'timed' ? `target ${formatValue('timed', c.target)}` : c.kind === 'distance' ? `km of ${c.target} km` : `of ${c.target} reps`;
+  const unit = `${c.kind === 'timed' ? 'min' : c.kind === 'distance' ? 'km' : 'reps'} this session`;
 
   return (
     <Screen>
@@ -121,8 +124,18 @@ export default function ChallengeScreen() {
           </View>
           <Muted style={{ textAlign: 'right' }}>+{xp} XP{'\n'}+{coins} coins</Muted>
         </View>
-        {!paysCoins ? (
-          <Muted>You already have {FITNESS_SESSIONS} sessions for this quest, so this one gives XP only. Coins start again on {dayName(shiftDay(quests.end, 1))}.</Muted>
+        <View style={{ gap: 6 }}>
+          <View style={[s.row, { justifyContent: 'space-between' }]}>
+            <Text style={s.bodyMd}>This week</Text>
+            <Muted>{formatValue(c.kind, approved)} of {formatValue(c.kind, c.target)}</Muted>
+          </View>
+          <Bar ratio={(before + value) / c.target} height={8} color={k.color} />
+          {waiting ? <Muted>{formatValue(c.kind, waiting)} waiting for approval.</Muted> : null}
+        </View>
+        {base === 0 ? (
+          <Muted>
+            {left === 0 ? 'You reached this weekly target' : `Your best ${FITNESS_GOAL} challenges are already full`}, so this session gives XP only. Coins start again on {dayName(shiftDay(quests.end, 1))}.
+          </Muted>
         ) : null}
         {boost.xp > 0 || boost.coins > 0 ? (
           <Label color={C.amber}>SKILL BONUS: +{Math.round(boost.xp * 100)}% XP, +{Math.round(boost.coins * 100)}% COINS</Label>
@@ -142,17 +155,24 @@ export default function ChallengeScreen() {
             <View style={[s.row, { justifyContent: 'center', gap: 20 }]}>
               {c.kind !== 'timed' ? <Step icon="minus" onPress={() => bump(-step)} label="Decrease" /> : null}
               <View style={{ alignItems: 'center', minWidth: 130 }}>
-                <Text style={{ fontFamily: F.head, fontSize: 56, color: value >= c.target ? C.cyan : C.text }}>{display}</Text>
+                <Text style={{ fontFamily: F.head, fontSize: 56, color: value > 0 && value >= left ? C.cyan : C.text }}>{display}</Text>
                 <Muted>{unit}</Muted>
               </View>
               {c.kind !== 'timed' ? <Step icon="plus" onPress={() => bump(step)} label="Increase" /> : null}
             </View>
+            {c.kind !== 'timed' ? (
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {(c.kind === 'distance' ? [0.5, 1] : [10, 50]).map((n) => (
+                  <Button key={n} title={`+${n}`} kind="ghost" onPress={() => bump(n)} style={{ flex: 1 }} />
+                ))}
+              </View>
+            ) : null}
             {c.kind === 'timed' ? (
               <Button title={running ? 'Stop' : value ? 'Resume timer' : 'Start timer'} kind="ghost" onPress={toggleTimer} />
             ) : null}
             <Muted>
               {c.kind === 'reps' && 'Tap + after each rep, or enter the total when you finish.'}
-              {c.kind === 'timed' && 'Start the timer, hold the position, then tap Stop. The time is logged automatically.'}
+              {c.kind === 'timed' && 'Start the timer, hold the position, then tap Stop. Resume it for the next set: the time adds up.'}
               {c.kind === 'distance' && 'Log the distance from your running app or watch. Automatic sensor sync is coming later.'}
             </Muted>
             <View style={{ gap: 8, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 14 }}>
@@ -176,9 +196,6 @@ export default function ChallengeScreen() {
                 </View>
               )}
             </View>
-            {paysCoins && value > 0 && value < c.target ? (
-              <Muted>{Math.floor((value / c.target) * 100)}% of the target: +{coins} coins. Reach it for the full reward.</Muted>
-            ) : null}
             {error ? <Text style={{ color: C.danger, fontFamily: F.body }}>{error}</Text> : null}
             <Button
               title={busy && video ? 'Uploading video…' : 'Send for approval'}

@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { formatValue } from '@/lib/rules';
-import { QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
+import { FITNESS_GOAL, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
 import { dayName } from '@/lib/days';
 import { GAME_START, isTrial, TRIAL_END } from '@/lib/season';
 import { SUBJECTS, shortTopic, topicName } from '@/lib/questions';
@@ -42,7 +42,7 @@ export default function ParentHome() {
         kind: 'submission' as const, id: x.id, createdAt: x.createdAt, label: x.videoPath ? 'FITNESS CHALLENGE · VIDEO' : 'FITNESS CHALLENGE',
         video: x.videoPath ?? null,
         title: `${c?.title ?? 'Challenge'}: ${c ? formatValue(c.kind, x.value) : x.value}`,
-        detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c && target ? ` · ${Math.floor((x.value / target) * 100)}% of target ${formatValue(c.kind, target)} · +${c.xp} XP` : ''}`,
+        detail: `${new Date(x.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${c && target ? ` · ${formatValue(c.kind, quests.fitness.byChallenge.get(c.id)?.total ?? 0)} approved so far of ${formatValue(c.kind, target)} this week · +${c.xp} XP` : ''}`,
       };
     }),
     ...snap.redemptions.filter((x) => x.status === 'pending').map((x) => {
@@ -116,7 +116,7 @@ export default function ParentHome() {
           {quests.subjects.map((x) => (
             <Text key={x.subject} style={[s.muted, { color: C.pMuted }]}>{x.subject}: {x.stages * 10} of 30 questions</Text>
           ))}
-          <Text style={[s.muted, { color: C.pMuted }]}>Fitness: {quests.fitness.approved} of 5 sessions approved</Text>
+          <Text style={[s.muted, { color: C.pMuted }]}>Fitness: {quests.fitness.reached} of {FITNESS_GOAL} weekly targets reached</Text>
           <Text style={[s.muted, { color: quests.brace.done ? C.pText : C.pMuted }]}>
             Myobrace, worn all week: {quests.brace.done ? '✓ ticked' : `not ticked yet${quests.brace.open ? '' : `, opens ${dayName(quests.brace.opens)}`}`}
           </Text>

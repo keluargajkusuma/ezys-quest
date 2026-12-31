@@ -1,6 +1,6 @@
--- Ezy's Quest: each fitness session remembers the target it was sent against. Coins follow the share of that
--- target Ezy reached, so raising a target later does not change coins already earned.
--- Sessions from before this file keep no target and pay full coins, as they did.
+-- Ezy's Quest: each fitness session remembers the weekly target it was sent against. Coins follow the share of
+-- that target Ezy reached, so raising a target later does not change coins already earned.
+-- Sessions from before this file keep no target and are measured against the challenge's current one.
 -- Run once in the Supabase SQL Editor. Safe to run again.
 
 alter table public.challenge_submissions add column if not exists target numeric;

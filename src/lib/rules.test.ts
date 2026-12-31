@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildQuiz, dueIds, updateReview } from './review.ts';
 import { computeStats, legacyBonusDays, quizReward, streak, owns, skillState } from './rules.ts';
-import { fitnessCoins, paidSessionIds, questQuestions, questSpan, questWeek, stageReward, weeklyQuests, QUEST_SUBJECTS } from './weekly.ts';
+import { coinsForSession, fitnessCoins, questQuestions, questSpan, questWeek, stageReward, weeklyQuests, QUEST_SUBJECTS } from './weekly.ts';
 import { currentSeason } from './season.ts';
 import { dayKey } from './days.ts';
 import type { Snapshot } from './types.ts';
@@ -21,6 +21,11 @@ const base = (): Snapshot => ({
   rewards: [{ id: 'r1', category: 'x', name: 'Game', price: 150, active: true }],
 });
 const at = (d: string, h = 10) => new Date(`${d}T${String(h).padStart(2, '0')}:00:00`).toISOString();
+
+/** Six challenges, c1 to c6, each with a weekly target of 20. */
+const sixChallenges = (s: Snapshot) => {
+  for (let i = 2; i <= 6; i++) s.challenges.push({ ...s.challenges[0], id: `c${i}` });
+};
 
 const wq = (id: string, subject: string, stage: number, correct: number, coins: number, xp: number, created: string) => ({
   id, childId: 'k', subject, topic: `Weekly quest · Stage ${stage}`, correct, total: 10, xp, coins, questWeek: '2026-12-28', stage, createdAt: created,
@@ -230,7 +235,8 @@ test('reminders: only Saturday and Sunday, at 16:00 for two weekends ahead, plus
   assert.deepEqual(plan.map((p) => [p.when.getDate(), p.when.getHours()]), [[17, 19], [23, 16], [24, 16], [30, 16], [31, 16]]);
   // With the week done on Sunday morning, nothing until next Saturday.
   for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push({ ...wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2027-01-12', 8 + st)), questWeek: '2027-01-11' });
-  for (let i = 0; i < 5; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2027-01-13', 8 + i) });
+  sixChallenges(s);
+  for (let i = 0; i < 5; i++) s.submissions.push({ id: `f${i}`, challengeId: `c${i + 1}`, childId: 'k', value: 20, status: 'approved', createdAt: at('2027-01-13', 8 + i) });
   s.braceDays = ['2027-01-16'];
   plan = reminderPlan(s, new Date('2027-01-17T10:00:00'));
   assert.deepEqual(plan.map((p) => p.when.getDate()), [23, 24, 30, 31]);
@@ -329,7 +335,7 @@ test('weekly quest: 30 fixed questions per subject, different from last week whe
   assert.equal(b.filter((q) => a.some((x) => x.id === q.id)).length, 0);
 });
 
-test('weekly quests: 4 subjects of 3 stages, 5 fitness sessions and the Myobrace, then a perfect-week bonus', () => {
+test('weekly quests: 4 subjects of 3 stages, 5 fitness targets and the Myobrace, then a perfect-week bonus', () => {
   const s = base();
   const now = new Date('2027-01-16T20:00:00');
   let w = weeklyQuests(s, QUEST_SUBJECTS, now);
@@ -338,7 +344,8 @@ test('weekly quests: 4 subjects of 3 stages, 5 fitness sessions and the Myobrace
   assert.equal(w.doneCount, 0);
   assert.equal(w.daysLeft, 2);
   for (const subj of QUEST_SUBJECTS) for (let st = 1; st <= 3; st++) s.attempts.push({ ...wq(`${subj}${st}`, subj, st, 10, 40, 100, at('2027-01-12', 8 + st)), questWeek: '2027-01-11' });
-  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at('2027-01-13', 8 + i) });
+  sixChallenges(s);
+  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: `c${i + 1}`, childId: 'k', value: 20, status: 'approved', createdAt: at('2027-01-13', 8 + i) });
   w = weeklyQuests(s, QUEST_SUBJECTS, now);
   // One Myobrace tick covers the week, but only from Saturday on.
   s.braceDays = ['2027-01-13'];
@@ -349,8 +356,8 @@ test('weekly quests: 4 subjects of 3 stages, 5 fitness sessions and the Myobrace
   s.braceDays.push('2027-01-16');
   w = weeklyQuests(s, QUEST_SUBJECTS, now);
   assert.equal(w.complete, true);
-  // Only the first 5 approved sessions of a week pay coins.
-  assert.deepEqual([...paidSessionIds(s)].sort(), ['f0', 'f1', 'f2', 'f3', 'f4']);
+  // Only 5 weekly targets pay coins.
+  assert.deepEqual([...fitnessCoins(s).values()], [80, 80, 80, 80, 80, 0]);
   // The most a week pays without the boss and skills: 480 + 400 + 60 + 100 = 1,040.
   const st = computeStats(s, now);
   const chests = allBattles(s, now).filter((b) => b.status === 'won').reduce((n, b) => n + b.boss.coins, 0);
@@ -406,7 +413,8 @@ test('the real game: on 1 January everything from the trial stops counting, and 
   assert.equal(badges(fresh, day1).filter((b) => b.earned).length, 0);
   // A full first quest, with the one Myobrace tick, pays the usual week.
   for (const subj of QUEST_SUBJECTS) for (let n = 1; n <= 3; n++) s.attempts.push({ ...wq(`${subj}${n}`, subj, n, 10, 40, 100, at('2027-01-02', 8 + n)), questWeek: '2027-01-04' });
-  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: 'c1', childId: 'k', value: 20, status: 'approved', createdAt: at(i < 3 ? '2027-01-01' : '2027-01-08', 8 + i) });
+  sixChallenges(s);
+  for (let i = 0; i < 6; i++) s.submissions.push({ id: `f${i}`, challengeId: `c${i + 1}`, childId: 'k', value: 20, status: 'approved', createdAt: at(i < 3 ? '2027-01-01' : '2027-01-08', 8 + i) });
   s.braceDays.push('2027-01-10');
   const end = new Date('2027-01-10T20:00:00');
   const real = currentSeason(s, end);
@@ -462,15 +470,33 @@ test('autosave: a run comes back with its wrong answers, but only for the same w
   assert.equal(parseRun('{broken', null, null), null);
 });
 
-test('fitness coins follow the share of the target reached; XP stays full and later targets change nothing', () => {
-  assert.deepEqual([25, 50, 80, 0].map((v) => fitnessCoins(v, 50)), [40, 80, 80, 0]);
-  assert.equal(fitnessCoins(1.3, 5), 21);
-  assert.equal(fitnessCoins(5, null), 80); // sent before targets were kept
+test('fitness targets add up over the week: part of a target pays that part, 5 targets at most, XP stays full', () => {
   const s = base();
-  const now = new Date('2027-01-02T20:00:00');
-  s.submissions.push({ id: 'half', challengeId: 'c1', childId: 'k', value: 25, target: 50, status: 'approved', createdAt: at('2027-01-02') });
-  s.submissions.push({ id: 'full', challengeId: 'c1', childId: 'k', value: 60, target: 50, status: 'approved', createdAt: at('2027-01-02', 11) });
-  assert.deepEqual([computeStats(s, now).coins, computeStats(s, now).xp], [120, 80]);
+  s.challenges[0].target = 50;
+  const add = (id: string, value: number, day: string, extra = {}) =>
+    s.submissions.push({ id, challengeId: 'c1', childId: 'k', value, target: 50, status: 'approved' as const, createdAt: at(day), ...extra });
+  const now = new Date('2027-01-16T20:00:00');
+  const fit = () => weeklyQuests(s, QUEST_SUBJECTS, now).fitness;
+  add('a', 20, '2027-01-12');
+  add('b', 20, '2027-01-14');
+  assert.deepEqual(fit().byChallenge.get('c1'), { total: 40, share: 0.8 });
+  assert.deepEqual([fit().reached, computeStats(s, now).coins, computeStats(s, now).xp], [0, 64, 80]);
+  // A session waiting for a parent counts in what the next one would pay, not in the total.
+  add('p', 5, '2027-01-15', { status: 'pending' });
+  assert.equal(coinsForSession(s, 'c1', 50, now), 8);
+  assert.equal(fit().byChallenge.get('c1')!.total, 40);
+  add('c', 30, '2027-01-16');
+  assert.equal(fit().reached, 1);
+  assert.deepEqual([...fitnessCoins(s).values()], [32, 32, 16]);
+  // Raising the target later changes nothing that was earned.
   s.challenges[0].target = 100;
-  assert.equal(computeStats(s, now).coins, 120);
+  assert.equal(computeStats(s, now).coins, 80);
+  // A new week starts from zero, and one challenge done over and over is still one target.
+  add('d', 500, '2027-01-18');
+  const next = weeklyQuests(s, QUEST_SUBJECTS, new Date('2027-01-18T20:00:00')).fitness;
+  assert.deepEqual([next.reached, next.done, fitnessCoins(s).get('d')], [1, false, 80]);
+  // Without a kept target, the challenge's current one is used.
+  const old = base();
+  old.submissions.push({ id: 'o', challengeId: 'c1', childId: 'k', value: 5, status: 'approved', createdAt: at('2027-01-12') });
+  assert.equal(fitnessCoins(old).get('o'), 20);
 });

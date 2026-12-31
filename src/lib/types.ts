@@ -20,7 +20,7 @@ export interface Submission {
   challengeId: string;
   childId: string;
   value: number;
-  /** The challenge's target when this was sent. Missing on sessions from before migration 008. */
+  /** The challenge's weekly target when this was sent. Missing on sessions from before migration 008. */
   target?: number | null;
   status: ReviewStatus;
   createdAt: string;

@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSignedIn } from '@/lib/AppContext';
 import { dayKey, formatValue } from '@/lib/rules';
-import { FITNESS_COINS, FITNESS_SESSIONS, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
+import { FITNESS_COINS, FITNESS_GOAL, QUEST_SUBJECTS, weeklyQuests } from '@/lib/weekly';
 import { Bar, Card, H2, Label, Muted, Screen, s } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { C } from '@/lib/theme';
@@ -26,16 +26,17 @@ export default function Fitness() {
       <Card style={{ gap: 8 }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <Text style={s.bodyMd}>Fitness quest this week</Text>
-          <Muted>{week.approved} of {FITNESS_SESSIONS}</Muted>
+          <Muted>{week.reached} of {FITNESS_GOAL} targets</Muted>
         </View>
-        <Bar ratio={week.approved / FITNESS_SESSIONS} height={8} color={C.fire} />
+        <Bar ratio={week.ratio} height={8} color={C.fire} />
         <Muted>
-          The first {FITNESS_SESSIONS} approved sessions each week earn up to +{FITNESS_COINS} coins each: reach the target for all of them, half the target pays half. Any challenge counts. More sessions still give XP.
+          Everything you do in a week adds up. A full weekly target pays +{FITNESS_COINS} coins, half of it pays half. Your best {FITNESS_GOAL} challenges count, and every approved session gives XP.
           {week.pending ? ` ${week.pending} waiting for approval.` : ''}
         </Muted>
       </Card>
       {snap.challenges.filter((c) => c.active).map((c) => {
         const k = KIND_LABEL[c.kind];
+        const done = week.byChallenge.get(c.id);
         const todays = snap.submissions.filter((x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected');
         return (
           <Pressable key={c.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/challenge/[id]', params: { id: c.id } })}>
@@ -46,7 +47,8 @@ export default function Fitness() {
               <View style={{ flex: 1, gap: 2 }}>
                 <Label color={k.color}>{k.label}</Label>
                 <Text style={s.bodyMd}>{c.title}</Text>
-                <Muted>Target {formatValue(c.kind, c.target)} · +{c.xp} XP</Muted>
+                <Muted>{formatValue(c.kind, done?.total ?? 0)} of {formatValue(c.kind, c.target)} this week · +{c.xp} XP</Muted>
+                <Bar ratio={done?.share ?? 0} height={6} color={k.color} />
               </View>
               {todays.length ? <Label>TODAY ✓</Label> : <Icon name="chevron" size={18} color={C.muted} />}
             </Card>

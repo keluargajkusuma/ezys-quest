@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useSignedIn } from '@/lib/AppContext';
@@ -10,20 +10,17 @@ import { Bar, Button, Card, Label, Muted, Screen, TopBar, s } from '@/components
 import { Icon } from '@/components/Icon';
 import { KIND_LABEL } from '@/components/kinds';
 import { C, F } from '@/lib/theme';
+import type { Challenge } from '@/lib/types';
 import { VIDEO_MAX_MB, VIDEO_MAX_SECONDS, type VideoFile } from '@/lib/store';
 
 export default function ChallengeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { snap, act } = useSignedIn();
   const c = snap.challenges.find((x) => x.id === id);
-  const [value, setValue] = useState(0);
-  const [running, setRunning] = useState(false);
+  const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [video, setVideo] = useState<VideoFile | null>(null);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
 
   if (!c) {
     return (
@@ -35,6 +32,7 @@ export default function ChallengeScreen() {
   }
 
   const k = KIND_LABEL[c.kind];
+  const value = readValue(c.kind, text);
   const today = dayKey(new Date());
   const boost = fitnessBoost(skillLevels(snap), today);
   const xp = c.xp + Math.round(c.xp * boost.xp);
@@ -52,18 +50,11 @@ export default function ChallengeScreen() {
     (x) => x.challengeId === c.id && dayKey(x.createdAt) === today && x.status !== 'rejected',
   );
 
-  const toggleTimer = () => {
-    if (running) {
-      if (timer.current) clearInterval(timer.current);
-      setRunning(false);
-    } else {
-      timer.current = startTicker(value, setValue);
-      setRunning(true);
-    }
-  };
-
   const step = c.kind === 'distance' ? 0.1 : c.kind === 'timed' ? 5 : 1;
-  const bump = (d: number) => setValue((v) => Math.max(0, Math.round((v + d) * 10) / 10));
+  const bump = (d: number) => {
+    const next = Math.max(0, Math.round((value + d) * 10) / 10);
+    setText(next ? String(next) : '');
+  };
 
   const pickVideo = async (from: 'camera' | 'library') => {
     setError(null);
@@ -95,7 +86,6 @@ export default function ChallengeScreen() {
   };
 
   const send = async () => {
-    if (running) toggleTimer();
     setBusy(true);
     setError(null);
     try {
@@ -108,10 +98,7 @@ export default function ChallengeScreen() {
     }
   };
 
-  const display = c.kind === 'timed'
-    ? `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`
-    : c.kind === 'distance' ? value.toFixed(1) : String(value);
-  const unit = `${c.kind === 'timed' ? 'min' : c.kind === 'distance' ? 'km' : 'reps'} this session`;
+  const unit = c.kind === 'timed' ? 'seconds' : c.kind === 'distance' ? 'km' : 'reps';
 
   return (
     <Screen>
@@ -152,28 +139,31 @@ export default function ChallengeScreen() {
           </View>
         ) : (
           <>
-            <View style={[s.row, { justifyContent: 'center', gap: 20 }]}>
-              {c.kind !== 'timed' ? <Step icon="minus" onPress={() => bump(-step)} label="Decrease" /> : null}
-              <View style={{ alignItems: 'center', minWidth: 130 }}>
-                <Text style={{ fontFamily: F.head, fontSize: 56, color: value > 0 && value >= left ? C.cyan : C.text }}>{display}</Text>
-                <Muted>{unit}</Muted>
+            <View style={[s.row, { justifyContent: 'center', gap: 12 }]}>
+              <Step icon="minus" onPress={() => bump(-step)} label="Decrease" />
+              <View style={{ alignItems: 'center', flex: 1, gap: 4 }}>
+                <TextInput
+                  value={text} onChangeText={setText} placeholder="0" placeholderTextColor={C.muted}
+                  keyboardType={c.kind === 'distance' ? 'decimal-pad' : 'number-pad'} maxLength={5} selectTextOnFocus
+                  accessibilityLabel={`Result in ${unit}`}
+                  style={{
+                    fontFamily: F.head, fontSize: 44, textAlign: 'center', width: '100%', paddingVertical: 6, borderRadius: 8,
+                    borderWidth: 1, borderColor: C.line, color: value > 0 && value >= left ? C.cyan : C.text,
+                  }}
+                />
+                <Muted>{unit}{c.kind === 'timed' && value >= 60 ? ` = ${formatValue('timed', value)}` : ''}</Muted>
               </View>
-              {c.kind !== 'timed' ? <Step icon="plus" onPress={() => bump(step)} label="Increase" /> : null}
+              <Step icon="plus" onPress={() => bump(step)} label="Increase" />
             </View>
-            {c.kind !== 'timed' ? (
-              <View style={{ flexDirection: 'row', gap: 8 }}>
-                {(c.kind === 'distance' ? [0.5, 1] : [10, 50]).map((n) => (
-                  <Button key={n} title={`+${n}`} kind="ghost" onPress={() => bump(n)} style={{ flex: 1 }} />
-                ))}
-              </View>
-            ) : null}
-            {c.kind === 'timed' ? (
-              <Button title={running ? 'Stop' : value ? 'Resume timer' : 'Start timer'} kind="ghost" onPress={toggleTimer} />
-            ) : null}
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {(c.kind === 'distance' ? [0.5, 1] : c.kind === 'timed' ? [10, 30] : [10, 50]).map((n) => (
+                <Button key={n} title={`+${n}`} kind="ghost" onPress={() => bump(n)} style={{ flex: 1 }} />
+              ))}
+            </View>
             <Muted>
-              {c.kind === 'reps' && 'Tap + after each rep, or enter the total when you finish.'}
-              {c.kind === 'timed' && 'Start the timer, hold the position, then tap Stop. Resume it for the next set: the time adds up.'}
-              {c.kind === 'distance' && 'Log the distance from your running app or watch. Automatic sensor sync is coming later.'}
+              {c.kind === 'reps' && 'Tap the number and type how many you did, all sets added up.'}
+              {c.kind === 'timed' && 'Tap the number and type how many seconds you held, all sets added up.'}
+              {c.kind === 'distance' && 'Tap the number and type the distance from your running app or watch.'}
             </Muted>
             <View style={{ gap: 8, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 14 }}>
               <Label color={c.videoRequired ? C.amber : C.muted}>
@@ -208,10 +198,11 @@ export default function ChallengeScreen() {
   );
 }
 
-/** Counts whole seconds up from `fromSeconds`, using the wall clock so it stays accurate. */
-function startTicker(fromSeconds: number, onTick: (seconds: number) => void) {
-  const start = Date.now() - fromSeconds * 1000;
-  return setInterval(() => onTick(Math.floor((Date.now() - start) / 1000)), 250);
+/** The typed result: whole reps and seconds, kilometres to one decimal. Anything that is not a number counts as 0. */
+function readValue(kind: Challenge['kind'], text: string) {
+  const n = Number(text.replace(',', '.'));
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return kind === 'distance' ? Math.round(n * 10) / 10 : Math.round(n);
 }
 
 function Step({ icon, onPress, label }: { icon: 'plus' | 'minus'; onPress: () => void; label: string }) {
